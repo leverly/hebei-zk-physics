@@ -150,7 +150,9 @@ export const COMMON_CSS = `
 .crumb a{color:var(--text-3);text-decoration:none}
 .crumb a:hover{color:var(--accent)}
 .page-head h1{font-size:clamp(1.6rem,3.4vw,2.15rem);font-weight:700;letter-spacing:-.025em;line-height:1.2}
-.page-head .lede{margin-top:12px;font-size:15px;color:var(--text-2);max-width:760px;line-height:1.8}
+/* 说明文字不再卡宽度：全站 lede 都只有 50–85 字，1092px 容器内一行就放得下，
+   限死 760px 会在右侧留出 330px 空白。 */
+.page-head .lede{margin-top:12px;font-size:15px;color:var(--text-2);line-height:1.8}
 .kicker{display:inline-block;font-family:var(--mono);font-size:.72rem;font-weight:600;
   letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
 .section{margin:64px 0}

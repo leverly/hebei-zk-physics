@@ -286,6 +286,10 @@ ok(/\.foot\{[^}]*background:transparent/.test(css), '页脚无灰底带（不抢
 ok(/\.cockpit\{[^}]*border-radius:var\(--r-lg\)/.test(css), '首屏 cockpit 用大圆角卡');
 ok(/\.cockpit::before\{[^}]*height:4px/.test(css), 'cockpit 有 4px 渐变顶条');
 ok(/\.stats\{display:grid;grid-template-columns:repeat\(4,1fr\)/.test(css), '数据背书带是 4 列白卡网格');
+/* 说明文字不得限宽：全站 lede 只有 50–85 字，1092px 容器内一行放得下。
+   卡 760px 会右侧空出 330px——参考站踩过同一个坑（见其 CSS 注释）。 */
+ok(!/\.page-head \.lede\{[^}]*max-width/.test(css), 'page-head 说明文字不限宽（避免右侧留白）');
+ok(!/\.tp-note\{[^}]*max-width/.test(css), '知识点页说明文字不限宽');
 const homeSrc = readHtml('index.html');
 ok(homeSrc.includes('class="hero-badge"'), '首屏有来源徽标');
 ok(homeSrc.includes('class="hero-trust"'), '首屏信任行存在');

@@ -198,7 +198,7 @@ function localCss() {
 /* ---------- 知识点页 ---------- */
 .tp-head{padding:34px 0 18px}
 .tp-head h1{font-size:clamp(1.5rem,3.2vw,2rem);font-weight:700;letter-spacing:-.025em}
-.tp-note{margin-top:12px;font-size:14.5px;color:var(--text-2);line-height:1.8;max-width:800px}
+.tp-note{margin-top:12px;font-size:14.5px;color:var(--text-2);line-height:1.8}
 .tp-caps{display:flex;gap:6px;margin-top:14px;flex-wrap:wrap}
 .tp-sec{margin-top:28px}
 .tp-sec h2{font-size:18px;font-weight:760;letter-spacing:-.015em;margin-bottom:12px;
