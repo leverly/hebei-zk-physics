@@ -29,6 +29,7 @@ export const TOKENS = `
   --max:1140px;
   --ease:cubic-bezier(.22,.61,.36,1);
   --sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+  --display:-apple-system,BlinkMacSystemFont,"SF Pro Display","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
   --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
 
   --bg:#f6f8fc; --bg-2:#fff; --bg-3:#edf2f9;
@@ -104,6 +105,7 @@ body{
   -webkit-font-smoothing:antialiased;
   transition:background .25s var(--ease),color .25s var(--ease);
 }
+h1,h2,h3,h4{font-family:var(--display);font-weight:700;line-height:1.24;letter-spacing:-.02em}
 a{color:inherit}
 .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
 img,svg{max-width:100%}
@@ -147,15 +149,15 @@ export const COMMON_CSS = `
 .crumb{font-size:12.5px;color:var(--text-3);margin-bottom:10px}
 .crumb a{color:var(--text-3);text-decoration:none}
 .crumb a:hover{color:var(--accent)}
-.page-head h1{font-size:clamp(26px,3.4vw,34px);font-weight:800;letter-spacing:-.025em;line-height:1.25}
+.page-head h1{font-size:clamp(1.6rem,3.4vw,2.15rem);font-weight:700;letter-spacing:-.025em;line-height:1.2}
 .page-head .lede{margin-top:12px;font-size:15px;color:var(--text-2);max-width:760px;line-height:1.8}
 .kicker{display:inline-block;font-family:var(--mono);font-size:.72rem;font-weight:600;
   letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
-.section{margin:54px 0}
+.section{margin:64px 0}
 .section-head{display:flex;align-items:flex-end;justify-content:space-between;
   gap:16px;margin-bottom:24px;flex-wrap:wrap}
-.section-head h2{font-size:clamp(21px,2.4vw,27px);font-weight:780;letter-spacing:-.025em}
-.section-head .sub{display:block;margin-top:6px;font-size:13.2px;color:var(--text-3);line-height:1.6}
+.section-head h2{font-size:clamp(1.38rem,2.6vw,1.72rem);font-weight:700}
+.section-head .sub{display:block;margin-top:4px;font-size:.92rem;color:var(--text-2);line-height:1.6}
 
 .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);
   padding:22px;box-shadow:var(--shadow-1);transition:.18s var(--ease)}

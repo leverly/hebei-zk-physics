@@ -251,7 +251,8 @@ export const CHART_CSS = `
 .q-collapse .q{margin:0;border:none;border-top:1px solid var(--border);border-radius:0}
 
 /* ---------- 模型卡网格 ---------- */
-.model-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.model-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+  gap:12px;margin-bottom:18px}
 .model-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-sm);
   padding:16px 18px;cursor:pointer;transition:.16s var(--ease)}
 .model-card:hover{border-color:var(--accent);box-shadow:var(--shadow-2);transform:translateY(-1px)}

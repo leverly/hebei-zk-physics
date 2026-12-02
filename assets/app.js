@@ -30,6 +30,27 @@
     s[qid] = r; save(K.stats, s);
     return r;
   };
+  /* ---------- 今日进度 ----------
+     stats 只存 seen/ok/wrong/last（累计 + 最近一次时间戳），没有按天分桶，
+     所以**不能**算出「今天对了几题」。这里只报可派生的四个数：
+       today   = 最后一次作答落在今天的题目数
+       covered = 做过的不同题目数（去重）
+       seen/ok = 累计作答次数与答对次数
+     宁可少报，也不编一个算不出来的数。 */
+  P.todayStats = function () {
+    var st = load(K.stats, {});
+    var now = new Date();
+    var start = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+    var today = 0, covered = 0, seen = 0, ok = 0;
+    Object.keys(st).forEach(function (qid) {
+      var s = st[qid];
+      if (s.last >= start) today++;
+      if ((s.seen || 0) > 0) covered++;
+      seen += s.seen || 0; ok += s.ok || 0;
+    });
+    return { today: today, covered: covered, seen: seen, ok: ok, rate: seen ? ok / seen : 0 };
+  };
+
   P.resetAll = function () {
     try { localStorage.removeItem(K.stats); localStorage.removeItem(K.wrong); } catch (e) {}
   };

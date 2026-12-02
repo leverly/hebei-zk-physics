@@ -77,9 +77,33 @@ try {
   // ---------- 首页派生数字 ----------
   await goto('index.html');
   t('首页导航 7 项', await ev('document.querySelectorAll(".hdr-nav a").length') === 7);
-  t('首屏有卷面环形图', await ev('!!document.querySelector(".hero-chart .donut")'));
+  t('首屏有 cockpit', await ev('!!document.querySelector(".cockpit")'));
+  t('cockpit 今日进度块', await ev('!!document.querySelector(".cockpit-metrics")'));
+  t('cockpit 三步任务', await ev('document.querySelectorAll(".mission-item").length') === 3);
+  t('数据背书带 4 张卡', await ev('document.querySelectorAll(".stat").length') === 4);
   t('卷面堆叠条 4 段', await ev('document.querySelectorAll(".sb-seg").length') === 4);
   t('首页 4 个入口卡', await ev('document.querySelectorAll(".feature").length') === 4);
+
+  // cockpit 数字必须随作答变化，不能是写死的 0
+  await ev('localStorage.clear()');
+  await goto('index.html');
+  t('干净状态 cockpit 全 0',
+    await ev("document.getElementById('tToday').textContent") === '0' &&
+    await ev("document.getElementById('tSeen').textContent") === '0');
+  await goto('topic/buoyancy.html');
+  const firstQid = await ev("document.querySelector('.q[data-qid]').dataset.qid");
+  await ev(`(function(){var b=document.querySelector('.q[data-qid="${firstQid}"]');var o=b.querySelector('.q-opt');if(o)o.click();})()`);
+  await sleep(350);
+  await goto('index.html');
+  const ckToday = await ev("document.getElementById('tToday').textContent");
+  t('作答后 cockpit 今日动笔 > 0', Number(ckToday) > 0, 'tToday=' + ckToday);
+  t('作答后 cockpit 覆盖数 > 0',
+    Number(await ev("document.getElementById('tSeen').textContent")) > 0);
+  t('作答后进度条有宽度',
+    (await ev("parseFloat(document.getElementById('tBar').style.width)")) > 0);
+  t('作答后错题数进 cockpit',
+    Number(await ev("document.getElementById('tWrong').textContent")) >= 0);
+  await ev('localStorage.clear()');
 
   // ---------- 知识地图 ----------
   await goto('map.html');

@@ -88,6 +88,13 @@ for (const q of QUESTIONS) {
 }
 ok(dupStem.length === 0, '没有重复题干', dupStem.join(','));
 
+/* 题必须能独立成卷：练题页是随机打散的、计算页按模型筛，题目会被单独抽出来。
+   所以题干不能出现「上题中」「如图」这类依赖上下文/图片的表述——
+   站内一张图都没有，依赖图的题学生没法做。 */
+const contextDep = QUESTIONS.filter((q) => /上题|上一题|同上|此题中|如图|图中|下图|上图|下表|表中/.test(q.stem));
+ok(contextDep.length === 0, '题干不依赖上一题或图片（可独立作答）',
+  contextDep.map((q) => q.id).join(','));
+
 /* 选择题专项 */
 const sel = QUESTIONS.filter((q) => q.form === 'sel');
 ok(sel.every((q) => Array.isArray(q.opts) && q.opts.length === 4), '选择题都是 4 个选项',
@@ -270,18 +277,29 @@ for (const p of pages) {
    与英语站共用同一套 token 与节奏。改回小间距/去 mono 标签会让全站观感降级，
    这类退化构建器不会报错，只能在这里守。 */
 console.log('\n【十一】设计系统');
-ok(/\.section\{margin:54px 0\}/.test(css), '区块间距走 margin:54px（与英语站一致）');
+ok(/\.section\{margin:64px 0\}/.test(css), '区块间距走 margin:64px（与英语站同档）');
 ok(!/\.section\{padding:30px 0\}/.test(css), '区块间距没有退回 padding:30px');
 ok(/\.kicker\{[^}]*font-family:var\(--mono\)/.test(css), 'kicker 用 mono 字体（编辑感来源）');
-ok(/\.section-head h2\{font-size:clamp\(21px,2\.4vw,27px\)/.test(css), 'h2 字号与英语站同档');
+ok(/--display:/.test(css), '标题有独立 --display 字体族');
+ok(/\.section-head h2\{font-size:clamp\(1\.38rem,2\.6vw,1\.72rem\)/.test(css), 'h2 字号与英语站同档');
 ok(/\.foot\{[^}]*background:transparent/.test(css), '页脚无灰底带（不抢区块权重）');
+ok(/\.cockpit\{[^}]*border-radius:var\(--r-lg\)/.test(css), '首屏 cockpit 用大圆角卡');
+ok(/\.cockpit::before\{[^}]*height:4px/.test(css), 'cockpit 有 4px 渐变顶条');
+ok(/\.stats\{display:grid;grid-template-columns:repeat\(4,1fr\)/.test(css), '数据背书带是 4 列白卡网格');
 const homeSrc = readHtml('index.html');
 ok(homeSrc.includes('class="hero-badge"'), '首屏有来源徽标');
 ok(homeSrc.includes('class="hero-trust"'), '首屏信任行存在');
-ok(homeSrc.includes('class="cockpit"'), '首屏右栏用 cockpit 而非裸图卡');
-ok(homeSrc.includes('class="metric-row"'), 'cockpit 里有指标行');
+ok(homeSrc.includes('class="cockpit"'), '首屏右栏用 cockpit');
+ok(homeSrc.includes('class="cockpit-metrics"'), 'cockpit 有今日进度块');
+ok(homeSrc.includes('class="mission-list"'), 'cockpit 有三步任务列表');
+ok(homeSrc.includes('class="stats"'), '首屏下方有数据背书带');
 ok(!/class="ico">[\u{1F300}-\u{1FAFF}]/u.test(homeSrc), '入口卡不用 emoji');
 ok(homeSrc.includes('class="paper-table"'), '卷面结构区有题型/丢分点/去向表');
+/* cockpit 的数字必须来自 localStorage，不能是写死的静态数：
+   页面上 0 是初值，脚本必须真的去读 PHY.todayStats / PHY.wrongCount */
+ok(homeSrc.includes('PHY.todayStats'), '首页 cockpit 读取真实今日数据');
+ok(homeSrc.includes('PHY.wrongCount'), '首页 cockpit 读取真实错题数');
+ok(/tRate[\s\S]{0,400}Math\.round\(t\.rate\*100\)/.test(homeSrc), '正确率由数据算出而非写死');
 
 console.log('\n' + '─'.repeat(50));
 console.log(`通过 ${pass} · 失败 ${fail}`);

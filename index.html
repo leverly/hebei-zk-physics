@@ -50,83 +50,58 @@
       </div>
       <div class="hero-trust">
         <span><b>✓</b>卷面结构已逐题核实</span>
-        <span><b>✓</b>每个考点都有讲解与题</span>
-        <span><b>✓</b>数字全部派生自考点表</span>
-      </div>
-      <div class="hero-stats">
-        <div><b>57</b><span>个知识点</span></div>
-        <div><b>21</b><span>个必做实验</span></div>
-        <div><b>169</b><span>道精选题</span></div>
-        <div><b>5</b><span>个能力点</span></div>
+        <span><b>✓</b>无需注册</span>
+        <span><b>✓</b>记录只存本地</span>
+        <span><b>✓</b>每题带解析</span>
       </div>
     </div>
-    <aside class="cockpit">
+    <aside class="cockpit" id="today">
       <div class="cockpit-top">
-        <span class="level-pill">卷面结构 · 60 分</span>
+        <span class="level-pill" id="cLevel">🔄 今日进度</span>
+        <span class="countdown-pill" id="cCountdown">卷面 60 分</span>
       </div>
-      <div class="hero-chart">
-        <div class="donut-wrap">
-    <svg viewBox="0 0 132 132" width="132" height="132" class="donut"><circle cx="66" cy="66" r="55.5" fill="none"
-      stroke="var(--c-mech)" stroke-width="21"
-      stroke-dasharray="116.24 232.48"
-      stroke-dashoffset="0.00"
-      transform="rotate(-90 66 66)"
-      style="transition:stroke-dasharray .6s var(--ease)"/><circle cx="66" cy="66" r="55.5" fill="none"
-      stroke="var(--c-wave)" stroke-width="21"
-      stroke-dasharray="116.24 232.48"
-      stroke-dashoffset="-116.24"
-      transform="rotate(-90 66 66)"
-      style="transition:stroke-dasharray .6s var(--ease)"/><circle cx="66" cy="66" r="55.5" fill="none"
-      stroke="var(--c-elec)" stroke-width="21"
-      stroke-dasharray="69.74 278.97"
-      stroke-dashoffset="-232.48"
-      transform="rotate(-90 66 66)"
-      style="transition:stroke-dasharray .6s var(--ease)"/><circle cx="66" cy="66" r="55.5" fill="none"
-      stroke="var(--c-heat)" stroke-width="21"
-      stroke-dasharray="46.50 302.22"
-      stroke-dashoffset="-302.22"
-      transform="rotate(-90 66 66)"
-      style="transition:stroke-dasharray .6s var(--ease)"/><text x="66" y="64" text-anchor="middle"
-         font-size="26" font-weight="800" fill="var(--text)"
-         font-family="-apple-system,PingFang SC,sans-serif">60</text>
-       <text x="66" y="84" text-anchor="middle"
-         font-size="11" fill="var(--text-3)"
-         font-family="-apple-system,PingFang SC,sans-serif">分</text></svg>
-    
-    <div class="donut-legend">
-      <div class="dl-row">
-        <span class="dl-dot" style="background:var(--c-mech)"></span>
-        <span class="dl-label">选择</span>
-        <span class="dl-val">20</span>
-      </div><div class="dl-row">
-        <span class="dl-dot" style="background:var(--c-wave)"></span>
-        <span class="dl-label">填空</span>
-        <span class="dl-val">20</span>
-      </div><div class="dl-row">
-        <span class="dl-dot" style="background:var(--c-elec)"></span>
-        <span class="dl-label">实验</span>
-        <span class="dl-val">12</span>
-      </div><div class="dl-row">
-        <span class="dl-dot" style="background:var(--c-heat)"></span>
-        <span class="dl-label">计算</span>
-        <span class="dl-val">8</span>
+      <div class="cockpit-metrics">
+        <div class="streak-box" style="background:var(--accent-soft);color:var(--accent)">
+          <b id="tToday">0</b>
+          <span>今日动笔</span>
+        </div>
+        <div class="today-goal">
+          <div class="today-goal-row">
+            <span>已覆盖 <b id="tSeen">0</b> / <b>169</b> 题</span>
+            <span class="today-pct" id="tRate">—</span>
+          </div>
+          <div class="bar"><i id="tBar" style="width:0%"></i></div>
+          <div class="cockpit-sub">
+            <span>右侧为累计正确率</span>
+            <a href="stats.html">学情诊断 →</a>
+          </div>
+        </div>
       </div>
-    </div>
-  </div>
-      </div>
-      <div class="metric-row">
-        <span class="mv rose">40</span>
-        <span class="ml"><b>要动笔 67%</b>填空 + 实验 + 计算，只涂卡拿不到</span>
-      </div>
-      <div class="metric-row">
-        <span class="mv gold">32</span>
-        <span class="ml"><b>填空 + 实验合计</b>是计算（8 分）的 4 倍</span>
-      </div>
-      <div class="metric-row">
-        <span class="mv accent">169</span>
-        <span class="ml"><b>道题覆盖全部 57 个考点</b>每个考点至少 1 题</span>
+      <div class="mission-list">
+        <a class="mission-item" href="drill.html">
+          <span class="mi-ico blue">✏️</span>
+          <span class="mi-main"><b>第一步：按薄弱项练题</b><small>169 道 · 可按知识点/能力点/题型筛</small></span>
+          <span class="mi-go">开始 →</span>
+        </a>
+        <a class="mission-item" href="experiment.html">
+          <span class="mi-ico purple">🔬</span>
+          <span class="mi-main"><b>第二步：对照必做实验</b><small>21 个 · 实验题 12 分的主战场</small></span>
+          <span class="mi-go">查看 →</span>
+        </a>
+        <a class="mission-item" href="wrong.html">
+          <span class="mi-ico rose">🎯</span>
+          <span class="mi-main"><b>第三步：清空错题本</b><small>连对 3 次才出本，当前 <span id="tWrong">0</span> 道待清</small></span>
+          <span class="mi-go">查看 →</span>
+        </a>
       </div>
     </aside>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><b>57</b><span>个知识点</span><small>课标三级主题全覆盖</small></div>
+    <div class="stat"><b>21</b><span>个必做实验</span><small>测量 9 + 探究 12</small></div>
+    <div class="stat"><b>169</b><span>道精选题</span><small>每个考点至少 1 题</small></div>
+    <div class="stat"><b>5</b><span>个能力点</span><small>识记 / 理解 / 实验 / 计算 / 作图</small></div>
   </div>
 </section>
 
@@ -299,7 +274,33 @@
 
 <script src="assets/app.js"></script>
 
-
+<script>
+(function(){
+  if(!window.PHY) return;
+  var t = PHY.todayStats ? PHY.todayStats() : null;
+  var wrong = PHY.wrongCount ? PHY.wrongCount() : 0;
+  var set = function(id, v){ var el=document.getElementById(id); if(el) el.textContent = v; };
+  if(t){
+    set('tToday', t.today);
+    set('tSeen', t.covered);
+    set('tRate', t.seen ? Math.round(t.rate*100)+'%' : '—');
+    /* 进度条表示「题池覆盖度」，不是正确率——
+       只做过几题时正确率会是 0%，进度条不动，看起来像坏的。 */
+    var pct = Math.round(t.covered / 169 * 100);
+    var bar = document.getElementById('tBar');
+    if(bar) bar.style.width = Math.min(100, pct) + '%';
+  }
+  set('tWrong', wrong);
+  var lv = document.getElementById('cLevel');
+  if(lv){
+    var n = t ? t.covered : 0;
+    lv.textContent = n === 0 ? '🔄 还没开始'
+      : n < 20 ? '🌱 刚起步 · ' + n + ' 题'
+      : n < 80 ? '📈 进行中 · ' + n + ' 题'
+      : '🔥 已覆盖 ' + n + ' 题';
+  }
+})();
+</script>
 <script>
 (function(){
   var K='hbzk-phy-theme-v1';
