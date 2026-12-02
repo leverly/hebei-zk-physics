@@ -175,7 +175,7 @@
 <script>
 (function(){
   var BY = {};
-  ([{"id":"mo-02","topic":"internal-energy","cap":"e","form":"sel","stem":"关于内能，下列说法正确的是（　　）","opts":["0 ℃ 的冰块没有内能","同一物体温度越高，内能越大","内能只能通过做功改变","热传递中传递的是温度"],"ans":1,"why":"内能是所有分子动能和势能之和，任何温度下都不为 0；温度升高分子运动加剧，内能增大。","traps":{"0":"0 ℃ 时分子仍在运动，仍有内能。","2":"做功和热传递都能改变内能。","3":"热传递传递的是热量，不是温度本身。"}},{"id":"mo-07","topic":"internal-energy","cap":"k","form":"sel","stem":"下列改变内能的方式中，属于做功的是（　　）","opts":["用热水袋暖手","晒太阳取暖","搓手取暖","用火炉烤手"],"ans":2,"why":"搓手是克服摩擦做功，机械能转化为内能。其余三项都是热传递。","traps":{"0":"热水袋是热传递。","1":"晒太阳是热辐射（热传递）。"}},{"id":"ie-01","topic":"internal-energy","cap":"e","form":"fill","stem":"改变内能的两种方式是 ______ 和 ______，它们在改变内能上是等效的。","ans":["做功","热传递"],"why":"两种方式都能改变内能，效果等效但本质不同：做功是能量转化，热传递是能量转移。","traps":{"升温":"升温是结果，不是方式。"}}]).forEach(function(q){ BY[q.id]=q; });
+  ([{"id":"mo-02","topic":"internal-energy","cap":"e","form":"sel","stem":"关于内能，下列说法正确的是（　　）","opts":["0 ℃ 的冰块没有内能","同一物体温度越高，内能越大","内能只能通过做功改变","热传递中传递的是温度"],"ans":1,"why":"内能是所有分子动能和势能之和，任何温度下都不为 0；温度升高分子运动加剧，内能增大。","traps":{"0":"0 ℃ 时分子仍在运动，仍有内能。","2":"做功和热传递都能改变内能。","3":"热传递传递的是热量，不是温度本身。"}},{"id":"mo-07","topic":"internal-energy","cap":"k","form":"sel","stem":"下列改变内能的方式中，属于做功的是（　　）","opts":["用热水袋暖手","晒太阳取暖","搓手取暖","用火炉烤手"],"ans":2,"why":"搓手是克服摩擦做功，机械能转化为内能。其余三项都是热传递。","traps":{"0":"热水袋是热传递。","1":"晒太阳是热辐射（热传递）。"}},{"id":"ie-01","topic":"internal-energy","cap":"e","form":"fill","unordered":true,"stem":"改变内能的两种方式是 ______ 和 ______，它们在改变内能上是等效的。","ans":["做功","热传递"],"why":"两种方式都能改变内能，效果等效但本质不同：做功是能量转化，热传递是能量转移。","traps":{"升温":"升温是结果，不是方式。"}}]).forEach(function(q){ BY[q.id]=q; });
   window.__QS = BY;
 
   function escH(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
@@ -188,6 +188,7 @@
     var done = false;
 
     function findFillTrap(q, vals, perBlank){
+      if(window.PHY && PHY.findFillTrap) return PHY.findFillTrap(q, vals, perBlank);
       if(!q.traps) return '';
       var keys = Object.keys(q.traps);
       for(var i=0;i<vals.length;i++){
@@ -195,10 +196,9 @@
         var v = vals[i];
         if(!v) continue;
         for(var j=0;j<keys.length;j++){
-          var k = keys[j];
-          if(window.PHY && PHY.matchBlank ? PHY.matchBlank(k, v) : norm(k)===norm(v)){
-            return q.traps[k];
-          }
+          var k = keys[j], m = /^(d+):(.*)$/.exec(k);
+          if(m){ if(+m[1]!==i) continue; if(norm(m[2])===norm(v)) return q.traps[k]; }
+          else if(norm(k)===norm(v)) return q.traps[k];
         }
       }
       return '';

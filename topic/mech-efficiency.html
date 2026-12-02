@@ -177,7 +177,7 @@
 <script>
 (function(){
   var BY = {};
-  ([{"id":"wp-03","topic":"mech-efficiency","cap":"e","form":"sel","stem":"关于机械效率，下列说法正确的是（　　）","opts":["机械效率可能大于 1","省力的机械效率一定高","机械效率总小于 1","机械效率与所提物重无关"],"ans":2,"why":"W总=W有+W额外，总有额外功，所以 η=W有/W总 总小于 1。与省不省力无关。","traps":{"0":"额外功不可能为 0（摩擦、动滑轮自重）。","1":"省力与效率无关，费力杠杆（如钓鱼竿）可能效率更高。","3":"物重增大时同滑轮组效率会提高。"}},{"id":"wp-04","topic":"mech-efficiency","cap":"c","form":"fill","stem":"用滑轮组把重 400 N 的物体匀速提高 2 m，绳子自由端移动 6 m，拉力为 160 N。有用功是 ______ J，总功是 ______ J，机械效率是 ______ %。（结果保留一位小数）","ans":["800","960","83.3"],"why":"W有=Gh=400×2=800 J；W总=Fs=160×6=960 J；η=800/960≈83.3%。","traps":{"90":"用 800/… 算错分母。","66.7":"η 算成了 G/(nF) 里的某种错值。"}},{"id":"wp-07","topic":"mech-efficiency","cap":"c","form":"fill","stem":"用滑轮组把 600 N 的物体提高 1 m，拉力 250 N，绳端移动 3 m。有用功 ______ J，总功 ______ J，机械效率 ______ %。","ans":["600","750","80"],"why":"W有=Gh=600×1=600 J；W总=Fs=250×3=750 J；η=600/750=80%。","traps":{"100":"η 算错。","450":"W总算错。"}}]).forEach(function(q){ BY[q.id]=q; });
+  ([{"id":"wp-03","topic":"mech-efficiency","cap":"e","form":"sel","stem":"关于机械效率，下列说法正确的是（　　）","opts":["机械效率可能大于 1","省力的机械效率一定高","机械效率总小于 1","机械效率与所提物重无关"],"ans":2,"why":"W总=W有+W额外，总有额外功，所以 η=W有/W总 总小于 1。与省不省力无关。","traps":{"0":"额外功不可能为 0（摩擦、动滑轮自重）。","1":"省力与效率无关，费力杠杆（如钓鱼竿）可能效率更高。","3":"物重增大时同滑轮组效率会提高。"}},{"id":"wp-04","topic":"mech-efficiency","cap":"c","form":"fill","stem":"用滑轮组把重 400 N 的物体匀速提高 2 m，绳子自由端移动 6 m，拉力为 160 N。有用功是 ______ J，总功是 ______ J，机械效率是 ______ %。（结果保留一位小数）","ans":["800","960",["83.3","83.3%"]],"why":"W有=Gh=400×2=800 J；W总=Fs=160×6=960 J；η=800/960≈83.3%。","traps":{"90":"用 800/… 算错分母。","66.7":"η 算成了 G/(nF) 里的某种错值。"}},{"id":"wp-07","topic":"mech-efficiency","cap":"c","form":"fill","stem":"用滑轮组把 600 N 的物体提高 1 m，拉力 250 N，绳端移动 3 m。有用功 ______ J，总功 ______ J，机械效率 ______ %。","ans":["600","750",["80","80%"]],"why":"W有=Gh=600×1=600 J；W总=Fs=250×3=750 J；η=600/750=80%。","traps":{"100":"η 算错。","450":"W总算错。"}}]).forEach(function(q){ BY[q.id]=q; });
   window.__QS = BY;
 
   function escH(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
@@ -190,6 +190,7 @@
     var done = false;
 
     function findFillTrap(q, vals, perBlank){
+      if(window.PHY && PHY.findFillTrap) return PHY.findFillTrap(q, vals, perBlank);
       if(!q.traps) return '';
       var keys = Object.keys(q.traps);
       for(var i=0;i<vals.length;i++){
@@ -197,10 +198,9 @@
         var v = vals[i];
         if(!v) continue;
         for(var j=0;j<keys.length;j++){
-          var k = keys[j];
-          if(window.PHY && PHY.matchBlank ? PHY.matchBlank(k, v) : norm(k)===norm(v)){
-            return q.traps[k];
-          }
+          var k = keys[j], m = /^(d+):(.*)$/.exec(k);
+          if(m){ if(+m[1]!==i) continue; if(norm(m[2])===norm(v)) return q.traps[k]; }
+          else if(norm(k)===norm(v)) return q.traps[k];
         }
       }
       return '';

@@ -944,6 +944,7 @@ const questionScriptBody = (qs) => `
     var done = false;
 
     function findFillTrap(q, vals, perBlank){
+      if(window.PHY && PHY.findFillTrap) return PHY.findFillTrap(q, vals, perBlank);
       if(!q.traps) return '';
       var keys = Object.keys(q.traps);
       for(var i=0;i<vals.length;i++){
@@ -951,10 +952,9 @@ const questionScriptBody = (qs) => `
         var v = vals[i];
         if(!v) continue;
         for(var j=0;j<keys.length;j++){
-          var k = keys[j];
-          if(window.PHY && PHY.matchBlank ? PHY.matchBlank(k, v) : norm(k)===norm(v)){
-            return q.traps[k];
-          }
+          var k = keys[j], m = /^(\d+):(.*)$/.exec(k);
+          if(m){ if(+m[1]!==i) continue; if(norm(m[2])===norm(v)) return q.traps[k]; }
+          else if(norm(k)===norm(v)) return q.traps[k];
         }
       }
       return '';
@@ -1181,16 +1181,7 @@ function buildDrill() {
 
     var fb = $('#fbx');
     function findFillTrap(vals, perBlank){
-      if(!q.traps) return '';
-      var keys = Object.keys(q.traps);
-      for(var i=0;i<vals.length;i++){
-        if(perBlank && perBlank[i]) continue;
-        var v = vals[i]; if(!v) continue;
-        for(var j=0;j<keys.length;j++){
-          if(window.PHY && PHY.matchBlank && PHY.matchBlank(keys[j], v)) return q.traps[keys[j]];
-        }
-      }
-      return '';
+      return (window.PHY && PHY.findFillTrap) ? PHY.findFillTrap(q, vals, perBlank) : '';
     }
     function finish(ok, picked, perBlank){
       state.answered = true;

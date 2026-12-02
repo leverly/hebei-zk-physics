@@ -155,6 +155,10 @@ ok(PHY.judgeFill({ ans: ['做功', '热传递'], unordered: true }, ['热传递'
   '无顺序要求的多空题支持换序且拒绝重复填写');
 ok(!PHY.matchBlank('0.2', '0.2%') && PHY.matchBlank(['80', '80%'], '80%'),
   '非百分比题拒绝带百分号，百分比空显式支持百分号');
+const se01 = QUESTIONS.find((q) => q.id === 'se-01');
+ok(PHY.findFillTrap(se01, ['6', '2'], [false, true]) === ''
+  && PHY.findFillTrap(se01, ['0.2', '6'], [true, false]).includes('全部电压'),
+  '多空题按空位匹配错因，避免跨空误提示');
 
 /* ==================== 四、页面与死链 ==================== */
 console.log('\n【四】页面与死链');

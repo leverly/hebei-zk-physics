@@ -203,7 +203,7 @@
 <script>
 (function(){
   var BY = {};
-  ([{"id":"oh-01","topic":"ohm-law","cap":"c","form":"fill","stem":"一个阻值为 20 Ω 的电阻，两端电压为 6 V，通过它的电流是 ______ A；若电压降为 3 V，它的电阻是 ______ Ω。","ans":["0.3","20"],"why":"I=U/R=6/20=0.3 A；电阻不随电压变化，仍是 20 Ω——这是最常见的陷阱。","traps":{"10":"误以为电压减半电阻也减半。","0.15":"第二空把电阻当成了变化量（3/0.15=20 反推了）。"}},{"id":"oh-02","topic":"ohm-law","cap":"x","form":"fill","stem":"在「伏安法测电阻」实验中，测得电压 2.5 V、电流 0.5 A，则 R=______ Ω。为减小误差，应多次测量求 ______。","ans":["5","平均值"],"why":"R=U/I=2.5/0.5=5 Ω；定值电阻测多次求平均可减小偶然误差。","traps":{"0.2":"把 U/I 算成了 I/U。","最大值":"求平均，不是取最值。"}},{"id":"oh-04","topic":"ohm-law","cap":"c","form":"fill","stem":"R₁=10 Ω 与 R₂=20 Ω 串联接在 6 V 电源上，电路电流为 ______ A，R₁ 两端电压为 ______ V。","ans":["0.2","2"],"why":"R总=30 Ω，I=6/30=0.2 A；U₁=IR₁=0.2×10=2 V。","traps":{"6":"误以为 R₁ 分得全部电压。","0.3":"只除了一个电阻。"}},{"id":"oh-05","topic":"ohm-law","cap":"e","form":"sel","stem":"关于欧姆定律，下列说法正确的是（　　）","opts":["导体两端电压越大，电阻越大","导体电阻与电压成正比、与电流成反比","同一导体，电流与电压成正比","欧姆定律适用于所有电路"],"ans":2,"why":"同一导体电阻不变，I=U/R 说明 I 与 U 成正比。电阻与电压电流无关。","traps":{"1":"这是把 R=U/I 当成了决定式。","3":"欧姆定律只适用于纯电阻电路。"}}]).forEach(function(q){ BY[q.id]=q; });
+  ([{"id":"oh-01","topic":"ohm-law","cap":"c","form":"fill","stem":"一个阻值为 20 Ω 的电阻，两端电压为 6 V，通过它的电流是 ______ A；若电压降为 3 V，它的电阻是 ______ Ω。","ans":["0.3","20"],"why":"I=U/R=6/20=0.3 A；电阻不随电压变化，仍是 20 Ω——这是最常见的陷阱。","traps":{"10":"误以为电压减半电阻也减半。","0.15":"第二空把电阻当成了变化量（3/0.15=20 反推了）。"}},{"id":"oh-02","topic":"ohm-law","cap":"x","form":"fill","stem":"在「伏安法测电阻」实验中，测得电压 2.5 V、电流 0.5 A，则 R=______ Ω。为减小误差，应多次测量求 ______。","ans":["5","平均值"],"why":"R=U/I=2.5/0.5=5 Ω；定值电阻测多次求平均可减小偶然误差。","traps":{"0.2":"把 U/I 算成了 I/U。","最大值":"求平均，不是取最值。"}},{"id":"oh-04","topic":"ohm-law","cap":"c","form":"fill","stem":"R₁=10 Ω 与 R₂=20 Ω 串联接在 6 V 电源上，电路电流为 ______ A，R₁ 两端电压为 ______ V。","ans":["0.2","2"],"why":"R总=30 Ω，I=6/30=0.2 A；U₁=IR₁=0.2×10=2 V。","traps":{"0:0.3":"只除了一个电阻。","1:6":"误以为 R₁ 分得全部电压。"}},{"id":"oh-05","topic":"ohm-law","cap":"e","form":"sel","stem":"关于欧姆定律，下列说法正确的是（　　）","opts":["导体两端电压越大，电阻越大","导体电阻与电压成正比、与电流成反比","同一导体，电流与电压成正比","欧姆定律适用于所有电路"],"ans":2,"why":"同一导体电阻不变，I=U/R 说明 I 与 U 成正比。电阻与电压电流无关。","traps":{"1":"这是把 R=U/I 当成了决定式。","3":"欧姆定律只适用于纯电阻电路。"}}]).forEach(function(q){ BY[q.id]=q; });
   window.__QS = BY;
 
   function escH(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
@@ -216,6 +216,7 @@
     var done = false;
 
     function findFillTrap(q, vals, perBlank){
+      if(window.PHY && PHY.findFillTrap) return PHY.findFillTrap(q, vals, perBlank);
       if(!q.traps) return '';
       var keys = Object.keys(q.traps);
       for(var i=0;i<vals.length;i++){
@@ -223,10 +224,9 @@
         var v = vals[i];
         if(!v) continue;
         for(var j=0;j<keys.length;j++){
-          var k = keys[j];
-          if(window.PHY && PHY.matchBlank ? PHY.matchBlank(k, v) : norm(k)===norm(v)){
-            return q.traps[k];
-          }
+          var k = keys[j], m = /^(d+):(.*)$/.exec(k);
+          if(m){ if(+m[1]!==i) continue; if(norm(m[2])===norm(v)) return q.traps[k]; }
+          else if(norm(k)===norm(v)) return q.traps[k];
         }
       }
       return '';

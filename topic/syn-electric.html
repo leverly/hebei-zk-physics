@@ -172,7 +172,7 @@
 <script>
 (function(){
   var BY = {};
-  ([{"id":"se-01","topic":"syn-electric","cap":"c","form":"fill","stem":"电源电压 6 V 保持不变，定值电阻 R₁=10 Ω 与滑动变阻器 R₂ 串联。当 R₂=20 Ω 时，电路中的电流为 ______ A，R₁ 两端电压为 ______ V。","ans":["0.2","2"],"why":"总电阻 10+20=30 Ω，I=6/30=0.2 A；U₁=IR₁=0.2×10=2 V。这是综合计算的第一步：先求总电流，再分压。","traps":{"6":"误以为 R₁ 分得全部电压。","0.6":"只除以了 R₁。"}},{"id":"se-02","topic":"syn-electric","cap":"e","form":"sel","stem":"小灯泡与滑动变阻器串联，当滑动变阻器阻值增大时（　　）","opts":["灯泡变亮","灯泡变暗","灯泡亮度不变","电路总功率变大"],"ans":1,"why":"滑变阻值增大 → 总电阻增大 → 电流减小 → 灯泡实际功率 P=I²R 减小 → 变暗。","traps":{"0":"阻值增大电流减小，灯变暗。","3":"总电阻增大，总功率 P=U²/R 减小。"}},{"id":"se-03","topic":"syn-electric","cap":"c","form":"fill","stem":"电源电压 4.5 V，R₁=5 Ω 与滑动变阻器串联。当滑变阻值为 10 Ω 时，电路电流为 ______ A，滑变两端电压为 ______ V。","ans":["0.3","3"],"why":"R总=5+10=15 Ω，I=4.5/15=0.3 A；U滑=IR滑=0.3×10=3 V。","traps":{"0.9":"只除了 R₁。","1.5":"滑变电压用错了电阻。"}}]).forEach(function(q){ BY[q.id]=q; });
+  ([{"id":"se-01","topic":"syn-electric","cap":"c","form":"fill","stem":"电源电压 6 V 保持不变，定值电阻 R₁=10 Ω 与滑动变阻器 R₂ 串联。当 R₂=20 Ω 时，电路中的电流为 ______ A，R₁ 两端电压为 ______ V。","ans":["0.2","2"],"why":"总电阻 10+20=30 Ω，I=6/30=0.2 A；U₁=IR₁=0.2×10=2 V。这是综合计算的第一步：先求总电流，再分压。","traps":{"0:0.6":"只除以了 R₁。","1:6":"误以为 R₁ 分得全部电压。"}},{"id":"se-02","topic":"syn-electric","cap":"e","form":"sel","stem":"小灯泡与滑动变阻器串联，当滑动变阻器阻值增大时（　　）","opts":["灯泡变亮","灯泡变暗","灯泡亮度不变","电路总功率变大"],"ans":1,"why":"滑变阻值增大 → 总电阻增大 → 电流减小 → 灯泡实际功率 P=I²R 减小 → 变暗。","traps":{"0":"阻值增大电流减小，灯变暗。","3":"总电阻增大，总功率 P=U²/R 减小。"}},{"id":"se-03","topic":"syn-electric","cap":"c","form":"fill","stem":"电源电压 4.5 V，R₁=5 Ω 与滑动变阻器串联。当滑变阻值为 10 Ω 时，电路电流为 ______ A，滑变两端电压为 ______ V。","ans":["0.3","3"],"why":"R总=5+10=15 Ω，I=4.5/15=0.3 A；U滑=IR滑=0.3×10=3 V。","traps":{"0.9":"只除了 R₁。","1.5":"滑变电压用错了电阻。"}}]).forEach(function(q){ BY[q.id]=q; });
   window.__QS = BY;
 
   function escH(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
@@ -185,6 +185,7 @@
     var done = false;
 
     function findFillTrap(q, vals, perBlank){
+      if(window.PHY && PHY.findFillTrap) return PHY.findFillTrap(q, vals, perBlank);
       if(!q.traps) return '';
       var keys = Object.keys(q.traps);
       for(var i=0;i<vals.length;i++){
@@ -192,10 +193,9 @@
         var v = vals[i];
         if(!v) continue;
         for(var j=0;j<keys.length;j++){
-          var k = keys[j];
-          if(window.PHY && PHY.matchBlank ? PHY.matchBlank(k, v) : norm(k)===norm(v)){
-            return q.traps[k];
-          }
+          var k = keys[j], m = /^(d+):(.*)$/.exec(k);
+          if(m){ if(+m[1]!==i) continue; if(norm(m[2])===norm(v)) return q.traps[k]; }
+          else if(norm(k)===norm(v)) return q.traps[k];
         }
       }
       return '';

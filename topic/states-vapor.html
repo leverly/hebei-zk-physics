@@ -208,7 +208,7 @@
 <script>
 (function(){
   var BY = {};
-  ([{"id":"st-03","topic":"states-vapor","cap":"k","form":"sel","stem":"夏天从冰箱里取出的饮料瓶外壁会「出汗」，这是（　　）","opts":["瓶内饮料渗出来了","空气中的水蒸气液化形成的","空气中的水蒸气凝华形成的","瓶壁本身熔化形成的"],"ans":1,"why":"瓶壁温度低，空气中的水蒸气遇冷液化成小水滴附着在外壁。「白气」「出汗」都是液化。","traps":{"0":"瓶是密封的，饮料不会渗出。","2":"凝华是直接变成固体（霜、雪），这里是液态小水滴。"}},{"id":"st-04","topic":"states-vapor","cap":"e","form":"fill","stem":"液化的两种方法是 ______ 和 ______。","ans":["降低温度","压缩体积"],"why":"所有气体在温度降到足够低时都能液化；压缩体积也能使气体液化（打火机里的丁烷）。","traps":{"升高温度":"升高温度是汽化，不是液化。"}},{"id":"st-06","topic":"states-vapor","cap":"x","form":"fill","stem":"在「探究水沸腾时温度变化特点」的实验中，水沸腾时继续加热，温度 ______（选填「升高」「降低」或「不变」）；水的沸点低于 100 ℃，说明当地大气压 ______（选填「高于」「低于」或「等于」）1 标准大气压。","ans":["不变","低于"],"why":"沸腾时吸热但温度不变；气压越低沸点越低，所以沸点低于 100 ℃ 说明气压低于标准值。","traps":{"升高":"沸腾过程温度不变，这是沸腾与蒸发的关键区别。","高于":"气压高沸点才高，沸点低说明气压低。"}},{"id":"st-09","topic":"states-vapor","cap":"k","form":"sel","stem":"下列措施中，能加快蒸发的是（　　）","opts":["把湿衣服叠起来放","把湿衣服晾在通风向阳处","把湿衣服装进塑料袋","把湿衣服放在阴凉处"],"ans":1,"why":"通风加快空气流动、向阳提高温度，两者都能加快蒸发。","traps":{"0":"叠起来减小了表面积，减慢蒸发。"}},{"id":"st-10","topic":"states-vapor","cap":"e","form":"fill","stem":"高压锅能提高水的沸点，是因为锅内气压 ______（选填「高于」或「低于」）外界大气压。","ans":["高于"],"why":"气压越高沸点越高。高压锅密封后内部气压升高，水可以在更高温度下沸腾，食物熟得快。","traps":{"低于":"方向反了——气压低沸点才低。"}}]).forEach(function(q){ BY[q.id]=q; });
+  ([{"id":"st-03","topic":"states-vapor","cap":"k","form":"sel","stem":"夏天从冰箱里取出的饮料瓶外壁会「出汗」，这是（　　）","opts":["瓶内饮料渗出来了","空气中的水蒸气液化形成的","空气中的水蒸气凝华形成的","瓶壁本身熔化形成的"],"ans":1,"why":"瓶壁温度低，空气中的水蒸气遇冷液化成小水滴附着在外壁。「白气」「出汗」都是液化。","traps":{"0":"瓶是密封的，饮料不会渗出。","2":"凝华是直接变成固体（霜、雪），这里是液态小水滴。"}},{"id":"st-04","topic":"states-vapor","cap":"e","form":"fill","unordered":true,"stem":"液化的两种方法是 ______ 和 ______。","ans":[["降低温度","降温"],"压缩体积"],"why":"所有气体在温度降到足够低时都能液化；压缩体积也能使气体液化（打火机里的丁烷）。","traps":{"升高温度":"升高温度是汽化，不是液化。"}},{"id":"st-06","topic":"states-vapor","cap":"x","form":"fill","stem":"在「探究水沸腾时温度变化特点」的实验中，水沸腾时继续加热，温度 ______（选填「升高」「降低」或「不变」）；水的沸点低于 100 ℃，说明当地大气压 ______（选填「高于」「低于」或「等于」）1 标准大气压。","ans":["不变","低于"],"why":"沸腾时吸热但温度不变；气压越低沸点越低，所以沸点低于 100 ℃ 说明气压低于标准值。","traps":{"升高":"沸腾过程温度不变，这是沸腾与蒸发的关键区别。","高于":"气压高沸点才高，沸点低说明气压低。"}},{"id":"st-09","topic":"states-vapor","cap":"k","form":"sel","stem":"下列措施中，能加快蒸发的是（　　）","opts":["把湿衣服叠起来放","把湿衣服晾在通风向阳处","把湿衣服装进塑料袋","把湿衣服放在阴凉处"],"ans":1,"why":"通风加快空气流动、向阳提高温度，两者都能加快蒸发。","traps":{"0":"叠起来减小了表面积，减慢蒸发。"}},{"id":"st-10","topic":"states-vapor","cap":"e","form":"fill","stem":"高压锅能提高水的沸点，是因为锅内气压 ______（选填「高于」或「低于」）外界大气压。","ans":["高于"],"why":"气压越高沸点越高。高压锅密封后内部气压升高，水可以在更高温度下沸腾，食物熟得快。","traps":{"低于":"方向反了——气压低沸点才低。"}}]).forEach(function(q){ BY[q.id]=q; });
   window.__QS = BY;
 
   function escH(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
@@ -221,6 +221,7 @@
     var done = false;
 
     function findFillTrap(q, vals, perBlank){
+      if(window.PHY && PHY.findFillTrap) return PHY.findFillTrap(q, vals, perBlank);
       if(!q.traps) return '';
       var keys = Object.keys(q.traps);
       for(var i=0;i<vals.length;i++){
@@ -228,10 +229,9 @@
         var v = vals[i];
         if(!v) continue;
         for(var j=0;j<keys.length;j++){
-          var k = keys[j];
-          if(window.PHY && PHY.matchBlank ? PHY.matchBlank(k, v) : norm(k)===norm(v)){
-            return q.traps[k];
-          }
+          var k = keys[j], m = /^(d+):(.*)$/.exec(k);
+          if(m){ if(+m[1]!==i) continue; if(norm(m[2])===norm(v)) return q.traps[k]; }
+          else if(norm(k)===norm(v)) return q.traps[k];
         }
       }
       return '';

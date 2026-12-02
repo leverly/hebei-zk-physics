@@ -181,7 +181,7 @@
 <script>
 (function(){
   var BY = {};
-  ([{"id":"sf-01","topic":"syn-force-work","cap":"c","form":"fill","stem":"用沿斜面向上 62.5 N 的力，把重 100 N 的物体沿长 2 m、高 1 m 的斜面匀速拉上顶端。总功是 ______ J，有用功是 ______ J，机械效率是 ______ %。","ans":["125","100","80"],"why":"W总=Fs=62.5×2=125 J；W有=Gh=100×1=100 J；η=W有/W总=100/125=80%（因存在摩擦，机械效率一定小于 100%）。","traps":{"200":"有用功错用成了 G×斜面长，应用 G×高度 h。","62.5":"总功用成了拉力 F 本身，忘了乘斜面长度 2 m。"}},{"id":"sf-02","topic":"syn-force-work","cap":"e","form":"sel","stem":"关于斜面的机械效率，下列说法正确的是（　　）","opts":["斜面越陡机械效率越低","斜面越缓越省力，但机械效率可能越低","斜面的机械效率一定等于 100%","斜面的机械效率与摩擦力无关"],"ans":1,"why":"斜面越缓越省力，但物体在斜面上移动距离更长、克服摩擦做的额外功更多，效率降低。","traps":{"0":"斜面越陡效率越高（额外功占比小）。","2":"有摩擦就不可能 100%。","3":"摩擦是额外功的主要来源。"}},{"id":"sf-03","topic":"syn-force-work","cap":"c","form":"fill","stem":"沿长 4 m、高 1 m 的斜面，用 125 N 的力把 400 N 的物体匀速推上顶端。有用功 ______ J，总功 ______ J，效率 ______ %。","ans":["400","500","80"],"why":"W有=Gh=400×1=400 J；W总=Fs=125×4=500 J；η=400/500=80%。","traps":{"100":"效率算错。","1600":"W有 用了 G×斜面长。"}}]).forEach(function(q){ BY[q.id]=q; });
+  ([{"id":"sf-01","topic":"syn-force-work","cap":"c","form":"fill","stem":"用沿斜面向上 62.5 N 的力，把重 100 N 的物体沿长 2 m、高 1 m 的斜面匀速拉上顶端。总功是 ______ J，有用功是 ______ J，机械效率是 ______ %。","ans":["125","100",["80","80%"]],"why":"W总=Fs=62.5×2=125 J；W有=Gh=100×1=100 J；η=W有/W总=100/125=80%（因存在摩擦，机械效率一定小于 100%）。","traps":{"200":"有用功错用成了 G×斜面长，应用 G×高度 h。","62.5":"总功用成了拉力 F 本身，忘了乘斜面长度 2 m。"}},{"id":"sf-02","topic":"syn-force-work","cap":"e","form":"sel","stem":"关于斜面的机械效率，下列说法正确的是（　　）","opts":["斜面越陡机械效率越低","斜面越缓越省力，但机械效率可能越低","斜面的机械效率一定等于 100%","斜面的机械效率与摩擦力无关"],"ans":1,"why":"斜面越缓越省力，但物体在斜面上移动距离更长、克服摩擦做的额外功更多，效率降低。","traps":{"0":"斜面越陡效率越高（额外功占比小）。","2":"有摩擦就不可能 100%。","3":"摩擦是额外功的主要来源。"}},{"id":"sf-03","topic":"syn-force-work","cap":"c","form":"fill","stem":"沿长 4 m、高 1 m 的斜面，用 125 N 的力把 400 N 的物体匀速推上顶端。有用功 ______ J，总功 ______ J，效率 ______ %。","ans":["400","500",["80","80%"]],"why":"W有=Gh=400×1=400 J；W总=Fs=125×4=500 J；η=400/500=80%。","traps":{"100":"效率算错。","1600":"W有 用了 G×斜面长。"}}]).forEach(function(q){ BY[q.id]=q; });
   window.__QS = BY;
 
   function escH(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
@@ -194,6 +194,7 @@
     var done = false;
 
     function findFillTrap(q, vals, perBlank){
+      if(window.PHY && PHY.findFillTrap) return PHY.findFillTrap(q, vals, perBlank);
       if(!q.traps) return '';
       var keys = Object.keys(q.traps);
       for(var i=0;i<vals.length;i++){
@@ -201,10 +202,9 @@
         var v = vals[i];
         if(!v) continue;
         for(var j=0;j<keys.length;j++){
-          var k = keys[j];
-          if(window.PHY && PHY.matchBlank ? PHY.matchBlank(k, v) : norm(k)===norm(v)){
-            return q.traps[k];
-          }
+          var k = keys[j], m = /^(d+):(.*)$/.exec(k);
+          if(m){ if(+m[1]!==i) continue; if(norm(m[2])===norm(v)) return q.traps[k]; }
+          else if(norm(k)===norm(v)) return q.traps[k];
         }
       }
       return '';

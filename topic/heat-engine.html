@@ -198,7 +198,7 @@
 <script>
 (function(){
   var BY = {};
-  ([{"id":"he-01","topic":"heat-engine","cap":"k","form":"sel","stem":"四冲程汽油机中，将内能转化为机械能的冲程是（　　）","opts":["吸气冲程","压缩冲程","做功冲程","排气冲程"],"ans":2,"why":"做功冲程燃气推动活塞下行，内能→机械能。压缩冲程是机械能→内能。","traps":{"1":"压缩冲程方向相反（机械能→内能）。"}},{"id":"he-02","topic":"heat-engine","cap":"c","form":"fill","stem":"完全燃烧 0.5 kg 的某种燃料放出 1.5×10⁷ J 热量，该燃料的热值是 ______ J/kg。","ans":["3×10⁷"],"why":"q=Q/m=1.5×10⁷/0.5=3×10⁷ J/kg。","traps":{"7.5×10⁶":"把除法算成了乘法。"}},{"id":"he-03","topic":"heat-engine","cap":"c","form":"fill","stem":"一台热机消耗 2 kg 燃料，燃料热值 4×10⁷ J/kg，做的有用功为 2.4×10⁷ J，则热机效率为 ______ %。","ans":["30"],"why":"Q放=mq=2×4×10⁷=8×10⁷ J；η=W有/Q放=2.4×10⁷/8×10⁷=30%。","traps":{"60":"忘了乘质量 2 kg。"}},{"id":"he-04","topic":"heat-engine","cap":"e","form":"sel","stem":"四冲程内燃机的一个工作循环中，活塞往复次数、曲轴转数、做功次数分别是（　　）","opts":["2 次、2 圈、1 次","1 次、1 圈、1 次","4 次、4 圈、4 次","2 次、4 圈、2 次"],"ans":0,"why":"一个工作循环：活塞往复 2 次、曲轴转 2 圈、做功 1 次。这是固定结论。","traps":{"3":"曲轴是 2 圈不是 4 圈。"}}]).forEach(function(q){ BY[q.id]=q; });
+  ([{"id":"he-01","topic":"heat-engine","cap":"k","form":"sel","stem":"四冲程汽油机中，将内能转化为机械能的冲程是（　　）","opts":["吸气冲程","压缩冲程","做功冲程","排气冲程"],"ans":2,"why":"做功冲程燃气推动活塞下行，内能→机械能。压缩冲程是机械能→内能。","traps":{"1":"压缩冲程方向相反（机械能→内能）。"}},{"id":"he-02","topic":"heat-engine","cap":"c","form":"fill","stem":"完全燃烧 0.5 kg 的某种燃料放出 1.5×10⁷ J 热量，该燃料的热值是 ______ J/kg。","ans":["3×10⁷"],"why":"q=Q/m=1.5×10⁷/0.5=3×10⁷ J/kg。","traps":{"7.5×10⁶":"把除法算成了乘法。"}},{"id":"he-03","topic":"heat-engine","cap":"c","form":"fill","stem":"一台热机消耗 2 kg 燃料，燃料热值 4×10⁷ J/kg，做的有用功为 2.4×10⁷ J，则热机效率为 ______ %。","ans":[["30","30%"]],"why":"Q放=mq=2×4×10⁷=8×10⁷ J；η=W有/Q放=2.4×10⁷/8×10⁷=30%。","traps":{"60":"忘了乘质量 2 kg。"}},{"id":"he-04","topic":"heat-engine","cap":"e","form":"sel","stem":"四冲程内燃机的一个工作循环中，活塞往复次数、曲轴转数、做功次数分别是（　　）","opts":["2 次、2 圈、1 次","1 次、1 圈、1 次","4 次、4 圈、4 次","2 次、4 圈、2 次"],"ans":0,"why":"一个工作循环：活塞往复 2 次、曲轴转 2 圈、做功 1 次。这是固定结论。","traps":{"3":"曲轴是 2 圈不是 4 圈。"}}]).forEach(function(q){ BY[q.id]=q; });
   window.__QS = BY;
 
   function escH(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
@@ -211,6 +211,7 @@
     var done = false;
 
     function findFillTrap(q, vals, perBlank){
+      if(window.PHY && PHY.findFillTrap) return PHY.findFillTrap(q, vals, perBlank);
       if(!q.traps) return '';
       var keys = Object.keys(q.traps);
       for(var i=0;i<vals.length;i++){
@@ -218,10 +219,9 @@
         var v = vals[i];
         if(!v) continue;
         for(var j=0;j<keys.length;j++){
-          var k = keys[j];
-          if(window.PHY && PHY.matchBlank ? PHY.matchBlank(k, v) : norm(k)===norm(v)){
-            return q.traps[k];
-          }
+          var k = keys[j], m = /^(d+):(.*)$/.exec(k);
+          if(m){ if(+m[1]!==i) continue; if(norm(m[2])===norm(v)) return q.traps[k]; }
+          else if(norm(k)===norm(v)) return q.traps[k];
         }
       }
       return '';

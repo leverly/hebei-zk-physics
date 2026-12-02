@@ -249,4 +249,25 @@
   P.judgeFill = function (q, inputs) {
     return P.judgeFillDetail(q, inputs).ok;
   };
+  P.findFillTrap = function (q, vals, perBlank) {
+    if (!q || !q.traps) return '';
+    var keys = Object.keys(q.traps);
+    var arr = Array.isArray(vals) ? vals : [vals];
+    for (var i = 0; i < arr.length; i++) {
+      if (perBlank && perBlank[i]) continue;
+      var v = arr[i];
+      if (!v) continue;
+      for (var j = 0; j < keys.length; j++) {
+        var k = keys[j];
+        var m = /^(\d+):(.*)$/.exec(k);
+        if (m) {
+          if (parseInt(m[1], 10) !== i) continue;
+          if (P.matchBlank(m[2], v)) return q.traps[k];
+        } else if (P.matchBlank(k, v)) {
+          return q.traps[k];
+        }
+      }
+    }
+    return '';
+  };
 })();

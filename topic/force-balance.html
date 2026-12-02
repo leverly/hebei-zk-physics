@@ -135,7 +135,7 @@
       <span class="tag e">理解应用</span>
       <span class="tag" style="background:var(--seg-bg);color:var(--seg-fg)">填空</span>
     </div>
-    <div class="q-stem">汽车突然刹车时，乘客身体会向 ______ 倾倒，这是因为乘客的 ______ 保持原来的运动状态。</div>
+    <div class="q-stem">汽车突然刹车时，乘客身体会向 ______ 倾倒，这是因为乘客具有 ______，仍要保持原来的运动状态。</div>
     <div class="q-fill">
         <label class="q-blank"><span class="q-blab">第 1 空</span><input type="text" placeholder="填第 1 空" data-q="fo-12" data-bi="0" autocomplete="off"></label><label class="q-blank"><span class="q-blab">第 2 空</span><input type="text" placeholder="填第 2 空" data-q="fo-12" data-bi="1" autocomplete="off"></label>
         <button class="btn primary sm" data-submit="fo-12">提交</button>
@@ -166,7 +166,7 @@
 <script>
 (function(){
   var BY = {};
-  ([{"id":"fo-05","topic":"force-balance","cap":"e","form":"sel","stem":"关于惯性，下列说法正确的是（　　）","opts":["物体运动越快惯性越大","静止的物体没有惯性","惯性是物体的一种属性","物体受到惯性作用才继续运动"],"ans":2,"why":"惯性是物体保持运动状态不变的性质，只与质量有关。不能说「受到惯性作用」——惯性不是力。","traps":{"0":"惯性只与质量有关，与速度无关。","1":"任何物体任何状态下都有惯性。","3":"「惯性作用」是错误说法，惯性不是力。"}},{"id":"fo-11","topic":"force-balance","cap":"e","form":"fill","stem":"二力平衡的条件是：作用在同一物体上、大小 ______、方向 ______、作用在同一直线上。","ans":["相等","相反"],"why":"同体、等大、反向、共线，四个条件缺一不可。","traps":{"相同":"方向必须相反，相同时不是平衡。"}},{"id":"fo-12","topic":"force-balance","cap":"e","form":"fill","stem":"汽车突然刹车时，乘客身体会向 ______ 倾倒，这是因为乘客的 ______ 保持原来的运动状态。","ans":["前","惯性"],"why":"刹车时车减速，但乘客上身由于惯性仍保持原来的速度继续向前，所以向前倾。注意惯性不是力，不能说「惯性作用」。","traps":{"后":"刹车时人向前倾；只有突然加速时才向后。","惯性力":"惯性是属性不是力，物理上没有「惯性力」这种说法。"}}]).forEach(function(q){ BY[q.id]=q; });
+  ([{"id":"fo-05","topic":"force-balance","cap":"e","form":"sel","stem":"关于惯性，下列说法正确的是（　　）","opts":["物体运动越快惯性越大","静止的物体没有惯性","惯性是物体的一种属性","物体受到惯性作用才继续运动"],"ans":2,"why":"惯性是物体保持运动状态不变的性质，只与质量有关。不能说「受到惯性作用」——惯性不是力。","traps":{"0":"惯性只与质量有关，与速度无关。","1":"任何物体任何状态下都有惯性。","3":"「惯性作用」是错误说法，惯性不是力。"}},{"id":"fo-11","topic":"force-balance","cap":"e","form":"fill","stem":"二力平衡的条件是：作用在同一物体上、大小 ______、方向 ______、作用在同一直线上。","ans":["相等","相反"],"why":"同体、等大、反向、共线，四个条件缺一不可。","traps":{"相同":"方向必须相反，相同时不是平衡。"}},{"id":"fo-12","topic":"force-balance","cap":"e","form":"fill","stem":"汽车突然刹车时，乘客身体会向 ______ 倾倒，这是因为乘客具有 ______，仍要保持原来的运动状态。","ans":["前","惯性"],"why":"刹车时车减速，但乘客上身由于惯性仍保持原来的速度继续向前，所以向前倾。注意惯性不是力，不能说「惯性作用」。","traps":{"后":"刹车时人向前倾；只有突然加速时才向后。","惯性力":"惯性是属性不是力，物理上没有「惯性力」这种说法。"}}]).forEach(function(q){ BY[q.id]=q; });
   window.__QS = BY;
 
   function escH(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
@@ -179,6 +179,7 @@
     var done = false;
 
     function findFillTrap(q, vals, perBlank){
+      if(window.PHY && PHY.findFillTrap) return PHY.findFillTrap(q, vals, perBlank);
       if(!q.traps) return '';
       var keys = Object.keys(q.traps);
       for(var i=0;i<vals.length;i++){
@@ -186,10 +187,9 @@
         var v = vals[i];
         if(!v) continue;
         for(var j=0;j<keys.length;j++){
-          var k = keys[j];
-          if(window.PHY && PHY.matchBlank ? PHY.matchBlank(k, v) : norm(k)===norm(v)){
-            return q.traps[k];
-          }
+          var k = keys[j], m = /^(d+):(.*)$/.exec(k);
+          if(m){ if(+m[1]!==i) continue; if(norm(m[2])===norm(v)) return q.traps[k]; }
+          else if(norm(k)===norm(v)) return q.traps[k];
         }
       }
       return '';
