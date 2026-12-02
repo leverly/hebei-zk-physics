@@ -334,9 +334,9 @@ function svgDrawReflect() {
     ${arrow(ox, oy, 278, 46, { color: 'var(--rose)', sw: 2.2, mid: true })}
     <path d="M${ox - 24},${oy - 25} A34,34 0 0,1 ${ox},${oy - 34}" fill="none" stroke="var(--accent)" stroke-width="1.3"/>
     <path d="M${ox},${oy - 34} A34,34 0 0,1 ${ox + 24},${oy - 25}" fill="none" stroke="var(--rose)" stroke-width="1.3"/>
-    <text x="${ox + 8}" y="34" font-size="11.5" font-weight="600" fill="var(--text-3)" font-family="${FONT}">法线（虚线）</text>
-    <text x="68" y="42" font-size="11.5" font-weight="700" fill="var(--accent)" font-family="${FONT}">入射光线</text>
-    <text x="242" y="42" font-size="11.5" font-weight="700" fill="var(--rose)" font-family="${FONT}">反射光线</text>
+    <text x="${ox}" y="18" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--text-3)" font-family="${FONT}">法线（虚线）</text>
+    <text x="64" y="40" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--accent)" font-family="${FONT}">入射光线</text>
+    <text x="296" y="40" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--rose)" font-family="${FONT}">反射光线</text>
     <text x="${ox - 22}" y="${oy - 39}" font-size="11" font-weight="700" fill="var(--accent)" font-family="${MONO}">i</text>
     <text x="${ox + 15}" y="${oy - 39}" font-size="11" font-weight="700" fill="var(--rose)" font-family="${MONO}">r</text>
     <text x="${ox}" y="${oy + 28}" text-anchor="middle" font-size="11.5" fill="var(--text-2)" font-family="${FONT}">O（入射点）</text>
@@ -429,25 +429,27 @@ function svgDrawLever() {
 }
 
 function svgDrawPulley() {
-  const W = 320, H = 216;
-  const cx = 152;
+  const W = 320, H = 220;
+  const cx = 148, r1 = 14, r2 = 22;
+  const y1 = 64, y2 = 136;
+  const ropePath = `M${cx},${y2 - r2} L${cx - r1},${y1} A${r1},${r1} 0 0,1 ${cx + r1},${y1} L${cx + r2},${y2} A${r2},${r2} 0 0,1 ${cx - r2},${y2}`;
   return `<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:${W}px;height:auto;display:block" role="img" aria-label="滑轮组 n=3 最省力绕线作图">
-    <line x1="70" y1="18" x2="234" y2="18" stroke="var(--text)" stroke-width="3"/>
-    <line x1="${cx}" y1="18" x2="${cx}" y2="54" stroke="var(--text)" stroke-width="2"/>
-    <circle cx="${cx}" cy="64" r="18" fill="var(--surface-2)" stroke="var(--text)" stroke-width="2"/>
-    <circle cx="${cx}" cy="64" r="3" fill="var(--text)"/>
-    <circle cx="${cx}" cy="134" r="18" fill="var(--surface-2)" stroke="var(--text)" stroke-width="2"/>
-    <circle cx="${cx}" cy="134" r="3" fill="var(--text)"/>
-    <line x1="${cx}" y1="152" x2="${cx}" y2="170" stroke="var(--text)" stroke-width="2"/>
-    <rect x="${cx - 22}" y="170" width="44" height="32" rx="4" fill="var(--accent-soft)" stroke="var(--text)" stroke-width="1.6"/>
-    <text x="${cx}" y="191" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)" font-family="${MONO}">G</text>
-    <line x1="${cx}" y1="116" x2="${cx - 18}" y2="64" stroke="var(--accent)" stroke-width="2.2"/>
-    <line x1="${cx + 18}" y1="64" x2="${cx + 18}" y2="134" stroke="var(--accent)" stroke-width="2.2"/>
-    ${arrow(cx - 18, 134, cx - 18, 28, { color: 'var(--accent)', sw: 2.4 })}
-    <text x="${cx - 32}" y="38" text-anchor="end" font-size="12.5" font-weight="700" fill="var(--accent)" font-family="${MONO}">F</text>
-    <text x="206" y="70" font-size="11.5" fill="var(--text-2)" font-family="${FONT}">定滑轮</text>
-    <text x="206" y="138" font-size="11.5" fill="var(--text-2)" font-family="${FONT}">动滑轮（奇动偶定）</text>
-    <text x="206" y="160" font-size="11.5" font-weight="700" fill="var(--ok)" font-family="${MONO}">n = 3 段绳承重</text>
+    <line x1="68" y1="18" x2="232" y2="18" stroke="var(--text)" stroke-width="3"/>
+    <line x1="${cx}" y1="18" x2="${cx}" y2="${y1}" stroke="var(--text)" stroke-width="2"/>
+    <circle cx="${cx}" cy="${y1}" r="${r1}" fill="var(--surface-2)" stroke="var(--text)" stroke-width="1.8"/>
+    <circle cx="${cx}" cy="${y1}" r="3" fill="var(--text)"/>
+    <line x1="${cx}" y1="${y2}" x2="${cx}" y2="174" stroke="var(--text)" stroke-width="2"/>
+    <circle cx="${cx}" cy="${y2}" r="${r2}" fill="var(--surface-2)" stroke="var(--text)" stroke-width="1.8"/>
+    <circle cx="${cx}" cy="${y2}" r="3" fill="var(--text)"/>
+    <rect x="${cx - 22}" y="174" width="44" height="32" rx="4" fill="var(--accent-soft)" stroke="var(--text)" stroke-width="1.6"/>
+    <text x="${cx}" y="195" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)" font-family="${MONO}">G</text>
+    <circle cx="${cx}" cy="${y2 - r2}" r="3" fill="var(--accent)"/>
+    <path d="${ropePath}" fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+    ${arrow(cx - r2, y2, cx - r2, 28, { color: 'var(--accent)', sw: 2.2 })}
+    <text x="${cx - r2 - 12}" y="38" text-anchor="end" font-size="12.5" font-weight="700" fill="var(--accent)" font-family="${MONO}">F</text>
+    <text x="196" y="68" font-size="11.5" fill="var(--text-2)" font-family="${FONT}">定滑轮</text>
+    <text x="196" y="140" font-size="11.5" fill="var(--text-2)" font-family="${FONT}">动滑轮（奇动偶定）</text>
+    <text x="196" y="162" font-size="11.5" font-weight="700" fill="var(--ok)" font-family="${MONO}">n = 3 段绳承重</text>
   </svg>`;
 }
 
