@@ -34,7 +34,7 @@
 </div></header>
 <main class="wrap">
 
-<div class="page-head tp-head">
+<div class="page-head tp-head" style="padding-bottom:10px">
   <div class="crumb"><a href="../index.html">首页</a> / <a href="../map.html">知识地图</a> / 质量</div>
   <h1>质量</h1>
   <p class="tp-note">质量的单位与换算（1 kg=1000 g）、天平的使用规则（放平、归零、左物右码、砝码由大到小）。</p>
@@ -45,7 +45,9 @@
   </div>
 </div>
 
-<div class="tp-sec"><h2>核心公式</h2>
+<div class="tp-layout">
+  <div class="tp-main">
+    <div class="tp-sec" style="margin-top:6px"><h2>核心公式</h2>
     <div class="formula-box">
       
         <div class="formula-row">
@@ -53,19 +55,16 @@
           <span class="formula-n">天平读数：砝码总质量加游码示数</span>
         </div>
     </div></div>
-
-<div class="tp-sec"><h2>关键结论</h2>
+    <div class="tp-sec"><h2>关键结论</h2>
     <ul class="key-list">
       <li>质量是物体本身的属性：不随位置、形状、状态、温度改变。</li><li>单位换算：1 t = 10³ kg，1 kg = 10³ g，1 g = 10³ mg。</li><li>天平使用四步：放平 → 游码归零 → 调平衡螺母使指针居中 → 左物右码。</li><li>加砝码从大到小，最后用游码微调。</li>
     </ul></div>
-
-
+    
     <div class="cond-box">
       <div class="cond-title">⚠ 适用条件（最容易被忽略）</div>
       <ul><li>天平必须放在水平桌面上。</li><li>被测物体质量不能超过天平量程。</li></ul>
     </div>
-
-
+    
     <div class="tp-sec">
       <h2>典型反例：这样写会扣分</h2>
       <div class="trap-list">
@@ -87,8 +86,7 @@
           </div>
       </div>
     </div>
-
-
+    
   <div class="tp-sec">
     <h2>挂靠的必做实验</h2>
     <div class="exp-link">
@@ -98,10 +96,28 @@
       <a href="../experiment.html#E01">看实验要点 →</a></div>
     </div>
   </div>
+  </div>
+  <aside class="tp-side">
+    <div class="tp-side-card">
+      <div class="tsc-title">这个知识点</div>
+      <div class="tsc-row"><span>能力点</span><b>2 项</b></div>
+      <div class="tsc-row"><span>卷面形式</span><b>3 种</b></div>
+      <div class="tsc-row"><span>配套题量</span><b>4 题</b></div>
+      <div class="tsc-row"><span>必做实验</span><b>1 个</b></div>
+      <a class="btn primary sm" href="#practice" style="margin-top:12px;width:100%;justify-content:center">直接练这 4 题</a>
+    </div>
+    <div class="tp-side-card">
+      <div class="tsc-title">同主题考点</div>
+      <a class="tsc-link" href="density.html">密度</a><a class="tsc-link" href="density-app.html">密度的应用</a><a class="tsc-link" href="states.html">温度与温度计</a><a class="tsc-link" href="states-melt.html">熔化与凝固</a><a class="tsc-link" href="states-vapor.html">汽化与液化</a><a class="tsc-link" href="states-sublime.html">升华与凝华</a>
+    </div>
+  </aside>
+</div>
 
-<div class="tp-sec">
-  <h2>练一练（4 题）</h2>
-  <div class="q" data-qid="ms-01">
+<div class="tp-sec" id="practice" style="margin-top:26px">
+  
+    <details class="q-collapse" open>
+      <summary>开始练（4 题）· 每题答完给解析</summary>
+      <div class="q" data-qid="ms-01">
     <div class="q-head">
       <span class="q-id">ms-01</span>
       <span class="tag k">识记辨析</span>
@@ -168,6 +184,7 @@
       </div>
     <div class="q-fb" id="fb-ms-04"></div>
   </div>
+    </details>
 </div>
 
 </main>
@@ -187,17 +204,17 @@
 </div></footer>
 
 <script src="../assets/app.js"></script>
+
 <script>
 (function(){
   var BY = {};
   ([{"id":"ms-01","topic":"mass","cap":"k","form":"sel","stem":"关于天平的使用，下列说法正确的是（　　）","opts":["称量时可以用手直接拿砝码","物体放右盘、砝码放左盘","称量前应先把游码移到标尺左端零刻度处","天平放在任何桌面上都能准确称量"],"ans":2,"why":"使用天平第一步是「放平、游码归零、调平衡螺母使指针指中央」，这是操作规范的必考项。","traps":{"0":"手上有汗渍油污，会使砝码生锈、质量改变，必须用镊子。","1":"规则是「左物右码」，放反了读数会错。","3":"桌面不水平会让天平本身就不平衡。"}},{"id":"ms-02","topic":"mass","cap":"k","form":"fill","stem":"一个物体的质量是 2.5×10³ g，合 ______ kg；把它带到月球上，质量将 ______（选填「变大」「变小」或「不变」）。","ans":["2.5","不变"],"why":"1 kg=1000 g，2500 g=2.5 kg。质量是物体本身的属性，与位置无关。","traps":{"2500000":"把「除以 1000」做成了「乘 1000」。","变小":"混淆质量与重力——重力在月球上变小，质量不变。"}},{"id":"ms-03","topic":"mass","cap":"e","form":"sel","stem":"把一块铁从地球带到月球，下列说法正确的是（　　）","opts":["质量和重力都不变","质量不变，重力变小","质量变小，重力不变","质量和重力都变小"],"ans":1,"why":"质量是物体属性，与位置无关；月球上 g 约为地球的 1/6，所以重力变小。","traps":{"0":"月球上 g 不同，重力会变。","2":"质量不变。"}},{"id":"ms-04","topic":"mass","cap":"x","form":"fill","stem":"用天平称量时，右盘砝码为 50 g、20 g、5 g，游码示数为 2.4 g，则物体质量为 ______ g。","ans":["77.4"],"why":"m = 50+20+5+2.4 = 77.4 g。砝码质量加游码示数。","traps":{"75":"漏加了游码。","79.8":"游码方向读反。"}}]).forEach(function(q){ BY[q.id]=q; });
   window.__QS = BY;
-  var qids = Object.keys(BY);
 
   function escH(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
   function norm(x){ return String(x).trim().replace(/[，,\s]/g,'').replace(/[−–—]/g,'-'); }
 
-  function initQ(qid){
+  window.initQ = function(qid){
     var q = BY[qid]; if(!q) return;
     var box = document.querySelector('.q[data-qid="'+qid+'"]'); if(!box) return;
     var fb = document.getElementById('fb-'+qid);
@@ -256,10 +273,12 @@
       if(btn) btn.addEventListener('click', submit);
       if(inp) inp.addEventListener('keydown', function(e){ if(e.key==='Enter') submit(); });
     }
-  }
+  };
+})();
 
-  window.initQ = initQ;
-  qids.forEach(initQ);
+(function(){
+  var qids = Object.keys(window.__QS || {});
+  qids.forEach(function(id){ window.initQ(id); });
 })();
 </script>
 <script>

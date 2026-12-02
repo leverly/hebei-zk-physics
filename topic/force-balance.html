@@ -34,7 +34,7 @@
 </div></header>
 <main class="wrap">
 
-<div class="page-head tp-head">
+<div class="page-head tp-head" style="padding-bottom:10px">
   <div class="crumb"><a href="../index.html">首页</a> / <a href="../map.html">知识地图</a> / 二力平衡与牛顿第一定律</div>
   <h1>二力平衡与牛顿第一定律</h1>
   <p class="tp-note">二力平衡四条件（同体、等大、反向、共线）；惯性是属性不是力（不能说「受惯性作用」）。</p>
@@ -45,20 +45,19 @@
   </div>
 </div>
 
-
-
-<div class="tp-sec"><h2>关键结论</h2>
+<div class="tp-layout">
+  <div class="tp-main">
+    
+    <div class="tp-sec"><h2>关键结论</h2>
     <ul class="key-list">
       <li>二力平衡四条件：同体、等大、反向、共线。缺一不可。</li><li>牛顿第一定律：不受力时保持静止或匀速直线运动（理想情况，无法直接实验）。</li><li>惯性是物体的属性，只与质量有关，与速度无关。</li><li>惯性不是力，不能说「受到惯性作用」。</li>
     </ul></div>
-
-
+    
     <div class="cond-box">
       <div class="cond-title">⚠ 适用条件（最容易被忽略）</div>
       <ul><li>二力平衡必须是「同一个物体」受的两个力（作用力与反作用力是两个物体）。</li></ul>
     </div>
-
-
+    
     <div class="tp-sec">
       <h2>典型反例：这样写会扣分</h2>
       <div class="trap-list">
@@ -75,12 +74,29 @@
           </div>
       </div>
     </div>
+    
+  </div>
+  <aside class="tp-side">
+    <div class="tp-side-card">
+      <div class="tsc-title">这个知识点</div>
+      <div class="tsc-row"><span>能力点</span><b>2 项</b></div>
+      <div class="tsc-row"><span>卷面形式</span><b>2 种</b></div>
+      <div class="tsc-row"><span>配套题量</span><b>3 题</b></div>
+      <div class="tsc-row"><span>必做实验</span><b>0 个</b></div>
+      <a class="btn primary sm" href="#practice" style="margin-top:12px;width:100%;justify-content:center">直接练这 3 题</a>
+    </div>
+    <div class="tp-side-card">
+      <div class="tsc-title">同主题考点</div>
+      <a class="tsc-link" href="motion-basic.html">机械运动与参照物</a><a class="tsc-link" href="speed.html">速度</a><a class="tsc-link" href="force-basic.html">力的概念与三要素</a><a class="tsc-link" href="gravity.html">重力</a><a class="tsc-link" href="elasticity.html">弹力与弹簧测力计</a><a class="tsc-link" href="friction.html">摩擦力</a>
+    </div>
+  </aside>
+</div>
 
-
-
-<div class="tp-sec">
-  <h2>练一练（3 题）</h2>
-  <div class="q" data-qid="fo-05">
+<div class="tp-sec" id="practice" style="margin-top:26px">
+  
+    <details class="q-collapse" open>
+      <summary>开始练（3 题）· 每题答完给解析</summary>
+      <div class="q" data-qid="fo-05">
     <div class="q-head">
       <span class="q-id">fo-05</span>
       <span class="tag e">理解应用</span>
@@ -117,24 +133,16 @@
     <div class="q-head">
       <span class="q-id">fo-12</span>
       <span class="tag e">理解应用</span>
-      <span class="tag" style="background:var(--seg-bg);color:var(--seg-fg)">选择</span>
+      <span class="tag" style="background:var(--seg-bg);color:var(--seg-fg)">填空</span>
     </div>
-    <div class="q-stem">关于惯性，下列说法正确的是（　　）</div>
-    <div class="q-opts">
-        <div class="q-opt" data-i="0" data-q="fo-12">
-          <span class="oi">A</span><span>物体运动状态改变时才具有惯性</span>
-        </div>
-        <div class="q-opt" data-i="1" data-q="fo-12">
-          <span class="oi">B</span><span>物体速度越大惯性越大</span>
-        </div>
-        <div class="q-opt" data-i="2" data-q="fo-12">
-          <span class="oi">C</span><span>一切物体在任何情况下都有惯性</span>
-        </div>
-        <div class="q-opt" data-i="3" data-q="fo-12">
-          <span class="oi">D</span><span>静止的物体没有惯性</span>
-        </div></div>
+    <div class="q-stem">汽车突然刹车时，乘客身体会向 ______ 倾倒，这是因为乘客的 ______ 保持原来的运动状态。</div>
+    <div class="q-fill">
+        <input type="text" placeholder="填答案" data-q="fo-12" autocomplete="off">
+        <button class="btn primary sm" data-submit="fo-12">提交</button>
+      </div>
     <div class="q-fb" id="fb-fo-12"></div>
   </div>
+    </details>
 </div>
 
 </main>
@@ -154,17 +162,17 @@
 </div></footer>
 
 <script src="../assets/app.js"></script>
+
 <script>
 (function(){
   var BY = {};
-  ([{"id":"fo-05","topic":"force-balance","cap":"e","form":"sel","stem":"关于惯性，下列说法正确的是（　　）","opts":["物体运动越快惯性越大","静止的物体没有惯性","惯性是物体的一种属性","物体受到惯性作用才继续运动"],"ans":2,"why":"惯性是物体保持运动状态不变的性质，只与质量有关。不能说「受到惯性作用」——惯性不是力。","traps":{"0":"惯性只与质量有关，与速度无关。","1":"任何物体任何状态下都有惯性。","3":"「惯性作用」是错误说法，惯性不是力。"}},{"id":"fo-11","topic":"force-balance","cap":"e","form":"fill","stem":"二力平衡的条件是：作用在同一物体上、大小 ______、方向 ______、作用在同一直线上。","ans":["相等","相反"],"why":"同体、等大、反向、共线，四个条件缺一不可。","traps":{"相同":"方向必须相反，相同时不是平衡。"}},{"id":"fo-12","topic":"force-balance","cap":"e","form":"sel","stem":"关于惯性，下列说法正确的是（　　）","opts":["物体运动状态改变时才具有惯性","物体速度越大惯性越大","一切物体在任何情况下都有惯性","静止的物体没有惯性"],"ans":2,"why":"惯性是物体的固有属性，与运动状态无关，只与质量有关。一切物体都有惯性。","traps":{"0":"惯性不因运动状态改变而出现或消失。","1":"惯性只与质量有关。"}}]).forEach(function(q){ BY[q.id]=q; });
+  ([{"id":"fo-05","topic":"force-balance","cap":"e","form":"sel","stem":"关于惯性，下列说法正确的是（　　）","opts":["物体运动越快惯性越大","静止的物体没有惯性","惯性是物体的一种属性","物体受到惯性作用才继续运动"],"ans":2,"why":"惯性是物体保持运动状态不变的性质，只与质量有关。不能说「受到惯性作用」——惯性不是力。","traps":{"0":"惯性只与质量有关，与速度无关。","1":"任何物体任何状态下都有惯性。","3":"「惯性作用」是错误说法，惯性不是力。"}},{"id":"fo-11","topic":"force-balance","cap":"e","form":"fill","stem":"二力平衡的条件是：作用在同一物体上、大小 ______、方向 ______、作用在同一直线上。","ans":["相等","相反"],"why":"同体、等大、反向、共线，四个条件缺一不可。","traps":{"相同":"方向必须相反，相同时不是平衡。"}},{"id":"fo-12","topic":"force-balance","cap":"e","form":"fill","stem":"汽车突然刹车时，乘客身体会向 ______ 倾倒，这是因为乘客的 ______ 保持原来的运动状态。","ans":["前","惯性"],"why":"刹车时车减速，但乘客上身由于惯性仍保持原来的速度继续向前，所以向前倾。注意惯性不是力，不能说「惯性作用」。","traps":{"后":"刹车时人向前倾；只有突然加速时才向后。","惯性力":"惯性是属性不是力，物理上没有「惯性力」这种说法。"}}]).forEach(function(q){ BY[q.id]=q; });
   window.__QS = BY;
-  var qids = Object.keys(BY);
 
   function escH(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
   function norm(x){ return String(x).trim().replace(/[，,\s]/g,'').replace(/[−–—]/g,'-'); }
 
-  function initQ(qid){
+  window.initQ = function(qid){
     var q = BY[qid]; if(!q) return;
     var box = document.querySelector('.q[data-qid="'+qid+'"]'); if(!box) return;
     var fb = document.getElementById('fb-'+qid);
@@ -223,10 +231,12 @@
       if(btn) btn.addEventListener('click', submit);
       if(inp) inp.addEventListener('keydown', function(e){ if(e.key==='Enter') submit(); });
     }
-  }
+  };
+})();
 
-  window.initQ = initQ;
-  qids.forEach(initQ);
+(function(){
+  var qids = Object.keys(window.__QS || {});
+  qids.forEach(function(id){ window.initQ(id); });
 })();
 </script>
 <script>

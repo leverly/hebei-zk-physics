@@ -34,7 +34,7 @@
 </div></header>
 <main class="wrap">
 
-<div class="page-head tp-head">
+<div class="page-head tp-head" style="padding-bottom:10px">
   <div class="crumb"><a href="../index.html">首页</a> / <a href="../map.html">知识地图</a> / 固体压强</div>
   <h1>固体压强</h1>
   <p class="tp-note">p=F/S；增大减小压强的方法；**只有柱状物体才能用 p=ρgh**（这是最常被误用的公式）。</p>
@@ -45,7 +45,9 @@
   </div>
 </div>
 
-<div class="tp-sec"><h2>核心公式</h2>
+<div class="tp-layout">
+  <div class="tp-main">
+    <div class="tp-sec" style="margin-top:6px"><h2>核心公式</h2>
     <div class="formula-box">
       
         <div class="formula-row">
@@ -57,19 +59,16 @@
           <span class="formula-n">**只适用于柱状固体**（正方体、圆柱体等）</span>
         </div>
     </div></div>
-
-<div class="tp-sec"><h2>关键结论</h2>
+    <div class="tp-sec"><h2>关键结论</h2>
     <ul class="key-list">
       <li>增大压强：增大压力或减小受力面积（刀刃、针尖）。</li><li>减小压强：减小压力或增大受力面积（书包宽带、坦克履带）。</li><li>S 是**实际接触面积**，不是物体总面积。</li>
     </ul></div>
-
-
+    
     <div class="cond-box">
       <div class="cond-title">⚠ 适用条件（最容易被忽略）</div>
       <ul><li>p=F/S 对固体、液体、气体都适用（但液体压强通常用 p=ρgh 更方便）。</li></ul>
     </div>
-
-
+    
     <div class="tp-sec">
       <h2>典型反例：这样写会扣分</h2>
       <div class="trap-list">
@@ -91,12 +90,29 @@
           </div>
       </div>
     </div>
+    
+  </div>
+  <aside class="tp-side">
+    <div class="tp-side-card">
+      <div class="tsc-title">这个知识点</div>
+      <div class="tsc-row"><span>能力点</span><b>3 项</b></div>
+      <div class="tsc-row"><span>卷面形式</span><b>3 种</b></div>
+      <div class="tsc-row"><span>配套题量</span><b>4 题</b></div>
+      <div class="tsc-row"><span>必做实验</span><b>0 个</b></div>
+      <a class="btn primary sm" href="#practice" style="margin-top:12px;width:100%;justify-content:center">直接练这 4 题</a>
+    </div>
+    <div class="tp-side-card">
+      <div class="tsc-title">同主题考点</div>
+      <a class="tsc-link" href="motion-basic.html">机械运动与参照物</a><a class="tsc-link" href="speed.html">速度</a><a class="tsc-link" href="force-basic.html">力的概念与三要素</a><a class="tsc-link" href="gravity.html">重力</a><a class="tsc-link" href="elasticity.html">弹力与弹簧测力计</a><a class="tsc-link" href="friction.html">摩擦力</a>
+    </div>
+  </aside>
+</div>
 
-
-
-<div class="tp-sec">
-  <h2>练一练（4 题）</h2>
-  <div class="q" data-qid="pr-01">
+<div class="tp-sec" id="practice" style="margin-top:26px">
+  
+    <details class="q-collapse" open>
+      <summary>开始练（4 题）· 每题答完给解析</summary>
+      <div class="q" data-qid="pr-01">
     <div class="q-head">
       <span class="q-id">pr-01</span>
       <span class="tag e">理解应用</span>
@@ -163,6 +179,7 @@
         </div></div>
     <div class="q-fb" id="fb-pr-07"></div>
   </div>
+    </details>
 </div>
 
 </main>
@@ -182,17 +199,17 @@
 </div></footer>
 
 <script src="../assets/app.js"></script>
+
 <script>
 (function(){
   var BY = {};
   ([{"id":"pr-01","topic":"pressure-solid","cap":"e","form":"sel","stem":"关于压强公式 p=F/S，下列说法正确的是（　　）","opts":["任何情况下液体压强都可用 p=F/S 直接计算","S 是受力面积，是两物体实际接触的面积","压力越大压强一定越大","受力面积越大压强一定越大"],"ans":1,"why":"S 是实际接触面积，不是物体的总面积。比如人站立与行走受力面积不同。","traps":{"0":"液体压强用 p=ρgh，p=F/S 只在特定条件下适用。","2":"压强还取决于面积，压力大但面积也大时压强可能小。","3":"面积越大压强越小，方向反了。"}},{"id":"pr-02","topic":"pressure-solid","cap":"c","form":"fill","stem":"一个质量 60 kg 的人站立在水平地面上，双脚与地面接触面积为 4×10⁻² m²。他对地面的压力是 ______ N，压强是 ______ Pa。（g 取 10 N/kg）","ans":["600","1.5×10⁴"],"why":"F=G=mg=600 N；p=F/S=600/(4×10⁻²)=1.5×10⁴ Pa。","traps":{"60":"把质量当压力。","1.5×10²":"面积换算错，4×10⁻² 别再除以 100。"}},{"id":"pr-06","topic":"pressure-solid","cap":"c","form":"fill","stem":"质量为 5 kg 的物体放在水平桌面上，与桌面的接触面积为 0.02 m²，对桌面的压强为 ______ Pa。（g 取 10 N/kg）","ans":["2500"],"why":"F=G=mg=50 N；p=F/S=50/0.02=2500 Pa。","traps":{"50":"只算了压力，没除以面积。","250":"面积换成 0.2 了。"}},{"id":"pr-07","topic":"pressure-solid","cap":"e","form":"sel","stem":"下列做法中，为了增大压强的是（　　）","opts":["书包背带做得较宽","铁轨铺在枕木上","菜刀磨得很锋利","坦克装有履带"],"ans":2,"why":"磨刀减小受力面积，增大压强。其余三项都是通过增大受力面积来减小压强。","traps":{"0":"背带宽是减小压强。","3":"履带是减小压强。"}}]).forEach(function(q){ BY[q.id]=q; });
   window.__QS = BY;
-  var qids = Object.keys(BY);
 
   function escH(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
   function norm(x){ return String(x).trim().replace(/[，,\s]/g,'').replace(/[−–—]/g,'-'); }
 
-  function initQ(qid){
+  window.initQ = function(qid){
     var q = BY[qid]; if(!q) return;
     var box = document.querySelector('.q[data-qid="'+qid+'"]'); if(!box) return;
     var fb = document.getElementById('fb-'+qid);
@@ -251,10 +268,12 @@
       if(btn) btn.addEventListener('click', submit);
       if(inp) inp.addEventListener('keydown', function(e){ if(e.key==='Enter') submit(); });
     }
-  }
+  };
+})();
 
-  window.initQ = initQ;
-  qids.forEach(initQ);
+(function(){
+  var qids = Object.keys(window.__QS || {});
+  qids.forEach(function(id){ window.initQ(id); });
 })();
 </script>
 <script>

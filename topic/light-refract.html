@@ -34,7 +34,7 @@
 </div></header>
 <main class="wrap">
 
-<div class="page-head tp-head">
+<div class="page-head tp-head" style="padding-bottom:10px">
   <div class="crumb"><a href="../index.html">首页</a> / <a href="../map.html">知识地图</a> / 光的折射</div>
   <h1>光的折射</h1>
   <p class="tp-note">从空气斜射入水/玻璃：折射角小于入射角；反之大于；垂直入射时不改变方向。看水里的鱼比实际位置浅。</p>
@@ -45,20 +45,19 @@
   </div>
 </div>
 
-
-
-<div class="tp-sec"><h2>关键结论</h2>
+<div class="tp-layout">
+  <div class="tp-main">
+    
+    <div class="tp-sec"><h2>关键结论</h2>
     <ul class="key-list">
       <li>光从空气斜射入水/玻璃：折射角 < 入射角（靠近法线）。</li><li>光从水/玻璃斜射入空气：折射角 > 入射角（远离法线）。</li><li>垂直入射时，传播方向不改变（折射角 = 入射角 = 0）。</li><li>看水中的鱼，位置比实际浅。</li>
     </ul></div>
-
-
+    
     <div class="cond-box">
       <div class="cond-title">⚠ 适用条件（最容易被忽略）</div>
       <ul><li>折射角与入射角的大小关系取决于两种介质的相对折射率。</li></ul>
     </div>
-
-
+    
     <div class="tp-sec">
       <h2>典型反例：这样写会扣分</h2>
       <div class="trap-list">
@@ -75,12 +74,29 @@
           </div>
       </div>
     </div>
+    
+  </div>
+  <aside class="tp-side">
+    <div class="tp-side-card">
+      <div class="tsc-title">这个知识点</div>
+      <div class="tsc-row"><span>能力点</span><b>3 项</b></div>
+      <div class="tsc-row"><span>卷面形式</span><b>2 种</b></div>
+      <div class="tsc-row"><span>配套题量</span><b>3 题</b></div>
+      <div class="tsc-row"><span>必做实验</span><b>0 个</b></div>
+      <a class="btn primary sm" href="#practice" style="margin-top:12px;width:100%;justify-content:center">直接练这 3 题</a>
+    </div>
+    <div class="tp-side-card">
+      <div class="tsc-title">同主题考点</div>
+      <a class="tsc-link" href="motion-basic.html">机械运动与参照物</a><a class="tsc-link" href="speed.html">速度</a><a class="tsc-link" href="force-basic.html">力的概念与三要素</a><a class="tsc-link" href="gravity.html">重力</a><a class="tsc-link" href="elasticity.html">弹力与弹簧测力计</a><a class="tsc-link" href="friction.html">摩擦力</a>
+    </div>
+  </aside>
+</div>
 
-
-
-<div class="tp-sec">
-  <h2>练一练（3 题）</h2>
-  <div class="q" data-qid="lr-01">
+<div class="tp-sec" id="practice" style="margin-top:26px">
+  
+    <details class="q-collapse" open>
+      <summary>开始练（3 题）· 每题答完给解析</summary>
+      <div class="q" data-qid="lr-01">
     <div class="q-head">
       <span class="q-id">lr-01</span>
       <span class="tag e">理解应用</span>
@@ -135,6 +151,7 @@
         </div></div>
     <div class="q-fb" id="fb-lt-08"></div>
   </div>
+    </details>
 </div>
 
 </main>
@@ -154,17 +171,17 @@
 </div></footer>
 
 <script src="../assets/app.js"></script>
+
 <script>
 (function(){
   var BY = {};
   ([{"id":"lr-01","topic":"light-refract","cap":"e","form":"sel","stem":"光从空气斜射入水中时，折射角（　　）","opts":["大于入射角","小于入射角","等于入射角","等于 0°"],"ans":1,"why":"光从空气（光疏）斜射入水（光密），折射光线向法线偏折，折射角小于入射角。","traps":{"0":"方向反了：从水射入空气时才是折射角大。","2":"只有垂直入射时才等于 0°。"}},{"id":"lr-02","topic":"light-refract","cap":"k","form":"fill","stem":"池水看起来比实际 ______（选填「深」或「浅」），这是由于光的 ______ 形成的。","ans":["浅","折射"],"why":"从水中物体反射的光射入空气时发生折射，人眼逆着折射光线看去，看到的是偏上的虚像，所以看起来变浅。","traps":{"深":"光从水入空气，折射角大于入射角，虚像偏上即看起来浅。","反射":"看水里的东西是折射，不是反射。"}},{"id":"lt-08","topic":"light-refract","cap":"e","form":"sel","stem":"渔民叉鱼时要瞄准鱼的（　　）","opts":["正上方","看到的鱼的位置","看到的鱼的下方","看到的鱼的上方"],"ans":2,"why":"看到的是鱼的虚像，位置比实际浅。要叉到真鱼，必须瞄准虚像的下方。","traps":{"3":"方向反了——虚像偏上，所以要往下瞄。"}}]).forEach(function(q){ BY[q.id]=q; });
   window.__QS = BY;
-  var qids = Object.keys(BY);
 
   function escH(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
   function norm(x){ return String(x).trim().replace(/[，,\s]/g,'').replace(/[−–—]/g,'-'); }
 
-  function initQ(qid){
+  window.initQ = function(qid){
     var q = BY[qid]; if(!q) return;
     var box = document.querySelector('.q[data-qid="'+qid+'"]'); if(!box) return;
     var fb = document.getElementById('fb-'+qid);
@@ -223,10 +240,12 @@
       if(btn) btn.addEventListener('click', submit);
       if(inp) inp.addEventListener('keydown', function(e){ if(e.key==='Enter') submit(); });
     }
-  }
+  };
+})();
 
-  window.initQ = initQ;
-  qids.forEach(initQ);
+(function(){
+  var qids = Object.keys(window.__QS || {});
+  qids.forEach(function(id){ window.initQ(id); });
 })();
 </script>
 <script>

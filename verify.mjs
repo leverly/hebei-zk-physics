@@ -77,6 +77,17 @@ ok(badQForm.length === 0, '每题题型合法', badQForm.map((q) => q.id).join('
 const noWhy = QUESTIONS.filter((q) => !q.why || !q.why.trim());
 ok(noWhy.length === 0, '每题都有解析 why', noWhy.map((q) => q.id).join(','));
 
+/* 题干去重：曾出现 sp-01 与 ub-01 是同一道鱼缸压强题，同一页出现两次 */
+const stemKey = (s) => String(s).replace(/[\s，。、；：（）()_＿-]/g, '');
+const stemSeen = new Map();
+const dupStem = [];
+for (const q of QUESTIONS) {
+  const k = stemKey(q.stem);
+  if (stemSeen.has(k)) dupStem.push(`${stemSeen.get(k)}≈${q.id}`);
+  else stemSeen.set(k, q.id);
+}
+ok(dupStem.length === 0, '没有重复题干', dupStem.join(','));
+
 /* 选择题专项 */
 const sel = QUESTIONS.filter((q) => q.form === 'sel');
 ok(sel.every((q) => Array.isArray(q.opts) && q.opts.length === 4), '选择题都是 4 个选项',
@@ -229,7 +240,32 @@ for (const t of TOPICS) {
   ok(src.includes('核心公式') || src.includes('关键结论'), `topic/${t.id}.html 有讲解内容`);
 }
 
-/* ==================== 汇总 ==================== */
+/* ==================== 十、页面脚本自洽（调用前必须已定义） ====================
+   踩过：map.html 调 initTabs 但没注入 CLIENT_TABS，构建全绿、页面加载时抛 ReferenceError。
+   这类 bug 只有浏览器能发现，所以这条断言按「函数名是否在同一文件被定义」兜底。 */
+console.log('\n【十】页面脚本自洽');
+const REQUIRED_FNS = ['initTabs', 'initAcc', 'drawRadar', 'drawHBars', 'drawDonut', 'initQ'];
+for (const p of pages) {
+  const src = readHtml(p);
+  const scripts = [...src.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => m[1]).join('\n');
+  const missing = [];
+  for (const fn of REQUIRED_FNS) {
+    // 只统计「调用」形态 fn( 或 fn ('，排除定义 function fn 和 window.fn =
+    const calls = new RegExp(`(?<!function\\s)(?<!window\\.)${fn}\\s*[(]`, 'g');
+    const callCount = (scripts.match(calls) || []).length;
+    if (!callCount) continue;
+    const defPattern = new RegExp(`(function\\s+${fn}\\s*\\(|window\\.${fn}\\s*=)`);
+    if (!defPattern.test(scripts)) missing.push(fn);
+  }
+  ok(missing.length === 0, `${p} 调用的 JS 函数都已定义`, missing.join(','));
+}
+/* 章节导航里的 tab 组件：页面有 .tabs 结构就必须有 initTabs 定义 */
+for (const p of pages) {
+  const src = readHtml(p);
+  if (!src.includes('class="tabs"')) continue;
+  const scripts = [...src.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => m[1]).join('\n');
+  ok(/function\s+initTabs\s*\(/.test(scripts), `${p} 有 tabs 结构就必须定义 initTabs`);
+}
 console.log('\n' + '─'.repeat(50));
 console.log(`通过 ${pass} · 失败 ${fail}`);
 if (fail) { console.log('\n有失败项，构建不可发布。'); process.exit(1); }

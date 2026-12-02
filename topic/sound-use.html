@@ -34,7 +34,7 @@
 </div></header>
 <main class="wrap">
 
-<div class="page-head tp-head">
+<div class="page-head tp-head" style="padding-bottom:10px">
   <div class="crumb"><a href="../index.html">首页</a> / <a href="../map.html">知识地图</a> / 噪声控制与声的利用</div>
   <h1>噪声控制与声的利用</h1>
   <p class="tp-note">控制噪声三条途径（声源处、传播中、人耳处）；超声波（B 超、声呐、清洗）与次声波（地震、海啸）；分贝是响度等级单位。</p>
@@ -45,20 +45,19 @@
   </div>
 </div>
 
-
-
-<div class="tp-sec"><h2>关键结论</h2>
+<div class="tp-layout">
+  <div class="tp-main">
+    
+    <div class="tp-sec"><h2>关键结论</h2>
     <ul class="key-list">
       <li>控制噪声三条途径：声源处、传播过程中、人耳处。</li><li>超声波：频率 > 20000 Hz（B 超、声呐、清洗、碎石）。</li><li>次声波：频率 < 20 Hz（地震、海啸、台风，危害人体）。</li><li>分贝（dB）是响度等级的单位。</li>
     </ul></div>
-
-
+    
     <div class="cond-box">
       <div class="cond-title">⚠ 适用条件（最容易被忽略）</div>
       <ul><li>减弱噪声的三条途径要能对号入座，这是高频选择题。</li></ul>
     </div>
-
-
+    
     <div class="tp-sec">
       <h2>典型反例：这样写会扣分</h2>
       <div class="trap-list">
@@ -70,12 +69,29 @@
           </div>
       </div>
     </div>
+    
+  </div>
+  <aside class="tp-side">
+    <div class="tp-side-card">
+      <div class="tsc-title">这个知识点</div>
+      <div class="tsc-row"><span>能力点</span><b>2 项</b></div>
+      <div class="tsc-row"><span>卷面形式</span><b>2 种</b></div>
+      <div class="tsc-row"><span>配套题量</span><b>2 题</b></div>
+      <div class="tsc-row"><span>必做实验</span><b>0 个</b></div>
+      <a class="btn primary sm" href="#practice" style="margin-top:12px;width:100%;justify-content:center">直接练这 2 题</a>
+    </div>
+    <div class="tp-side-card">
+      <div class="tsc-title">同主题考点</div>
+      <a class="tsc-link" href="motion-basic.html">机械运动与参照物</a><a class="tsc-link" href="speed.html">速度</a><a class="tsc-link" href="force-basic.html">力的概念与三要素</a><a class="tsc-link" href="gravity.html">重力</a><a class="tsc-link" href="elasticity.html">弹力与弹簧测力计</a><a class="tsc-link" href="friction.html">摩擦力</a>
+    </div>
+  </aside>
+</div>
 
-
-
-<div class="tp-sec">
-  <h2>练一练（2 题）</h2>
-  <div class="q" data-qid="sd-03">
+<div class="tp-sec" id="practice" style="margin-top:26px">
+  
+    <details class="q-collapse" open>
+      <summary>开始练（2 题）· 每题答完给解析</summary>
+      <div class="q" data-qid="sd-03">
     <div class="q-head">
       <span class="q-id">sd-03</span>
       <span class="tag k">识记辨析</span>
@@ -109,6 +125,7 @@
       </div>
     <div class="q-fb" id="fb-sd-05"></div>
   </div>
+    </details>
 </div>
 
 </main>
@@ -128,17 +145,17 @@
 </div></footer>
 
 <script src="../assets/app.js"></script>
+
 <script>
 (function(){
   var BY = {};
   ([{"id":"sd-03","topic":"sound-use","cap":"k","form":"sel","stem":"下列控制噪声的措施中，属于在传播过程中减弱的是（　　）","opts":["摩托车安装消声器","在道路两旁植树造林","工人戴防噪声耳罩","把音响音量调小"],"ans":1,"why":"植树是在声源与人耳之间的传播路径上减弱噪声。","traps":{"0":"消声器是在声源处减弱。","2":"耳罩是在人耳处减弱。","3":"调小音量是声源处。"}},{"id":"sd-05","topic":"sound-use","cap":"k","form":"fill","stem":"城市道路两旁设置隔音板，这是在 ______ 减弱噪声；摩托车安装消声器，是在 ______ 减弱噪声。","ans":["传播过程中","声源处"],"why":"隔音板在声源和人耳之间，属于传播过程；消声器装在声源上，属于声源处。","traps":{"声源处":"隔音板不在声源上。"}}]).forEach(function(q){ BY[q.id]=q; });
   window.__QS = BY;
-  var qids = Object.keys(BY);
 
   function escH(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
   function norm(x){ return String(x).trim().replace(/[，,\s]/g,'').replace(/[−–—]/g,'-'); }
 
-  function initQ(qid){
+  window.initQ = function(qid){
     var q = BY[qid]; if(!q) return;
     var box = document.querySelector('.q[data-qid="'+qid+'"]'); if(!box) return;
     var fb = document.getElementById('fb-'+qid);
@@ -197,10 +214,12 @@
       if(btn) btn.addEventListener('click', submit);
       if(inp) inp.addEventListener('keydown', function(e){ if(e.key==='Enter') submit(); });
     }
-  }
+  };
+})();
 
-  window.initQ = initQ;
-  qids.forEach(initQ);
+(function(){
+  var qids = Object.keys(window.__QS || {});
+  qids.forEach(function(id){ window.initQ(id); });
 })();
 </script>
 <script>

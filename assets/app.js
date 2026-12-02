@@ -59,10 +59,19 @@
 
   /* ---------- 二维诊断 ----------
      输入：题目记录 + 考点表
-     输出：按考点的掌握度、按能力点的掌握度 */
+     输出：按考点的掌握度、按能力点的掌握度
+     防护：rate 一律夹在 [0,1]。历史数据可能被污染（比如导入的旧档案里
+     ok 记成了累计次数而非 0/1），不夹的话会出现「120%」这种页面。 */
   P.diagnose = function (questions, topics, capName) {
     var st = load(K.stats, {});
     var byTopic = {}, byCap = {};
+
+    var clampRate = function (ok, seen) {
+      if (!seen) return 0;
+      var r = ok / seen;
+      if (!isFinite(r) || r < 0) return 0;
+      return r > 1 ? 1 : r;
+    };
 
     questions.forEach(function (q) {
       var s = st[q.id];
@@ -80,7 +89,7 @@
 
     function tier(seen, ok) {
       if (seen < 2) return 'insufficient';
-      var r = ok / seen;
+      var r = clampRate(ok, seen);
       if (r < 0.6) return 'weak';
       if (r < 0.85) return 'shaky';
       return 'solid';
@@ -90,7 +99,7 @@
       var t = byTopic[id], meta = topics.find(function (x) { return x.id === id; }) || {};
       return {
         id: id, name: meta.name || id, theme: meta.theme || '',
-        seen: t.seen, ok: t.ok, rate: t.seen ? t.ok / t.seen : 0,
+        seen: t.seen, ok: t.ok, rate: clampRate(t.ok, t.seen),
         tier: tier(t.seen, t.ok), caps: t.caps,
       };
     }).sort(function (a, b) {
@@ -102,7 +111,7 @@
       var c = byCap[k];
       return {
         key: k, name: c.name, seen: c.seen, ok: c.ok,
-        rate: c.seen ? c.ok / c.seen : 0, tier: tier(c.seen, c.ok),
+        rate: clampRate(c.ok, c.seen), tier: tier(c.seen, c.ok),
       };
     }).sort(function (a, b) {
       var o = { weak: 0, shaky: 1, insufficient: 2, solid: 3 };

@@ -34,7 +34,7 @@
 </div></header>
 <main class="wrap">
 
-<div class="page-head tp-head">
+<div class="page-head tp-head" style="padding-bottom:10px">
   <div class="crumb"><a href="../index.html">首页</a> / <a href="../map.html">知识地图</a> / 家庭电路与安全用电</div>
   <h1>家庭电路与安全用电</h1>
   <p class="tp-note">火线零线判别（试电笔）、三孔插座与接地、开关接火线、总功率过大或短路导致跳闸。</p>
@@ -45,20 +45,19 @@
   </div>
 </div>
 
-
-
-<div class="tp-sec"><h2>关键结论</h2>
+<div class="tp-layout">
+  <div class="tp-main">
+    
+    <div class="tp-sec"><h2>关键结论</h2>
     <ul class="key-list">
       <li>火线与零线用试电笔辨别（氖管发光的是火线）。</li><li>三孔插座上孔接地，防止外壳带电触电。</li><li>开关必须接在火线上（断开后灯不带电）。</li><li>跳闸原因：短路或总功率过大。</li>
     </ul></div>
-
-
+    
     <div class="cond-box">
       <div class="cond-title">⚠ 适用条件（最容易被忽略）</div>
       <ul><li>人体安全电压不高于 36 V。</li></ul>
     </div>
-
-
+    
     <div class="tp-sec">
       <h2>典型反例：这样写会扣分</h2>
       <div class="trap-list">
@@ -75,12 +74,29 @@
           </div>
       </div>
     </div>
+    
+  </div>
+  <aside class="tp-side">
+    <div class="tp-side-card">
+      <div class="tsc-title">这个知识点</div>
+      <div class="tsc-row"><span>能力点</span><b>2 项</b></div>
+      <div class="tsc-row"><span>卷面形式</span><b>2 种</b></div>
+      <div class="tsc-row"><span>配套题量</span><b>2 题</b></div>
+      <div class="tsc-row"><span>必做实验</span><b>0 个</b></div>
+      <a class="btn primary sm" href="#practice" style="margin-top:12px;width:100%;justify-content:center">直接练这 2 题</a>
+    </div>
+    <div class="tp-side-card">
+      <div class="tsc-title">同主题考点</div>
+      <a class="tsc-link" href="motion-basic.html">机械运动与参照物</a><a class="tsc-link" href="speed.html">速度</a><a class="tsc-link" href="force-basic.html">力的概念与三要素</a><a class="tsc-link" href="gravity.html">重力</a><a class="tsc-link" href="elasticity.html">弹力与弹簧测力计</a><a class="tsc-link" href="friction.html">摩擦力</a>
+    </div>
+  </aside>
+</div>
 
-
-
-<div class="tp-sec">
-  <h2>练一练（2 题）</h2>
-  <div class="q" data-qid="oh-03">
+<div class="tp-sec" id="practice" style="margin-top:26px">
+  
+    <details class="q-collapse" open>
+      <summary>开始练（2 题）· 每题答完给解析</summary>
+      <div class="q" data-qid="oh-03">
     <div class="q-head">
       <span class="q-id">oh-03</span>
       <span class="tag k">识记辨析</span>
@@ -114,6 +130,7 @@
       </div>
     <div class="q-fb" id="fb-sf2-01"></div>
   </div>
+    </details>
 </div>
 
 </main>
@@ -133,17 +150,17 @@
 </div></footer>
 
 <script src="../assets/app.js"></script>
+
 <script>
 (function(){
   var BY = {};
   ([{"id":"oh-03","topic":"ohm-safety","cap":"k","form":"sel","stem":"关于家庭电路与安全用电，正确的是（　　）","opts":["控制电灯的开关应接在零线上","三孔插座的上孔应接地","用湿手可以拔插头","保险丝越粗越好"],"ans":1,"why":"三孔插座上孔接地线，防止外壳带电时触电。开关要接火线，这样断开后灯不带电。","traps":{"0":"开关接零线上，断开后灯仍带电，检修危险。","3":"保险丝太粗就不熔断，起不到保护作用。"}},{"id":"sf2-01","topic":"ohm-safety","cap":"e","form":"fill","stem":"家庭电路中，火线与零线之间的电压是 ______ V；用试电笔辨别火线时，氖管发光说明接触的是 ______ 线。","ans":["220","火"],"why":"我国家庭电路电压 220 V。试电笔氖管发光说明接触的是火线。","traps":{"36":"36 V 是安全电压上限。","零":"氖管发光的是火线。"}}]).forEach(function(q){ BY[q.id]=q; });
   window.__QS = BY;
-  var qids = Object.keys(BY);
 
   function escH(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
   function norm(x){ return String(x).trim().replace(/[，,\s]/g,'').replace(/[−–—]/g,'-'); }
 
-  function initQ(qid){
+  window.initQ = function(qid){
     var q = BY[qid]; if(!q) return;
     var box = document.querySelector('.q[data-qid="'+qid+'"]'); if(!box) return;
     var fb = document.getElementById('fb-'+qid);
@@ -202,10 +219,12 @@
       if(btn) btn.addEventListener('click', submit);
       if(inp) inp.addEventListener('keydown', function(e){ if(e.key==='Enter') submit(); });
     }
-  }
+  };
+})();
 
-  window.initQ = initQ;
-  qids.forEach(initQ);
+(function(){
+  var qids = Object.keys(window.__QS || {});
+  qids.forEach(function(id){ window.initQ(id); });
 })();
 </script>
 <script>

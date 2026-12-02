@@ -34,7 +34,7 @@
 </div></header>
 <main class="wrap">
 
-<div class="page-head tp-head">
+<div class="page-head tp-head" style="padding-bottom:10px">
   <div class="crumb"><a href="../index.html">首页</a> / <a href="../map.html">知识地图</a> / 密度</div>
   <h1>密度</h1>
   <p class="tp-note">ρ=m/V 及变形；单位 g/cm³ 与 kg/m³ 换算（1 g/cm³=10³ kg/m³）；测密度两种路径（先测质量后测体积 / 先测体积后测质量会导致什么偏差）。</p>
@@ -45,7 +45,9 @@
   </div>
 </div>
 
-<div class="tp-sec"><h2>核心公式</h2>
+<div class="tp-layout">
+  <div class="tp-main">
+    <div class="tp-sec" style="margin-top:6px"><h2>核心公式</h2>
     <div class="formula-box">
       
         <div class="formula-row">
@@ -57,19 +59,16 @@
           <span class="formula-n">两个变形，求质量和体积时用</span>
         </div>
     </div></div>
-
-<div class="tp-sec"><h2>关键结论</h2>
+    <div class="tp-sec"><h2>关键结论</h2>
     <ul class="key-list">
       <li>密度是物质的特性，由种类和状态决定，与质量、体积无关。</li><li>单位换算：1 g/cm³ = 10³ kg/m³（这是最高频的换算）。</li><li>水的密度 1.0×10³ kg/m³，即 1 g/cm³。</li>
     </ul></div>
-
-
+    
     <div class="cond-box">
       <div class="cond-title">⚠ 适用条件（最容易被忽略）</div>
       <ul><li>ρ=m/V 对固体、液体、气体都适用。</li><li>气体密度受温度和压强影响明显，不能当作常数。</li></ul>
     </div>
-
-
+    
     <div class="tp-sec">
       <h2>典型反例：这样写会扣分</h2>
       <div class="trap-list">
@@ -86,8 +85,7 @@
           </div>
       </div>
     </div>
-
-
+    
   <div class="tp-sec">
     <h2>挂靠的必做实验</h2>
     <div class="exp-link">
@@ -97,10 +95,28 @@
       <a href="../experiment.html#E02">看实验要点 →</a></div>
     </div>
   </div>
+  </div>
+  <aside class="tp-side">
+    <div class="tp-side-card">
+      <div class="tsc-title">这个知识点</div>
+      <div class="tsc-row"><span>能力点</span><b>4 项</b></div>
+      <div class="tsc-row"><span>卷面形式</span><b>4 种</b></div>
+      <div class="tsc-row"><span>配套题量</span><b>5 题</b></div>
+      <div class="tsc-row"><span>必做实验</span><b>1 个</b></div>
+      <a class="btn primary sm" href="#practice" style="margin-top:12px;width:100%;justify-content:center">直接练这 5 题</a>
+    </div>
+    <div class="tp-side-card">
+      <div class="tsc-title">同主题考点</div>
+      <a class="tsc-link" href="mass.html">质量</a><a class="tsc-link" href="density-app.html">密度的应用</a><a class="tsc-link" href="states.html">温度与温度计</a><a class="tsc-link" href="states-melt.html">熔化与凝固</a><a class="tsc-link" href="states-vapor.html">汽化与液化</a><a class="tsc-link" href="states-sublime.html">升华与凝华</a>
+    </div>
+  </aside>
+</div>
 
-<div class="tp-sec">
-  <h2>练一练（5 题）</h2>
-  <div class="q" data-qid="dn-01">
+<div class="tp-sec" id="practice" style="margin-top:26px">
+  
+    <details class="q-collapse" open>
+      <summary>开始练（5 题）· 每题答完给解析</summary>
+      <div class="q" data-qid="dn-01">
     <div class="q-head">
       <span class="q-id">dn-01</span>
       <span class="tag e">理解应用</span>
@@ -179,6 +195,7 @@
       </div>
     <div class="q-fb" id="fb-dn-06"></div>
   </div>
+    </details>
 </div>
 
 </main>
@@ -198,17 +215,17 @@
 </div></footer>
 
 <script src="../assets/app.js"></script>
+
 <script>
 (function(){
   var BY = {};
   ([{"id":"dn-01","topic":"density","cap":"e","form":"sel","stem":"关于密度公式 ρ=m/V，下列说法正确的是（　　）","opts":["物质的密度与质量成正比","物质的密度与体积成反比","密度是物质的一种特性，与质量和体积无关","体积越大的物体密度一定越小"],"ans":2,"why":"密度由物质种类和状态决定，是特性。公式只是计算式，不是决定式——这是最典型的「公式误用」。","traps":{"0":"同种物质质量翻倍时体积也翻倍，比值不变。","1":"同上，体积变化时质量同步变化。","3":"体积大但质量也大时密度可能相同；不同物质才能比。"}},{"id":"dn-02","topic":"density","cap":"c","form":"fill","stem":"一个体积为 200 cm³ 的铝球，质量为 540 g。铝的密度为 2.7×10³ kg/m³，则铝球的密度为 ______ g/cm³，该球是 ______（选填「实心」或「空心」）的。","ans":["2.7","实心"],"why":"ρ=m/V=540/200=2.7 g/cm³，正好等于铝的密度，说明 200 cm³ 全是铝，是实心的。若实际体积小于 200 cm³ 才是空心。","traps":{"空心":"判断空心要看「质量÷密度」算出的体积是否小于总体积。本题 540÷2.7=200 cm³，恰好等于总体积，所以是实心。","2.6":"540÷200 算错。"}},{"id":"dn-03","topic":"density","cap":"c","form":"fill","stem":"某金属块质量 89 g，体积 10 cm³。它的密度是 ______ g/cm³，合 ______ kg/m³。","ans":["8.9","8900"],"why":"ρ=89/10=8.9 g/cm³；×10³ 得 8900 kg/m³（铜的密度）。","traps":{"890":"8.9×10³=8900，少乘了一个 10。","0.89":"除法算反了。"}},{"id":"dn-05","topic":"density","cap":"k","form":"sel","stem":"一块砖切成两半，每一半的密度（　　）","opts":["变成原来的一半","变成原来的两倍","与原来相同","无法判断"],"ans":2,"why":"密度是物质特性。质量和体积同时减半，比值不变。","traps":{"0":"混淆了质量与密度。"}},{"id":"dn-06","topic":"density","cap":"x","form":"fill","stem":"用量筒测石块体积：放入前水面 40 mL，放入后水面 60 mL，石块体积为 ______ cm³。若石块质量 52 g，密度为 ______ g/cm³。","ans":["20","2.6"],"why":"V=60−40=20 mL=20 cm³；ρ=52/20=2.6 g/cm³（花岗岩的量级）。","traps":{"40":"用了放入前的读数。","60":"用了放入后的读数。"}}]).forEach(function(q){ BY[q.id]=q; });
   window.__QS = BY;
-  var qids = Object.keys(BY);
 
   function escH(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
   function norm(x){ return String(x).trim().replace(/[，,\s]/g,'').replace(/[−–—]/g,'-'); }
 
-  function initQ(qid){
+  window.initQ = function(qid){
     var q = BY[qid]; if(!q) return;
     var box = document.querySelector('.q[data-qid="'+qid+'"]'); if(!box) return;
     var fb = document.getElementById('fb-'+qid);
@@ -267,10 +284,12 @@
       if(btn) btn.addEventListener('click', submit);
       if(inp) inp.addEventListener('keydown', function(e){ if(e.key==='Enter') submit(); });
     }
-  }
+  };
+})();
 
-  window.initQ = initQ;
-  qids.forEach(initQ);
+(function(){
+  var qids = Object.keys(window.__QS || {});
+  qids.forEach(function(id){ window.initQ(id); });
 })();
 </script>
 <script>

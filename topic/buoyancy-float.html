@@ -34,7 +34,7 @@
 </div></header>
 <main class="wrap">
 
-<div class="page-head tp-head">
+<div class="page-head tp-head" style="padding-bottom:10px">
   <div class="crumb"><a href="../index.html">首页</a> / <a href="../map.html">知识地图</a> / 物体的浮沉条件</div>
   <h1>物体的浮沉条件</h1>
   <p class="tp-note">比较 F浮 与 G：上浮/下沉/悬浮/漂浮；密度比较法 ρ物 与 ρ液；轮船（空心）、潜水艇（改自重）、气球（改体积）。</p>
@@ -45,7 +45,9 @@
   </div>
 </div>
 
-<div class="tp-sec"><h2>核心公式</h2>
+<div class="tp-layout">
+  <div class="tp-main">
+    <div class="tp-sec" style="margin-top:6px"><h2>核心公式</h2>
     <div class="formula-box">
       
         <div class="formula-row">
@@ -61,19 +63,16 @@
           <span class="formula-n">浸没时是悬浮，露出部分是漂浮</span>
         </div>
     </div></div>
-
-<div class="tp-sec"><h2>关键结论</h2>
+    <div class="tp-sec"><h2>关键结论</h2>
     <ul class="key-list">
       <li>密度比较法：ρ物 < ρ液 漂浮，ρ物 = ρ液 悬浮，ρ物 > ρ液 下沉。</li><li>轮船：做成空心，增大 V排。</li><li>潜水艇：靠充放水改变自重。</li><li>密度计：漂浮，F浮 = G 恒定，液体密度越大浸入越浅。</li>
     </ul></div>
-
-
+    
     <div class="cond-box">
       <div class="cond-title">⚠ 适用条件（最容易被忽略）</div>
       <ul><li>漂浮与悬浮的区别：漂浮时 V排 < V物，悬浮时 V排 = V物。</li></ul>
     </div>
-
-
+    
     <div class="tp-sec">
       <h2>典型反例：这样写会扣分</h2>
       <div class="trap-list">
@@ -90,12 +89,29 @@
           </div>
       </div>
     </div>
+    
+  </div>
+  <aside class="tp-side">
+    <div class="tp-side-card">
+      <div class="tsc-title">这个知识点</div>
+      <div class="tsc-row"><span>能力点</span><b>3 项</b></div>
+      <div class="tsc-row"><span>卷面形式</span><b>3 种</b></div>
+      <div class="tsc-row"><span>配套题量</span><b>3 题</b></div>
+      <div class="tsc-row"><span>必做实验</span><b>0 个</b></div>
+      <a class="btn primary sm" href="#practice" style="margin-top:12px;width:100%;justify-content:center">直接练这 3 题</a>
+    </div>
+    <div class="tp-side-card">
+      <div class="tsc-title">同主题考点</div>
+      <a class="tsc-link" href="motion-basic.html">机械运动与参照物</a><a class="tsc-link" href="speed.html">速度</a><a class="tsc-link" href="force-basic.html">力的概念与三要素</a><a class="tsc-link" href="gravity.html">重力</a><a class="tsc-link" href="elasticity.html">弹力与弹簧测力计</a><a class="tsc-link" href="friction.html">摩擦力</a>
+    </div>
+  </aside>
+</div>
 
-
-
-<div class="tp-sec">
-  <h2>练一练（3 题）</h2>
-  <div class="q" data-qid="by-03">
+<div class="tp-sec" id="practice" style="margin-top:26px">
+  
+    <details class="q-collapse" open>
+      <summary>开始练（3 题）· 每题答完给解析</summary>
+      <div class="q" data-qid="by-03">
     <div class="q-head">
       <span class="q-id">by-03</span>
       <span class="tag e">理解应用</span>
@@ -150,6 +166,7 @@
       </div>
     <div class="q-fb" id="fb-by-08"></div>
   </div>
+    </details>
 </div>
 
 </main>
@@ -169,17 +186,17 @@
 </div></footer>
 
 <script src="../assets/app.js"></script>
+
 <script>
 (function(){
   var BY = {};
   ([{"id":"by-03","topic":"buoyancy-float","cap":"e","form":"sel","stem":"一个物体漂浮在水面上，则（　　）","opts":["物体密度大于水","浮力大于重力","浮力等于重力","物体一定是空心的"],"ans":2,"why":"漂浮是平衡状态，浮力与重力二力平衡，F浮=G。同时 ρ物<ρ液。","traps":{"0":"漂浮说明 ρ物<ρ液。","1":"浮力大于重力会上浮，最终漂浮时相等。","3":"实心木块也能漂浮。"}},{"id":"by-07","topic":"buoyancy-float","cap":"e","form":"sel","stem":"把同一个鸡蛋分别放入清水和浓盐水中，鸡蛋在清水中沉底、在盐水中漂浮，则（　　）","opts":["清水中浮力大","盐水中浮力大","两次浮力一样大","无法比较"],"ans":1,"why":"清水中沉底：F浮<G；盐水中漂浮：F浮=G。所以盐水中的浮力更大。","traps":{"0":"沉底时浮力小于重力，漂浮时等于重力。","2":"两次浮力不相等。"}},{"id":"by-08","topic":"buoyancy-float","cap":"c","form":"fill","stem":"一个物体漂浮在水面上，露出 1/3 的体积，则该物体的密度为 ______ kg/m³。（ρ水=1.0×10³ kg/m³）","ans":["667"],"why":"漂浮时 F浮=G：ρ水gV排=ρ物gV物，V排=2/3V物，所以 ρ物=2/3ρ水≈667 kg/m³。","traps":{"333":"用了露出的 1/3 而不是浸入的 2/3。","1000":"露出了就不是水的密度。"}}]).forEach(function(q){ BY[q.id]=q; });
   window.__QS = BY;
-  var qids = Object.keys(BY);
 
   function escH(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
   function norm(x){ return String(x).trim().replace(/[，,\s]/g,'').replace(/[−–—]/g,'-'); }
 
-  function initQ(qid){
+  window.initQ = function(qid){
     var q = BY[qid]; if(!q) return;
     var box = document.querySelector('.q[data-qid="'+qid+'"]'); if(!box) return;
     var fb = document.getElementById('fb-'+qid);
@@ -238,10 +255,12 @@
       if(btn) btn.addEventListener('click', submit);
       if(inp) inp.addEventListener('keydown', function(e){ if(e.key==='Enter') submit(); });
     }
-  }
+  };
+})();
 
-  window.initQ = initQ;
-  qids.forEach(initQ);
+(function(){
+  var qids = Object.keys(window.__QS || {});
+  qids.forEach(function(id){ window.initQ(id); });
 })();
 </script>
 <script>

@@ -34,7 +34,7 @@
 </div></header>
 <main class="wrap">
 
-<div class="page-head tp-head">
+<div class="page-head tp-head" style="padding-bottom:10px">
   <div class="crumb"><a href="../index.html">首页</a> / <a href="../map.html">知识地图</a> / 熔化与凝固</div>
   <h1>熔化与凝固</h1>
   <p class="tp-note">晶体有熔点、非晶体没有；熔化吸热温度不变（晶体）；图像识别（平台段是熔化过程）。</p>
@@ -45,20 +45,19 @@
   </div>
 </div>
 
-
-
-<div class="tp-sec"><h2>关键结论</h2>
+<div class="tp-layout">
+  <div class="tp-main">
+    
+    <div class="tp-sec"><h2>关键结论</h2>
     <ul class="key-list">
       <li>晶体有固定熔点，熔化时温度不变（图像有平台）。</li><li>非晶体没有熔点，熔化时温度持续上升。</li><li>熔化吸热、凝固放热，但晶体熔化过程中温度不变。</li><li>同一晶体的熔点和凝固点相同。</li>
     </ul></div>
-
-
+    
     <div class="cond-box">
       <div class="cond-title">⚠ 适用条件（最容易被忽略）</div>
       <ul><li>判断晶体/非晶体看图像有没有水平平台段。</li></ul>
     </div>
-
-
+    
     <div class="tp-sec">
       <h2>典型反例：这样写会扣分</h2>
       <div class="trap-list">
@@ -75,12 +74,29 @@
           </div>
       </div>
     </div>
+    
+  </div>
+  <aside class="tp-side">
+    <div class="tp-side-card">
+      <div class="tsc-title">这个知识点</div>
+      <div class="tsc-row"><span>能力点</span><b>3 项</b></div>
+      <div class="tsc-row"><span>卷面形式</span><b>3 种</b></div>
+      <div class="tsc-row"><span>配套题量</span><b>3 题</b></div>
+      <div class="tsc-row"><span>必做实验</span><b>0 个</b></div>
+      <a class="btn primary sm" href="#practice" style="margin-top:12px;width:100%;justify-content:center">直接练这 3 题</a>
+    </div>
+    <div class="tp-side-card">
+      <div class="tsc-title">同主题考点</div>
+      <a class="tsc-link" href="mass.html">质量</a><a class="tsc-link" href="density.html">密度</a><a class="tsc-link" href="density-app.html">密度的应用</a><a class="tsc-link" href="states.html">温度与温度计</a><a class="tsc-link" href="states-vapor.html">汽化与液化</a><a class="tsc-link" href="states-sublime.html">升华与凝华</a>
+    </div>
+  </aside>
+</div>
 
-
-
-<div class="tp-sec">
-  <h2>练一练（3 题）</h2>
-  <div class="q" data-qid="st-02">
+<div class="tp-sec" id="practice" style="margin-top:26px">
+  
+    <details class="q-collapse" open>
+      <summary>开始练（3 题）· 每题答完给解析</summary>
+      <div class="q" data-qid="st-02">
     <div class="q-head">
       <span class="q-id">st-02</span>
       <span class="tag e">理解应用</span>
@@ -126,6 +142,7 @@
       </div>
     <div class="q-fb" id="fb-st-08"></div>
   </div>
+    </details>
 </div>
 
 </main>
@@ -145,17 +162,17 @@
 </div></footer>
 
 <script src="../assets/app.js"></script>
+
 <script>
 (function(){
   var BY = {};
   ([{"id":"st-02","topic":"states-melt","cap":"e","form":"sel","stem":"如图是某物质熔化时温度随时间变化的图像，由图可知该物质（　　）","opts":["是非晶体","熔点是 80 ℃","熔化过程持续 10 min","熔化过程中温度不断升高"],"ans":1,"why":"图像有一段水平平台，说明是晶体，平台对应的温度就是熔点。","traps":{"0":"有平台段才是晶体，非晶体的温度一直在升。","2":"持续时间要看平台两端的横坐标差，不能看整个图像长度。","3":"平台段温度不变，这正是熔化过程。"}},{"id":"st-06","topic":"states-melt","cap":"x","form":"fill","stem":"在「探究水沸腾时温度变化特点」的实验中，水沸腾时继续加热，温度 ______（选填「升高」「降低」或「不变」）；水的沸点低于 100 ℃，说明当地大气压 ______（选填「高于」「低于」或「等于」）1 标准大气压。","ans":["不变","低于"],"why":"沸腾时吸热但温度不变；气压越低沸点越低，所以沸点低于 100 ℃ 说明气压低于标准值。","traps":{"升高":"沸腾过程温度不变，这是沸腾与蒸发的关键区别。","高于":"气压高沸点才高，沸点低说明气压低。"}},{"id":"st-08","topic":"states-melt","cap":"e","form":"fill","stem":"晶体熔化过程中，继续吸热但温度 ______，这个温度叫 ______。","ans":["不变","熔点"],"why":"晶体熔化时吸热全部用于破坏晶体结构，温度保持不变，这个温度就是熔点。","traps":{"升高":"这是非晶体的特征。"}}]).forEach(function(q){ BY[q.id]=q; });
   window.__QS = BY;
-  var qids = Object.keys(BY);
 
   function escH(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
   function norm(x){ return String(x).trim().replace(/[，,\s]/g,'').replace(/[−–—]/g,'-'); }
 
-  function initQ(qid){
+  window.initQ = function(qid){
     var q = BY[qid]; if(!q) return;
     var box = document.querySelector('.q[data-qid="'+qid+'"]'); if(!box) return;
     var fb = document.getElementById('fb-'+qid);
@@ -214,10 +231,12 @@
       if(btn) btn.addEventListener('click', submit);
       if(inp) inp.addEventListener('keydown', function(e){ if(e.key==='Enter') submit(); });
     }
-  }
+  };
+})();
 
-  window.initQ = initQ;
-  qids.forEach(initQ);
+(function(){
+  var qids = Object.keys(window.__QS || {});
+  qids.forEach(function(id){ window.initQ(id); });
 })();
 </script>
 <script>

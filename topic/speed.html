@@ -34,7 +34,7 @@
 </div></header>
 <main class="wrap">
 
-<div class="page-head tp-head">
+<div class="page-head tp-head" style="padding-bottom:10px">
   <div class="crumb"><a href="../index.html">首页</a> / <a href="../map.html">知识地图</a> / 速度</div>
   <h1>速度</h1>
   <p class="tp-note">v=s/t 及变形；单位 m/s 与 km/h 换算（1 m/s=3.6 km/h）；平均速度不是速度的平均值。</p>
@@ -45,7 +45,9 @@
   </div>
 </div>
 
-<div class="tp-sec"><h2>核心公式</h2>
+<div class="tp-layout">
+  <div class="tp-main">
+    <div class="tp-sec" style="margin-top:6px"><h2>核心公式</h2>
     <div class="formula-box">
       
         <div class="formula-row">
@@ -57,19 +59,16 @@
           <span class="formula-n">两个变形</span>
         </div>
     </div></div>
-
-<div class="tp-sec"><h2>关键结论</h2>
+    <div class="tp-sec"><h2>关键结论</h2>
     <ul class="key-list">
       <li>单位换算：1 m/s = 3.6 km/h（这是换算的关键，km/h 换 m/s 要除以 3.6）。</li><li>平均速度 = 总路程 ÷ 总时间，**不是**各段速度的算术平均。</li>
     </ul></div>
-
-
+    
     <div class="cond-box">
       <div class="cond-title">⚠ 适用条件（最容易被忽略）</div>
       <ul><li>v=s/t 求的是这段时间内的平均速度，不是某一时刻的瞬时速度。</li></ul>
     </div>
-
-
+    
     <div class="tp-sec">
       <h2>典型反例：这样写会扣分</h2>
       <div class="trap-list">
@@ -86,8 +85,7 @@
           </div>
       </div>
     </div>
-
-
+    
   <div class="tp-sec">
     <h2>挂靠的必做实验</h2>
     <div class="exp-link">
@@ -97,10 +95,28 @@
       <a href="../experiment.html#E05">看实验要点 →</a></div>
     </div>
   </div>
+  </div>
+  <aside class="tp-side">
+    <div class="tp-side-card">
+      <div class="tsc-title">这个知识点</div>
+      <div class="tsc-row"><span>能力点</span><b>4 项</b></div>
+      <div class="tsc-row"><span>卷面形式</span><b>4 种</b></div>
+      <div class="tsc-row"><span>配套题量</span><b>4 题</b></div>
+      <div class="tsc-row"><span>必做实验</span><b>1 个</b></div>
+      <a class="btn primary sm" href="#practice" style="margin-top:12px;width:100%;justify-content:center">直接练这 4 题</a>
+    </div>
+    <div class="tp-side-card">
+      <div class="tsc-title">同主题考点</div>
+      <a class="tsc-link" href="motion-basic.html">机械运动与参照物</a><a class="tsc-link" href="force-basic.html">力的概念与三要素</a><a class="tsc-link" href="gravity.html">重力</a><a class="tsc-link" href="elasticity.html">弹力与弹簧测力计</a><a class="tsc-link" href="friction.html">摩擦力</a><a class="tsc-link" href="force-balance.html">二力平衡与牛顿第一定律</a>
+    </div>
+  </aside>
+</div>
 
-<div class="tp-sec">
-  <h2>练一练（4 题）</h2>
-  <div class="q" data-qid="mb-02">
+<div class="tp-sec" id="practice" style="margin-top:26px">
+  
+    <details class="q-collapse" open>
+      <summary>开始练（4 题）· 每题答完给解析</summary>
+      <div class="q" data-qid="mb-02">
     <div class="q-head">
       <span class="q-id">mb-02</span>
       <span class="tag c">计算</span>
@@ -167,6 +183,7 @@
         </div></div>
     <div class="q-fb" id="fb-mb-06"></div>
   </div>
+    </details>
 </div>
 
 </main>
@@ -186,17 +203,17 @@
 </div></footer>
 
 <script src="../assets/app.js"></script>
+
 <script>
 (function(){
   var BY = {};
   ([{"id":"mb-02","topic":"speed","cap":"c","form":"fill","stem":"一辆汽车以 72 km/h 的速度匀速行驶 10 min，通过的路程是 ______ km。","ans":["12"],"why":"10 min=1/6 h；s=vt=72×1/6=12 km。若用 m/s 则 72 km/h=20 m/s，10 min=600 s，s=20×600=12000 m=12 km。","traps":{"720":"把 10 min 当成 10 h。","0.2":"换算方向错了。"}},{"id":"mb-03","topic":"speed","cap":"e","form":"sel","stem":"关于平均速度，下列说法正确的是（　　）","opts":["平均速度就是速度的平均值","平均速度等于总路程除以总时间","平均速度只对匀速运动有意义","平均速度的单位是 m/s²"],"ans":1,"why":"平均速度=总路程÷总时间。不是各段速度的算术平均（除非时间相等）。","traps":{"0":"两段速度不同、时间不等时，算术平均是错的。","2":"平均速度正是为变速运动定义的。","3":"m/s² 是加速度单位。"}},{"id":"mb-05","topic":"speed","cap":"c","form":"fill","stem":"某人前一半路程速度 4 m/s，后一半路程速度 6 m/s，全程平均速度为 ______ m/s。","ans":["4.8"],"why":"设总路程 2s，t₁=s/4、t₂=s/6，v=2s/(s/4+s/6)=2/(1/4+1/6)=2/(5/12)=4.8 m/s。不是 (4+6)/2=5。","traps":{"5":"这是算术平均，只有当两段「时间相等」时才成立。这里是路程相等。"}},{"id":"mb-06","topic":"speed","cap":"e","form":"sel","stem":"关于匀速直线运动，下列说法正确的是（　　）","opts":["速度大小不变，方向可以变","速度大小和方向都不变","路程与时间不成正比","速度随时间增大"],"ans":1,"why":"匀速直线运动的定义：速度大小和方向都不变，路程与时间成正比。","traps":{"0":"方向变了就不是直线运动。"}}]).forEach(function(q){ BY[q.id]=q; });
   window.__QS = BY;
-  var qids = Object.keys(BY);
 
   function escH(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
   function norm(x){ return String(x).trim().replace(/[，,\s]/g,'').replace(/[−–—]/g,'-'); }
 
-  function initQ(qid){
+  window.initQ = function(qid){
     var q = BY[qid]; if(!q) return;
     var box = document.querySelector('.q[data-qid="'+qid+'"]'); if(!box) return;
     var fb = document.getElementById('fb-'+qid);
@@ -255,10 +272,12 @@
       if(btn) btn.addEventListener('click', submit);
       if(inp) inp.addEventListener('keydown', function(e){ if(e.key==='Enter') submit(); });
     }
-  }
+  };
+})();
 
-  window.initQ = initQ;
-  qids.forEach(initQ);
+(function(){
+  var qids = Object.keys(window.__QS || {});
+  qids.forEach(function(id){ window.initQ(id); });
 })();
 </script>
 <script>

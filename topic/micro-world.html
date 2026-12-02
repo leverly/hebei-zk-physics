@@ -34,7 +34,7 @@
 </div></header>
 <main class="wrap">
 
-<div class="page-head tp-head">
+<div class="page-head tp-head" style="padding-bottom:10px">
   <div class="crumb"><a href="../index.html">首页</a> / <a href="../map.html">知识地图</a> / 微观世界与尺度</div>
   <h1>微观世界与尺度</h1>
   <p class="tp-note">物质由分子、原子组成，原子由原子核和电子组成；尺度数量级（分子 10⁻¹⁰ m、原子核 10⁻¹⁵ m）；纳米材料。</p>
@@ -45,20 +45,19 @@
   </div>
 </div>
 
-
-
-<div class="tp-sec"><h2>关键结论</h2>
+<div class="tp-layout">
+  <div class="tp-main">
+    
+    <div class="tp-sec"><h2>关键结论</h2>
     <ul class="key-list">
       <li>物质由分子、原子组成；原子由原子核和核外电子组成。</li><li>原子核由质子和中子组成；质子带正电，电子带负电，中子不带电。</li><li>尺度：分子约 10⁻¹⁰ m，原子核约 10⁻¹⁵ m。</li>
     </ul></div>
-
-
+    
     <div class="cond-box">
       <div class="cond-title">⚠ 适用条件（最容易被忽略）</div>
       <ul><li>原子整体不带电（质子数 = 电子数）。</li></ul>
     </div>
-
-
+    
     <div class="tp-sec">
       <h2>典型反例：这样写会扣分</h2>
       <div class="trap-list">
@@ -75,12 +74,29 @@
           </div>
       </div>
     </div>
+    
+  </div>
+  <aside class="tp-side">
+    <div class="tp-side-card">
+      <div class="tsc-title">这个知识点</div>
+      <div class="tsc-row"><span>能力点</span><b>1 项</b></div>
+      <div class="tsc-row"><span>卷面形式</span><b>2 种</b></div>
+      <div class="tsc-row"><span>配套题量</span><b>2 题</b></div>
+      <div class="tsc-row"><span>必做实验</span><b>0 个</b></div>
+      <a class="btn primary sm" href="#practice" style="margin-top:12px;width:100%;justify-content:center">直接练这 2 题</a>
+    </div>
+    <div class="tp-side-card">
+      <div class="tsc-title">同主题考点</div>
+      <a class="tsc-link" href="mass.html">质量</a><a class="tsc-link" href="density.html">密度</a><a class="tsc-link" href="density-app.html">密度的应用</a><a class="tsc-link" href="states.html">温度与温度计</a><a class="tsc-link" href="states-melt.html">熔化与凝固</a><a class="tsc-link" href="states-vapor.html">汽化与液化</a>
+    </div>
+  </aside>
+</div>
 
-
-
-<div class="tp-sec">
-  <h2>练一练（2 题）</h2>
-  <div class="q" data-qid="mi-01">
+<div class="tp-sec" id="practice" style="margin-top:26px">
+  
+    <details class="q-collapse" open>
+      <summary>开始练（2 题）· 每题答完给解析</summary>
+      <div class="q" data-qid="mi-01">
     <div class="q-head">
       <span class="q-id">mi-01</span>
       <span class="tag k">识记辨析</span>
@@ -114,6 +130,7 @@
       </div>
     <div class="q-fb" id="fb-mi-02"></div>
   </div>
+    </details>
 </div>
 
 </main>
@@ -133,17 +150,17 @@
 </div></footer>
 
 <script src="../assets/app.js"></script>
+
 <script>
 (function(){
   var BY = {};
   ([{"id":"mi-01","topic":"micro-world","cap":"k","form":"sel","stem":"关于微观世界，下列说法正确的是（　　）","opts":["原子是不可再分的","原子核由质子和电子组成","分子直径的数量级约为 10⁻¹⁰ m","电子带正电"],"ans":2,"why":"分子直径约 10⁻¹⁰ m（0.1 nm），这是课本给定的数量级。","traps":{"0":"原子可分为原子核和核外电子。","1":"原子核由质子和中子组成。","3":"电子带负电。"}},{"id":"mi-02","topic":"micro-world","cap":"k","form":"fill","stem":"原子由 ______ 和核外电子组成；原子核由 ______ 和中子组成。","ans":["原子核","质子"],"why":"原子 = 原子核 + 核外电子；原子核 = 质子 + 中子。","traps":{"电子":"原子核里没有电子。"}}]).forEach(function(q){ BY[q.id]=q; });
   window.__QS = BY;
-  var qids = Object.keys(BY);
 
   function escH(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
   function norm(x){ return String(x).trim().replace(/[，,\s]/g,'').replace(/[−–—]/g,'-'); }
 
-  function initQ(qid){
+  window.initQ = function(qid){
     var q = BY[qid]; if(!q) return;
     var box = document.querySelector('.q[data-qid="'+qid+'"]'); if(!box) return;
     var fb = document.getElementById('fb-'+qid);
@@ -202,10 +219,12 @@
       if(btn) btn.addEventListener('click', submit);
       if(inp) inp.addEventListener('keydown', function(e){ if(e.key==='Enter') submit(); });
     }
-  }
+  };
+})();
 
-  window.initQ = initQ;
-  qids.forEach(initQ);
+(function(){
+  var qids = Object.keys(window.__QS || {});
+  qids.forEach(function(id){ window.initQ(id); });
 })();
 </script>
 <script>

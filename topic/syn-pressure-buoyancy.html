@@ -34,7 +34,7 @@
 </div></header>
 <main class="wrap">
 
-<div class="page-head tp-head">
+<div class="page-head tp-head" style="padding-bottom:10px">
   <div class="crumb"><a href="../index.html">首页</a> / <a href="../map.html">知识地图</a> / 压强与浮力综合</div>
   <h1>压强与浮力综合</h1>
   <p class="tp-note">2025 卷计算第 19 题的实际形态：同一容器里先求固体压强、再求液体压强、再求浮力。核心是分清「哪个面积、哪个深度」。</p>
@@ -45,7 +45,9 @@
   </div>
 </div>
 
-<div class="tp-sec"><h2>核心公式</h2>
+<div class="tp-layout">
+  <div class="tp-main">
+    <div class="tp-sec" style="margin-top:6px"><h2>核心公式</h2>
     <div class="formula-box">
       
         <div class="formula-row">
@@ -61,19 +63,16 @@
           <span class="formula-n">物体受到的浮力</span>
         </div>
     </div></div>
-
-<div class="tp-sec"><h2>关键结论</h2>
+    <div class="tp-sec"><h2>关键结论</h2>
     <ul class="key-list">
       <li>这类题的顺序固定：先求固体压强，再求液体压强，最后求浮力。</li><li>分清「哪个面积、哪个深度、哪个体积」是全部关键。</li><li>2025 卷计算第 19 题就是这个形态：鱼缸 + 假山石。</li>
     </ul></div>
-
-
+    
     <div class="cond-box">
       <div class="cond-title">⚠ 适用条件（最容易被忽略）</div>
       <ul><li>计算液体对容器底的压力时，F = pS = ρghS，不一定等于液体重力（非柱形容器）。</li></ul>
     </div>
-
-
+    
     <div class="tp-sec">
       <h2>典型反例：这样写会扣分</h2>
       <div class="trap-list">
@@ -90,12 +89,29 @@
           </div>
       </div>
     </div>
+    
+  </div>
+  <aside class="tp-side">
+    <div class="tp-side-card">
+      <div class="tsc-title">这个知识点</div>
+      <div class="tsc-row"><span>能力点</span><b>2 项</b></div>
+      <div class="tsc-row"><span>卷面形式</span><b>1 种</b></div>
+      <div class="tsc-row"><span>配套题量</span><b>3 题</b></div>
+      <div class="tsc-row"><span>必做实验</span><b>0 个</b></div>
+      <a class="btn primary sm" href="#practice" style="margin-top:12px;width:100%;justify-content:center">直接练这 3 题</a>
+    </div>
+    <div class="tp-side-card">
+      <div class="tsc-title">同主题考点</div>
+      <a class="tsc-link" href="syn-electric.html">电学综合</a><a class="tsc-link" href="syn-cross.html">跨学科实践</a><a class="tsc-link" href="syn-heat-electric.html">电热综合</a><a class="tsc-link" href="syn-force-work.html">力与功的综合</a>
+    </div>
+  </aside>
+</div>
 
-
-
-<div class="tp-sec">
-  <h2>练一练（3 题）</h2>
-  <div class="q" data-qid="ub-01">
+<div class="tp-sec" id="practice" style="margin-top:26px">
+  
+    <details class="q-collapse" open>
+      <summary>开始练（3 题）· 每题答完给解析</summary>
+      <div class="q" data-qid="ub-01">
     <div class="q-head">
       <span class="q-id">ub-01</span>
       <span class="tag c">计算</span>
@@ -110,14 +126,23 @@
   </div><div class="q" data-qid="sp-01">
     <div class="q-head">
       <span class="q-id">sp-01</span>
-      <span class="tag c">计算</span>
-      <span class="tag" style="background:var(--seg-bg);color:var(--seg-fg)">填空</span>
+      <span class="tag e">理解应用</span>
+      <span class="tag" style="background:var(--seg-bg);color:var(--seg-fg)">选择</span>
     </div>
-    <div class="q-stem">一个重 64 N 的空鱼缸放在水平桌面上，底面积 200 cm²，鱼缸对桌面的压强为 ______ Pa。</div>
-    <div class="q-fill">
-        <input type="text" placeholder="填答案" data-q="sp-01" autocomplete="off">
-        <button class="btn primary sm" data-submit="sp-01">提交</button>
-      </div>
+    <div class="q-stem">一个装满水的容器放在水平桌面上，若往水里放入一块漂浮的木块（水未溢出），则容器对桌面的压力（　　）</div>
+    <div class="q-opts">
+        <div class="q-opt" data-i="0" data-q="sp-01">
+          <span class="oi">A</span><span>变大</span>
+        </div>
+        <div class="q-opt" data-i="1" data-q="sp-01">
+          <span class="oi">B</span><span>变小</span>
+        </div>
+        <div class="q-opt" data-i="2" data-q="sp-01">
+          <span class="oi">C</span><span>不变</span>
+        </div>
+        <div class="q-opt" data-i="3" data-q="sp-01">
+          <span class="oi">D</span><span>无法判断</span>
+        </div></div>
     <div class="q-fb" id="fb-sp-01"></div>
   </div><div class="q" data-qid="sp-02">
     <div class="q-head">
@@ -132,6 +157,7 @@
       </div>
     <div class="q-fb" id="fb-sp-02"></div>
   </div>
+    </details>
 </div>
 
 </main>
@@ -151,17 +177,17 @@
 </div></footer>
 
 <script src="../assets/app.js"></script>
+
 <script>
 (function(){
   var BY = {};
-  ([{"id":"ub-01","topic":"syn-pressure-buoyancy","cap":"c","form":"fill","stem":"一个底面积 200 cm² 的鱼缸放在水平桌面上，鱼缸与水的总重 64 N。鱼缸对桌面的压强是 ______ Pa。","ans":["3200"],"why":"p=F/S，F=G=64 N，S=200 cm²=2×10⁻² m²；p=64/(2×10⁻²)=3200 Pa。关键是 cm² 换成 m²。","traps":{"6400":"面积换成 0.01 m² 了。","0.32":"没有把 cm² 换成 m²（200 cm²=0.02 m²）。"}},{"id":"sp-01","topic":"syn-pressure-buoyancy","cap":"c","form":"fill","stem":"一个重 64 N 的空鱼缸放在水平桌面上，底面积 200 cm²，鱼缸对桌面的压强为 ______ Pa。","ans":["3200"],"why":"p=F/S=64/(200×10⁻⁴)=64/0.02=3200 Pa。关键在 cm² 换成 m²。","traps":{"6400":"面积用了 0.01 m²。","0.32":"面积没换算。"}},{"id":"sp-02","topic":"syn-pressure-buoyancy","cap":"c","form":"fill","stem":"上题中若鱼缸水深 0.2 m，水对鱼缸底的压强为 ______ Pa，水对缸底的压力为 ______ N。（ρ水=1.0×10³ kg/m³，g 取 10 N/kg）","ans":["2000","40"],"why":"p=ρgh=10³×10×0.2=2000 Pa；F=pS=2000×0.02=40 N。","traps":{"64":"把鱼缸对桌面的压力当成了水对缸底的压力。","200":"p 算错一个数量级。"}}]).forEach(function(q){ BY[q.id]=q; });
+  ([{"id":"ub-01","topic":"syn-pressure-buoyancy","cap":"c","form":"fill","stem":"一个底面积 200 cm² 的鱼缸放在水平桌面上，鱼缸与水的总重 64 N。鱼缸对桌面的压强是 ______ Pa。","ans":["3200"],"why":"p=F/S，F=G=64 N，S=200 cm²=2×10⁻² m²；p=64/(2×10⁻²)=3200 Pa。关键是 cm² 换成 m²。","traps":{"6400":"面积换成 0.01 m² 了。","0.32":"没有把 cm² 换成 m²（200 cm²=0.02 m²）。"}},{"id":"sp-01","topic":"syn-pressure-buoyancy","cap":"e","form":"sel","stem":"一个装满水的容器放在水平桌面上，若往水里放入一块漂浮的木块（水未溢出），则容器对桌面的压力（　　）","opts":["变大","变小","不变","无法判断"],"ans":0,"why":"木块漂浮时排开水的重力等于木块重力，水位升高但总重（容器+水+木块）增加，所以对桌面的压力变大。","traps":{"1":"水未溢出，没有东西减少。","2":"木块有重量，加进去总重一定增加。"}},{"id":"sp-02","topic":"syn-pressure-buoyancy","cap":"c","form":"fill","stem":"上题中若鱼缸水深 0.2 m，水对鱼缸底的压强为 ______ Pa，水对缸底的压力为 ______ N。（ρ水=1.0×10³ kg/m³，g 取 10 N/kg）","ans":["2000","40"],"why":"p=ρgh=10³×10×0.2=2000 Pa；F=pS=2000×0.02=40 N。","traps":{"64":"把鱼缸对桌面的压力当成了水对缸底的压力。","200":"p 算错一个数量级。"}}]).forEach(function(q){ BY[q.id]=q; });
   window.__QS = BY;
-  var qids = Object.keys(BY);
 
   function escH(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
   function norm(x){ return String(x).trim().replace(/[，,\s]/g,'').replace(/[−–—]/g,'-'); }
 
-  function initQ(qid){
+  window.initQ = function(qid){
     var q = BY[qid]; if(!q) return;
     var box = document.querySelector('.q[data-qid="'+qid+'"]'); if(!box) return;
     var fb = document.getElementById('fb-'+qid);
@@ -220,10 +246,12 @@
       if(btn) btn.addEventListener('click', submit);
       if(inp) inp.addEventListener('keydown', function(e){ if(e.key==='Enter') submit(); });
     }
-  }
+  };
+})();
 
-  window.initQ = initQ;
-  qids.forEach(initQ);
+(function(){
+  var qids = Object.keys(window.__QS || {});
+  qids.forEach(function(id){ window.initQ(id); });
 })();
 </script>
 <script>

@@ -34,7 +34,7 @@
 </div></header>
 <main class="wrap">
 
-<div class="page-head tp-head">
+<div class="page-head tp-head" style="padding-bottom:10px">
   <div class="crumb"><a href="../index.html">首页</a> / <a href="../map.html">知识地图</a> / 电热与焦耳定律</div>
   <h1>电热与焦耳定律</h1>
   <p class="tp-note">Q=I²Rt；纯电阻时 Q=W，非纯电阻时 Q&lt;W；电热器与电动机的能量分配。</p>
@@ -45,7 +45,9 @@
   </div>
 </div>
 
-<div class="tp-sec"><h2>核心公式</h2>
+<div class="tp-layout">
+  <div class="tp-main">
+    <div class="tp-sec" style="margin-top:6px"><h2>核心公式</h2>
     <div class="formula-box">
       
         <div class="formula-row">
@@ -57,19 +59,16 @@
           <span class="formula-n">电能全部转为内能</span>
         </div>
     </div></div>
-
-<div class="tp-sec"><h2>关键结论</h2>
+    <div class="tp-sec"><h2>关键结论</h2>
     <ul class="key-list">
       <li>焦耳定律对任何电路都适用（含电动机）。</li><li>纯电阻电路：Q = W；非纯电阻：Q < W（一部分转成机械能）。</li><li>t 必须用秒（s）。</li>
     </ul></div>
-
-
+    
     <div class="cond-box">
       <div class="cond-title">⚠ 适用条件（最容易被忽略）</div>
       <ul><li>焦耳定律 Q=I²Rt 普遍适用；Q=U²t/R 只适用纯电阻。</li></ul>
     </div>
-
-
+    
     <div class="tp-sec">
       <h2>典型反例：这样写会扣分</h2>
       <div class="trap-list">
@@ -86,12 +85,29 @@
           </div>
       </div>
     </div>
+    
+  </div>
+  <aside class="tp-side">
+    <div class="tp-side-card">
+      <div class="tsc-title">这个知识点</div>
+      <div class="tsc-row"><span>能力点</span><b>3 项</b></div>
+      <div class="tsc-row"><span>卷面形式</span><b>3 种</b></div>
+      <div class="tsc-row"><span>配套题量</span><b>3 题</b></div>
+      <div class="tsc-row"><span>必做实验</span><b>0 个</b></div>
+      <a class="btn primary sm" href="#practice" style="margin-top:12px;width:100%;justify-content:center">直接练这 3 题</a>
+    </div>
+    <div class="tp-side-card">
+      <div class="tsc-title">同主题考点</div>
+      <a class="tsc-link" href="work-power.html">功和功率</a><a class="tsc-link" href="mech-efficiency.html">机械效率</a><a class="tsc-link" href="mech-energy.html">动能、势能与机械能转化</a><a class="tsc-link" href="power.html">电功率</a><a class="tsc-link" href="power-measure.html">测量小灯泡的电功率</a><a class="tsc-link" href="internal-energy.html">内能与热传递</a>
+    </div>
+  </aside>
+</div>
 
-
-
-<div class="tp-sec">
-  <h2>练一练（3 题）</h2>
-  <div class="q" data-qid="pw-03">
+<div class="tp-sec" id="practice" style="margin-top:26px">
+  
+    <details class="q-collapse" open>
+      <summary>开始练（3 题）· 每题答完给解析</summary>
+      <div class="q" data-qid="pw-03">
     <div class="q-head">
       <span class="q-id">pw-03</span>
       <span class="tag c">计算</span>
@@ -137,6 +153,7 @@
       </div>
     <div class="q-fb" id="fb-eh-02"></div>
   </div>
+    </details>
 </div>
 
 </main>
@@ -156,17 +173,17 @@
 </div></footer>
 
 <script src="../assets/app.js"></script>
+
 <script>
 (function(){
   var BY = {};
   ([{"id":"pw-03","topic":"electric-heat","cap":"c","form":"fill","stem":"一个电阻为 10 Ω 的用电器通过 2 A 电流，通电 1 min 产生的热量是 ______ J。","ans":["2400"],"why":"Q=I²Rt=2²×10×60=4×10×60=2400 J。t 必须用秒。","traps":{"40":"忘了乘时间；也只算了 I²R。","240":"t 用成了 6 s 或忘记乘 10。"}},{"id":"eh-01","topic":"electric-heat","cap":"e","form":"sel","stem":"一台电动机正常工作时，下列说法正确的是（　　）","opts":["消耗的电能全部转化为内能","消耗的电能部分转化为机械能","电动机不是用电器","电动机的发热量可用 Q=U²t/R 计算"],"ans":1,"why":"电动机把电能主要转化为机械能，少部分转化为内能（发热）。所以 Q<W，不能用 Q=U²t/R。","traps":{"0":"那只适用于纯电阻（如电炉）。","3":"电动机不是纯电阻，必须用 Q=I²Rt。"}},{"id":"eh-02","topic":"electric-heat","cap":"c","form":"fill","stem":"一个电热器电阻 44 Ω，接在 220 V 电源上，通电 5 min 产生的热量为 ______ J。","ans":["3.3×10⁵"],"why":"纯电阻电器：Q=W=U²t/R=220²×300/44=48400×300/44=3.3×10⁵ J。","traps":{"48400":"只算了功率。","1.1×10⁵":"时间用了 100 s 或算错。"}}]).forEach(function(q){ BY[q.id]=q; });
   window.__QS = BY;
-  var qids = Object.keys(BY);
 
   function escH(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
   function norm(x){ return String(x).trim().replace(/[，,\s]/g,'').replace(/[−–—]/g,'-'); }
 
-  function initQ(qid){
+  window.initQ = function(qid){
     var q = BY[qid]; if(!q) return;
     var box = document.querySelector('.q[data-qid="'+qid+'"]'); if(!box) return;
     var fb = document.getElementById('fb-'+qid);
@@ -225,10 +242,12 @@
       if(btn) btn.addEventListener('click', submit);
       if(inp) inp.addEventListener('keydown', function(e){ if(e.key==='Enter') submit(); });
     }
-  }
+  };
+})();
 
-  window.initQ = initQ;
-  qids.forEach(initQ);
+(function(){
+  var qids = Object.keys(window.__QS || {});
+  qids.forEach(function(id){ window.initQ(id); });
 })();
 </script>
 <script>

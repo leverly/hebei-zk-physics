@@ -34,7 +34,7 @@
 </div></header>
 <main class="wrap">
 
-<div class="page-head tp-head">
+<div class="page-head tp-head" style="padding-bottom:10px">
   <div class="crumb"><a href="../index.html">首页</a> / <a href="../map.html">知识地图</a> / 滑轮与滑轮组</div>
   <h1>滑轮与滑轮组</h1>
   <p class="tp-note">定滑轮改方向不省力、动滑轮省一半力但费一倍距离；n 段绳承担物重时 F=G/n（不计摩擦和动滑轮重）。</p>
@@ -45,7 +45,9 @@
   </div>
 </div>
 
-<div class="tp-sec"><h2>核心公式</h2>
+<div class="tp-layout">
+  <div class="tp-main">
+    <div class="tp-sec" style="margin-top:6px"><h2>核心公式</h2>
     <div class="formula-box">
       
         <div class="formula-row">
@@ -61,19 +63,16 @@
           <span class="formula-n">n 是承担物重的绳子段数</span>
         </div>
     </div></div>
-
-<div class="tp-sec"><h2>关键结论</h2>
+    <div class="tp-sec"><h2>关键结论</h2>
     <ul class="key-list">
       <li>判断 n 的方法：数「与动滑轮相连」的绳子段数。</li><li>省力必费距离：F 省几倍，s 就多几倍，功不变（理想情况）。</li><li>定滑轮实质是等臂杠杆，动滑轮实质是动力臂为阻力臂两倍的杠杆。</li>
     </ul></div>
-
-
+    
     <div class="cond-box">
       <div class="cond-title">⚠ 适用条件（最容易被忽略）</div>
       <ul><li>F=G/n 只在「不计摩擦和动滑轮重」时成立。</li></ul>
     </div>
-
-
+    
     <div class="tp-sec">
       <h2>典型反例：这样写会扣分</h2>
       <div class="trap-list">
@@ -90,12 +89,29 @@
           </div>
       </div>
     </div>
+    
+  </div>
+  <aside class="tp-side">
+    <div class="tp-side-card">
+      <div class="tsc-title">这个知识点</div>
+      <div class="tsc-row"><span>能力点</span><b>4 项</b></div>
+      <div class="tsc-row"><span>卷面形式</span><b>3 种</b></div>
+      <div class="tsc-row"><span>配套题量</span><b>4 题</b></div>
+      <div class="tsc-row"><span>必做实验</span><b>0 个</b></div>
+      <a class="btn primary sm" href="#practice" style="margin-top:12px;width:100%;justify-content:center">直接练这 4 题</a>
+    </div>
+    <div class="tp-side-card">
+      <div class="tsc-title">同主题考点</div>
+      <a class="tsc-link" href="motion-basic.html">机械运动与参照物</a><a class="tsc-link" href="speed.html">速度</a><a class="tsc-link" href="force-basic.html">力的概念与三要素</a><a class="tsc-link" href="gravity.html">重力</a><a class="tsc-link" href="elasticity.html">弹力与弹簧测力计</a><a class="tsc-link" href="friction.html">摩擦力</a>
+    </div>
+  </aside>
+</div>
 
-
-
-<div class="tp-sec">
-  <h2>练一练（4 题）</h2>
-  <div class="q" data-qid="pu-01">
+<div class="tp-sec" id="practice" style="margin-top:26px">
+  
+    <details class="q-collapse" open>
+      <summary>开始练（4 题）· 每题答完给解析</summary>
+      <div class="q" data-qid="pu-01">
     <div class="q-head">
       <span class="q-id">pu-01</span>
       <span class="tag e">理解应用</span>
@@ -153,6 +169,7 @@
       </div>
     <div class="q-fb" id="fb-pu-04"></div>
   </div>
+    </details>
 </div>
 
 </main>
@@ -172,17 +189,17 @@
 </div></footer>
 
 <script src="../assets/app.js"></script>
+
 <script>
 (function(){
   var BY = {};
   ([{"id":"pu-01","topic":"pulley","cap":"e","form":"sel","stem":"关于滑轮，下列说法正确的是（　　）","opts":["定滑轮能省一半力","动滑轮能改变力的方向","定滑轮能改变力的方向但不省力","滑轮组既能省力又能省距离"],"ans":2,"why":"定滑轮相当于等臂杠杆，只改方向不省力；动滑轮省一半力但费一倍距离、不能改方向。","traps":{"0":"定滑轮不省力。","1":"动滑轮不能改方向。","3":"省力必然费距离，不能两者都省。"}},{"id":"pu-02","topic":"pulley","cap":"c","form":"fill","stem":"用滑轮组提升重 300 N 的物体，承担物重的绳子有 3 段。不计摩擦和动滑轮重，所需拉力为 ______ N；物体升高 1 m，绳端移动 ______ m。","ans":["100","3"],"why":"F=G/n=300/3=100 N；s=nh=3×1=3 m（省力必费距离）。","traps":{"1":"绳端移动距离是物体升高的 n 倍。","900":"把 F=G/n 算成了 G×n。"}},{"id":"pu-03","topic":"pulley","cap":"e","form":"fill","stem":"用定滑轮提升重 200 N 的物体，需要拉力 ______ N（不计摩擦）；用动滑轮提升同一物体，需要 ______ N（不计摩擦和轮重）。","ans":["200","100"],"why":"定滑轮不省力，F=G=200 N；动滑轮省一半力，F=G/2=100 N。","traps":{"100":"第一空是定滑轮，不省力。"}},{"id":"pu-04","topic":"pulley","cap":"c","form":"fill","stem":"滑轮组承担物重的绳子有 4 段，用 150 N 的力把重 500 N 的物体匀速提升 2 m，则绳端移动 ______ m，总功为 ______ J。","ans":["8","1200"],"why":"s=nh=4×2=8 m；W总=Fs=150×8=1200 J。","traps":{"2":"绳端移动不等于物体升高。","1000":"总功用成了 Gh。"}}]).forEach(function(q){ BY[q.id]=q; });
   window.__QS = BY;
-  var qids = Object.keys(BY);
 
   function escH(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
   function norm(x){ return String(x).trim().replace(/[，,\s]/g,'').replace(/[−–—]/g,'-'); }
 
-  function initQ(qid){
+  window.initQ = function(qid){
     var q = BY[qid]; if(!q) return;
     var box = document.querySelector('.q[data-qid="'+qid+'"]'); if(!box) return;
     var fb = document.getElementById('fb-'+qid);
@@ -241,10 +258,12 @@
       if(btn) btn.addEventListener('click', submit);
       if(inp) inp.addEventListener('keydown', function(e){ if(e.key==='Enter') submit(); });
     }
-  }
+  };
+})();
 
-  window.initQ = initQ;
-  qids.forEach(initQ);
+(function(){
+  var qids = Object.keys(window.__QS || {});
+  qids.forEach(function(id){ window.initQ(id); });
 })();
 </script>
 <script>

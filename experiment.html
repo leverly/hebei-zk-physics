@@ -34,188 +34,302 @@
 </div></header>
 <main class="wrap">
 
-<div class="page-head">
+<div class="page-head" style="padding-bottom:14px">
   <div class="crumb"><a href="index.html">首页</a> / 实验</div>
   <h1>21 个必做实验</h1>
-  <p class="lede">《义务教育物理课程标准（2022 年版）》要求的学生必做实验：
-  <b>测量类 9 个 + 探究类 12 个 = 21 个</b>。
-  每个实验都挂在对应考点下（实验不是独立模块，是知识点的载体）。</p>
+  <p class="lede">课标要求的学生必做实验：<b>测量类 9 + 探究类 12 = 21 个</b>。
+  每个实验都挂在对应考点下——实验不是独立模块，是知识点的载体。</p>
 </div>
 
-<div class="note" style="margin-bottom:24px">
-  <b>实验操作考（8 分）怎么考：</b>10 分钟现场动手，从省级题库抽题或各市自命题。
-  考查七项——方案设计、仪器选择组装、操作规范、现象观察、数据记录处理、报告填写、过程分析反思。
-  <b>不是纸面题</b>，所以本站只给清单和要点，不做模拟。
+<div class="exp-overview">
+  <div class="donut-wrap">
+    <svg viewBox="0 0 140 140" width="140" height="140" class="donut"><circle cx="70" cy="70" r="60" fill="none"
+      stroke="var(--c-mech)" stroke-width="20"
+      stroke-dasharray="161.57 215.42"
+      stroke-dashoffset="0.00"
+      transform="rotate(-90 70 70)"
+      style="transition:stroke-dasharray .6s var(--ease)"/><circle cx="70" cy="70" r="60" fill="none"
+      stroke="var(--c-elec)" stroke-width="20"
+      stroke-dasharray="215.42 161.57"
+      stroke-dashoffset="-161.57"
+      transform="rotate(-90 70 70)"
+      style="transition:stroke-dasharray .6s var(--ease)"/><text x="70" y="68" text-anchor="middle"
+         font-size="26" font-weight="800" fill="var(--text)"
+         font-family="-apple-system,PingFang SC,sans-serif">21</text>
+       <text x="70" y="88" text-anchor="middle"
+         font-size="11" fill="var(--text-3)"
+         font-family="-apple-system,PingFang SC,sans-serif">个必做</text></svg>
+    
+    <div class="donut-legend">
+      <div class="dl-row">
+        <span class="dl-dot" style="background:var(--c-mech)"></span>
+        <span class="dl-label">测量类</span>
+        <span class="dl-val">9</span>
+      </div><div class="dl-row">
+        <span class="dl-dot" style="background:var(--c-elec)"></span>
+        <span class="dl-label">探究类</span>
+        <span class="dl-val">12</span>
+      </div>
+    </div>
+  </div>
+  <div class="exp-op-note">
+    <div class="note" style="margin:0">
+      <b>实验操作考 8 分</b>：10 分钟现场动手，从省级题库抽题或各市自命题。
+      考查七项——方案设计、仪器选择组装、操作规范、现象观察、数据记录处理、报告填写、过程分析反思。
+      <b>不是纸面题</b>，所以这里只给清单和要点，不做模拟。
+    </div>
+  </div>
 </div>
 
-<div class="exp-group">
-  <div class="theme-head"><span class="theme-dot" style="background:var(--c-mech)"></span><h2>测量类（9 个）</h2></div>
-  <div class="exp-item" id="E01">
-      <span class="exp-no">01</span>
+<div id="expTabs">
+  <div class="tabs">
+    <button class="tab-btn on" data-exp-tab="measure">测量类<span class="cnt">9</span></button>
+    <button class="tab-btn" data-exp-tab="inquiry">探究类<span class="cnt">12</span></button>
+    <button class="tab-btn" data-exp-tab="points">通用得分点</button>
+  </div>
+  <div class="tab-panel on" data-exp-panel="measure">
+    
+    <div class="theme-banner" style="--tc:var(--c-mech)">
+      <span class="tb-icon">📏</span>
+      <div><b>测量类</b><p>用仪器测出某个物理量的值。考读数规则与数据处理。</p></div>
+      <span class="tb-cnt">9<small>个实验</small></span>
+    </div>
+    <div class="exp-list"><div class="exp-item" id="E01">
+      <span class="exp-no">1</span>
       <div class="exp-body">
-        <b>用托盘天平测量物体的质量</b><span class="kind">测量类</span>
+        <b>用托盘天平测量物体的质量</b>
         <p>挂靠考点：质量 · 物质</p>
+        <div class="exp-tips">
+          <div class="exp-tip"><span class="et-x">✗</span>称量时用手拿砝码<span class="et-good">→ 用镊子夹取</span></div><div class="exp-tip"><span class="et-x">✗</span>物体放右盘、砝码放左盘<span class="et-good">→ 左物右码</span></div>
+        </div>
         <a href="topic/mass.html">去练这个考点 →</a>
       </div>
     </div><div class="exp-item" id="E02">
-      <span class="exp-no">02</span>
+      <span class="exp-no">2</span>
       <div class="exp-body">
-        <b>测量固体和液体的密度</b><span class="kind">测量类</span>
+        <b>测量固体和液体的密度</b>
         <p>挂靠考点：密度 · 物质</p>
+        <div class="exp-tips">
+          <div class="exp-tip"><span class="et-x">✗</span>因为 ρ=m/V，所以说密度与质量成正比<span class="et-good">→ 密度是特性，质量变体积也变，比值不变</span></div><div class="exp-tip"><span class="et-x">✗</span>先测体积再倒进烧杯测质量<span class="et-good">→ 先测质量再测体积</span></div>
+        </div>
         <a href="topic/density.html">去练这个考点 →</a>
       </div>
     </div><div class="exp-item" id="E03">
-      <span class="exp-no">03</span>
+      <span class="exp-no">3</span>
       <div class="exp-body">
-        <b>用常见温度计测量温度</b><span class="kind">测量类</span>
+        <b>用常见温度计测量温度</b>
         <p>挂靠考点：温度与温度计 · 物质</p>
+        <div class="exp-tips">
+          <div class="exp-tip"><span class="et-x">✗</span>测液体温度时玻璃泡碰到容器底<span class="et-good">→ 玻璃泡完全浸入液体、不碰容器</span></div><div class="exp-tip"><span class="et-x">✗</span>体温计用沸水消毒<span class="et-good">→ 用酒精擦拭</span></div>
+        </div>
         <a href="topic/states.html">去练这个考点 →</a>
       </div>
     </div><div class="exp-item" id="E04">
-      <span class="exp-no">04</span>
+      <span class="exp-no">4</span>
       <div class="exp-body">
-        <b>用刻度尺测量长度，用表测量时间</b><span class="kind">测量类</span>
+        <b>用刻度尺测量长度，用表测量时间</b>
         <p>挂靠考点：机械运动与参照物 · 运动与相互作用</p>
+        <div class="exp-tips">
+          <div class="exp-tip"><span class="et-x">✗</span>说「乘客是静止的」但不说参照物<span class="et-good">→ 必须补「以司机为参照物」</span></div>
+        </div>
         <a href="topic/motion-basic.html">去练这个考点 →</a>
       </div>
     </div><div class="exp-item" id="E05">
-      <span class="exp-no">05</span>
+      <span class="exp-no">5</span>
       <div class="exp-body">
-        <b>测量物体运动的速度</b><span class="kind">测量类</span>
+        <b>测量物体运动的速度</b>
         <p>挂靠考点：速度 · 运动与相互作用</p>
+        <div class="exp-tips">
+          <div class="exp-tip"><span class="et-x">✗</span>平均速度 = (v₁+v₂)/2<span class="et-good">→ v = (s₁+s₂)/(t₁+t₂)</span></div><div class="exp-tip"><span class="et-x">✗</span>72 km/h 换成 m/s 时乘 3.6<span class="et-good">→ 除以 3.6，得 20 m/s</span></div>
+        </div>
         <a href="topic/speed.html">去练这个考点 →</a>
       </div>
     </div><div class="exp-item" id="E06">
-      <span class="exp-no">06</span>
+      <span class="exp-no">6</span>
       <div class="exp-body">
-        <b>用弹簧测力计测量力</b><span class="kind">测量类</span>
+        <b>用弹簧测力计测量力</b>
         <p>挂靠考点：力的概念与三要素 · 运动与相互作用</p>
+        <div class="exp-tips">
+          <div class="exp-tip"><span class="et-x">✗</span>说「一个物体也能产生力」<span class="et-good">→ 力必须有两个物体</span></div><div class="exp-tip"><span class="et-x">✗</span>认为不接触就没有力<span class="et-good">→ 重力、磁力、静电力都不需要接触</span></div>
+        </div>
         <a href="topic/force-basic.html">去练这个考点 →</a>
       </div>
     </div><div class="exp-item" id="E07">
-      <span class="exp-no">07</span>
+      <span class="exp-no">7</span>
       <div class="exp-body">
-        <b>用电流表测量电流</b><span class="kind">测量类</span>
+        <b>用电流表测量电流</b>
         <p>挂靠考点：电路基础与电流电压 · 运动与相互作用</p>
+        <div class="exp-tips">
+          <div class="exp-tip"><span class="et-x">✗</span>把电流表并联在被测电路两端<span class="et-good">→ 电流表串联</span></div><div class="exp-tip"><span class="et-x">✗</span>接线时开关不闭合就接好了<span class="et-good">→ 连接电路时开关应断开</span></div>
+        </div>
         <a href="topic/circuit-basic.html">去练这个考点 →</a>
       </div>
     </div><div class="exp-item" id="E08">
-      <span class="exp-no">08</span>
+      <span class="exp-no">8</span>
       <div class="exp-body">
-        <b>用电压表测量电压</b><span class="kind">测量类</span>
+        <b>用电压表测量电压</b>
         <p>挂靠考点：电路基础与电流电压 · 运动与相互作用</p>
+        <div class="exp-tips">
+          <div class="exp-tip"><span class="et-x">✗</span>把电流表并联在被测电路两端<span class="et-good">→ 电流表串联</span></div><div class="exp-tip"><span class="et-x">✗</span>接线时开关不闭合就接好了<span class="et-good">→ 连接电路时开关应断开</span></div>
+        </div>
         <a href="topic/circuit-basic.html">去练这个考点 →</a>
       </div>
     </div><div class="exp-item" id="E09">
-      <span class="exp-no">09</span>
+      <span class="exp-no">9</span>
       <div class="exp-body">
-        <b>用电流表和电压表测量电阻</b><span class="kind">测量类</span>
+        <b>用电流表和电压表测量电阻</b>
         <p>挂靠考点：欧姆定律 · 运动与相互作用</p>
+        <div class="exp-tips">
+          <div class="exp-tip"><span class="et-x">✗</span>把不同电阻的 U、I 混在一起代入<span class="et-good">→ 必须同一段导体</span></div><div class="exp-tip"><span class="et-x">✗</span>测电阻和探究 I-U 关系的实验步骤混用<span class="et-good">→ 前者多次测量求平均，后者控制变量</span></div>
+        </div>
         <a href="topic/ohm-law.html">去练这个考点 →</a>
       </div>
+    </div></div>
+  </div>
+  <div class="tab-panel" data-exp-panel="inquiry">
+    
+    <div class="theme-banner" style="--tc:var(--c-elec)">
+      <span class="tb-icon">🔬</span>
+      <div><b>探究类</b><p>控制变量、记录数据、得出结论。考结论句式与变量控制。</p></div>
+      <span class="tb-cnt">12<small>个实验</small></span>
     </div>
-</div>
-
-<div class="exp-group">
-  <div class="theme-head"><span class="theme-dot" style="background:var(--c-elec)"></span><h2>探究类（12 个）</h2></div>
-  <div class="exp-item" id="E10">
+    <div class="exp-list"><div class="exp-item" id="E10">
       <span class="exp-no">10</span>
       <div class="exp-body">
-        <b>探究水在沸腾前后温度变化的特点</b><span class="kind">探究类</span>
+        <b>探究水在沸腾前后温度变化的特点</b>
         <p>挂靠考点：汽化与液化 · 物质</p>
+        <div class="exp-tips">
+          <div class="exp-tip"><span class="et-x">✗</span>说「冒白气就是水蒸气」<span class="et-good">→ 白气是水蒸气液化成的小水滴</span></div><div class="exp-tip"><span class="et-x">✗</span>沸腾时继续加热，温度升高<span class="et-good">→ 沸腾时温度保持不变</span></div>
+        </div>
         <a href="topic/states-vapor.html">去练这个考点 →</a>
       </div>
     </div><div class="exp-item" id="E11">
       <span class="exp-no">11</span>
       <div class="exp-body">
-        <b>探究滑动摩擦力大小与哪些因素有关</b><span class="kind">探究类</span>
+        <b>探究滑动摩擦力大小与哪些因素有关</b>
         <p>挂靠考点：摩擦力 · 运动与相互作用</p>
+        <div class="exp-tips">
+          <div class="exp-tip"><span class="et-x">✗</span>接触面积越大摩擦力越大<span class="et-good">→ 接触面积不影响滑动摩擦力</span></div><div class="exp-tip"><span class="et-x">✗</span>加速拉动时读出的示数当摩擦力<span class="et-good">→ 必须匀速，否则示数大于摩擦力</span></div>
+        </div>
         <a href="topic/friction.html">去练这个考点 →</a>
       </div>
     </div><div class="exp-item" id="E12">
       <span class="exp-no">12</span>
       <div class="exp-body">
-        <b>探究液体压强与哪些因素有关</b><span class="kind">探究类</span>
+        <b>探究液体压强与哪些因素有关</b>
         <p>挂靠考点：液体压强 · 运动与相互作用</p>
+        <div class="exp-tips">
+          <div class="exp-tip"><span class="et-x">✗</span>认为液体越多压强越大<span class="et-good">→ 看深度，不看总量</span></div><div class="exp-tip"><span class="et-x">✗</span>h 从容器底往上量<span class="et-good">→ h 从自由液面往下量</span></div>
+        </div>
         <a href="topic/pressure-liquid.html">去练这个考点 →</a>
       </div>
     </div><div class="exp-item" id="E13">
       <span class="exp-no">13</span>
       <div class="exp-body">
-        <b>探究浮力大小与哪些因素有关</b><span class="kind">探究类</span>
+        <b>探究浮力大小与哪些因素有关</b>
         <p>挂靠考点：浮力 · 运动与相互作用</p>
+        <div class="exp-tips">
+          <div class="exp-tip"><span class="et-x">✗</span>把 V物 直接代入公式<span class="et-good">→ 代入 V排</span></div><div class="exp-tip"><span class="et-x">✗</span>认为浸得越深浮力越大<span class="et-good">→ 浸没后浮力不变</span></div>
+        </div>
         <a href="topic/buoyancy.html">去练这个考点 →</a>
       </div>
     </div><div class="exp-item" id="E14">
       <span class="exp-no">14</span>
       <div class="exp-body">
-        <b>探究杠杆的平衡条件</b><span class="kind">探究类</span>
+        <b>探究杠杆的平衡条件</b>
         <p>挂靠考点：杠杆 · 运动与相互作用</p>
+        <div class="exp-tips">
+          <div class="exp-tip"><span class="et-x">✗</span>把支点到作用点的距离当力臂<span class="et-good">→ 是到作用线的垂直距离</span></div><div class="exp-tip"><span class="et-x">✗</span>认为省力杠杆一定好<span class="et-good">→ 省力必费距离，看需求选</span></div>
+        </div>
         <a href="topic/lever.html">去练这个考点 →</a>
       </div>
     </div><div class="exp-item" id="E15">
       <span class="exp-no">15</span>
       <div class="exp-body">
-        <b>探究光的反射定律</b><span class="kind">探究类</span>
+        <b>探究光的反射定律</b>
         <p>挂靠考点：光的反射 · 运动与相互作用</p>
+        <div class="exp-tips">
+          <div class="exp-tip"><span class="et-x">✗</span>把「入射光线与镜面的夹角」当入射角<span class="et-good">→ 入射角是与法线的夹角</span></div><div class="exp-tip"><span class="et-x">✗</span>认为漫反射不遵守反射定律<span class="et-good">→ 漫反射的每一条光线都遵守</span></div>
+        </div>
         <a href="topic/light-reflect.html">去练这个考点 →</a>
       </div>
     </div><div class="exp-item" id="E16">
       <span class="exp-no">16</span>
       <div class="exp-body">
-        <b>探究平面镜成像的特点</b><span class="kind">探究类</span>
+        <b>探究平面镜成像的特点</b>
         <p>挂靠考点：平面镜成像 · 运动与相互作用</p>
+        <div class="exp-tips">
+          <div class="exp-tip"><span class="et-x">✗</span>认为物体靠近镜面像变大<span class="et-good">→ 像的大小不变，是视角变大</span></div><div class="exp-tip"><span class="et-x">✗</span>实验只做一次就下结论<span class="et-good">→ 要多次改变位置，排除偶然性</span></div>
+        </div>
         <a href="topic/mirror-image.html">去练这个考点 →</a>
       </div>
     </div><div class="exp-item" id="E17">
       <span class="exp-no">17</span>
       <div class="exp-body">
-        <b>探究凸透镜成像的规律</b><span class="kind">探究类</span>
+        <b>探究凸透镜成像的规律</b>
         <p>挂靠考点：透镜及其应用 · 运动与相互作用</p>
+        <div class="exp-tips">
+          <div class="exp-tip"><span class="et-x">✗</span>把实像说成正立<span class="et-good">→ 实像都是倒立的</span></div><div class="exp-tip"><span class="et-x">✗</span>认为物体越靠近透镜像越小<span class="et-good">→ 成实像时「物近像远像变大」</span></div>
+        </div>
         <a href="topic/lens.html">去练这个考点 →</a>
       </div>
     </div><div class="exp-item" id="E18">
       <span class="exp-no">18</span>
       <div class="exp-body">
-        <b>探究通电螺线管外部磁场的方向</b><span class="kind">探究类</span>
+        <b>探究通电螺线管外部磁场的方向</b>
         <p>挂靠考点：磁现象与电流的磁效应 · 运动与相互作用</p>
+        <div class="exp-tips">
+          <div class="exp-tip"><span class="et-x">✗</span>认为磁感线真实存在<span class="et-good">→ 是假想曲线</span></div><div class="exp-tip"><span class="et-x">✗</span>安培定则和左手定则混用<span class="et-good">→ 判磁场用右手，判受力用左手</span></div>
+        </div>
         <a href="topic/magnetism.html">去练这个考点 →</a>
       </div>
     </div><div class="exp-item" id="E19">
       <span class="exp-no">19</span>
       <div class="exp-body">
-        <b>探究导体在磁场中运动时产生感应电流的条件</b><span class="kind">探究类</span>
+        <b>探究导体在磁场中运动时产生感应电流的条件</b>
         <p>挂靠考点：电磁感应 · 运动与相互作用</p>
+        <div class="exp-tips">
+          <div class="exp-tip"><span class="et-x">✗</span>把发电机和电动机的原理搞反<span class="et-good">→ 发电机=电磁感应，电动机=通电受力</span></div><div class="exp-tip"><span class="et-x">✗</span>认为导体在磁场中运动就产生电流<span class="et-good">→ 必须切割磁感线且电路闭合</span></div>
+        </div>
         <a href="topic/induction.html">去练这个考点 →</a>
       </div>
     </div><div class="exp-item" id="E20">
       <span class="exp-no">20</span>
       <div class="exp-body">
-        <b>探究串联电路和并联电路中电流、电压的特点</b><span class="kind">探究类</span>
+        <b>探究串联电路和并联电路中电流、电压的特点</b>
         <p>挂靠考点：串并联电路的规律 · 运动与相互作用</p>
+        <div class="exp-tips">
+          <div class="exp-tip"><span class="et-x">✗</span>并联总电阻用 R₁+R₂ 算<span class="et-good">→ 1/R = 1/R₁ + 1/R₂</span></div><div class="exp-tip"><span class="et-x">✗</span>串联时认为电流被电阻「消耗」了<span class="et-good">→ 串联电流处处相等</span></div>
+        </div>
         <a href="topic/circuit-series.html">去练这个考点 →</a>
       </div>
     </div><div class="exp-item" id="E21">
       <span class="exp-no">21</span>
       <div class="exp-body">
-        <b>探究电流与电压、电阻的关系</b><span class="kind">探究类</span>
+        <b>探究电流与电压、电阻的关系</b>
         <p>挂靠考点：欧姆定律 · 运动与相互作用</p>
+        <div class="exp-tips">
+          <div class="exp-tip"><span class="et-x">✗</span>把不同电阻的 U、I 混在一起代入<span class="et-good">→ 必须同一段导体</span></div><div class="exp-tip"><span class="et-x">✗</span>测电阻和探究 I-U 关系的实验步骤混用<span class="et-good">→ 前者多次测量求平均，后者控制变量</span></div>
+        </div>
         <a href="topic/ohm-law.html">去练这个考点 →</a>
       </div>
+    </div></div>
+  </div>
+  <div class="tab-panel" data-exp-panel="points">
+    <table class="gtable">
+      <thead><tr><th>题型</th><th>评分点</th><th>常见丢分</th></tr></thead>
+      <tbody>
+        <tr><td>测量类</td><td>器材选型、读数规则、数据处理</td><td>读数没估读到最小分度值的下一位；多次测量没求平均</td></tr>
+        <tr><td>探究类</td><td>变量控制、数据表设计、结论句式</td><td>结论只说「越大越大」，没写「在___不变时」</td></tr>
+        <tr><td>设计类</td><td>限定器材下的方案、步骤排序、表达式推导</td><td>步骤漏了「用天平测质量」这类关键动作</td></tr>
+      </tbody>
+    </table>
+    <div class="note" style="margin-top:14px">
+      <b>结论句式是探究题的分数命脉。</b>「在 ___ 不变时，___ 越大，___ 越大」——
+      控制变量那句话不写，结论分直接丢掉一半。
     </div>
+  </div>
 </div>
-
-<section class="section">
-  <div class="section-head"><div><h2>实验题的通用得分点</h2></div></div>
-  <table class="gtable">
-    <thead><tr><th>题型</th><th>评分点</th><th>常见丢分</th></tr></thead>
-    <tbody>
-      <tr><td>测量类</td><td>器材选型、读数规则、数据处理</td><td>读数没估读到最小分度值的下一位；多次测量没求平均</td></tr>
-      <tr><td>探究类</td><td>变量控制、数据表设计、结论句式</td><td>结论只说「越大越大」，没写「在___不变时」</td></tr>
-      <tr><td>设计类</td><td>限定器材下的方案、步骤排序、表达式推导</td><td>步骤漏了「用天平测质量」这类关键动作</td></tr>
-    </tbody>
-  </table>
-</section>
 
 </main>
 <footer class="foot"><div class="foot-in">
@@ -234,7 +348,60 @@
 </div></footer>
 
 <script src="assets/app.js"></script>
-
+<script>
+function initTabs(root){
+  var box = document.querySelector(root); if(!box) return;
+  var btns = box.querySelectorAll('.tab-btn');
+  var panels = box.querySelectorAll('.tab-panel');
+  for(var i=0;i<btns.length;i++){
+    (function(btn, idx){
+      btn.addEventListener('click', function(){
+        for(var k=0;k<btns.length;k++) btns[k].classList.remove('on');
+        for(var m=0;m<panels.length;m++) panels[m].classList.remove('on');
+        btn.classList.add('on');
+        if(panels[idx]) panels[idx].classList.add('on');
+      });
+    })(btns[i], i);
+  }
+}
+function initAcc(sel){
+  var items = document.querySelectorAll(sel || '.acc');
+  for(var i=0;i<items.length;i++){
+    (function(it){
+      var head = it.querySelector('.acc-head');
+      if(!head) return;
+      head.addEventListener('click', function(){ it.classList.toggle('open'); });
+    })(items[i]);
+  }
+}
+</script>
+<script>
+(function(){
+  var btns = document.querySelectorAll('[data-exp-tab]');
+  var panels = document.querySelectorAll('[data-exp-panel]');
+  btns.forEach(function(b){
+    b.addEventListener('click', function(){
+      var k = b.dataset.expTab;
+      btns.forEach(function(x){ x.classList.remove('on'); });
+      b.classList.add('on');
+      panels.forEach(function(p){ p.classList.toggle('on', p.dataset.expPanel === k); });
+    });
+  });
+  // 支持 #E13 这种锚点直接跳到对应实验
+  if(location.hash){
+    var id = location.hash.slice(1);
+    var el = document.getElementById(id);
+    if(el){
+      var isInquiry = parseInt(id.slice(1), 10) > 9;
+      var target = isInquiry ? 'inquiry' : 'measure';
+      btns.forEach(function(x){ x.classList.toggle('on', x.dataset.expTab === target); });
+      panels.forEach(function(p){ p.classList.toggle('on', p.dataset.expPanel === target); });
+      setTimeout(function(){ el.scrollIntoView({block:'center'}); el.classList.add('exp-flash');
+        setTimeout(function(){ el.classList.remove('exp-flash'); }, 1600); }, 120);
+    }
+  }
+})();
+</script>
 <script>
 (function(){
   var K='hbzk-phy-theme-v1';

@@ -34,7 +34,7 @@
 </div></header>
 <main class="wrap">
 
-<div class="page-head tp-head">
+<div class="page-head tp-head" style="padding-bottom:10px">
   <div class="crumb"><a href="../index.html">首页</a> / <a href="../map.html">知识地图</a> / 大气压强与流体压强</div>
   <h1>大气压强与流体压强</h1>
   <p class="tp-note">1 标准大气压≈1.0×10⁵ Pa（支持 76 cm 水银柱）；流速越大压强越小（飞机升力、火车站黄线）。</p>
@@ -45,20 +45,19 @@
   </div>
 </div>
 
-
-
-<div class="tp-sec"><h2>关键结论</h2>
+<div class="tp-layout">
+  <div class="tp-main">
+    
+    <div class="tp-sec"><h2>关键结论</h2>
     <ul class="key-list">
       <li>1 标准大气压 ≈ 1.0×10⁵ Pa，能支持约 76 cm 高的水银柱（10.3 m 水柱）。</li><li>大气压随高度增加而减小；海拔越高，沸点越低。</li><li>流体压强与流速关系：**流速越大，压强越小**。</li><li>应用：飞机升力、火车站黄线、喷雾器、站台安全线。</li>
     </ul></div>
-
-
+    
     <div class="cond-box">
       <div class="cond-title">⚠ 适用条件（最容易被忽略）</div>
       <ul><li>流体压强规律适用于气体和液体。</li></ul>
     </div>
-
-
+    
     <div class="tp-sec">
       <h2>典型反例：这样写会扣分</h2>
       <div class="trap-list">
@@ -75,12 +74,29 @@
           </div>
       </div>
     </div>
+    
+  </div>
+  <aside class="tp-side">
+    <div class="tp-side-card">
+      <div class="tsc-title">这个知识点</div>
+      <div class="tsc-row"><span>能力点</span><b>2 项</b></div>
+      <div class="tsc-row"><span>卷面形式</span><b>2 种</b></div>
+      <div class="tsc-row"><span>配套题量</span><b>2 题</b></div>
+      <div class="tsc-row"><span>必做实验</span><b>0 个</b></div>
+      <a class="btn primary sm" href="#practice" style="margin-top:12px;width:100%;justify-content:center">直接练这 2 题</a>
+    </div>
+    <div class="tp-side-card">
+      <div class="tsc-title">同主题考点</div>
+      <a class="tsc-link" href="motion-basic.html">机械运动与参照物</a><a class="tsc-link" href="speed.html">速度</a><a class="tsc-link" href="force-basic.html">力的概念与三要素</a><a class="tsc-link" href="gravity.html">重力</a><a class="tsc-link" href="elasticity.html">弹力与弹簧测力计</a><a class="tsc-link" href="friction.html">摩擦力</a>
+    </div>
+  </aside>
+</div>
 
-
-
-<div class="tp-sec">
-  <h2>练一练（2 题）</h2>
-  <div class="q" data-qid="pr-05">
+<div class="tp-sec" id="practice" style="margin-top:26px">
+  
+    <details class="q-collapse" open>
+      <summary>开始练（2 题）· 每题答完给解析</summary>
+      <div class="q" data-qid="pr-05">
     <div class="q-head">
       <span class="q-id">pr-05</span>
       <span class="tag k">识记辨析</span>
@@ -114,6 +130,7 @@
       </div>
     <div class="q-fb" id="fb-pr-10"></div>
   </div>
+    </details>
 </div>
 
 </main>
@@ -133,17 +150,17 @@
 </div></footer>
 
 <script src="../assets/app.js"></script>
+
 <script>
 (function(){
   var BY = {};
   ([{"id":"pr-05","topic":"pressure-gas","cap":"k","form":"sel","stem":"火车站站台上设有安全线，乘客须站在线外候车，这是因为（　　）","opts":["列车周围空气流速大压强小，人容易被压向列车","列车周围空气流速大压强大，人容易被推开","列车有磁性会吸引人","列车行驶时会产生真空"],"ans":0,"why":"流体流速越大压强越小。列车驶过时近处空气流速大、压强小，人体外侧压强大，人被推向列车。","traps":{"1":"流速大是压强小，方向说反了。","3":"不是真空，是压强差。"}},{"id":"pr-10","topic":"pressure-gas","cap":"e","form":"fill","stem":"用吸管吸饮料时，是 ______ 把饮料压入口中的；飞机机翼上方空气流速大，压强 ______（选填「大」或「小」）。","ans":["大气压","小"],"why":"吸管是靠外部大气压把饮料压上去的，不是「吸力」。机翼上方流速大压强小，产生升力。","traps":{"吸力":"不存在「吸力」，是压强差。","大":"流速大压强小。"}}]).forEach(function(q){ BY[q.id]=q; });
   window.__QS = BY;
-  var qids = Object.keys(BY);
 
   function escH(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
   function norm(x){ return String(x).trim().replace(/[，,\s]/g,'').replace(/[−–—]/g,'-'); }
 
-  function initQ(qid){
+  window.initQ = function(qid){
     var q = BY[qid]; if(!q) return;
     var box = document.querySelector('.q[data-qid="'+qid+'"]'); if(!box) return;
     var fb = document.getElementById('fb-'+qid);
@@ -202,10 +219,12 @@
       if(btn) btn.addEventListener('click', submit);
       if(inp) inp.addEventListener('keydown', function(e){ if(e.key==='Enter') submit(); });
     }
-  }
+  };
+})();
 
-  window.initQ = initQ;
-  qids.forEach(initQ);
+(function(){
+  var qids = Object.keys(window.__QS || {});
+  qids.forEach(function(id){ window.initQ(id); });
 })();
 </script>
 <script>

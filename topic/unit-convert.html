@@ -34,7 +34,7 @@
 </div></header>
 <main class="wrap">
 
-<div class="page-head tp-head">
+<div class="page-head tp-head" style="padding-bottom:10px">
   <div class="crumb"><a href="../index.html">首页</a> / <a href="../map.html">知识地图</a> / 单位与换算</div>
   <h1>单位与换算</h1>
   <p class="tp-note">长度（1 m=100 cm=10³ mm）、面积（1 m²=10⁴ cm²）、体积（1 L=1 dm³=10⁻³ m³=10³ cm³）、质量（1 t=10³ kg）、速度（1 m/s=3.6 km/h）、密度（1 g/cm³=10³ kg/m³）。**换算是填空第一大失分点。**</p>
@@ -45,20 +45,19 @@
   </div>
 </div>
 
-
-
-<div class="tp-sec"><h2>关键结论</h2>
+<div class="tp-layout">
+  <div class="tp-main">
+    
+    <div class="tp-sec"><h2>关键结论</h2>
     <ul class="key-list">
       <li>长度：1 m = 100 cm = 10³ mm = 10⁶ μm。</li><li>面积：1 m² = 10⁴ cm²（**平方关系，不是 100**）。</li><li>体积：1 m³ = 10³ dm³ = 10³ L；1 L = 10³ mL = 10³ cm³。</li><li>质量：1 t = 10³ kg；1 kg = 10³ g。</li><li>速度：1 m/s = 3.6 km/h。</li><li>密度：1 g/cm³ = 10³ kg/m³。</li>
     </ul></div>
-
-
+    
     <div class="cond-box">
       <div class="cond-title">⚠ 适用条件（最容易被忽略）</div>
       <ul><li>换算时先判断「大单位换小单位乘、小换大除」。</li></ul>
     </div>
-
-
+    
     <div class="tp-sec">
       <h2>典型反例：这样写会扣分</h2>
       <div class="trap-list">
@@ -75,12 +74,29 @@
           </div>
       </div>
     </div>
+    
+  </div>
+  <aside class="tp-side">
+    <div class="tp-side-card">
+      <div class="tsc-title">这个知识点</div>
+      <div class="tsc-row"><span>能力点</span><b>2 项</b></div>
+      <div class="tsc-row"><span>卷面形式</span><b>2 种</b></div>
+      <div class="tsc-row"><span>配套题量</span><b>4 题</b></div>
+      <div class="tsc-row"><span>必做实验</span><b>0 个</b></div>
+      <a class="btn primary sm" href="#practice" style="margin-top:12px;width:100%;justify-content:center">直接练这 4 题</a>
+    </div>
+    <div class="tp-side-card">
+      <div class="tsc-title">同主题考点</div>
+      <a class="tsc-link" href="mass.html">质量</a><a class="tsc-link" href="density.html">密度</a><a class="tsc-link" href="density-app.html">密度的应用</a><a class="tsc-link" href="states.html">温度与温度计</a><a class="tsc-link" href="states-melt.html">熔化与凝固</a><a class="tsc-link" href="states-vapor.html">汽化与液化</a>
+    </div>
+  </aside>
+</div>
 
-
-
-<div class="tp-sec">
-  <h2>练一练（4 题）</h2>
-  <div class="q" data-qid="ue-03">
+<div class="tp-sec" id="practice" style="margin-top:26px">
+  
+    <details class="q-collapse" open>
+      <summary>开始练（4 题）· 每题答完给解析</summary>
+      <div class="q" data-qid="ue-03">
     <div class="q-head">
       <span class="q-id">ue-03</span>
       <span class="tag e">理解应用</span>
@@ -129,6 +145,7 @@
       </div>
     <div class="q-fb" id="fb-uc-02"></div>
   </div>
+    </details>
 </div>
 
 </main>
@@ -148,17 +165,17 @@
 </div></footer>
 
 <script src="../assets/app.js"></script>
+
 <script>
 (function(){
   var BY = {};
   ([{"id":"ue-03","topic":"unit-convert","cap":"e","form":"fill","stem":"完成单位换算：2.5 m³ = ______ L；0.8 g/cm³ = ______ kg/m³。","ans":["2500","800"],"why":"1 m³=1000 L；1 g/cm³=10³ kg/m³，所以 0.8 g/cm³=0.8×10³=800 kg/m³。","traps":{"250":"1 m³=1000 L，不是 100 L。","8000":"0.8×10³=800，多数了一个 0。"}},{"id":"ue-04","topic":"unit-convert","cap":"e","form":"fill","stem":"72 km/h = ______ m/s；1.5×10³ kg = ______ t。","ans":["20","1.5"],"why":"1 m/s=3.6 km/h，所以 km/h 换 m/s 要除以 3.6：72÷3.6=20。1 t=1000 kg。","traps":{"1500":"除以 1000 变成 1.5，不是 1500。","259.2":"把「除以 3.6」做成了「乘 3.6」。"}},{"id":"uc-01","topic":"unit-convert","cap":"e","form":"fill","stem":"一间教室的面积约 60 m²，合 ______ cm²。","ans":["6×10⁵"],"why":"1 m²=10⁴ cm²，60×10⁴=6×10⁵ cm²。面积换算是平方关系，不是乘 100。","traps":{"60":"忘了换算。","6000":"把面积换算当成乘 100（那是长度）。"}},{"id":"uc-02","topic":"unit-convert","cap":"e","form":"fill","stem":"3.6 km/h = ______ m/s；5 m/s = ______ km/h。","ans":["1","18"],"why":"1 m/s=3.6 km/h。3.6÷3.6=1；5×3.6=18。","traps":{"12.96":"把除以 3.6 做成了乘。","1.39":"第二空除反了。"}}]).forEach(function(q){ BY[q.id]=q; });
   window.__QS = BY;
-  var qids = Object.keys(BY);
 
   function escH(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
   function norm(x){ return String(x).trim().replace(/[，,\s]/g,'').replace(/[−–—]/g,'-'); }
 
-  function initQ(qid){
+  window.initQ = function(qid){
     var q = BY[qid]; if(!q) return;
     var box = document.querySelector('.q[data-qid="'+qid+'"]'); if(!box) return;
     var fb = document.getElementById('fb-'+qid);
@@ -217,10 +234,12 @@
       if(btn) btn.addEventListener('click', submit);
       if(inp) inp.addEventListener('keydown', function(e){ if(e.key==='Enter') submit(); });
     }
-  }
+  };
+})();
 
-  window.initQ = initQ;
-  qids.forEach(initQ);
+(function(){
+  var qids = Object.keys(window.__QS || {});
+  qids.forEach(function(id){ window.initQ(id); });
 })();
 </script>
 <script>

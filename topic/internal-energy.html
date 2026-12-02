@@ -34,7 +34,7 @@
 </div></header>
 <main class="wrap">
 
-<div class="page-head tp-head">
+<div class="page-head tp-head" style="padding-bottom:10px">
   <div class="crumb"><a href="../index.html">首页</a> / <a href="../map.html">知识地图</a> / 内能与热传递</div>
   <h1>内能与热传递</h1>
   <p class="tp-note">改变内能两种方式（做功、热传递）；热传递方向（高温→低温）、传递的是热量不是温度。</p>
@@ -45,20 +45,19 @@
   </div>
 </div>
 
-
-
-<div class="tp-sec"><h2>关键结论</h2>
+<div class="tp-layout">
+  <div class="tp-main">
+    
+    <div class="tp-sec"><h2>关键结论</h2>
     <ul class="key-list">
       <li>改变内能两种方式：做功、热传递（等效，但本质不同）。</li><li>热传递方向：高温 → 低温，传递的是热量。</li><li>热传递的条件：存在温度差。温度相同则不再传递。</li>
     </ul></div>
-
-
+    
     <div class="cond-box">
       <div class="cond-title">⚠ 适用条件（最容易被忽略）</div>
       <ul><li>做功和热传递在改变内能上是等效的。</li></ul>
     </div>
-
-
+    
     <div class="tp-sec">
       <h2>典型反例：这样写会扣分</h2>
       <div class="trap-list">
@@ -75,12 +74,29 @@
           </div>
       </div>
     </div>
+    
+  </div>
+  <aside class="tp-side">
+    <div class="tp-side-card">
+      <div class="tsc-title">这个知识点</div>
+      <div class="tsc-row"><span>能力点</span><b>2 项</b></div>
+      <div class="tsc-row"><span>卷面形式</span><b>2 种</b></div>
+      <div class="tsc-row"><span>配套题量</span><b>3 题</b></div>
+      <div class="tsc-row"><span>必做实验</span><b>0 个</b></div>
+      <a class="btn primary sm" href="#practice" style="margin-top:12px;width:100%;justify-content:center">直接练这 3 题</a>
+    </div>
+    <div class="tp-side-card">
+      <div class="tsc-title">同主题考点</div>
+      <a class="tsc-link" href="work-power.html">功和功率</a><a class="tsc-link" href="mech-efficiency.html">机械效率</a><a class="tsc-link" href="mech-energy.html">动能、势能与机械能转化</a><a class="tsc-link" href="power.html">电功率</a><a class="tsc-link" href="electric-heat.html">电热与焦耳定律</a><a class="tsc-link" href="power-measure.html">测量小灯泡的电功率</a>
+    </div>
+  </aside>
+</div>
 
-
-
-<div class="tp-sec">
-  <h2>练一练（3 题）</h2>
-  <div class="q" data-qid="mo-02">
+<div class="tp-sec" id="practice" style="margin-top:26px">
+  
+    <details class="q-collapse" open>
+      <summary>开始练（3 题）· 每题答完给解析</summary>
+      <div class="q" data-qid="mo-02">
     <div class="q-head">
       <span class="q-id">mo-02</span>
       <span class="tag e">理解应用</span>
@@ -135,6 +151,7 @@
       </div>
     <div class="q-fb" id="fb-ie-01"></div>
   </div>
+    </details>
 </div>
 
 </main>
@@ -154,17 +171,17 @@
 </div></footer>
 
 <script src="../assets/app.js"></script>
+
 <script>
 (function(){
   var BY = {};
   ([{"id":"mo-02","topic":"internal-energy","cap":"e","form":"sel","stem":"关于内能，下列说法正确的是（　　）","opts":["0 ℃ 的冰块没有内能","同一物体温度越高，内能越大","内能只能通过做功改变","热传递中传递的是温度"],"ans":1,"why":"内能是所有分子动能和势能之和，任何温度下都不为 0；温度升高分子运动加剧，内能增大。","traps":{"0":"0 ℃ 时分子仍在运动，仍有内能。","2":"做功和热传递都能改变内能。","3":"热传递传递的是热量，不是温度本身。"}},{"id":"mo-07","topic":"internal-energy","cap":"k","form":"sel","stem":"下列改变内能的方式中，属于做功的是（　　）","opts":["用热水袋暖手","晒太阳取暖","搓手取暖","用火炉烤手"],"ans":2,"why":"搓手是克服摩擦做功，机械能转化为内能。其余三项都是热传递。","traps":{"0":"热水袋是热传递。","1":"晒太阳是热辐射（热传递）。"}},{"id":"ie-01","topic":"internal-energy","cap":"e","form":"fill","stem":"改变内能的两种方式是 ______ 和 ______，它们在改变内能上是等效的。","ans":["做功","热传递"],"why":"两种方式都能改变内能，效果等效但本质不同：做功是能量转化，热传递是能量转移。","traps":{"升温":"升温是结果，不是方式。"}}]).forEach(function(q){ BY[q.id]=q; });
   window.__QS = BY;
-  var qids = Object.keys(BY);
 
   function escH(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
   function norm(x){ return String(x).trim().replace(/[，,\s]/g,'').replace(/[−–—]/g,'-'); }
 
-  function initQ(qid){
+  window.initQ = function(qid){
     var q = BY[qid]; if(!q) return;
     var box = document.querySelector('.q[data-qid="'+qid+'"]'); if(!box) return;
     var fb = document.getElementById('fb-'+qid);
@@ -223,10 +240,12 @@
       if(btn) btn.addEventListener('click', submit);
       if(inp) inp.addEventListener('keydown', function(e){ if(e.key==='Enter') submit(); });
     }
-  }
+  };
+})();
 
-  window.initQ = initQ;
-  qids.forEach(initQ);
+(function(){
+  var qids = Object.keys(window.__QS || {});
+  qids.forEach(function(id){ window.initQ(id); });
 })();
 </script>
 <script>

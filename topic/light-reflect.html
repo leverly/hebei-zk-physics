@@ -34,7 +34,7 @@
 </div></header>
 <main class="wrap">
 
-<div class="page-head tp-head">
+<div class="page-head tp-head" style="padding-bottom:10px">
   <div class="crumb"><a href="../index.html">首页</a> / <a href="../map.html">知识地图</a> / 光的反射</div>
   <h1>光的反射</h1>
   <p class="tp-note">反射定律三句话（共面、分居、等角）；镜面反射与漫反射都遵守定律；作图必须画法线（虚线）和角度。</p>
@@ -45,7 +45,9 @@
   </div>
 </div>
 
-<div class="tp-sec"><h2>核心公式</h2>
+<div class="tp-layout">
+  <div class="tp-main">
+    <div class="tp-sec" style="margin-top:6px"><h2>核心公式</h2>
     <div class="formula-box">
       
         <div class="formula-row">
@@ -53,19 +55,16 @@
           <span class="formula-n">反射角 = 入射角（都是与法线的夹角）</span>
         </div>
     </div></div>
-
-<div class="tp-sec"><h2>关键结论</h2>
+    <div class="tp-sec"><h2>关键结论</h2>
     <ul class="key-list">
       <li>反射定律三句话：三线共面、法线两侧、反射角等于入射角。</li><li>入射角、反射角都是**光线与法线的夹角**，不是与镜面的夹角。</li><li>镜面反射和漫反射都遵守反射定律。</li><li>法线是虚线，作图必须画。</li>
     </ul></div>
-
-
+    
     <div class="cond-box">
       <div class="cond-title">⚠ 适用条件（最容易被忽略）</div>
       <ul><li>反射定律对镜面反射和漫反射都适用。</li></ul>
     </div>
-
-
+    
     <div class="tp-sec">
       <h2>典型反例：这样写会扣分</h2>
       <div class="trap-list">
@@ -82,8 +81,7 @@
           </div>
       </div>
     </div>
-
-
+    
   <div class="tp-sec">
     <h2>挂靠的必做实验</h2>
     <div class="exp-link">
@@ -93,10 +91,28 @@
       <a href="../experiment.html#E15">看实验要点 →</a></div>
     </div>
   </div>
+  </div>
+  <aside class="tp-side">
+    <div class="tp-side-card">
+      <div class="tsc-title">这个知识点</div>
+      <div class="tsc-row"><span>能力点</span><b>4 项</b></div>
+      <div class="tsc-row"><span>卷面形式</span><b>3 种</b></div>
+      <div class="tsc-row"><span>配套题量</span><b>2 题</b></div>
+      <div class="tsc-row"><span>必做实验</span><b>1 个</b></div>
+      <a class="btn primary sm" href="#practice" style="margin-top:12px;width:100%;justify-content:center">直接练这 2 题</a>
+    </div>
+    <div class="tp-side-card">
+      <div class="tsc-title">同主题考点</div>
+      <a class="tsc-link" href="motion-basic.html">机械运动与参照物</a><a class="tsc-link" href="speed.html">速度</a><a class="tsc-link" href="force-basic.html">力的概念与三要素</a><a class="tsc-link" href="gravity.html">重力</a><a class="tsc-link" href="elasticity.html">弹力与弹簧测力计</a><a class="tsc-link" href="friction.html">摩擦力</a>
+    </div>
+  </aside>
+</div>
 
-<div class="tp-sec">
-  <h2>练一练（2 题）</h2>
-  <div class="q" data-qid="lt-02">
+<div class="tp-sec" id="practice" style="margin-top:26px">
+  
+    <details class="q-collapse" open>
+      <summary>开始练（2 题）· 每题答完给解析</summary>
+      <div class="q" data-qid="lt-02">
     <div class="q-head">
       <span class="q-id">lt-02</span>
       <span class="tag e">理解应用</span>
@@ -139,6 +155,7 @@
         </div></div>
     <div class="q-fb" id="fb-lt-06"></div>
   </div>
+    </details>
 </div>
 
 </main>
@@ -158,17 +175,17 @@
 </div></footer>
 
 <script src="../assets/app.js"></script>
+
 <script>
 (function(){
   var BY = {};
   ([{"id":"lt-02","topic":"light-reflect","cap":"e","form":"sel","stem":"一束光射到平面镜上，入射角为 30°，则反射角为（　　）","opts":["30°","60°","15°","120°"],"ans":0,"why":"反射角等于入射角=30°。注意入射角是「入射光线与法线的夹角」，不是与镜面的夹角。","traps":{"1":"60° 是「与镜面夹角」的余角，混淆了参考线。","3":"120° 是入射光线与反射光线的夹角。"}},{"id":"lt-06","topic":"light-reflect","cap":"d","form":"sel","stem":"作光的反射光路图时，下列做法正确的是（　　）","opts":["法线画成实线","入射角和反射角从镜面量起","法线画成虚线且垂直于镜面","不需要标箭头"],"ans":2,"why":"法线是辅助线，必须画成虚线且垂直于镜面。角度从法线量起，光线要标箭头。","traps":{"0":"法线必须是虚线。","1":"角从法线量起，不是从镜面。"}}]).forEach(function(q){ BY[q.id]=q; });
   window.__QS = BY;
-  var qids = Object.keys(BY);
 
   function escH(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
   function norm(x){ return String(x).trim().replace(/[，,\s]/g,'').replace(/[−–—]/g,'-'); }
 
-  function initQ(qid){
+  window.initQ = function(qid){
     var q = BY[qid]; if(!q) return;
     var box = document.querySelector('.q[data-qid="'+qid+'"]'); if(!box) return;
     var fb = document.getElementById('fb-'+qid);
@@ -227,10 +244,12 @@
       if(btn) btn.addEventListener('click', submit);
       if(inp) inp.addEventListener('keydown', function(e){ if(e.key==='Enter') submit(); });
     }
-  }
+  };
+})();
 
-  window.initQ = initQ;
-  qids.forEach(initQ);
+(function(){
+  var qids = Object.keys(window.__QS || {});
+  qids.forEach(function(id){ window.initQ(id); });
 })();
 </script>
 <script>

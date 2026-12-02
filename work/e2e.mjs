@@ -77,13 +77,19 @@ try {
   // ---------- 首页派生数字 ----------
   await goto('index.html');
   t('首页导航 7 项', await ev('document.querySelectorAll(".hdr-nav a").length') === 7);
-  t('卷面 4 段', await ev('document.querySelectorAll(".paper-seg").length') === 4);
+  t('首屏有卷面环形图', await ev('!!document.querySelector(".hero-chart .donut")'));
+  t('卷面堆叠条 4 段', await ev('document.querySelectorAll(".sb-seg").length') === 4);
   t('首页 4 个入口卡', await ev('document.querySelectorAll(".feature").length') === 4);
 
   // ---------- 知识地图 ----------
   await goto('map.html');
   t('地图 57 张考点卡', await ev('document.querySelectorAll(".topic-card").length') === 57);
-  t('地图 4 个主题块', await ev('document.querySelectorAll(".theme-block").length') === 4);
+  t('地图 4 个主题 tab', await ev('document.querySelectorAll("[data-theme-tab]").length') === 4);
+  t('地图有主题分布环形图', await ev('!!document.querySelector(".map-donut .donut")'));
+  // 分页：切到「能量」主题，卡数应变成 9
+  await ev('document.querySelector(\'[data-theme-tab="能量"]\').click()');
+  await sleep(300);
+  t('切主题后卡数正确', await ev('document.querySelectorAll(\'[data-theme-panel="能量"] .topic-card\').length') === 9);
 
   // ---------- 知识点页：讲解 + 判题 ----------
   await goto('topic/buoyancy.html');
@@ -135,9 +141,18 @@ try {
   // ---------- 实验与计算 ----------
   await goto('experiment.html');
   t('实验 21 条', await ev('document.querySelectorAll(".exp-item").length') === 21);
-  t('测量类 9 + 探究类 12', await ev('document.querySelectorAll(".exp-item .kind").length') === 21);
+  t('实验分两个 tab（测量/探究）', await ev('document.querySelectorAll("[data-exp-tab]").length') === 3);
+  // 分页：切换 tab 后能看到探究类
+  await ev('document.querySelector(\'[data-exp-tab="inquiry"]\').click()');
+  await sleep(250);
+  t('切到探究类有内容', await ev('document.querySelectorAll(\'[data-exp-panel="inquiry"] .exp-item\').length') === 12);
   await goto('calc.html');
-  t('计算 4 模型', await ev('document.querySelectorAll(".feature").length') === 4);
+  t('计算 4 个模型卡', await ev('document.querySelectorAll(".model-card").length') === 4);
+  // 模型切换：点第二个模型，只显示它的题
+  await ev('document.querySelectorAll(".model-card")[1].click()');
+  await sleep(300);
+  t('点模型卡切换面板', await ev('document.querySelectorAll(".tab-panel.on").length') === 1);
+  t('切换后题数变化', await ev('document.querySelectorAll(".tab-panel.on .q").length') > 0);
   t('四段式 4 格', await ev('document.querySelectorAll(".seg4 div").length') === 4);
 
   // ---------- 错题回流：答错 → 错题本出现 ----------
@@ -169,15 +184,20 @@ try {
   await goto('index.html');
   const themeBefore = await ev('document.documentElement.getAttribute("data-theme")');
   await ev('document.querySelector("[data-theme-toggle]").click()');
-  // body 有 0.25s 的 background 过渡，必须等过渡结束再读计算样式
-  await sleep(500);
   const theme = await ev('document.documentElement.getAttribute("data-theme")');
   t('主题切换生效', theme !== themeBefore, themeBefore + ' → ' + theme);
-  const bg = await ev('getComputedStyle(document.body).backgroundColor');
-  const wantDark = theme === 'dark';
-  t('背景色随主题改变', wantDark ? bg === 'rgb(11, 17, 32)' : bg === 'rgb(246, 248, 252)', bg);
-  const txt = await ev('getComputedStyle(document.body).color');
-  t('文字色随主题改变', wantDark ? txt === 'rgb(241, 245, 249)' : true, txt);
+  // body 有 .25s background 过渡：轮询直到颜色稳定，不能只 sleep 一个固定值
+  const wantBg = theme === 'dark' ? 'rgb(11, 17, 32)' : 'rgb(246, 248, 252)';
+  const wantFg = theme === 'dark' ? 'rgb(241, 245, 249)' : 'rgb(15, 23, 42)';
+  let bg = '', fg = '';
+  for (let i = 0; i < 12; i++) {
+    bg = await ev('getComputedStyle(document.body).backgroundColor');
+    fg = await ev('getComputedStyle(document.body).color');
+    if (bg === wantBg && fg === wantFg) break;
+    await sleep(120);
+  }
+  t('背景色随主题改变', bg === wantBg, bg + (bg === wantBg ? '' : ' 期望 ' + wantBg));
+  t('文字色随主题改变', fg === wantFg, fg);
 
   console.log(out.join('\n'));
   console.log('\n' + '─'.repeat(46));

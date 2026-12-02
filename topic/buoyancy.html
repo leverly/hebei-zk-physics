@@ -34,7 +34,7 @@
 </div></header>
 <main class="wrap">
 
-<div class="page-head tp-head">
+<div class="page-head tp-head" style="padding-bottom:10px">
   <div class="crumb"><a href="../index.html">首页</a> / <a href="../map.html">知识地图</a> / 浮力</div>
   <h1>浮力</h1>
   <p class="tp-note">F浮=ρ液gV排——V 是**排开液体体积**不是物体体积；漂浮时 V排&lt;V物，浸没时相等；称重法 F浮=G−F拉。</p>
@@ -45,7 +45,9 @@
   </div>
 </div>
 
-<div class="tp-sec"><h2>核心公式</h2>
+<div class="tp-layout">
+  <div class="tp-main">
+    <div class="tp-sec" style="margin-top:6px"><h2>核心公式</h2>
     <div class="formula-box">
       
         <div class="formula-row">
@@ -57,19 +59,16 @@
           <span class="formula-n">称重法（弹簧测力计）</span>
         </div>
     </div></div>
-
-<div class="tp-sec"><h2>关键结论</h2>
+    <div class="tp-sec"><h2>关键结论</h2>
     <ul class="key-list">
       <li>V排 是**排开液体的体积**，不是物体体积。浸没时两者相等，漂浮时 V排 < V物。</li><li>浮力方向总是竖直向上。</li><li>浸没后继续下沉，V排 不变，浮力不变（与深度无关）。</li>
     </ul></div>
-
-
+    
     <div class="cond-box">
       <div class="cond-title">⚠ 适用条件（最容易被忽略）</div>
       <ul><li>阿基米德原理对任何液体、任何形状的物体都成立。</li><li>气体中也有浮力（气球、热气球）。</li></ul>
     </div>
-
-
+    
     <div class="tp-sec">
       <h2>典型反例：这样写会扣分</h2>
       <div class="trap-list">
@@ -86,8 +85,7 @@
           </div>
       </div>
     </div>
-
-
+    
   <div class="tp-sec">
     <h2>挂靠的必做实验</h2>
     <div class="exp-link">
@@ -97,10 +95,28 @@
       <a href="../experiment.html#E13">看实验要点 →</a></div>
     </div>
   </div>
+  </div>
+  <aside class="tp-side">
+    <div class="tp-side-card">
+      <div class="tsc-title">这个知识点</div>
+      <div class="tsc-row"><span>能力点</span><b>4 项</b></div>
+      <div class="tsc-row"><span>卷面形式</span><b>4 种</b></div>
+      <div class="tsc-row"><span>配套题量</span><b>5 题</b></div>
+      <div class="tsc-row"><span>必做实验</span><b>1 个</b></div>
+      <a class="btn primary sm" href="#practice" style="margin-top:12px;width:100%;justify-content:center">直接练这 5 题</a>
+    </div>
+    <div class="tp-side-card">
+      <div class="tsc-title">同主题考点</div>
+      <a class="tsc-link" href="motion-basic.html">机械运动与参照物</a><a class="tsc-link" href="speed.html">速度</a><a class="tsc-link" href="force-basic.html">力的概念与三要素</a><a class="tsc-link" href="gravity.html">重力</a><a class="tsc-link" href="elasticity.html">弹力与弹簧测力计</a><a class="tsc-link" href="friction.html">摩擦力</a>
+    </div>
+  </aside>
+</div>
 
-<div class="tp-sec">
-  <h2>练一练（5 题）</h2>
-  <div class="q" data-qid="by-01">
+<div class="tp-sec" id="practice" style="margin-top:26px">
+  
+    <details class="q-collapse" open>
+      <summary>开始练（5 题）· 每题答完给解析</summary>
+      <div class="q" data-qid="by-01">
     <div class="q-head">
       <span class="q-id">by-01</span>
       <span class="tag e">理解应用</span>
@@ -179,6 +195,7 @@
         </div></div>
     <div class="q-fb" id="fb-by-06"></div>
   </div>
+    </details>
 </div>
 
 </main>
@@ -198,17 +215,17 @@
 </div></footer>
 
 <script src="../assets/app.js"></script>
+
 <script>
 (function(){
   var BY = {};
   ([{"id":"by-01","topic":"buoyancy","cap":"e","form":"sel","stem":"关于阿基米德原理 F浮=ρ液gV排，下列说法正确的是（　　）","opts":["V排 就是物体的体积","物体浸没越深浮力越大","V排 是物体排开液体的体积","浮力与液体密度无关"],"ans":2,"why":"V排 是排开液体的体积。浸没时 V排=V物；漂浮时 V排<V物。浸没后再往下压，V排 不变，浮力不变。","traps":{"0":"漂浮时 V排 小于物体体积。","1":"浸没后 V排 不变，浮力与深度无关。","3":"ρ液 就在公式里，密度越大浮力越大。"}},{"id":"by-02","topic":"buoyancy","cap":"c","form":"fill","stem":"一个体积为 1×10⁻³ m³ 的物体完全浸没在水中，受到的浮力是 ______ N。（ρ水=1.0×10³ kg/m³，g 取 10 N/kg）","ans":["10"],"why":"F浮=ρ液gV排=1.0×10³×10×1×10⁻³=10 N。完全浸没时 V排=V物。","traps":{"1":"10³×10×10⁻³=10，指数算错。","1000":"忘了乘 g。"}},{"id":"by-04","topic":"buoyancy","cap":"x","form":"fill","stem":"用弹簧测力计挂着物体，空气中示数 5 N，浸没水中示数 3 N，则物体受到的浮力是 ______ N，物体的体积是 ______ m³。（ρ水=1.0×10³ kg/m³，g 取 10 N/kg）","ans":["2","2×10⁻⁴"],"why":"F浮=G−F拉=5−3=2 N；再反推 V排=F浮/(ρ液g)=2/(10³×10)=2×10⁻⁴ m³，浸没时 V物=V排。","traps":{"3":"用浸没时的示数当浮力。","5":"用空气中的示数当浮力。"}},{"id":"by-05","topic":"buoyancy","cap":"c","form":"fill","stem":"一个体积 500 cm³ 的木块，有 2/5 的体积浸入水中，受到的浮力为 ______ N。（ρ水=1.0×10³ kg/m³，g 取 10 N/kg）","ans":["2"],"why":"V排=500×2/5=200 cm³=2×10⁻⁴ m³；F浮=10³×10×2×10⁻⁴=2 N。","traps":{"5":"用了全部体积 500 cm³。","0.2":"体积没换成 m³。"}},{"id":"by-06","topic":"buoyancy","cap":"e","form":"sel","stem":"一个物体浸没在水中后继续下沉，它受到的浮力（　　）","opts":["变大","变小","不变","先变大后不变"],"ans":2,"why":"浸没后 V排 不再变化，浮力不变。变的是液体压强（随深度增大）。","traps":{"0":"这是最常见的错误——深度增加不代表浮力增大。"}}]).forEach(function(q){ BY[q.id]=q; });
   window.__QS = BY;
-  var qids = Object.keys(BY);
 
   function escH(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
   function norm(x){ return String(x).trim().replace(/[，,\s]/g,'').replace(/[−–—]/g,'-'); }
 
-  function initQ(qid){
+  window.initQ = function(qid){
     var q = BY[qid]; if(!q) return;
     var box = document.querySelector('.q[data-qid="'+qid+'"]'); if(!box) return;
     var fb = document.getElementById('fb-'+qid);
@@ -267,10 +284,12 @@
       if(btn) btn.addEventListener('click', submit);
       if(inp) inp.addEventListener('keydown', function(e){ if(e.key==='Enter') submit(); });
     }
-  }
+  };
+})();
 
-  window.initQ = initQ;
-  qids.forEach(initQ);
+(function(){
+  var qids = Object.keys(window.__QS || {});
+  qids.forEach(function(id){ window.initQ(id); });
 })();
 </script>
 <script>

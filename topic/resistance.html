@@ -34,7 +34,7 @@
 </div></header>
 <main class="wrap">
 
-<div class="page-head tp-head">
+<div class="page-head tp-head" style="padding-bottom:10px">
   <div class="crumb"><a href="../index.html">首页</a> / <a href="../map.html">知识地图</a> / 电阻与变阻器</div>
   <h1>电阻与变阻器</h1>
   <p class="tp-note">电阻是导体本身的性质（与材料、长度、横截面积、温度有关，**与电压电流无关**）；滑动变阻器「一上一下」接法。</p>
@@ -45,7 +45,9 @@
   </div>
 </div>
 
-<div class="tp-sec"><h2>核心公式</h2>
+<div class="tp-layout">
+  <div class="tp-main">
+    <div class="tp-sec" style="margin-top:6px"><h2>核心公式</h2>
     <div class="formula-box">
       
         <div class="formula-row">
@@ -53,19 +55,16 @@
           <span class="formula-n">**测量式**，不是决定式</span>
         </div>
     </div></div>
-
-<div class="tp-sec"><h2>关键结论</h2>
+    <div class="tp-sec"><h2>关键结论</h2>
     <ul class="key-list">
       <li>电阻由材料、长度、横截面积、温度决定，是导体本身的性质。</li><li>与电压、电流无关——这是最容易错的一点。</li><li>滑动变阻器「一上一下」接法才能变阻。</li><li>长度越长电阻越大，横截面积越大电阻越小。</li>
     </ul></div>
-
-
+    
     <div class="cond-box">
       <div class="cond-title">⚠ 适用条件（最容易被忽略）</div>
       <ul><li>温度对电阻有影响，灯丝电阻随温度升高而增大。</li></ul>
     </div>
-
-
+    
     <div class="tp-sec">
       <h2>典型反例：这样写会扣分</h2>
       <div class="trap-list">
@@ -82,12 +81,29 @@
           </div>
       </div>
     </div>
+    
+  </div>
+  <aside class="tp-side">
+    <div class="tp-side-card">
+      <div class="tsc-title">这个知识点</div>
+      <div class="tsc-row"><span>能力点</span><b>3 项</b></div>
+      <div class="tsc-row"><span>卷面形式</span><b>3 种</b></div>
+      <div class="tsc-row"><span>配套题量</span><b>3 题</b></div>
+      <div class="tsc-row"><span>必做实验</span><b>0 个</b></div>
+      <a class="btn primary sm" href="#practice" style="margin-top:12px;width:100%;justify-content:center">直接练这 3 题</a>
+    </div>
+    <div class="tp-side-card">
+      <div class="tsc-title">同主题考点</div>
+      <a class="tsc-link" href="motion-basic.html">机械运动与参照物</a><a class="tsc-link" href="speed.html">速度</a><a class="tsc-link" href="force-basic.html">力的概念与三要素</a><a class="tsc-link" href="gravity.html">重力</a><a class="tsc-link" href="elasticity.html">弹力与弹簧测力计</a><a class="tsc-link" href="friction.html">摩擦力</a>
+    </div>
+  </aside>
+</div>
 
-
-
-<div class="tp-sec">
-  <h2>练一练（3 题）</h2>
-  <div class="q" data-qid="ci-03">
+<div class="tp-sec" id="practice" style="margin-top:26px">
+  
+    <details class="q-collapse" open>
+      <summary>开始练（3 题）· 每题答完给解析</summary>
+      <div class="q" data-qid="ci-03">
     <div class="q-head">
       <span class="q-id">ci-03</span>
       <span class="tag k">识记辨析</span>
@@ -142,6 +158,7 @@
         </div></div>
     <div class="q-fb" id="fb-rs-02"></div>
   </div>
+    </details>
 </div>
 
 </main>
@@ -161,17 +178,17 @@
 </div></footer>
 
 <script src="../assets/app.js"></script>
+
 <script>
 (function(){
   var BY = {};
   ([{"id":"ci-03","topic":"resistance","cap":"k","form":"sel","stem":"关于导体的电阻，下列说法正确的是（　　）","opts":["导体两端电压越大电阻越大","通过导体的电流越大电阻越小","电阻是导体本身的性质，与电压电流无关","导体越长电阻越小"],"ans":2,"why":"电阻由材料、长度、横截面积、温度决定，与电压、电流无关。R=U/I 只是测量式。","traps":{"0":"这是把测量式当决定式的典型错误。","1":"同 0。","3":"导体越长电阻越大。"}},{"id":"rs-01","topic":"resistance","cap":"e","form":"fill","stem":"一根导线均匀拉长到原来的 2 倍，它的电阻变为原来的 ______ 倍。","ans":["4"],"why":"拉长后长度变 2 倍（R 增 2 倍），同时横截面积减半（R 再增 2 倍），共 4 倍。体积不变是关键。","traps":{"2":"只考虑了长度，忘了横截面积同时减半。"}},{"id":"rs-02","topic":"resistance","cap":"k","form":"sel","stem":"滑动变阻器要起到变阻作用，应接入（　　）","opts":["上面两个接线柱","下面两个接线柱","一上一下各一个接线柱","任意两个都可以"],"ans":2,"why":"必须「一上一下」接入。接两上相当于导线（电阻为零），接两下相当于定值电阻，都不能变阻。","traps":{"0":"两上等于短路一段导线。","1":"两下电阻不变。"}}]).forEach(function(q){ BY[q.id]=q; });
   window.__QS = BY;
-  var qids = Object.keys(BY);
 
   function escH(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
   function norm(x){ return String(x).trim().replace(/[，,\s]/g,'').replace(/[−–—]/g,'-'); }
 
-  function initQ(qid){
+  window.initQ = function(qid){
     var q = BY[qid]; if(!q) return;
     var box = document.querySelector('.q[data-qid="'+qid+'"]'); if(!box) return;
     var fb = document.getElementById('fb-'+qid);
@@ -230,10 +247,12 @@
       if(btn) btn.addEventListener('click', submit);
       if(inp) inp.addEventListener('keydown', function(e){ if(e.key==='Enter') submit(); });
     }
-  }
+  };
+})();
 
-  window.initQ = initQ;
-  qids.forEach(initQ);
+(function(){
+  var qids = Object.keys(window.__QS || {});
+  qids.forEach(function(id){ window.initQ(id); });
 })();
 </script>
 <script>

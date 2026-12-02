@@ -270,7 +270,7 @@ export function footerHtml(base) {
 }
 
 /* 页面骨架 */
-export function page({ base = '', active = '', title, desc = '', body, script = '', dataJson = '' }) {
+export function page({ base = '', active = '', title, desc = '', body, script = '', dataJson = '', clientScript = '' }) {
   const full = title.includes(SITE.name) ? title : `${title} · ${SITE.full}`;
   const esc = (s) => String(s == null ? '' : s)
     .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
@@ -295,6 +295,7 @@ ${body}
 ${footerHtml(base)}
 ${dataJson ? `<script>window.PHY=${dataJson};</script>` : ''}
 <script src="${base}assets/app.js"></script>
+${clientScript ? `<script>${clientScript}</script>` : ''}
 ${script ? `<script>${script}</script>` : ''}
 ${THEME_SCRIPT}
 </body>

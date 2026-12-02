@@ -12,6 +12,10 @@ import { EXPERIMENTS } from './src/exams.mjs';
 import { QUESTIONS as QUESTIONS1 } from './src/questions.mjs';
 import { QUESTIONS2 } from './src/questions2.mjs';
 import { LESSONS } from './src/lessons.mjs';
+import {
+  donutChart, radarChart, stackedBar, barChart, miniRing,
+  CHART_CSS, CLIENT_CHARTS, CLIENT_TABS,
+} from './work/charts.mjs';
 
 const QUESTIONS = [...QUESTIONS1, ...QUESTIONS2];
 import {
@@ -68,7 +72,7 @@ const PAPER = [
 const PAPER_TOTAL = PAPER.reduce((a, p) => a + p.score, 0);
 
 /* 站点 CSS = 三块拼起来 */
-const CSS = TOKENS + HEAD_CSS + COMMON_CSS + localCss();
+const CSS = TOKENS + HEAD_CSS + COMMON_CSS + CHART_CSS + localCss();
 function localCss() {
   return `
 /* ---------- 首页 ---------- */
@@ -84,25 +88,42 @@ function localCss() {
 .hero-stats b small{font-size:12px;font-weight:600;color:var(--text-3);margin-left:3px}
 .hero-stats span{font-size:12px;color:var(--text-3);display:block;margin-top:2px}
 
-/* 卷面结构条 */
-.paper-bar{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:16px}
-.paper-seg{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-sm);
-  padding:14px;border-top:3px solid var(--accent)}
-.paper-seg b{font-size:24px;font-weight:800;letter-spacing:-.02em;display:block;line-height:1.15}
-.paper-seg .nm{font-size:13px;font-weight:650;margin-top:2px}
-.paper-seg .nt{font-size:11.5px;color:var(--text-3);margin-top:4px;line-height:1.5}
-@media(max-width:640px){.paper-bar{grid-template-columns:1fr 1fr}}
+/* 首屏两栏：文案 + 卷面环形图 */
+.hero-split{display:grid;grid-template-columns:1.35fr .85fr;gap:34px;align-items:center;position:relative}
+@media(max-width:880px){.hero-split{grid-template-columns:1fr;gap:24px}}
+.hero-chart{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);
+  padding:20px 22px;box-shadow:var(--shadow-2)}
+.hc-title{font-size:11.5px;font-weight:700;color:var(--text-3);letter-spacing:.05em;
+  text-transform:uppercase;margin-bottom:14px}
+.hero-chart .donut-wrap{gap:14px}
+.hero-chart .donut-legend{gap:7px;min-width:96px}
+.hero-chart .dl-row{font-size:12.5px}
 
 /* ---------- 知识地图 ---------- */
-.theme-block{margin-bottom:26px}
-.theme-head{display:flex;align-items:center;gap:10px;margin-bottom:12px;padding-bottom:8px;
-  border-bottom:2px solid var(--border)}
-.theme-dot{width:11px;height:11px;border-radius:50%;flex:none}
-.theme-head h2{font-size:19px;font-weight:780;letter-spacing:-.02em}
-.theme-head .cnt{font-size:12.5px;color:var(--text-3);margin-left:auto}
-.sub-block{margin:12px 0 0 4px;padding-left:18px;border-left:2px solid var(--border)}
-.sub-title{font-size:13px;font-weight:700;color:var(--text-2);margin:12px 0 8px}
-.topic-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+.map-overview{display:grid;grid-template-columns:auto 1fr 1fr;gap:24px;align-items:center;
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--r);
+  padding:20px 24px;margin-bottom:22px;box-shadow:var(--shadow-1)}
+@media(max-width:820px){.map-overview{grid-template-columns:1fr;gap:16px}}
+.map-donut{display:flex;justify-content:center}
+.map-legend{display:grid;gap:9px}
+.ml-row{display:flex;align-items:center;gap:9px;font-size:13px;color:var(--text-2)}
+.ml-row b{margin-left:auto;color:var(--text);font-variant-numeric:tabular-nums}
+.map-caps{border-left:1px solid var(--border);padding-left:22px}
+@media(max-width:820px){.map-caps{border-left:none;padding-left:0;border-top:1px solid var(--border);padding-top:14px}}
+.mc-title{font-size:11.5px;font-weight:700;color:var(--text-3);letter-spacing:.05em;
+  text-transform:uppercase;margin-bottom:9px}
+
+.theme-banner{display:flex;align-items:center;gap:14px;padding:14px 18px;
+  background:var(--surface-2);border:1px solid var(--border);border-left:4px solid var(--tc);
+  border-radius:var(--r-sm);margin-bottom:16px}
+.tb-icon{font-size:22px;flex:none}
+.theme-banner b{font-size:16px;font-weight:780;display:block;letter-spacing:-.015em}
+.theme-banner p{font-size:12.5px;color:var(--text-3);margin-top:2px}
+.tb-cnt{margin-left:auto;font-size:22px;font-weight:800;color:var(--tc);
+  font-variant-numeric:tabular-nums;flex:none;text-align:right;line-height:1}
+.tb-cnt small{display:block;font-size:10.5px;font-weight:500;color:var(--text-3);margin-top:3px}
+
+.topic-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(228px,1fr));gap:10px}
 .topic-card{display:block;background:var(--surface);border:1px solid var(--border);
   border-radius:var(--r-sm);padding:13px 15px;text-decoration:none;transition:.16s var(--ease)}
 .topic-card:hover{border-color:var(--accent);box-shadow:var(--shadow-2);transform:translateY(-1px)}
@@ -123,6 +144,26 @@ function localCss() {
 .tp-sec h2{font-size:18px;font-weight:760;letter-spacing:-.015em;margin-bottom:12px;
   display:flex;align-items:center;gap:8px}
 .tp-sec h2::before{content:"";width:4px;height:17px;border-radius:2px;background:var(--accent)}
+
+/* 两栏布局：主内容 + 右侧信息卡 */
+.tp-layout{display:grid;grid-template-columns:1fr 264px;gap:28px;align-items:start;margin-top:8px}
+@media(max-width:940px){.tp-layout{grid-template-columns:1fr}}
+.tp-main{min-width:0}
+.tp-side{position:sticky;top:80px;display:grid;gap:14px}
+@media(max-width:940px){.tp-side{position:static;grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.tp-side{grid-template-columns:1fr}}
+.tp-side-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-sm);
+  padding:15px 17px}
+.tsc-title{font-size:11.5px;font-weight:700;color:var(--text-3);letter-spacing:.05em;
+  text-transform:uppercase;margin-bottom:10px}
+.tsc-row{display:flex;justify-content:space-between;align-items:center;font-size:12.8px;
+  color:var(--text-2);padding:5px 0;border-bottom:1px dashed var(--border)}
+.tsc-row:last-of-type{border-bottom:none}
+.tsc-row b{color:var(--text);font-variant-numeric:tabular-nums}
+.tsc-link{display:block;font-size:12.8px;color:var(--text-2);text-decoration:none;
+  padding:6px 0;border-bottom:1px dashed var(--border);transition:.14s}
+.tsc-link:last-child{border-bottom:none}
+.tsc-link:hover{color:var(--accent);padding-left:3px}
 
 /* 公式盒 */
 .formula-box{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);
@@ -221,6 +262,12 @@ function localCss() {
 .pbar i{display:block;height:100%;background:var(--accent-grad);transition:width .3s var(--ease)}
 
 /* ---------- 诊断 ---------- */
+.diag-radar-row{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center;
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--r);
+  padding:22px 26px;box-shadow:var(--shadow-1)}
+@media(max-width:760px){.diag-radar-row{grid-template-columns:1fr;gap:18px}}
+.radar-host{display:flex;justify-content:center}
+.radar-bars{min-width:0}
 .diag-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 @media(max-width:820px){.diag-grid{grid-template-columns:1fr}}
 .bar-row{display:flex;align-items:center;gap:10px;margin-bottom:9px}
@@ -237,17 +284,29 @@ function localCss() {
 .empty a{color:var(--accent);font-weight:600}
 
 /* ---------- 实验页 ---------- */
-.exp-group{margin-bottom:26px}
-.exp-item{display:flex;gap:13px;padding:15px 17px;background:var(--surface);
-  border:1px solid var(--border);border-radius:var(--r-sm);margin-bottom:9px}
+.exp-overview{display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center;
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--r);
+  padding:20px 24px;margin-bottom:22px;box-shadow:var(--shadow-1)}
+@media(max-width:720px){.exp-overview{grid-template-columns:1fr}}
+.exp-op-note{min-width:0}
+.exp-list{display:grid;gap:9px}
+.exp-item{display:flex;gap:13px;padding:14px 17px;background:var(--surface);
+  border:1px solid var(--border);border-radius:var(--r-sm);transition:.18s var(--ease)}
+.exp-item:hover{border-color:var(--border-2);box-shadow:var(--shadow-1)}
+.exp-item.exp-flash{border-color:var(--accent);background:var(--accent-soft);
+  box-shadow:0 0 0 3px var(--accent-soft)}
 .exp-no{flex:none;width:30px;height:30px;border-radius:8px;background:var(--accent-soft);
   color:var(--accent);display:grid;place-items:center;font-size:12px;font-weight:800;
   font-family:var(--mono)}
+.exp-body{min-width:0;flex:1}
 .exp-body b{font-size:14.5px;font-weight:700}
-.exp-body .kind{font-size:11px;font-weight:700;padding:1px 7px;border-radius:4px;
-  background:var(--seg-bg);color:var(--seg-fg);margin-left:7px}
-.exp-body p{font-size:12.5px;color:var(--text-2);margin-top:4px;line-height:1.65}
-.exp-body a{font-size:12.5px;color:var(--accent);font-weight:600;text-decoration:none}
+.exp-body p{font-size:12.5px;color:var(--text-2);margin-top:3px;line-height:1.6}
+.exp-body a{font-size:12.5px;color:var(--accent);font-weight:600;text-decoration:none;
+  display:inline-block;margin-top:7px}
+.exp-tips{margin-top:8px;display:grid;gap:5px}
+.exp-tip{font-size:12px;color:var(--rose);line-height:1.6;padding-left:2px}
+.et-x{font-weight:800;margin-right:5px}
+.et-good{color:var(--ok);font-weight:600;margin-left:6px}
 
 /* ---------- 计算页 ---------- */
 .seg4{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:12px}
@@ -287,21 +346,34 @@ function buildHome() {
 
   const body = `
 <section class="hero">
-  <h1>公式都会背，<br><span class="accent">大题还是扣分</span></h1>
-  <p class="lede">
-    河北物理卷 ${PAPER_TOTAL} 分里，<b>选择题只占 ${PAPER[0].score} 分</b>，
-    剩下 <b>${PAPER_TOTAL - PAPER[0].score} 分全要动手写</b>——填空 ${PAPER[1].score}、实验 ${PAPER[2].score}、计算 ${PAPER[3].score}。
-    丢分的大头不是「不会」，是<b>单位没换、结论没答全、公式没写</b>。
-  </p>
-  <div class="hero-cta">
-    <a class="btn primary" href="drill.html">开始练题 →</a>
-    <a class="btn" href="map.html">看知识地图</a>
-  </div>
-  <div class="hero-stats">
-    <div><b>${TOPIC_STATS.total}</b><span>个知识点</span></div>
-    <div><b>${EXPERIMENTS.length}</b><span>个必做实验</span></div>
-    <div><b>${totalQ}</b><span>道精选题</span></div>
-    <div><b>5</b><span>个能力点</span></div>
+  <div class="hero-split">
+    <div>
+      <h1>公式都会背，<br><span class="accent">大题还是扣分</span></h1>
+      <p class="lede">
+        河北物理卷 ${PAPER_TOTAL} 分里，<b>选择题只占 ${PAPER[0].score} 分</b>，
+        剩下 <b>${PAPER_TOTAL - PAPER[0].score} 分全要动手写</b>。
+        丢分的大头不是「不会」，是<b>单位没换、结论没答全、公式没写</b>。
+      </p>
+      <div class="hero-cta">
+        <a class="btn primary" href="drill.html">开始练题 →</a>
+        <a class="btn" href="map.html">看知识地图</a>
+      </div>
+      <div class="hero-stats">
+        <div><b>${TOPIC_STATS.total}</b><span>个知识点</span></div>
+        <div><b>${EXPERIMENTS.length}</b><span>个必做实验</span></div>
+        <div><b>${totalQ}</b><span>道精选题</span></div>
+        <div><b>5</b><span>个能力点</span></div>
+      </div>
+    </div>
+    <aside class="hero-chart">
+      <div class="hc-title">卷面 60 分怎么分</div>
+      ${donutChart([
+        { label: '选择', value: PAPER[0].score, color: '--c-mech' },
+        { label: '填空', value: PAPER[1].score, color: '--c-wave' },
+        { label: '实验', value: PAPER[2].score, color: '--c-elec' },
+        { label: '计算', value: PAPER[3].score, color: '--c-heat' },
+      ], { size: 158, stroke: 24, center: '60', centerSub: '分' })}
+    </aside>
   </div>
 </section>
 
@@ -313,18 +385,33 @@ function buildHome() {
       <span class="sub">2025 年起物理独立成卷，60 分钟；另有实验操作 8 分现场考</span>
     </div>
   </div>
-  <div class="paper-bar">
-    ${PAPER.map((p, i) => `
-    <div class="paper-seg" style="border-top-color:var(--c-${['mech','wave','elec','heat'][i]})">
-      <b>${p.score}<small style="font-size:12px;font-weight:600;color:var(--text-3)"> 分</small></b>
-      <div class="nm">${p.part} · ${p.n} 题</div>
-      <div class="nt">${p.note}</div>
-    </div>`).join('')}
-  </div>
-  <div class="note" style="margin-top:14px">
+  ${stackedBar([
+    { label: '选择 10 题', value: PAPER[0].score, color: '--c-mech' },
+    { label: '填空 5 题', value: PAPER[1].score, color: '--c-wave' },
+    { label: '实验 3 题', value: PAPER[2].score, color: '--c-elec' },
+    { label: '计算 2 题', value: PAPER[3].score, color: '--c-heat' },
+  ], { height: 52 })}
+  <div class="note" style="margin-top:16px">
     <b>这个配比说明一件事：</b>填空 ${PAPER[1].score} 分比计算 ${PAPER[3].score} 分多得多。
     所以本站把<b>单位换算、读数、估测、术语</b>单独拎出来当主战场，而不是只盯大题。
   </div>
+</section>
+
+<section class="section">
+  <div class="section-head">
+    <div>
+      <span class="kicker">知识分布</span>
+      <h2>四条主干，力学最粗</h2>
+      <span class="sub">按 2025 卷实证：力学约 1/3、电学约 1/4、热学约 1/5</span>
+    </div>
+    <a class="btn sm" href="map.html">看完整地图 →</a>
+  </div>
+  ${barChart([
+    { label: '运动和相互作用', value: themeCnt['运动与相互作用'] || 0, color: '--c-mech', unit: ' 个' },
+    { label: '物质', value: themeCnt['物质'] || 0, color: '--c-wave', unit: ' 个' },
+    { label: '能量', value: themeCnt['能量'] || 0, color: '--c-elec', unit: ' 个' },
+    { label: '综合', value: themeCnt['综合'] || 0, color: '--c-heat', unit: ' 个' },
+  ])}
 </section>
 
 <section class="section">
@@ -350,7 +437,7 @@ function buildHome() {
     <a class="feature" href="experiment.html">
       <span class="ico">🔬</span>
       <b>实验 · ${EXPERIMENTS.length} 个必做</b>
-      <p>课标要求的 ${EXPERIMENTS.length} 个学生实验（测量 ${EXPERIMENTS.filter(e=>e.kind==='measure').length} + 探究 ${EXPERIMENTS.filter(e=>e.kind==='inquiry').length}），按考点挂靠，另附操作考要点。</p>
+      <p>课标要求的 ${EXPERIMENTS.length} 个学生实验，按考点挂靠，附操作考要点与易错点。</p>
       <span class="go">查实验清单 →</span>
     </a>
     <a class="feature" href="stats.html">
@@ -360,25 +447,6 @@ function buildHome() {
       <span class="go">看我的薄弱项 →</span>
     </a>
   </div>
-</section>
-
-<section class="section">
-  <div class="section-head">
-    <div>
-      <span class="kicker">知识分布</span>
-      <h2>四条主干，力学最粗</h2>
-      <span class="sub">按 2025 卷实证：力学约 1/3、电学约 1/4、热学约 1/5，声光磁各 1–2 题</span>
-    </div>
-  </div>
-  <table class="gtable">
-    <thead><tr><th>一级主题</th><th class="num">知识点</th><th>说明</th></tr></thead>
-    <tbody>
-      <tr><td><b style="color:var(--c-mech)">运动和相互作用</b></td><td class="num">${themeCnt['运动与相互作用']||0}</td><td>力学主干 + 声光 + 电和磁</td></tr>
-      <tr><td><b style="color:var(--c-wave)">物质</b></td><td class="num">${themeCnt['物质']||0}</td><td>密度、物态变化、分子与内能</td></tr>
-      <tr><td><b style="color:var(--c-elec)">能量</b></td><td class="num">${themeCnt['能量']||0}</td><td>功和能、电功率、热机</td></tr>
-      <tr><td><b style="color:var(--c-heat)">综合</b></td><td class="num">${themeCnt['综合']||0}</td><td>跨章节综合题、跨学科实践</td></tr>
-    </tbody>
-  </table>
 </section>
 
 <section class="section">
@@ -412,67 +480,118 @@ function buildHome() {
    ========================================================== */
 function buildMap() {
   const themeOrder = ['物质', '运动与相互作用', '能量', '综合'];
-  const blocks = themeOrder.map((theme) => {
+  const themeInfo = {
+    '物质': { color: '--c-wave', icon: '🧊', desc: '密度、物态变化、分子与内能、新材料' },
+    '运动与相互作用': { color: '--c-mech', icon: '⚙️', desc: '力学主干 + 声光 + 电和磁' },
+    '能量': { color: '--c-elec', icon: '⚡', desc: '功和能、电功率、热机、能量守恒' },
+    '综合': { color: '--c-heat', icon: '🔗', desc: '跨章节综合题、跨学科实践' },
+  };
+
+  /* 主题分页：每个一级主题一个 tab */
+  const tabs = themeOrder.map((theme, i) => {
     const ts = TOPICS.filter((t) => t.theme === theme);
-    if (!ts.length) return '';
-    // 按二级主题分组
+    return `<button class="tab-btn${i === 0 ? ' on' : ''}" data-theme-tab="${theme}">
+      <span style="color:var(${themeInfo[theme].color})">${themeInfo[theme].icon}</span>
+      ${theme}<span class="cnt">${ts.length}</span>
+    </button>`;
+  }).join('');
+
+  const panels = themeOrder.map((theme, pi) => {
+    const ts = TOPICS.filter((t) => t.theme === theme);
+    const info = themeInfo[theme];
+    // 按二级主题分组 → 手风琴（默认第一个打开）
     const subs = {};
     for (const t of ts) {
       if (!subs[t.sub]) subs[t.sub] = [];
       subs[t.sub].push(t);
     }
-    const subHtml = Object.keys(subs).map((sub) => `
-      <div class="sub-block">
-        <div class="sub-title">${esc(sub)}</div>
-        <div class="topic-grid">
-          ${subs[sub].map((t) => {
-            const n = (Q_BY_TOPIC.get(t.id) || []).length;
-            return `<a class="topic-card" href="topic/${t.id}.html">
-              <div class="nm">${esc(t.name)}<span class="book-badge">${t.book === '8a' ? '八上' : t.book === '8b' ? '八下' : '九全'}</span></div>
-              <div class="nt">${esc(t.note)}</div>
-              <div class="meta">
-                ${t.caps.map((c) => `<span class="tag ${c}">${CAP_NAME[c]}</span>`).join('')}
-                <span class="qn">${n} 题</span>
-              </div>
-            </a>`;
-          }).join('')}
+    const accs = Object.keys(subs).map((sub, si) => `
+      <div class="acc${si === 0 ? ' open' : ''}">
+        <div class="acc-head">
+          <span class="acc-arrow">▸</span>
+          <span class="acc-title">${esc(sub)}</span>
+          <span class="acc-meta">${subs[sub].length} 个知识点</span>
+        </div>
+        <div class="acc-body">
+          <div class="topic-grid">
+            ${subs[sub].map((t) => {
+              const n = (Q_BY_TOPIC.get(t.id) || []).length;
+              return `<a class="topic-card" href="topic/${t.id}.html">
+                <div class="nm">${esc(t.name)}<span class="book-badge">${t.book === '8a' ? '八上' : t.book === '8b' ? '八下' : '九全'}</span></div>
+                <div class="nt">${esc(t.note)}</div>
+                <div class="meta">
+                  ${t.caps.map((c) => `<span class="tag ${c}">${CAP_NAME[c]}</span>`).join('')}
+                  <span class="qn">${n} 题</span>
+                </div>
+              </a>`;
+            }).join('')}
+          </div>
         </div>
       </div>`).join('');
-    return `<section class="theme-block">
-      <div class="theme-head">
-        <span class="theme-dot" style="background:var(${THEME_COLOR[theme]})"></span>
-        <h2>${esc(theme)}</h2>
-        <span class="cnt">${ts.length} 个知识点</span>
+
+    return `<div class="tab-panel${pi === 0 ? ' on' : ''}" data-theme-panel="${theme}">
+      <div class="theme-banner" style="--tc:var(${info.color})">
+        <span class="tb-icon">${info.icon}</span>
+        <div>
+          <b>${esc(theme)}</b>
+          <p>${esc(info.desc)}</p>
+        </div>
+        <span class="tb-cnt">${ts.length}<small>个知识点</small></span>
       </div>
-      ${subHtml}
-    </section>`;
+      ${accs}
+    </div>`;
   }).join('');
 
+  /* 顶部概览：主题分布环形图 */
+  const themeDist = themeOrder.map((theme) => ({
+    label: theme,
+    value: TOPICS.filter((t) => t.theme === theme).length,
+    color: themeInfo[theme].color,
+  }));
+
   const body = `
-<div class="page-head">
+<div class="page-head" style="padding-bottom:12px">
   <div class="crumb"><a href="index.html">首页</a> / 知识地图</div>
   <h1>知识地图</h1>
-  <p class="lede">按课标三级主题铺开的 ${TOPIC_STATS.total} 个知识点。
-  每个知识点标出<b>要练哪几项能力</b>、<b>在哪种题型里出现</b>、<b>挂着哪个必做实验</b>。
-  点击进入知识点页：讲清楚 → 例题 → 练。</p>
+  <p class="lede">${TOPIC_STATS.total} 个知识点按课标三级主题铺开。每个知识点标出要练的能力点、在哪种题型里出现、挂着哪个必做实验。</p>
 </div>
 
-<div class="note" style="margin-bottom:22px">
-  <b>能力点图例：</b>
-  <span class="tag k" style="margin:0 4px">识记辨析</span>
-  <span class="tag e" style="margin:0 4px">理解应用</span>
-  <span class="tag x" style="margin:0 4px">实验探究</span>
-  <span class="tag c" style="margin:0 4px">计算</span>
-  <span class="tag d" style="margin:0 4px">作图</span>
-  —— 同一个知识点可能对应多项能力，练的时候要分清是哪一项弱。
+<div class="map-overview">
+  <div class="map-donut">
+    ${donutChart(themeDist, { size: 168, stroke: 24, legend: false })}
+  </div>
+  <div class="map-legend">
+    ${themeDist.map((d) => `
+      <div class="ml-row">
+        <span class="dl-dot" style="background:var(${d.color})"></span>
+        <span>${esc(d.label)}</span>
+        <b>${d.value}</b>
+      </div>`).join('')}
+  </div>
+  <div class="map-caps">
+    <div class="mc-title">能力点图例</div>
+    <div class="stat-strip">
+      ${Object.keys(CAP_NAME).map((c) => `<span class="stat-pill"><i style="background:var(--${c === 'k' ? 'accent' : c === 'e' ? 'purple' : c === 'x' ? 'ok' : c === 'c' ? 'gold' : 'rose'})"></i>${CAP_NAME[c]}</span>`).join('')}
+    </div>
+  </div>
 </div>
 
-${blocks}
+<div id="mapTabs">
+  <div class="tabs">${tabs}</div>
+  ${panels}
+</div>
+
+<div class="note" style="margin-top:22px">
+  同一个知识点可能对应多项能力。练的时候要分清是哪一项弱——识记弱就回去看图表，
+  实验弱就去对照实验卡，计算弱就练四段式写全。
+</div>
 `;
   return page({
     title: '知识地图',
     desc: `${TOPIC_STATS.total} 个知识点按课标三级主题组织，标出能力点、题型与挂靠实验。`,
     active: 'map', body, base: '',
+    script: `initTabs('#mapTabs'); initAcc('.acc');`,
+    clientScript: CLIENT_TABS,
   });
 }
 
@@ -530,11 +649,15 @@ function buildTopicPage(t) {
     </div>`).join('')}
   </div>` : '';
 
-  const qHtml = qs.length ? qs.map((q) => renderQuestion(q)).join('') :
+  const qHtml = qs.length ? `
+    <details class="q-collapse" open>
+      <summary>开始练（${qs.length} 题）· 每题答完给解析</summary>
+      ${qs.map((q) => renderQuestion(q)).join('')}
+    </details>` :
     '<div class="empty">这个知识点暂无配套题目。</div>';
 
   const body = `
-<div class="page-head tp-head">
+<div class="page-head tp-head" style="padding-bottom:10px">
   <div class="crumb"><a href="../index.html">首页</a> / <a href="../map.html">知识地图</a> / ${esc(t.name)}</div>
   <h1>${esc(t.name)}</h1>
   <p class="tp-note">${esc(t.note)}</p>
@@ -545,18 +668,32 @@ function buildTopicPage(t) {
   </div>
 </div>
 
-${formulaHtml ? `<div class="tp-sec"><h2>核心公式</h2>${formulaHtml}</div>` : ''}
+<div class="tp-layout">
+  <div class="tp-main">
+    ${formulaHtml ? `<div class="tp-sec" style="margin-top:6px"><h2>核心公式</h2>${formulaHtml}</div>` : ''}
+    ${keysHtml ? `<div class="tp-sec"><h2>关键结论</h2>${keysHtml}</div>` : ''}
+    ${condHtml}
+    ${trapsHtml}
+    ${expHtml}
+  </div>
+  <aside class="tp-side">
+    <div class="tp-side-card">
+      <div class="tsc-title">这个知识点</div>
+      <div class="tsc-row"><span>能力点</span><b>${t.caps.length} 项</b></div>
+      <div class="tsc-row"><span>卷面形式</span><b>${t.forms.length} 种</b></div>
+      <div class="tsc-row"><span>配套题量</span><b>${qs.length} 题</b></div>
+      <div class="tsc-row"><span>必做实验</span><b>${exps.length} 个</b></div>
+      <a class="btn primary sm" href="#practice" style="margin-top:12px;width:100%;justify-content:center">直接练这 ${qs.length} 题</a>
+    </div>
+    <div class="tp-side-card">
+      <div class="tsc-title">同主题考点</div>
+      ${TOPICS.filter((x) => x.theme === t.theme && x.id !== t.id).slice(0, 6).map((x) =>
+        `<a class="tsc-link" href="${x.id}.html">${esc(x.name)}</a>`).join('')}
+    </div>
+  </aside>
+</div>
 
-${keysHtml ? `<div class="tp-sec"><h2>关键结论</h2>${keysHtml}</div>` : ''}
-
-${condHtml}
-
-${trapsHtml}
-
-${expHtml}
-
-<div class="tp-sec">
-  <h2>练一练（${qs.length} 题）</h2>
+<div class="tp-sec" id="practice" style="margin-top:26px">
   ${qHtml}
 </div>
 `;
@@ -590,18 +727,19 @@ function renderQuestion(q) {
   </div>`;
 }
 
-/* 页面内初始化与判分逻辑（把题目数据直接注入，避免"先定义后赋值"的时序错误） */
-const questionScript = (qs) => `
+/* 页面内初始化与判分逻辑
+ * 拆两半：定义段在调用前、初始化段在目标 DOM 之后 —— 曾因顺序颠倒导致点击无反应。
+ */
+const questionScriptBody = (qs) => `
 (function(){
   var BY = {};
   (${JSON.stringify(qs)}).forEach(function(q){ BY[q.id]=q; });
   window.__QS = BY;
-  var qids = Object.keys(BY);
 
   function escH(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
   function norm(x){ return String(x).trim().replace(/[，,\\s]/g,'').replace(/[−–—]/g,'-'); }
 
-  function initQ(qid){
+  window.initQ = function(qid){
     var q = BY[qid]; if(!q) return;
     var box = document.querySelector('.q[data-qid="'+qid+'"]'); if(!box) return;
     var fb = document.getElementById('fb-'+qid);
@@ -660,10 +798,15 @@ const questionScript = (qs) => `
       if(btn) btn.addEventListener('click', submit);
       if(inp) inp.addEventListener('keydown', function(e){ if(e.key==='Enter') submit(); });
     }
-  }
+  };
+})();
+`;
 
-  window.initQ = initQ;
-  qids.forEach(initQ);
+/* 定义段 + 立即初始化本页所有题 */
+const questionScript = (qs) => questionScriptBody(qs) + `
+(function(){
+  var qids = Object.keys(window.__QS || {});
+  qids.forEach(function(id){ window.initQ(id); });
 })();
 `;
 
@@ -1003,16 +1146,19 @@ function buildStats() {
 <div id="diagZone" style="display:none">
   <section class="section" style="padding-top:0">
     <div class="section-head"><div>
-      <span class="kicker">第一步 · 能力点</span>
-      <h2>五项能力，哪项最弱</h2>
-      <span class="sub">每项能力对应的补救动作不同：识记弱就回去看图表，计算弱就练写全四段</span>
+      <span class="kicker">能力画像</span>
+      <h2>五项能力，形状说明强弱</h2>
+      <span class="sub">越靠外的边越强。缺角的地方就是要补的</span>
     </div></div>
-    <div id="capBars"></div>
+    <div class="diag-radar-row">
+      <div id="radarHost" class="radar-host"></div>
+      <div id="capBars" class="radar-bars"></div>
+    </div>
   </section>
 
   <section class="section">
     <div class="section-head"><div>
-      <span class="kicker">第二步 · 知识点</span>
+      <span class="kicker">知识点明细</span>
       <h2>具体是哪个知识点</h2>
       <span class="sub">按掌握度从低到高排。样本不足 2 题的标「样本不足」，不给结论</span>
     </div></div>
@@ -1021,7 +1167,7 @@ function buildStats() {
 
   <section class="section">
     <div class="section-head"><div>
-      <span class="kicker">第三步 · 下一步</span>
+      <span class="kicker">下一步</span>
       <h2>先补这个</h2>
     </div></div>
     <div id="advice"></div>
@@ -1053,7 +1199,11 @@ function buildStats() {
     var seen=0, ok=0;
     Object.keys(st).forEach(function(k){ seen+=st[k].seen; ok+=st[k].ok; });
     document.getElementById('sQ').textContent = seen;
-    document.getElementById('sRate').textContent = seen? Math.round(ok/seen*100)+'%' : '—';
+    document.getElementById('sRate').textContent = seen? (function(){
+      // 夹在 0–100：历史/导入数据可能被污染，不夹会出现 120% 这种页面
+      var r = ok/seen; if(!isFinite(r)||r<0) r=0; if(r>1) r=1;
+      return Math.round(r*100)+'%';
+    })() : '—';
     document.getElementById('sWrong').textContent = window.PHY? PHY.wrongCount():0;
 
     if(!seen){
@@ -1083,9 +1233,31 @@ function buildStats() {
       return bar(c.name, c.rate, c.tier, c.seen+' 题');
     }).join('');
 
-    document.getElementById('topicBars').innerHTML = d.topics.slice(0,20).map(function(t){
-      return bar(t.name, t.rate, t.tier, t.seen+' 题');
-    }).join('');
+    // 雷达图：五个能力点按固定顺序（缺的补 0），用固定 5 轴保证形状可比
+    var CAP_ORDER = ['k','e','x','c','d'];
+    var capMap = {};
+    d.caps.forEach(function(c){ capMap[c.key]=c; });
+    var axes = CAP_ORDER.map(function(k){
+      var c = capMap[k];
+      return { label: CAP[k], value: (c && c.tier!=='insufficient') ? c.rate : 0 };
+    });
+    drawRadar(document.getElementById('radarHost'), axes, 260);
+
+    document.getElementById('topicBars').innerHTML = (function(){
+      var enough = d.topics.filter(function(t){ return t.tier !== 'insufficient'; });
+      var notEnough = d.topics.filter(function(t){ return t.tier === 'insufficient'; });
+      var html = enough.length
+        ? enough.map(function(t){ return bar(t.name, t.rate, t.tier, t.seen+' 题'); }).join('')
+        : '<div class="empty" style="padding:22px">还没有任何知识点做过 2 题以上。多做几组，诊断才有意义。</div>';
+      if(notEnough.length){
+        html += '<details class="q-collapse" style="margin-top:14px"><summary>还有 '
+          + notEnough.length + ' 个知识点样本不足（各做了 ' + (notEnough[0]?notEnough[0].seen:1) + ' 题）</summary>'
+          + '<div style="padding:12px 16px">'
+          + notEnough.map(function(t){ return bar(t.name, t.rate, t.tier, t.seen+' 题'); }).join('')
+          + '</div></details>';
+      }
+      return html;
+    })();
 
     // 建议：最弱的 3 个有足够样本的知识点
     var cand = d.topics.filter(function(t){return t.tier==='weak'||t.tier==='shaky';}).slice(0,3);
@@ -1139,6 +1311,7 @@ function buildStats() {
   return page({
     title: '学情诊断', desc: '知识点 × 能力点二维诊断，指出具体哪项能力弱。',
     active: 'stats', body, base: '', script,
+    clientScript: CLIENT_CHARTS,
   });
 }
 
@@ -1148,58 +1321,114 @@ function buildStats() {
 function buildExperiment() {
   const measure = EXPERIMENTS.filter((e) => e.kind === 'measure');
   const inquiry = EXPERIMENTS.filter((e) => e.kind === 'inquiry');
-  const item = (e) => {
+
+  const item = (e, idx) => {
     const t = TOPIC_BY_ID.get(e.topic);
+    const L = t ? LESSONS[t.id] : null;
+    /* 从讲解里取这个实验相关的要点 */
+    const tips = (L && L.traps ? L.traps.slice(0, 2) : []);
     return `<div class="exp-item" id="${e.id}">
-      <span class="exp-no">${e.id.slice(1)}</span>
+      <span class="exp-no">${idx}</span>
       <div class="exp-body">
-        <b>${esc(e.name)}</b><span class="kind">${e.kind === 'measure' ? '测量类' : '探究类'}</span>
+        <b>${esc(e.name)}</b>
         <p>${t ? `挂靠考点：${esc(t.name)} · ${esc(t.theme)}` : ''}</p>
+        ${tips.length ? `<div class="exp-tips">
+          ${tips.map((tr) => `<div class="exp-tip"><span class="et-x">✗</span>${esc(tr.bad)}<span class="et-good">→ ${esc(tr.good)}</span></div>`).join('')}
+        </div>` : ''}
         ${t ? `<a href="topic/${t.id}.html">去练这个考点 →</a>` : ''}
       </div>
     </div>`;
   };
 
+  const panel = (list, kind, color, icon, desc, startIdx) => `
+    <div class="theme-banner" style="--tc:var(${color})">
+      <span class="tb-icon">${icon}</span>
+      <div><b>${kind}</b><p>${desc}</p></div>
+      <span class="tb-cnt">${list.length}<small>个实验</small></span>
+    </div>
+    <div class="exp-list">${list.map((e, i) => item(e, startIdx + i)).join('')}</div>`;
+
   const body = `
-<div class="page-head">
+<div class="page-head" style="padding-bottom:14px">
   <div class="crumb"><a href="index.html">首页</a> / 实验</div>
   <h1>${EXPERIMENTS.length} 个必做实验</h1>
-  <p class="lede">《义务教育物理课程标准（2022 年版）》要求的学生必做实验：
-  <b>测量类 ${measure.length} 个 + 探究类 ${inquiry.length} 个 = ${EXPERIMENTS.length} 个</b>。
-  每个实验都挂在对应考点下（实验不是独立模块，是知识点的载体）。</p>
+  <p class="lede">课标要求的学生必做实验：<b>测量类 ${measure.length} + 探究类 ${inquiry.length} = ${EXPERIMENTS.length} 个</b>。
+  每个实验都挂在对应考点下——实验不是独立模块，是知识点的载体。</p>
 </div>
 
-<div class="note" style="margin-bottom:24px">
-  <b>实验操作考（8 分）怎么考：</b>10 分钟现场动手，从省级题库抽题或各市自命题。
-  考查七项——方案设计、仪器选择组装、操作规范、现象观察、数据记录处理、报告填写、过程分析反思。
-  <b>不是纸面题</b>，所以本站只给清单和要点，不做模拟。
+<div class="exp-overview">
+  ${donutChart([
+    { label: '测量类', value: measure.length, color: '--c-mech' },
+    { label: '探究类', value: inquiry.length, color: '--c-elec' },
+  ], { size: 140, stroke: 20, center: EXPERIMENTS.length, centerSub: '个必做' })}
+  <div class="exp-op-note">
+    <div class="note" style="margin:0">
+      <b>实验操作考 8 分</b>：10 分钟现场动手，从省级题库抽题或各市自命题。
+      考查七项——方案设计、仪器选择组装、操作规范、现象观察、数据记录处理、报告填写、过程分析反思。
+      <b>不是纸面题</b>，所以这里只给清单和要点，不做模拟。
+    </div>
+  </div>
 </div>
 
-<div class="exp-group">
-  <div class="theme-head"><span class="theme-dot" style="background:var(--c-mech)"></span><h2>测量类（${measure.length} 个）</h2></div>
-  ${measure.map(item).join('')}
+<div id="expTabs">
+  <div class="tabs">
+    <button class="tab-btn on" data-exp-tab="measure">测量类<span class="cnt">${measure.length}</span></button>
+    <button class="tab-btn" data-exp-tab="inquiry">探究类<span class="cnt">${inquiry.length}</span></button>
+    <button class="tab-btn" data-exp-tab="points">通用得分点</button>
+  </div>
+  <div class="tab-panel on" data-exp-panel="measure">
+    ${panel(measure, '测量类', '--c-mech', '📏', '用仪器测出某个物理量的值。考读数规则与数据处理。', 1)}
+  </div>
+  <div class="tab-panel" data-exp-panel="inquiry">
+    ${panel(inquiry, '探究类', '--c-elec', '🔬', '控制变量、记录数据、得出结论。考结论句式与变量控制。', measure.length + 1)}
+  </div>
+  <div class="tab-panel" data-exp-panel="points">
+    <table class="gtable">
+      <thead><tr><th>题型</th><th>评分点</th><th>常见丢分</th></tr></thead>
+      <tbody>
+        <tr><td>测量类</td><td>器材选型、读数规则、数据处理</td><td>读数没估读到最小分度值的下一位；多次测量没求平均</td></tr>
+        <tr><td>探究类</td><td>变量控制、数据表设计、结论句式</td><td>结论只说「越大越大」，没写「在___不变时」</td></tr>
+        <tr><td>设计类</td><td>限定器材下的方案、步骤排序、表达式推导</td><td>步骤漏了「用天平测质量」这类关键动作</td></tr>
+      </tbody>
+    </table>
+    <div class="note" style="margin-top:14px">
+      <b>结论句式是探究题的分数命脉。</b>「在 ___ 不变时，___ 越大，___ 越大」——
+      控制变量那句话不写，结论分直接丢掉一半。
+    </div>
+  </div>
 </div>
-
-<div class="exp-group">
-  <div class="theme-head"><span class="theme-dot" style="background:var(--c-elec)"></span><h2>探究类（${inquiry.length} 个）</h2></div>
-  ${inquiry.map(item).join('')}
-</div>
-
-<section class="section">
-  <div class="section-head"><div><h2>实验题的通用得分点</h2></div></div>
-  <table class="gtable">
-    <thead><tr><th>题型</th><th>评分点</th><th>常见丢分</th></tr></thead>
-    <tbody>
-      <tr><td>测量类</td><td>器材选型、读数规则、数据处理</td><td>读数没估读到最小分度值的下一位；多次测量没求平均</td></tr>
-      <tr><td>探究类</td><td>变量控制、数据表设计、结论句式</td><td>结论只说「越大越大」，没写「在___不变时」</td></tr>
-      <tr><td>设计类</td><td>限定器材下的方案、步骤排序、表达式推导</td><td>步骤漏了「用天平测质量」这类关键动作</td></tr>
-    </tbody>
-  </table>
-</section>
+`;
+  const script = `
+(function(){
+  var btns = document.querySelectorAll('[data-exp-tab]');
+  var panels = document.querySelectorAll('[data-exp-panel]');
+  btns.forEach(function(b){
+    b.addEventListener('click', function(){
+      var k = b.dataset.expTab;
+      btns.forEach(function(x){ x.classList.remove('on'); });
+      b.classList.add('on');
+      panels.forEach(function(p){ p.classList.toggle('on', p.dataset.expPanel === k); });
+    });
+  });
+  // 支持 #E13 这种锚点直接跳到对应实验
+  if(location.hash){
+    var id = location.hash.slice(1);
+    var el = document.getElementById(id);
+    if(el){
+      var isInquiry = parseInt(id.slice(1), 10) > ${measure.length};
+      var target = isInquiry ? 'inquiry' : 'measure';
+      btns.forEach(function(x){ x.classList.toggle('on', x.dataset.expTab === target); });
+      panels.forEach(function(p){ p.classList.toggle('on', p.dataset.expPanel === target); });
+      setTimeout(function(){ el.scrollIntoView({block:'center'}); el.classList.add('exp-flash');
+        setTimeout(function(){ el.classList.remove('exp-flash'); }, 1600); }, 120);
+    }
+  }
+})();
 `;
   return page({
     title: '必做实验', desc: `课标要求的 ${EXPERIMENTS.length} 个学生必做实验清单与操作考要点。`,
-    active: 'experiment', body, base: '',
+    active: 'experiment', body, base: '', script,
+    clientScript: CLIENT_TABS,
   });
 }
 
@@ -1207,71 +1436,120 @@ function buildExperiment() {
    8. 计算专题
    ========================================================== */
 function buildCalc() {
-  const calcQs = QUESTIONS.filter((q) => q.cap === 'c');
-  const models = [
-    { name: '力学：压强与浮力', note: '2025 卷计算第 19 题的实际形态。先求固体压强，再求液体压强，再求浮力。', href: 'topic/syn-pressure-buoyancy.html' },
-    { name: '电学：滑动变阻器 + 图像', note: '2025 卷计算第 20 题的实际形态。图像上找点、串联分压、电源电压范围。', href: 'topic/syn-electric.html' },
-    { name: '电热综合', note: 'W=Q，结合 cmΔt 求效率或时间。多档位电路按功率高低判高低温档。', href: 'topic/syn-heat-electric.html' },
-    { name: '力与功的综合', note: '斜面、滑轮组 + 浮力。先受力分析，再算功，最后算效率。', href: 'topic/syn-force-work.html' },
+  /* 四个计算模型，每个模型下面挂自己的题 */
+  const MODELS = [
+    {
+      id: 'mech', name: '力学：压强与浮力', icon: '⚖️', color: '--c-mech',
+      note: '2025 卷计算第 19 题的实际形态。先求固体压强，再求液体压强，最后求浮力。',
+      topics: ['syn-pressure-buoyancy'],
+      steps: ['分清哪个面积：容器对桌面用底面积', '分清哪个深度：液体用 ρgh，深度从液面量', '分清哪个体积：浮力用 V排，不是 V物'],
+    },
+    {
+      id: 'elec', name: '电学：滑变 + 图像', icon: '⚡', color: '--c-elec',
+      note: '2025 卷计算第 20 题的实际形态。图像上找点、串联分压、电源电压范围。',
+      topics: ['syn-electric'],
+      steps: ['先从 I-U 图像上读出某个电压对应的电流', '串联电流处处相等，据此分配电压', '求范围时用滑变的最大值和最小值各算一次'],
+    },
+    {
+      id: 'heat', name: '电热综合', icon: '🔥', color: '--c-heat',
+      note: 'W=Q，结合 cmΔt 求效率或时间。多档位电路按功率高低判高低温档。',
+      topics: ['syn-heat-electric'],
+      steps: ['电能 W=Pt，热量 Q=cmΔt', '效率 η = Q吸/W（有用的除以总的）', '多档位看电阻：电阻小的是高温档'],
+    },
+    {
+      id: 'force', name: '力与功的综合', icon: '🔧', color: '--c-wave',
+      note: '斜面、滑轮组 + 浮力。先受力分析，再算功，最后算效率。',
+      topics: ['syn-force-work'],
+      steps: ['斜面：W总=Fs（斜面长），W有=Gh（高度）', '滑轮组：s=nh，绳端走 n 倍距离', '效率 η=W有/W总，永远小于 1'],
+    },
   ];
 
+  /* 每个模型对应的题：按考点 + 计算能力点筛 */
+  for (const m of MODELS) {
+    m.qs = QUESTIONS.filter((q) => m.topics.includes(q.topic) || (q.cap === 'c' && m.topics.includes(q.topic)));
+    if (!m.qs.length) m.qs = QUESTIONS.filter((q) => q.cap === 'c').slice(0, 3);
+  }
+  const allCalcQ = QUESTIONS.filter((q) => q.cap === 'c');
+
+  const modelCards = MODELS.map((m, i) => `
+    <div class="model-card${i === 0 ? ' on' : ''}" data-model="${m.id}">
+      <b><span style="color:var(${m.color})">${m.icon}</span> ${esc(m.name)}</b>
+      <p>${esc(m.note)}</p>
+      <span class="mc-n">${m.qs.length} 题 →</span>
+    </div>`).join('');
+
+  const panels = MODELS.map((m, i) => `
+    <div class="tab-panel${i === 0 ? ' on' : ''}" data-model-panel="${m.id}">
+      <div class="cond-box" style="margin-top:0;margin-bottom:16px">
+        <div class="cond-title" style="color:var(${m.color})">这个模型的解题顺序</div>
+        <ul>${m.steps.map((s) => `<li>${esc(s)}</li>`).join('')}</ul>
+      </div>
+      ${m.qs.map((q) => renderQuestion(q)).join('')}
+    </div>`).join('');
+
+  const allIds = [...new Set(MODELS.flatMap((m) => m.qs.map((q) => q.id)))];
+  const allQs = QUESTIONS.filter((q) => allIds.includes(q.id));
+
   const body = `
-<div class="page-head">
+<div class="page-head" style="padding-bottom:14px">
   <div class="crumb"><a href="index.html">首页</a> / 计算</div>
   <h1>计算题：按四段写</h1>
-  <p class="lede">河北物理计算题只有 <b>2 道、8 分</b>，但每道都按步给分。
-  丢分往往不是算错，是<b>公式没写、单位没换、答非所问</b>。
-  这里把标准解拆成四段，照着写就能拿满格式分。</p>
+  <p class="lede">河北物理计算题只有 <b>2 道、8 分</b>，但每道按步给分。
+  丢分往往不是算错，是公式没写、单位没换、答非所问。</p>
 </div>
 
-<section class="section" style="padding-top:8px">
+<div class="seg4" style="margin-top:0;margin-bottom:24px">
+  <div><b>① 公式</b><span>写原始公式，如 p=F/S。不要直接写数字。</span></div>
+  <div><b>② 代入</b><span>数值连单位代入，单位已统一。</span></div>
+  <div><b>③ 结果</b><span>算出数值，注意有效数字。</span></div>
+  <div><b>④ 答</b><span>单位正确，回答题目问的那个量。</span></div>
+</div>
+
+<section class="section" style="padding-top:0">
   <div class="section-head"><div>
-    <span class="kicker">格式分</span>
-    <h2>四段式：公式 → 代入 → 结果 → 答</h2>
+    <span class="kicker">选一个模型</span>
+    <h2>河北卷计算题就这四类</h2>
+    <span class="sub">点一个模型，下面只显示这个模型的解题顺序和题目</span>
   </div></div>
-  <div class="seg4">
-    <div><b>① 公式</b><span>写原始公式，如 p=F/S、P=UI。不要直接写数字。</span></div>
-    <div><b>② 代入</b><span>数值连单位代入，且单位已统一（cm→m、g→kg）。</span></div>
-    <div><b>③ 结果</b><span>算出数值。注意有效数字与科学计数法。</span></div>
-    <div><b>④ 答</b><span>单位正确，回答题目问的那个量（不是问你算出来的那个）。</span></div>
-  </div>
-  <div class="note" style="margin-top:14px">
-    <b>最常见的三个丢分：</b>
-    ① 直接写「p=20/0.01=2000 Pa」——跳过了公式，丢公式分；
-    ② 面积用 cm² 没换成 m²，结果差 10000 倍；
-    ③ 题目问「质量」，你算了「重力」还写得挺对。
+  <div id="calcTabs">
+    <div class="model-grid" style="margin-bottom:20px">${modelCards}</div>
+    ${panels}
   </div>
 </section>
 
-<section class="section">
-  <div class="section-head"><div>
-    <span class="kicker">四类模型</span>
-    <h2>河北卷计算题就这几种</h2>
-    <span class="sub">2025 卷实证：一道力学（压强+浮力）、一道电学（滑变+图像）</span>
-  </div></div>
-  <div class="feature-grid">
-    ${models.map((m) => `
-    <a class="feature" href="${m.href}">
-      <b>${m.name}</b>
-      <p>${m.note}</p>
-      <span class="go">看这个模型 →</span>
-    </a>`).join('')}
-  </div>
-</section>
-
-<section class="section">
-  <div class="section-head"><div>
-    <span class="kicker">练一练</span>
-    <h2>计算相关题目（${calcQs.length} 题）</h2>
-    <span class="sub">填空形式的计算，练的是「算对 + 单位对」</span>
-  </div></div>
-  ${calcQs.map((q) => renderQuestion(q)).join('')}
-</section>
+<div class="note">
+  <b>最常见的三个丢分：</b>
+  ① 直接写「p=20/0.01=2000 Pa」——跳过了公式，丢公式分；
+  ② 面积用 cm² 没换成 m²，结果差 10000 倍；
+  ③ 题目问「质量」，你算了「重力」还写得挺对。
+</div>
 `;
-  const script = questionScript(calcQs);
+  const modelScript = `
+(function(){
+  var ALL = ${JSON.stringify(allQs)};
+  var BY = {}; ALL.forEach(function(q){ BY[q.id]=q; });
+  window.__QS = BY;
+  ALL.forEach(function(q){ initQ(q.id); });
+
+  // 模型卡切换
+  var cards = document.querySelectorAll('.model-card');
+  var panels = document.querySelectorAll('[data-model-panel]');
+  cards.forEach(function(c){
+    c.addEventListener('click', function(){
+      var id = c.dataset.model;
+      cards.forEach(function(x){ x.classList.remove('on'); });
+      c.classList.add('on');
+      panels.forEach(function(p){
+        p.classList.toggle('on', p.dataset.modelPanel === id);
+      });
+    });
+  });
+})();
+`;
   return page({
     title: '计算专题', desc: '河北物理计算题四段式（公式/代入/结果/答）与四类常考模型。',
-    active: 'calc', body, base: '', script,
+    active: 'calc', body, base: '', script: questionScriptBody(allQs) + modelScript,
+    clientScript: CLIENT_TABS,
   });
 }
 

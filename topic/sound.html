@@ -34,7 +34,7 @@
 </div></header>
 <main class="wrap">
 
-<div class="page-head tp-head">
+<div class="page-head tp-head" style="padding-bottom:10px">
   <div class="crumb"><a href="../index.html">首页</a> / <a href="../map.html">知识地图</a> / 声现象</div>
   <h1>声现象</h1>
   <p class="tp-note">声由振动产生、靠介质传播（真空不能传声）；音调看频率、响度看振幅、音色看材料结构（**三者的区分是高频考点**）。</p>
@@ -45,20 +45,19 @@
   </div>
 </div>
 
-
-
-<div class="tp-sec"><h2>关键结论</h2>
+<div class="tp-layout">
+  <div class="tp-main">
+    
+    <div class="tp-sec"><h2>关键结论</h2>
     <ul class="key-list">
       <li>声由振动产生；振动停止，发声停止（但声音还在传播）。</li><li>声靠介质传播，真空不能传声。</li><li>声速：固体 > 液体 > 气体；15 ℃ 空气中约 340 m/s。</li><li>音调看频率、响度看振幅、音色看材料和结构。</li>
     </ul></div>
-
-
+    
     <div class="cond-box">
       <div class="cond-title">⚠ 适用条件（最容易被忽略）</div>
       <ul><li>人耳听觉频率范围约 20 Hz – 20000 Hz。</li></ul>
     </div>
-
-
+    
     <div class="tp-sec">
       <h2>典型反例：这样写会扣分</h2>
       <div class="trap-list">
@@ -75,12 +74,29 @@
           </div>
       </div>
     </div>
+    
+  </div>
+  <aside class="tp-side">
+    <div class="tp-side-card">
+      <div class="tsc-title">这个知识点</div>
+      <div class="tsc-row"><span>能力点</span><b>2 项</b></div>
+      <div class="tsc-row"><span>卷面形式</span><b>2 种</b></div>
+      <div class="tsc-row"><span>配套题量</span><b>3 题</b></div>
+      <div class="tsc-row"><span>必做实验</span><b>0 个</b></div>
+      <a class="btn primary sm" href="#practice" style="margin-top:12px;width:100%;justify-content:center">直接练这 3 题</a>
+    </div>
+    <div class="tp-side-card">
+      <div class="tsc-title">同主题考点</div>
+      <a class="tsc-link" href="motion-basic.html">机械运动与参照物</a><a class="tsc-link" href="speed.html">速度</a><a class="tsc-link" href="force-basic.html">力的概念与三要素</a><a class="tsc-link" href="gravity.html">重力</a><a class="tsc-link" href="elasticity.html">弹力与弹簧测力计</a><a class="tsc-link" href="friction.html">摩擦力</a>
+    </div>
+  </aside>
+</div>
 
-
-
-<div class="tp-sec">
-  <h2>练一练（3 题）</h2>
-  <div class="q" data-qid="sd-01">
+<div class="tp-sec" id="practice" style="margin-top:26px">
+  
+    <details class="q-collapse" open>
+      <summary>开始练（3 题）· 每题答完给解析</summary>
+      <div class="q" data-qid="sd-01">
     <div class="q-head">
       <span class="q-id">sd-01</span>
       <span class="tag k">识记辨析</span>
@@ -126,6 +142,7 @@
       </div>
     <div class="q-fb" id="fb-sd-04"></div>
   </div>
+    </details>
 </div>
 
 </main>
@@ -145,17 +162,17 @@
 </div></footer>
 
 <script src="../assets/app.js"></script>
+
 <script>
 (function(){
   var BY = {};
   ([{"id":"sd-01","topic":"sound","cap":"k","form":"sel","stem":"「闻其声而知其人」，主要是根据声音的（　　）来判断的","opts":["音调","响度","音色","频率"],"ans":2,"why":"不同人声带结构不同，音色不同，所以能「辨人」。音色由发声体的材料和结构决定。","traps":{"0":"音调指高低，与辨人无关。","1":"响度指强弱。","3":"频率决定音调。"}},{"id":"sd-02","topic":"sound","cap":"k","form":"fill","stem":"声音是由物体的 ______ 产生的；声音在真空中的传播速度是 ______（选填「3×10⁸ m/s」「340 m/s」或「0」）。","ans":["振动","0"],"why":"声由振动产生；真空不能传声，速度为 0。3×10⁸ m/s 是光速，340 m/s 是声在空气中的速度。","traps":{"340 m/s":"真空没有介质，声不能传播。","3×10⁸ m/s":"那是光速。"}},{"id":"sd-04","topic":"sound","cap":"e","form":"fill","stem":"「引吭高歌」中的「高」指的是 ______，「女高音」中的「高」指的是 ______。","ans":["响度","音调"],"why":"「引吭高歌」是唱得响（响度大）；「女高音」是音调高（频率高）。这是声学最经典的辨析。","traps":{"音调":"第一空是「唱得响」，指响度。"}}]).forEach(function(q){ BY[q.id]=q; });
   window.__QS = BY;
-  var qids = Object.keys(BY);
 
   function escH(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
   function norm(x){ return String(x).trim().replace(/[，,\s]/g,'').replace(/[−–—]/g,'-'); }
 
-  function initQ(qid){
+  window.initQ = function(qid){
     var q = BY[qid]; if(!q) return;
     var box = document.querySelector('.q[data-qid="'+qid+'"]'); if(!box) return;
     var fb = document.getElementById('fb-'+qid);
@@ -214,10 +231,12 @@
       if(btn) btn.addEventListener('click', submit);
       if(inp) inp.addEventListener('keydown', function(e){ if(e.key==='Enter') submit(); });
     }
-  }
+  };
+})();
 
-  window.initQ = initQ;
-  qids.forEach(initQ);
+(function(){
+  var qids = Object.keys(window.__QS || {});
+  qids.forEach(function(id){ window.initQ(id); });
 })();
 </script>
 <script>

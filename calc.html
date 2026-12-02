@@ -34,239 +34,55 @@
 </div></header>
 <main class="wrap">
 
-<div class="page-head">
+<div class="page-head" style="padding-bottom:14px">
   <div class="crumb"><a href="index.html">首页</a> / 计算</div>
   <h1>计算题：按四段写</h1>
-  <p class="lede">河北物理计算题只有 <b>2 道、8 分</b>，但每道都按步给分。
-  丢分往往不是算错，是<b>公式没写、单位没换、答非所问</b>。
-  这里把标准解拆成四段，照着写就能拿满格式分。</p>
+  <p class="lede">河北物理计算题只有 <b>2 道、8 分</b>，但每道按步给分。
+  丢分往往不是算错，是公式没写、单位没换、答非所问。</p>
 </div>
 
-<section class="section" style="padding-top:8px">
-  <div class="section-head"><div>
-    <span class="kicker">格式分</span>
-    <h2>四段式：公式 → 代入 → 结果 → 答</h2>
-  </div></div>
-  <div class="seg4">
-    <div><b>① 公式</b><span>写原始公式，如 p=F/S、P=UI。不要直接写数字。</span></div>
-    <div><b>② 代入</b><span>数值连单位代入，且单位已统一（cm→m、g→kg）。</span></div>
-    <div><b>③ 结果</b><span>算出数值。注意有效数字与科学计数法。</span></div>
-    <div><b>④ 答</b><span>单位正确，回答题目问的那个量（不是问你算出来的那个）。</span></div>
-  </div>
-  <div class="note" style="margin-top:14px">
-    <b>最常见的三个丢分：</b>
-    ① 直接写「p=20/0.01=2000 Pa」——跳过了公式，丢公式分；
-    ② 面积用 cm² 没换成 m²，结果差 10000 倍；
-    ③ 题目问「质量」，你算了「重力」还写得挺对。
-  </div>
-</section>
+<div class="seg4" style="margin-top:0;margin-bottom:24px">
+  <div><b>① 公式</b><span>写原始公式，如 p=F/S。不要直接写数字。</span></div>
+  <div><b>② 代入</b><span>数值连单位代入，单位已统一。</span></div>
+  <div><b>③ 结果</b><span>算出数值，注意有效数字。</span></div>
+  <div><b>④ 答</b><span>单位正确，回答题目问的那个量。</span></div>
+</div>
 
-<section class="section">
+<section class="section" style="padding-top:0">
   <div class="section-head"><div>
-    <span class="kicker">四类模型</span>
-    <h2>河北卷计算题就这几种</h2>
-    <span class="sub">2025 卷实证：一道力学（压强+浮力）、一道电学（滑变+图像）</span>
+    <span class="kicker">选一个模型</span>
+    <h2>河北卷计算题就这四类</h2>
+    <span class="sub">点一个模型，下面只显示这个模型的解题顺序和题目</span>
   </div></div>
-  <div class="feature-grid">
-    
-    <a class="feature" href="topic/syn-pressure-buoyancy.html">
-      <b>力学：压强与浮力</b>
-      <p>2025 卷计算第 19 题的实际形态。先求固体压强，再求液体压强，再求浮力。</p>
-      <span class="go">看这个模型 →</span>
-    </a>
-    <a class="feature" href="topic/syn-electric.html">
-      <b>电学：滑动变阻器 + 图像</b>
+  <div id="calcTabs">
+    <div class="model-grid" style="margin-bottom:20px">
+    <div class="model-card on" data-model="mech">
+      <b><span style="color:var(--c-mech)">⚖️</span> 力学：压强与浮力</b>
+      <p>2025 卷计算第 19 题的实际形态。先求固体压强，再求液体压强，最后求浮力。</p>
+      <span class="mc-n">3 题 →</span>
+    </div>
+    <div class="model-card" data-model="elec">
+      <b><span style="color:var(--c-elec)">⚡</span> 电学：滑变 + 图像</b>
       <p>2025 卷计算第 20 题的实际形态。图像上找点、串联分压、电源电压范围。</p>
-      <span class="go">看这个模型 →</span>
-    </a>
-    <a class="feature" href="topic/syn-heat-electric.html">
-      <b>电热综合</b>
+      <span class="mc-n">3 题 →</span>
+    </div>
+    <div class="model-card" data-model="heat">
+      <b><span style="color:var(--c-heat)">🔥</span> 电热综合</b>
       <p>W=Q，结合 cmΔt 求效率或时间。多档位电路按功率高低判高低温档。</p>
-      <span class="go">看这个模型 →</span>
-    </a>
-    <a class="feature" href="topic/syn-force-work.html">
-      <b>力与功的综合</b>
+      <span class="mc-n">2 题 →</span>
+    </div>
+    <div class="model-card" data-model="force">
+      <b><span style="color:var(--c-wave)">🔧</span> 力与功的综合</b>
       <p>斜面、滑轮组 + 浮力。先受力分析，再算功，最后算效率。</p>
-      <span class="go">看这个模型 →</span>
-    </a>
-  </div>
-</section>
-
-<section class="section">
-  <div class="section-head"><div>
-    <span class="kicker">练一练</span>
-    <h2>计算相关题目（43 题）</h2>
-    <span class="sub">填空形式的计算，练的是「算对 + 单位对」</span>
-  </div></div>
-  <div class="q" data-qid="dn-02">
-    <div class="q-head">
-      <span class="q-id">dn-02</span>
-      <span class="tag c">计算</span>
-      <span class="tag" style="background:var(--seg-bg);color:var(--seg-fg)">填空</span>
-    </div>
-    <div class="q-stem">一个体积为 200 cm³ 的铝球，质量为 540 g。铝的密度为 2.7×10³ kg/m³，则铝球的密度为 ______ g/cm³，该球是 ______（选填「实心」或「空心」）的。</div>
-    <div class="q-fill">
-        <input type="text" placeholder="填答案" data-q="dn-02" autocomplete="off">
-        <button class="btn primary sm" data-submit="dn-02">提交</button>
+      <span class="mc-n">3 题 →</span>
+    </div></div>
+    
+    <div class="tab-panel on" data-model-panel="mech">
+      <div class="cond-box" style="margin-top:0;margin-bottom:16px">
+        <div class="cond-title" style="color:var(--c-mech)">这个模型的解题顺序</div>
+        <ul><li>分清哪个面积：容器对桌面用底面积</li><li>分清哪个深度：液体用 ρgh，深度从液面量</li><li>分清哪个体积：浮力用 V排，不是 V物</li></ul>
       </div>
-    <div class="q-fb" id="fb-dn-02"></div>
-  </div><div class="q" data-qid="dn-03">
-    <div class="q-head">
-      <span class="q-id">dn-03</span>
-      <span class="tag c">计算</span>
-      <span class="tag" style="background:var(--seg-bg);color:var(--seg-fg)">填空</span>
-    </div>
-    <div class="q-stem">某金属块质量 89 g，体积 10 cm³。它的密度是 ______ g/cm³，合 ______ kg/m³。</div>
-    <div class="q-fill">
-        <input type="text" placeholder="填答案" data-q="dn-03" autocomplete="off">
-        <button class="btn primary sm" data-submit="dn-03">提交</button>
-      </div>
-    <div class="q-fb" id="fb-dn-03"></div>
-  </div><div class="q" data-qid="mo-04">
-    <div class="q-head">
-      <span class="q-id">mo-04</span>
-      <span class="tag c">计算</span>
-      <span class="tag" style="background:var(--seg-bg);color:var(--seg-fg)">填空</span>
-    </div>
-    <div class="q-stem">质量为 2 kg 的水，温度从 20 ℃ 升高到 70 ℃，吸收的热量是 ______ J。［c水=4.2×10³ J/(kg·℃)］</div>
-    <div class="q-fill">
-        <input type="text" placeholder="填答案" data-q="mo-04" autocomplete="off">
-        <button class="btn primary sm" data-submit="mo-04">提交</button>
-      </div>
-    <div class="q-fb" id="fb-mo-04"></div>
-  </div><div class="q" data-qid="mb-02">
-    <div class="q-head">
-      <span class="q-id">mb-02</span>
-      <span class="tag c">计算</span>
-      <span class="tag" style="background:var(--seg-bg);color:var(--seg-fg)">填空</span>
-    </div>
-    <div class="q-stem">一辆汽车以 72 km/h 的速度匀速行驶 10 min，通过的路程是 ______ km。</div>
-    <div class="q-fill">
-        <input type="text" placeholder="填答案" data-q="mb-02" autocomplete="off">
-        <button class="btn primary sm" data-submit="mb-02">提交</button>
-      </div>
-    <div class="q-fb" id="fb-mb-02"></div>
-  </div><div class="q" data-qid="fo-02">
-    <div class="q-head">
-      <span class="q-id">fo-02</span>
-      <span class="tag c">计算</span>
-      <span class="tag" style="background:var(--seg-bg);color:var(--seg-fg)">填空</span>
-    </div>
-    <div class="q-stem">一个质量为 5 kg 的物体受到的重力是 ______ N（g 取 10 N/kg）；重力的方向总是 ______。</div>
-    <div class="q-fill">
-        <input type="text" placeholder="填答案" data-q="fo-02" autocomplete="off">
-        <button class="btn primary sm" data-submit="fo-02">提交</button>
-      </div>
-    <div class="q-fb" id="fb-fo-02"></div>
-  </div><div class="q" data-qid="pr-02">
-    <div class="q-head">
-      <span class="q-id">pr-02</span>
-      <span class="tag c">计算</span>
-      <span class="tag" style="background:var(--seg-bg);color:var(--seg-fg)">填空</span>
-    </div>
-    <div class="q-stem">一个质量 60 kg 的人站立在水平地面上，双脚与地面接触面积为 4×10⁻² m²。他对地面的压力是 ______ N，压强是 ______ Pa。（g 取 10 N/kg）</div>
-    <div class="q-fill">
-        <input type="text" placeholder="填答案" data-q="pr-02" autocomplete="off">
-        <button class="btn primary sm" data-submit="pr-02">提交</button>
-      </div>
-    <div class="q-fb" id="fb-pr-02"></div>
-  </div><div class="q" data-qid="pr-04">
-    <div class="q-head">
-      <span class="q-id">pr-04</span>
-      <span class="tag c">计算</span>
-      <span class="tag" style="background:var(--seg-bg);color:var(--seg-fg)">填空</span>
-    </div>
-    <div class="q-stem">水深 0.2 m 处的液体压强是 ______ Pa。（ρ水=1.0×10³ kg/m³，g 取 10 N/kg）</div>
-    <div class="q-fill">
-        <input type="text" placeholder="填答案" data-q="pr-04" autocomplete="off">
-        <button class="btn primary sm" data-submit="pr-04">提交</button>
-      </div>
-    <div class="q-fb" id="fb-pr-04"></div>
-  </div><div class="q" data-qid="by-02">
-    <div class="q-head">
-      <span class="q-id">by-02</span>
-      <span class="tag c">计算</span>
-      <span class="tag" style="background:var(--seg-bg);color:var(--seg-fg)">填空</span>
-    </div>
-    <div class="q-stem">一个体积为 1×10⁻³ m³ 的物体完全浸没在水中，受到的浮力是 ______ N。（ρ水=1.0×10³ kg/m³，g 取 10 N/kg）</div>
-    <div class="q-fill">
-        <input type="text" placeholder="填答案" data-q="by-02" autocomplete="off">
-        <button class="btn primary sm" data-submit="by-02">提交</button>
-      </div>
-    <div class="q-fb" id="fb-by-02"></div>
-  </div><div class="q" data-qid="wp-02">
-    <div class="q-head">
-      <span class="q-id">wp-02</span>
-      <span class="tag c">计算</span>
-      <span class="tag" style="background:var(--seg-bg);color:var(--seg-fg)">填空</span>
-    </div>
-    <div class="q-stem">用 50 N 的水平拉力拉着物体沿水平方向移动 4 m，用时 2 s。拉力做的功是 ______ J，功率是 ______ W。</div>
-    <div class="q-fill">
-        <input type="text" placeholder="填答案" data-q="wp-02" autocomplete="off">
-        <button class="btn primary sm" data-submit="wp-02">提交</button>
-      </div>
-    <div class="q-fb" id="fb-wp-02"></div>
-  </div><div class="q" data-qid="wp-04">
-    <div class="q-head">
-      <span class="q-id">wp-04</span>
-      <span class="tag c">计算</span>
-      <span class="tag" style="background:var(--seg-bg);color:var(--seg-fg)">填空</span>
-    </div>
-    <div class="q-stem">用滑轮组把重 400 N 的物体匀速提高 2 m，绳子自由端移动 6 m，拉力为 160 N。有用功是 ______ J，总功是 ______ J，机械效率是 ______ %。</div>
-    <div class="q-fill">
-        <input type="text" placeholder="填答案" data-q="wp-04" autocomplete="off">
-        <button class="btn primary sm" data-submit="wp-04">提交</button>
-      </div>
-    <div class="q-fb" id="fb-wp-04"></div>
-  </div><div class="q" data-qid="oh-01">
-    <div class="q-head">
-      <span class="q-id">oh-01</span>
-      <span class="tag c">计算</span>
-      <span class="tag" style="background:var(--seg-bg);color:var(--seg-fg)">填空</span>
-    </div>
-    <div class="q-stem">一个阻值为 20 Ω 的电阻，两端电压为 6 V，通过它的电流是 ______ A；若电压降为 3 V，它的电阻是 ______ Ω。</div>
-    <div class="q-fill">
-        <input type="text" placeholder="填答案" data-q="oh-01" autocomplete="off">
-        <button class="btn primary sm" data-submit="oh-01">提交</button>
-      </div>
-    <div class="q-fb" id="fb-oh-01"></div>
-  </div><div class="q" data-qid="pw-02">
-    <div class="q-head">
-      <span class="q-id">pw-02</span>
-      <span class="tag c">计算</span>
-      <span class="tag" style="background:var(--seg-bg);color:var(--seg-fg)">填空</span>
-    </div>
-    <div class="q-stem">一个标有「220 V 100 W」的灯泡，正常发光时通过它的电流是 ______ A，灯丝电阻是 ______ Ω。</div>
-    <div class="q-fill">
-        <input type="text" placeholder="填答案" data-q="pw-02" autocomplete="off">
-        <button class="btn primary sm" data-submit="pw-02">提交</button>
-      </div>
-    <div class="q-fb" id="fb-pw-02"></div>
-  </div><div class="q" data-qid="pw-03">
-    <div class="q-head">
-      <span class="q-id">pw-03</span>
-      <span class="tag c">计算</span>
-      <span class="tag" style="background:var(--seg-bg);color:var(--seg-fg)">填空</span>
-    </div>
-    <div class="q-stem">一个电阻为 10 Ω 的用电器通过 2 A 电流，通电 1 min 产生的热量是 ______ J。</div>
-    <div class="q-fill">
-        <input type="text" placeholder="填答案" data-q="pw-03" autocomplete="off">
-        <button class="btn primary sm" data-submit="pw-03">提交</button>
-      </div>
-    <div class="q-fb" id="fb-pw-03"></div>
-  </div><div class="q" data-qid="he-02">
-    <div class="q-head">
-      <span class="q-id">he-02</span>
-      <span class="tag c">计算</span>
-      <span class="tag" style="background:var(--seg-bg);color:var(--seg-fg)">填空</span>
-    </div>
-    <div class="q-stem">完全燃烧 0.5 kg 的某种燃料放出 1.5×10⁷ J 热量，该燃料的热值是 ______ J/kg。</div>
-    <div class="q-fill">
-        <input type="text" placeholder="填答案" data-q="he-02" autocomplete="off">
-        <button class="btn primary sm" data-submit="he-02">提交</button>
-      </div>
-    <div class="q-fb" id="fb-he-02"></div>
-  </div><div class="q" data-qid="ub-01">
+      <div class="q" data-qid="ub-01">
     <div class="q-head">
       <span class="q-id">ub-01</span>
       <span class="tag c">计算</span>
@@ -278,293 +94,26 @@
         <button class="btn primary sm" data-submit="ub-01">提交</button>
       </div>
     <div class="q-fb" id="fb-ub-01"></div>
-  </div><div class="q" data-qid="lv-02">
-    <div class="q-head">
-      <span class="q-id">lv-02</span>
-      <span class="tag c">计算</span>
-      <span class="tag" style="background:var(--seg-bg);color:var(--seg-fg)">填空</span>
-    </div>
-    <div class="q-stem">一根杠杆动力臂为 0.4 m，阻力臂为 0.1 m，阻力为 200 N，则所需动力为 ______ N。这是 ______（选填「省力」或「费力」）杠杆。</div>
-    <div class="q-fill">
-        <input type="text" placeholder="填答案" data-q="lv-02" autocomplete="off">
-        <button class="btn primary sm" data-submit="lv-02">提交</button>
-      </div>
-    <div class="q-fb" id="fb-lv-02"></div>
-  </div><div class="q" data-qid="pu-02">
-    <div class="q-head">
-      <span class="q-id">pu-02</span>
-      <span class="tag c">计算</span>
-      <span class="tag" style="background:var(--seg-bg);color:var(--seg-fg)">填空</span>
-    </div>
-    <div class="q-stem">用滑轮组提升重 300 N 的物体，承担物重的绳子有 3 段。不计摩擦和动滑轮重，所需拉力为 ______ N；物体升高 1 m，绳端移动 ______ m。</div>
-    <div class="q-fill">
-        <input type="text" placeholder="填答案" data-q="pu-02" autocomplete="off">
-        <button class="btn primary sm" data-submit="pu-02">提交</button>
-      </div>
-    <div class="q-fb" id="fb-pu-02"></div>
-  </div><div class="q" data-qid="se-01">
-    <div class="q-head">
-      <span class="q-id">se-01</span>
-      <span class="tag c">计算</span>
-      <span class="tag" style="background:var(--seg-bg);color:var(--seg-fg)">填空</span>
-    </div>
-    <div class="q-stem">电源电压 6 V 保持不变，定值电阻 R₁=10 Ω 与滑动变阻器 R₂ 串联。当 R₂=20 Ω 时，电路中的电流为 ______ A，R₁ 两端电压为 ______ V。</div>
-    <div class="q-fill">
-        <input type="text" placeholder="填答案" data-q="se-01" autocomplete="off">
-        <button class="btn primary sm" data-submit="se-01">提交</button>
-      </div>
-    <div class="q-fb" id="fb-se-01"></div>
-  </div><div class="q" data-qid="sh-01">
-    <div class="q-head">
-      <span class="q-id">sh-01</span>
-      <span class="tag c">计算</span>
-      <span class="tag" style="background:var(--seg-bg);color:var(--seg-fg)">填空</span>
-    </div>
-    <div class="q-stem">一个「220 V 1000 W」的电热水壶正常工作 5 min，消耗的电能是 ______ J；若这些热量全部被 2 kg 的水吸收，水温升高 ______ ℃。［c水=4.2×10³ J/(kg·℃)］</div>
-    <div class="q-fill">
-        <input type="text" placeholder="填答案" data-q="sh-01" autocomplete="off">
-        <button class="btn primary sm" data-submit="sh-01">提交</button>
-      </div>
-    <div class="q-fb" id="fb-sh-01"></div>
-  </div><div class="q" data-qid="sf-01">
-    <div class="q-head">
-      <span class="q-id">sf-01</span>
-      <span class="tag c">计算</span>
-      <span class="tag" style="background:var(--seg-bg);color:var(--seg-fg)">填空</span>
-    </div>
-    <div class="q-stem">用沿斜面向上 50 N 的力，把重 100 N 的物体沿长 2 m、高 1 m 的斜面匀速拉上顶端。总功是 ______ J，有用功是 ______ J，机械效率是 ______ %。</div>
-    <div class="q-fill">
-        <input type="text" placeholder="填答案" data-q="sf-01" autocomplete="off">
-        <button class="btn primary sm" data-submit="sf-01">提交</button>
-      </div>
-    <div class="q-fb" id="fb-sf-01"></div>
-  </div><div class="q" data-qid="dn-07">
-    <div class="q-head">
-      <span class="q-id">dn-07</span>
-      <span class="tag c">计算</span>
-      <span class="tag" style="background:var(--seg-bg);color:var(--seg-fg)">填空</span>
-    </div>
-    <div class="q-stem">一个铁球质量 158 g，体积 30 cm³。铁的密度 7.9 g/cm³，则球的实心部分体积为 ______ cm³，该球是 ______（选填「实心」或「空心」）的。</div>
-    <div class="q-fill">
-        <input type="text" placeholder="填答案" data-q="dn-07" autocomplete="off">
-        <button class="btn primary sm" data-submit="dn-07">提交</button>
-      </div>
-    <div class="q-fb" id="fb-dn-07"></div>
-  </div><div class="q" data-qid="mo-09">
-    <div class="q-head">
-      <span class="q-id">mo-09</span>
-      <span class="tag c">计算</span>
-      <span class="tag" style="background:var(--seg-bg);color:var(--seg-fg)">填空</span>
-    </div>
-    <div class="q-stem">质量 500 g 的水，温度从 80 ℃ 降到 20 ℃，放出的热量是 ______ J。［c水=4.2×10³ J/(kg·℃)］</div>
-    <div class="q-fill">
-        <input type="text" placeholder="填答案" data-q="mo-09" autocomplete="off">
-        <button class="btn primary sm" data-submit="mo-09">提交</button>
-      </div>
-    <div class="q-fb" id="fb-mo-09"></div>
-  </div><div class="q" data-qid="mo-10">
-    <div class="q-head">
-      <span class="q-id">mo-10</span>
-      <span class="tag c">计算</span>
-      <span class="tag" style="background:var(--seg-bg);color:var(--seg-fg)">填空</span>
-    </div>
-    <div class="q-stem">把 200 g、20 ℃ 的水加热到 60 ℃，需要吸收 ______ J 的热量。若由酒精灯提供，酒精热值 3×10⁷ J/kg，至少需完全燃烧 ______ g 酒精（不计热损失）。</div>
-    <div class="q-fill">
-        <input type="text" placeholder="填答案" data-q="mo-10" autocomplete="off">
-        <button class="btn primary sm" data-submit="mo-10">提交</button>
-      </div>
-    <div class="q-fb" id="fb-mo-10"></div>
-  </div><div class="q" data-qid="mb-05">
-    <div class="q-head">
-      <span class="q-id">mb-05</span>
-      <span class="tag c">计算</span>
-      <span class="tag" style="background:var(--seg-bg);color:var(--seg-fg)">填空</span>
-    </div>
-    <div class="q-stem">某人前一半路程速度 4 m/s，后一半路程速度 6 m/s，全程平均速度为 ______ m/s。</div>
-    <div class="q-fill">
-        <input type="text" placeholder="填答案" data-q="mb-05" autocomplete="off">
-        <button class="btn primary sm" data-submit="mb-05">提交</button>
-      </div>
-    <div class="q-fb" id="fb-mb-05"></div>
-  </div><div class="q" data-qid="fo-08">
-    <div class="q-head">
-      <span class="q-id">fo-08</span>
-      <span class="tag c">计算</span>
-      <span class="tag" style="background:var(--seg-bg);color:var(--seg-fg)">填空</span>
-    </div>
-    <div class="q-stem">一个物体的重力是 98 N，它的质量是 ______ kg。（g 取 9.8 N/kg）</div>
-    <div class="q-fill">
-        <input type="text" placeholder="填答案" data-q="fo-08" autocomplete="off">
-        <button class="btn primary sm" data-submit="fo-08">提交</button>
-      </div>
-    <div class="q-fb" id="fb-fo-08"></div>
-  </div><div class="q" data-qid="pr-06">
-    <div class="q-head">
-      <span class="q-id">pr-06</span>
-      <span class="tag c">计算</span>
-      <span class="tag" style="background:var(--seg-bg);color:var(--seg-fg)">填空</span>
-    </div>
-    <div class="q-stem">质量为 5 kg 的物体放在水平桌面上，与桌面的接触面积为 0.02 m²，对桌面的压强为 ______ Pa。（g 取 10 N/kg）</div>
-    <div class="q-fill">
-        <input type="text" placeholder="填答案" data-q="pr-06" autocomplete="off">
-        <button class="btn primary sm" data-submit="pr-06">提交</button>
-      </div>
-    <div class="q-fb" id="fb-pr-06"></div>
-  </div><div class="q" data-qid="pr-09">
-    <div class="q-head">
-      <span class="q-id">pr-09</span>
-      <span class="tag c">计算</span>
-      <span class="tag" style="background:var(--seg-bg);color:var(--seg-fg)">填空</span>
-    </div>
-    <div class="q-stem">水深 1.5 m 处，水的压强为 ______ Pa。若在该处有一个面积为 20 cm² 的小孔，水对小孔的压力为 ______ N。（ρ水=1.0×10³ kg/m³，g 取 10 N/kg）</div>
-    <div class="q-fill">
-        <input type="text" placeholder="填答案" data-q="pr-09" autocomplete="off">
-        <button class="btn primary sm" data-submit="pr-09">提交</button>
-      </div>
-    <div class="q-fb" id="fb-pr-09"></div>
-  </div><div class="q" data-qid="by-05">
-    <div class="q-head">
-      <span class="q-id">by-05</span>
-      <span class="tag c">计算</span>
-      <span class="tag" style="background:var(--seg-bg);color:var(--seg-fg)">填空</span>
-    </div>
-    <div class="q-stem">一个体积 500 cm³ 的木块，有 2/5 的体积浸入水中，受到的浮力为 ______ N。（ρ水=1.0×10³ kg/m³，g 取 10 N/kg）</div>
-    <div class="q-fill">
-        <input type="text" placeholder="填答案" data-q="by-05" autocomplete="off">
-        <button class="btn primary sm" data-submit="by-05">提交</button>
-      </div>
-    <div class="q-fb" id="fb-by-05"></div>
-  </div><div class="q" data-qid="by-08">
-    <div class="q-head">
-      <span class="q-id">by-08</span>
-      <span class="tag c">计算</span>
-      <span class="tag" style="background:var(--seg-bg);color:var(--seg-fg)">填空</span>
-    </div>
-    <div class="q-stem">一个物体漂浮在水面上，露出 1/3 的体积，则该物体的密度为 ______ kg/m³。（ρ水=1.0×10³ kg/m³）</div>
-    <div class="q-fill">
-        <input type="text" placeholder="填答案" data-q="by-08" autocomplete="off">
-        <button class="btn primary sm" data-submit="by-08">提交</button>
-      </div>
-    <div class="q-fb" id="fb-by-08"></div>
-  </div><div class="q" data-qid="lv-04">
-    <div class="q-head">
-      <span class="q-id">lv-04</span>
-      <span class="tag c">计算</span>
-      <span class="tag" style="background:var(--seg-bg);color:var(--seg-fg)">填空</span>
-    </div>
-    <div class="q-stem">一根杠杆动力臂 0.6 m、阻力臂 0.2 m、阻力 300 N，则动力为 ______ N；这是 ______ 杠杆。</div>
-    <div class="q-fill">
-        <input type="text" placeholder="填答案" data-q="lv-04" autocomplete="off">
-        <button class="btn primary sm" data-submit="lv-04">提交</button>
-      </div>
-    <div class="q-fb" id="fb-lv-04"></div>
-  </div><div class="q" data-qid="pu-04">
-    <div class="q-head">
-      <span class="q-id">pu-04</span>
-      <span class="tag c">计算</span>
-      <span class="tag" style="background:var(--seg-bg);color:var(--seg-fg)">填空</span>
-    </div>
-    <div class="q-stem">滑轮组承担物重的绳子有 4 段，用 150 N 的力把重 500 N 的物体匀速提升 2 m，则绳端移动 ______ m，总功为 ______ J。</div>
-    <div class="q-fill">
-        <input type="text" placeholder="填答案" data-q="pu-04" autocomplete="off">
-        <button class="btn primary sm" data-submit="pu-04">提交</button>
-      </div>
-    <div class="q-fb" id="fb-pu-04"></div>
-  </div><div class="q" data-qid="wp-06">
-    <div class="q-head">
-      <span class="q-id">wp-06</span>
-      <span class="tag c">计算</span>
-      <span class="tag" style="background:var(--seg-bg);color:var(--seg-fg)">填空</span>
-    </div>
-    <div class="q-stem">一台机器的功率是 2 kW，工作 5 min，做功 ______ J。</div>
-    <div class="q-fill">
-        <input type="text" placeholder="填答案" data-q="wp-06" autocomplete="off">
-        <button class="btn primary sm" data-submit="wp-06">提交</button>
-      </div>
-    <div class="q-fb" id="fb-wp-06"></div>
-  </div><div class="q" data-qid="wp-07">
-    <div class="q-head">
-      <span class="q-id">wp-07</span>
-      <span class="tag c">计算</span>
-      <span class="tag" style="background:var(--seg-bg);color:var(--seg-fg)">填空</span>
-    </div>
-    <div class="q-stem">用滑轮组把 600 N 的物体提高 1 m，拉力 250 N，绳端移动 3 m。有用功 ______ J，总功 ______ J，机械效率 ______ %。</div>
-    <div class="q-fill">
-        <input type="text" placeholder="填答案" data-q="wp-07" autocomplete="off">
-        <button class="btn primary sm" data-submit="wp-07">提交</button>
-      </div>
-    <div class="q-fb" id="fb-wp-07"></div>
-  </div><div class="q" data-qid="ci-06">
-    <div class="q-head">
-      <span class="q-id">ci-06</span>
-      <span class="tag c">计算</span>
-      <span class="tag" style="background:var(--seg-bg);color:var(--seg-fg)">填空</span>
-    </div>
-    <div class="q-stem">R₁=6 Ω 与 R₂=3 Ω 并联，总电阻为 ______ Ω。</div>
-    <div class="q-fill">
-        <input type="text" placeholder="填答案" data-q="ci-06" autocomplete="off">
-        <button class="btn primary sm" data-submit="ci-06">提交</button>
-      </div>
-    <div class="q-fb" id="fb-ci-06"></div>
-  </div><div class="q" data-qid="oh-04">
-    <div class="q-head">
-      <span class="q-id">oh-04</span>
-      <span class="tag c">计算</span>
-      <span class="tag" style="background:var(--seg-bg);color:var(--seg-fg)">填空</span>
-    </div>
-    <div class="q-stem">R₁=10 Ω 与 R₂=20 Ω 串联接在 6 V 电源上，电路电流为 ______ A，R₁ 两端电压为 ______ V。</div>
-    <div class="q-fill">
-        <input type="text" placeholder="填答案" data-q="oh-04" autocomplete="off">
-        <button class="btn primary sm" data-submit="oh-04">提交</button>
-      </div>
-    <div class="q-fb" id="fb-oh-04"></div>
-  </div><div class="q" data-qid="pw-05">
-    <div class="q-head">
-      <span class="q-id">pw-05</span>
-      <span class="tag c">计算</span>
-      <span class="tag" style="background:var(--seg-bg);color:var(--seg-fg)">填空</span>
-    </div>
-    <div class="q-stem">一个「220 V 1100 W」的电热水壶正常工作 10 min，消耗的电能为 ______ kW·h。</div>
-    <div class="q-fill">
-        <input type="text" placeholder="填答案" data-q="pw-05" autocomplete="off">
-        <button class="btn primary sm" data-submit="pw-05">提交</button>
-      </div>
-    <div class="q-fb" id="fb-pw-05"></div>
-  </div><div class="q" data-qid="eh-02">
-    <div class="q-head">
-      <span class="q-id">eh-02</span>
-      <span class="tag c">计算</span>
-      <span class="tag" style="background:var(--seg-bg);color:var(--seg-fg)">填空</span>
-    </div>
-    <div class="q-stem">一个电热器电阻 44 Ω，接在 220 V 电源上，通电 5 min 产生的热量为 ______ J。</div>
-    <div class="q-fill">
-        <input type="text" placeholder="填答案" data-q="eh-02" autocomplete="off">
-        <button class="btn primary sm" data-submit="eh-02">提交</button>
-      </div>
-    <div class="q-fb" id="fb-eh-02"></div>
-  </div><div class="q" data-qid="he-03">
-    <div class="q-head">
-      <span class="q-id">he-03</span>
-      <span class="tag c">计算</span>
-      <span class="tag" style="background:var(--seg-bg);color:var(--seg-fg)">填空</span>
-    </div>
-    <div class="q-stem">一台热机消耗 2 kg 燃料，燃料热值 4×10⁷ J/kg，做的有用功为 2.4×10⁷ J，则热机效率为 ______ %。</div>
-    <div class="q-fill">
-        <input type="text" placeholder="填答案" data-q="he-03" autocomplete="off">
-        <button class="btn primary sm" data-submit="he-03">提交</button>
-      </div>
-    <div class="q-fb" id="fb-he-03"></div>
   </div><div class="q" data-qid="sp-01">
     <div class="q-head">
       <span class="q-id">sp-01</span>
-      <span class="tag c">计算</span>
-      <span class="tag" style="background:var(--seg-bg);color:var(--seg-fg)">填空</span>
+      <span class="tag e">理解应用</span>
+      <span class="tag" style="background:var(--seg-bg);color:var(--seg-fg)">选择</span>
     </div>
-    <div class="q-stem">一个重 64 N 的空鱼缸放在水平桌面上，底面积 200 cm²，鱼缸对桌面的压强为 ______ Pa。</div>
-    <div class="q-fill">
-        <input type="text" placeholder="填答案" data-q="sp-01" autocomplete="off">
-        <button class="btn primary sm" data-submit="sp-01">提交</button>
-      </div>
+    <div class="q-stem">一个装满水的容器放在水平桌面上，若往水里放入一块漂浮的木块（水未溢出），则容器对桌面的压力（　　）</div>
+    <div class="q-opts">
+        <div class="q-opt" data-i="0" data-q="sp-01">
+          <span class="oi">A</span><span>变大</span>
+        </div>
+        <div class="q-opt" data-i="1" data-q="sp-01">
+          <span class="oi">B</span><span>变小</span>
+        </div>
+        <div class="q-opt" data-i="2" data-q="sp-01">
+          <span class="oi">C</span><span>不变</span>
+        </div>
+        <div class="q-opt" data-i="3" data-q="sp-01">
+          <span class="oi">D</span><span>无法判断</span>
+        </div></div>
     <div class="q-fb" id="fb-sp-01"></div>
   </div><div class="q" data-qid="sp-02">
     <div class="q-head">
@@ -578,6 +127,46 @@
         <button class="btn primary sm" data-submit="sp-02">提交</button>
       </div>
     <div class="q-fb" id="fb-sp-02"></div>
+  </div>
+    </div>
+    <div class="tab-panel" data-model-panel="elec">
+      <div class="cond-box" style="margin-top:0;margin-bottom:16px">
+        <div class="cond-title" style="color:var(--c-elec)">这个模型的解题顺序</div>
+        <ul><li>先从 I-U 图像上读出某个电压对应的电流</li><li>串联电流处处相等，据此分配电压</li><li>求范围时用滑变的最大值和最小值各算一次</li></ul>
+      </div>
+      <div class="q" data-qid="se-01">
+    <div class="q-head">
+      <span class="q-id">se-01</span>
+      <span class="tag c">计算</span>
+      <span class="tag" style="background:var(--seg-bg);color:var(--seg-fg)">填空</span>
+    </div>
+    <div class="q-stem">电源电压 6 V 保持不变，定值电阻 R₁=10 Ω 与滑动变阻器 R₂ 串联。当 R₂=20 Ω 时，电路中的电流为 ______ A，R₁ 两端电压为 ______ V。</div>
+    <div class="q-fill">
+        <input type="text" placeholder="填答案" data-q="se-01" autocomplete="off">
+        <button class="btn primary sm" data-submit="se-01">提交</button>
+      </div>
+    <div class="q-fb" id="fb-se-01"></div>
+  </div><div class="q" data-qid="se-02">
+    <div class="q-head">
+      <span class="q-id">se-02</span>
+      <span class="tag e">理解应用</span>
+      <span class="tag" style="background:var(--seg-bg);color:var(--seg-fg)">选择</span>
+    </div>
+    <div class="q-stem">小灯泡与滑动变阻器串联，当滑动变阻器阻值增大时（　　）</div>
+    <div class="q-opts">
+        <div class="q-opt" data-i="0" data-q="se-02">
+          <span class="oi">A</span><span>灯泡变亮</span>
+        </div>
+        <div class="q-opt" data-i="1" data-q="se-02">
+          <span class="oi">B</span><span>灯泡变暗</span>
+        </div>
+        <div class="q-opt" data-i="2" data-q="se-02">
+          <span class="oi">C</span><span>灯泡亮度不变</span>
+        </div>
+        <div class="q-opt" data-i="3" data-q="se-02">
+          <span class="oi">D</span><span>电路总功率变大</span>
+        </div></div>
+    <div class="q-fb" id="fb-se-02"></div>
   </div><div class="q" data-qid="se-03">
     <div class="q-head">
       <span class="q-id">se-03</span>
@@ -590,6 +179,25 @@
         <button class="btn primary sm" data-submit="se-03">提交</button>
       </div>
     <div class="q-fb" id="fb-se-03"></div>
+  </div>
+    </div>
+    <div class="tab-panel" data-model-panel="heat">
+      <div class="cond-box" style="margin-top:0;margin-bottom:16px">
+        <div class="cond-title" style="color:var(--c-heat)">这个模型的解题顺序</div>
+        <ul><li>电能 W=Pt，热量 Q=cmΔt</li><li>效率 η = Q吸/W（有用的除以总的）</li><li>多档位看电阻：电阻小的是高温档</li></ul>
+      </div>
+      <div class="q" data-qid="sh-01">
+    <div class="q-head">
+      <span class="q-id">sh-01</span>
+      <span class="tag c">计算</span>
+      <span class="tag" style="background:var(--seg-bg);color:var(--seg-fg)">填空</span>
+    </div>
+    <div class="q-stem">一个「220 V 1000 W」的电热水壶正常工作 5 min，消耗的电能是 ______ J；若这些热量全部被 2 kg 的水吸收，水温升高 ______ ℃。［c水=4.2×10³ J/(kg·℃)］</div>
+    <div class="q-fill">
+        <input type="text" placeholder="填答案" data-q="sh-01" autocomplete="off">
+        <button class="btn primary sm" data-submit="sh-01">提交</button>
+      </div>
+    <div class="q-fb" id="fb-sh-01"></div>
   </div><div class="q" data-qid="sh-02">
     <div class="q-head">
       <span class="q-id">sh-02</span>
@@ -602,6 +210,46 @@
         <button class="btn primary sm" data-submit="sh-02">提交</button>
       </div>
     <div class="q-fb" id="fb-sh-02"></div>
+  </div>
+    </div>
+    <div class="tab-panel" data-model-panel="force">
+      <div class="cond-box" style="margin-top:0;margin-bottom:16px">
+        <div class="cond-title" style="color:var(--c-wave)">这个模型的解题顺序</div>
+        <ul><li>斜面：W总=Fs（斜面长），W有=Gh（高度）</li><li>滑轮组：s=nh，绳端走 n 倍距离</li><li>效率 η=W有/W总，永远小于 1</li></ul>
+      </div>
+      <div class="q" data-qid="sf-01">
+    <div class="q-head">
+      <span class="q-id">sf-01</span>
+      <span class="tag c">计算</span>
+      <span class="tag" style="background:var(--seg-bg);color:var(--seg-fg)">填空</span>
+    </div>
+    <div class="q-stem">用沿斜面向上 50 N 的力，把重 100 N 的物体沿长 2 m、高 1 m 的斜面匀速拉上顶端。总功是 ______ J，有用功是 ______ J，机械效率是 ______ %。</div>
+    <div class="q-fill">
+        <input type="text" placeholder="填答案" data-q="sf-01" autocomplete="off">
+        <button class="btn primary sm" data-submit="sf-01">提交</button>
+      </div>
+    <div class="q-fb" id="fb-sf-01"></div>
+  </div><div class="q" data-qid="sf-02">
+    <div class="q-head">
+      <span class="q-id">sf-02</span>
+      <span class="tag e">理解应用</span>
+      <span class="tag" style="background:var(--seg-bg);color:var(--seg-fg)">选择</span>
+    </div>
+    <div class="q-stem">关于斜面的机械效率，下列说法正确的是（　　）</div>
+    <div class="q-opts">
+        <div class="q-opt" data-i="0" data-q="sf-02">
+          <span class="oi">A</span><span>斜面越陡机械效率越低</span>
+        </div>
+        <div class="q-opt" data-i="1" data-q="sf-02">
+          <span class="oi">B</span><span>斜面越缓越省力，但机械效率可能越低</span>
+        </div>
+        <div class="q-opt" data-i="2" data-q="sf-02">
+          <span class="oi">C</span><span>斜面的机械效率一定等于 100%</span>
+        </div>
+        <div class="q-opt" data-i="3" data-q="sf-02">
+          <span class="oi">D</span><span>斜面的机械效率与摩擦力无关</span>
+        </div></div>
+    <div class="q-fb" id="fb-sf-02"></div>
   </div><div class="q" data-qid="sf-03">
     <div class="q-head">
       <span class="q-id">sf-03</span>
@@ -615,7 +263,16 @@
       </div>
     <div class="q-fb" id="fb-sf-03"></div>
   </div>
+    </div>
+  </div>
 </section>
+
+<div class="note">
+  <b>最常见的三个丢分：</b>
+  ① 直接写「p=20/0.01=2000 Pa」——跳过了公式，丢公式分；
+  ② 面积用 cm² 没换成 m²，结果差 10000 倍；
+  ③ 题目问「质量」，你算了「重力」还写得挺对。
+</div>
 
 </main>
 <footer class="foot"><div class="foot-in">
@@ -635,16 +292,42 @@
 
 <script src="assets/app.js"></script>
 <script>
+function initTabs(root){
+  var box = document.querySelector(root); if(!box) return;
+  var btns = box.querySelectorAll('.tab-btn');
+  var panels = box.querySelectorAll('.tab-panel');
+  for(var i=0;i<btns.length;i++){
+    (function(btn, idx){
+      btn.addEventListener('click', function(){
+        for(var k=0;k<btns.length;k++) btns[k].classList.remove('on');
+        for(var m=0;m<panels.length;m++) panels[m].classList.remove('on');
+        btn.classList.add('on');
+        if(panels[idx]) panels[idx].classList.add('on');
+      });
+    })(btns[i], i);
+  }
+}
+function initAcc(sel){
+  var items = document.querySelectorAll(sel || '.acc');
+  for(var i=0;i<items.length;i++){
+    (function(it){
+      var head = it.querySelector('.acc-head');
+      if(!head) return;
+      head.addEventListener('click', function(){ it.classList.toggle('open'); });
+    })(items[i]);
+  }
+}
+</script>
+<script>
 (function(){
   var BY = {};
-  ([{"id":"dn-02","topic":"density","cap":"c","form":"fill","stem":"一个体积为 200 cm³ 的铝球，质量为 540 g。铝的密度为 2.7×10³ kg/m³，则铝球的密度为 ______ g/cm³，该球是 ______（选填「实心」或「空心」）的。","ans":["2.7","实心"],"why":"ρ=m/V=540/200=2.7 g/cm³，正好等于铝的密度，说明 200 cm³ 全是铝，是实心的。若实际体积小于 200 cm³ 才是空心。","traps":{"空心":"判断空心要看「质量÷密度」算出的体积是否小于总体积。本题 540÷2.7=200 cm³，恰好等于总体积，所以是实心。","2.6":"540÷200 算错。"}},{"id":"dn-03","topic":"density","cap":"c","form":"fill","stem":"某金属块质量 89 g，体积 10 cm³。它的密度是 ______ g/cm³，合 ______ kg/m³。","ans":["8.9","8900"],"why":"ρ=89/10=8.9 g/cm³；×10³ 得 8900 kg/m³（铜的密度）。","traps":{"890":"8.9×10³=8900，少乘了一个 10。","0.89":"除法算反了。"}},{"id":"mo-04","topic":"heat-capacity","cap":"c","form":"fill","stem":"质量为 2 kg 的水，温度从 20 ℃ 升高到 70 ℃，吸收的热量是 ______ J。［c水=4.2×10³ J/(kg·℃)］","ans":["4.2×10⁵"],"why":"Q=cmΔt=4.2×10³×2×50=4.2×10⁵ J。关键是 Δt 用「t−t₀」即 70−20=50 ℃。","traps":{"5.88×10⁵":"用了末温 70 当 Δt，忘了减初温。","4.2×10³":"忘了乘质量。"}},{"id":"mb-02","topic":"speed","cap":"c","form":"fill","stem":"一辆汽车以 72 km/h 的速度匀速行驶 10 min，通过的路程是 ______ km。","ans":["12"],"why":"10 min=1/6 h；s=vt=72×1/6=12 km。若用 m/s 则 72 km/h=20 m/s，10 min=600 s，s=20×600=12000 m=12 km。","traps":{"720":"把 10 min 当成 10 h。","0.2":"换算方向错了。"}},{"id":"fo-02","topic":"gravity","cap":"c","form":"fill","stem":"一个质量为 5 kg 的物体受到的重力是 ______ N（g 取 10 N/kg）；重力的方向总是 ______。","ans":["50","竖直向下"],"why":"G=mg=5×10=50 N；重力方向竖直向下（指向地心方向），不是「垂直向下」。","traps":{"5":"忘了乘 g。","垂直向下":"「竖直」与「垂直」不同：竖直是固定指向地心，垂直是垂直于某个面。"}},{"id":"pr-02","topic":"pressure-solid","cap":"c","form":"fill","stem":"一个质量 60 kg 的人站立在水平地面上，双脚与地面接触面积为 4×10⁻² m²。他对地面的压力是 ______ N，压强是 ______ Pa。（g 取 10 N/kg）","ans":["600","1.5×10⁴"],"why":"F=G=mg=600 N；p=F/S=600/(4×10⁻²)=1.5×10⁴ Pa。","traps":{"60":"把质量当压力。","1.5×10²":"面积换算错，4×10⁻² 别再除以 100。"}},{"id":"pr-04","topic":"pressure-liquid","cap":"c","form":"fill","stem":"水深 0.2 m 处的液体压强是 ______ Pa。（ρ水=1.0×10³ kg/m³，g 取 10 N/kg）","ans":["2000"],"why":"p=ρgh=1.0×10³×10×0.2=2000 Pa。","traps":{"200":"0.2×10=2，×10³=2000，少乘了一个 10。","2×10⁵":"把 0.2 m 当成 2 m。"}},{"id":"by-02","topic":"buoyancy","cap":"c","form":"fill","stem":"一个体积为 1×10⁻³ m³ 的物体完全浸没在水中，受到的浮力是 ______ N。（ρ水=1.0×10³ kg/m³，g 取 10 N/kg）","ans":["10"],"why":"F浮=ρ液gV排=1.0×10³×10×1×10⁻³=10 N。完全浸没时 V排=V物。","traps":{"1":"10³×10×10⁻³=10，指数算错。","1000":"忘了乘 g。"}},{"id":"wp-02","topic":"work-power","cap":"c","form":"fill","stem":"用 50 N 的水平拉力拉着物体沿水平方向移动 4 m，用时 2 s。拉力做的功是 ______ J，功率是 ______ W。","ans":["200","100"],"why":"W=Fs=50×4=200 J；P=W/t=200/2=100 W。","traps":{"50":"忘了乘距离。","100":"把功率当成功。"}},{"id":"wp-04","topic":"mech-efficiency","cap":"c","form":"fill","stem":"用滑轮组把重 400 N 的物体匀速提高 2 m，绳子自由端移动 6 m，拉力为 160 N。有用功是 ______ J，总功是 ______ J，机械效率是 ______ %。","ans":["800","960","83.3"],"why":"W有=Gh=400×2=800 J；W总=Fs=160×6=960 J；η=800/960≈83.3%。","traps":{"90":"用 800/… 算错分母。","66.7":"η 算成了 G/(nF) 里的某种错值。"}},{"id":"oh-01","topic":"ohm-law","cap":"c","form":"fill","stem":"一个阻值为 20 Ω 的电阻，两端电压为 6 V，通过它的电流是 ______ A；若电压降为 3 V，它的电阻是 ______ Ω。","ans":["0.3","20"],"why":"I=U/R=6/20=0.3 A；电阻不随电压变化，仍是 20 Ω——这是最常见的陷阱。","traps":{"10":"误以为电压减半电阻也减半。","0.15":"第二空把电阻当成了变化量（3/0.15=20 反推了）。"}},{"id":"pw-02","topic":"power","cap":"c","form":"fill","stem":"一个标有「220 V 100 W」的灯泡，正常发光时通过它的电流是 ______ A，灯丝电阻是 ______ Ω。","ans":["0.45","484"],"why":"I=P/U=100/220≈0.45 A；R=U²/P=220²/100=484 Ω。也可用 R=U/I=220/0.45≈484 Ω。","traps":{"2.2":"电阻用 R=P/U² 算错。"}},{"id":"pw-03","topic":"electric-heat","cap":"c","form":"fill","stem":"一个电阻为 10 Ω 的用电器通过 2 A 电流，通电 1 min 产生的热量是 ______ J。","ans":["2400"],"why":"Q=I²Rt=2²×10×60=4×10×60=2400 J。t 必须用秒。","traps":{"40":"忘了乘时间；也只算了 I²R。","240":"t 用成了 6 s 或忘记乘 10。"}},{"id":"he-02","topic":"heat-engine","cap":"c","form":"fill","stem":"完全燃烧 0.5 kg 的某种燃料放出 1.5×10⁷ J 热量，该燃料的热值是 ______ J/kg。","ans":["3×10⁷"],"why":"q=Q/m=1.5×10⁷/0.5=3×10⁷ J/kg。","traps":{"7.5×10⁶":"把除法算成了乘法。"}},{"id":"ub-01","topic":"syn-pressure-buoyancy","cap":"c","form":"fill","stem":"一个底面积 200 cm² 的鱼缸放在水平桌面上，鱼缸与水的总重 64 N。鱼缸对桌面的压强是 ______ Pa。","ans":["3200"],"why":"p=F/S，F=G=64 N，S=200 cm²=2×10⁻² m²；p=64/(2×10⁻²)=3200 Pa。关键是 cm² 换成 m²。","traps":{"6400":"面积换成 0.01 m² 了。","0.32":"没有把 cm² 换成 m²（200 cm²=0.02 m²）。"}},{"id":"lv-02","topic":"lever","cap":"c","form":"fill","stem":"一根杠杆动力臂为 0.4 m，阻力臂为 0.1 m，阻力为 200 N，则所需动力为 ______ N。这是 ______（选填「省力」或「费力」）杠杆。","ans":["50","省力"],"why":"F₁L₁=F₂L₂ → F₁=F₂L₂/L₁=200×0.1/0.4=50 N。动力臂大于阻力臂，省力。","traps":{"800":"把比例算反了。","费力":"动力臂长于阻力臂是省力杠杆。"}},{"id":"pu-02","topic":"pulley","cap":"c","form":"fill","stem":"用滑轮组提升重 300 N 的物体，承担物重的绳子有 3 段。不计摩擦和动滑轮重，所需拉力为 ______ N；物体升高 1 m，绳端移动 ______ m。","ans":["100","3"],"why":"F=G/n=300/3=100 N；s=nh=3×1=3 m（省力必费距离）。","traps":{"1":"绳端移动距离是物体升高的 n 倍。","900":"把 F=G/n 算成了 G×n。"}},{"id":"se-01","topic":"syn-electric","cap":"c","form":"fill","stem":"电源电压 6 V 保持不变，定值电阻 R₁=10 Ω 与滑动变阻器 R₂ 串联。当 R₂=20 Ω 时，电路中的电流为 ______ A，R₁ 两端电压为 ______ V。","ans":["0.2","2"],"why":"总电阻 10+20=30 Ω，I=6/30=0.2 A；U₁=IR₁=0.2×10=2 V。这是综合计算的第一步：先求总电流，再分压。","traps":{"6":"误以为 R₁ 分得全部电压。","0.6":"只除以了 R₁。"}},{"id":"sh-01","topic":"syn-heat-electric","cap":"c","form":"fill","stem":"一个「220 V 1000 W」的电热水壶正常工作 5 min，消耗的电能是 ______ J；若这些热量全部被 2 kg 的水吸收，水温升高 ______ ℃。［c水=4.2×10³ J/(kg·℃)］","ans":["3×10⁵","35.7"],"why":"W=Pt=1000×300=3×10⁵ J；Q=cmΔt → Δt=Q/(cm)=3×10⁵/(4.2×10³×2)≈35.7 ℃。","traps":{"5000":"5 min 没换成 300 s。","71.4":"忘了乘质量 2 kg。"}},{"id":"sf-01","topic":"syn-force-work","cap":"c","form":"fill","stem":"用沿斜面向上 50 N 的力，把重 100 N 的物体沿长 2 m、高 1 m 的斜面匀速拉上顶端。总功是 ______ J，有用功是 ______ J，机械效率是 ______ %。","ans":["100","100","100"],"why":"W总=Fs=50×2=100 J；W有=Gh=100×1=100 J；η=100/100=100%（题设未计摩擦）。","traps":{"50":"总功用成了 F 本体。","200":"W有 用成了 G×斜面长。"}},{"id":"dn-07","topic":"density-app","cap":"c","form":"fill","stem":"一个铁球质量 158 g，体积 30 cm³。铁的密度 7.9 g/cm³，则球的实心部分体积为 ______ cm³，该球是 ______（选填「实心」或「空心」）的。","ans":["20","空心"],"why":"V实=m/ρ=158/7.9=20 cm³ < 30 cm³，所以是空心的，空心部分 10 cm³。","traps":{"30":"用了总体积。","实心":"20 < 30，说明有 10 cm³ 是空的。"}},{"id":"mo-09","topic":"heat-capacity","cap":"c","form":"fill","stem":"质量 500 g 的水，温度从 80 ℃ 降到 20 ℃，放出的热量是 ______ J。［c水=4.2×10³ J/(kg·℃)］","ans":["1.26×10⁵"],"why":"Q=cmΔt=4.2×10³×0.5×60=1.26×10⁵ J。Δt=80−20=60 ℃，质量要换成 0.5 kg。","traps":{"2.1×10⁵":"质量用成了 0.5 但 Δt 用了末温。","1.26×10⁸":"质量没换成 kg（用了 500）。"}},{"id":"mo-10","topic":"heat-calc","cap":"c","form":"fill","stem":"把 200 g、20 ℃ 的水加热到 60 ℃，需要吸收 ______ J 的热量。若由酒精灯提供，酒精热值 3×10⁷ J/kg，至少需完全燃烧 ______ g 酒精（不计热损失）。","ans":["3.36×10⁴","1.12"],"why":"Q吸=4.2×10³×0.2×40=3.36×10⁴ J；m=Q/q=3.36×10⁴/(3×10⁷)=1.12×10⁻³ kg=1.12 g。","traps":{"0.112":"单位换算错（应该是 1.12 g）。","3.36×10³":"Δt 算错。"}},{"id":"mb-05","topic":"speed","cap":"c","form":"fill","stem":"某人前一半路程速度 4 m/s，后一半路程速度 6 m/s，全程平均速度为 ______ m/s。","ans":["4.8"],"why":"设总路程 2s，t₁=s/4、t₂=s/6，v=2s/(s/4+s/6)=2/(1/4+1/6)=2/(5/12)=4.8 m/s。不是 (4+6)/2=5。","traps":{"5":"这是算术平均，只有当两段「时间相等」时才成立。这里是路程相等。"}},{"id":"fo-08","topic":"gravity","cap":"c","form":"fill","stem":"一个物体的重力是 98 N，它的质量是 ______ kg。（g 取 9.8 N/kg）","ans":["10"],"why":"m=G/g=98/9.8=10 kg。","traps":{"960.4":"把除法做成了乘法。"}},{"id":"pr-06","topic":"pressure-solid","cap":"c","form":"fill","stem":"质量为 5 kg 的物体放在水平桌面上，与桌面的接触面积为 0.02 m²，对桌面的压强为 ______ Pa。（g 取 10 N/kg）","ans":["2500"],"why":"F=G=mg=50 N；p=F/S=50/0.02=2500 Pa。","traps":{"50":"只算了压力，没除以面积。","250":"面积换成 0.2 了。"}},{"id":"pr-09","topic":"pressure-liquid","cap":"c","form":"fill","stem":"水深 1.5 m 处，水的压强为 ______ Pa。若在该处有一个面积为 20 cm² 的小孔，水对小孔的压力为 ______ N。（ρ水=1.0×10³ kg/m³，g 取 10 N/kg）","ans":["1.5×10⁴","30"],"why":"p=ρgh=10³×10×1.5=1.5×10⁴ Pa；F=pS=1.5×10⁴×20×10⁻⁴=30 N。","traps":{"150":"面积没换成 m²。","1.5×10⁵":"h 用了 15 m。"}},{"id":"by-05","topic":"buoyancy","cap":"c","form":"fill","stem":"一个体积 500 cm³ 的木块，有 2/5 的体积浸入水中，受到的浮力为 ______ N。（ρ水=1.0×10³ kg/m³，g 取 10 N/kg）","ans":["2"],"why":"V排=500×2/5=200 cm³=2×10⁻⁴ m³；F浮=10³×10×2×10⁻⁴=2 N。","traps":{"5":"用了全部体积 500 cm³。","0.2":"体积没换成 m³。"}},{"id":"by-08","topic":"buoyancy-float","cap":"c","form":"fill","stem":"一个物体漂浮在水面上，露出 1/3 的体积，则该物体的密度为 ______ kg/m³。（ρ水=1.0×10³ kg/m³）","ans":["667"],"why":"漂浮时 F浮=G：ρ水gV排=ρ物gV物，V排=2/3V物，所以 ρ物=2/3ρ水≈667 kg/m³。","traps":{"333":"用了露出的 1/3 而不是浸入的 2/3。","1000":"露出了就不是水的密度。"}},{"id":"lv-04","topic":"lever","cap":"c","form":"fill","stem":"一根杠杆动力臂 0.6 m、阻力臂 0.2 m、阻力 300 N，则动力为 ______ N；这是 ______ 杠杆。","ans":["100","省力"],"why":"F₁=F₂L₂/L₁=300×0.2/0.6=100 N。动力臂长于阻力臂，省力。","traps":{"900":"把比例算反。"}},{"id":"pu-04","topic":"pulley","cap":"c","form":"fill","stem":"滑轮组承担物重的绳子有 4 段，用 150 N 的力把重 500 N 的物体匀速提升 2 m，则绳端移动 ______ m，总功为 ______ J。","ans":["8","1200"],"why":"s=nh=4×2=8 m；W总=Fs=150×8=1200 J。","traps":{"2":"绳端移动不等于物体升高。","1000":"总功用成了 Gh。"}},{"id":"wp-06","topic":"work-power","cap":"c","form":"fill","stem":"一台机器的功率是 2 kW，工作 5 min，做功 ______ J。","ans":["6×10⁵"],"why":"W=Pt=2000×300=6×10⁵ J。kW 要换成 W，min 要换成 s。","traps":{"600":"功率没换成 W。","10000":"时间用了 5 s。"}},{"id":"wp-07","topic":"mech-efficiency","cap":"c","form":"fill","stem":"用滑轮组把 600 N 的物体提高 1 m，拉力 250 N，绳端移动 3 m。有用功 ______ J，总功 ______ J，机械效率 ______ %。","ans":["600","750","80"],"why":"W有=Gh=600×1=600 J；W总=Fs=250×3=750 J；η=600/750=80%。","traps":{"100":"η 算错。","450":"W总算错。"}},{"id":"ci-06","topic":"circuit-series","cap":"c","form":"fill","stem":"R₁=6 Ω 与 R₂=3 Ω 并联，总电阻为 ______ Ω。","ans":["2"],"why":"1/R=1/6+1/3=1/6+2/6=3/6，R=2 Ω。并联总电阻小于任何一个分电阻。","traps":{"9":"把并联当串联相加。","4.5":"求了算术平均。"}},{"id":"oh-04","topic":"ohm-law","cap":"c","form":"fill","stem":"R₁=10 Ω 与 R₂=20 Ω 串联接在 6 V 电源上，电路电流为 ______ A，R₁ 两端电压为 ______ V。","ans":["0.2","2"],"why":"R总=30 Ω，I=6/30=0.2 A；U₁=IR₁=0.2×10=2 V。","traps":{"6":"误以为 R₁ 分得全部电压。","0.3":"只除了一个电阻。"}},{"id":"pw-05","topic":"power","cap":"c","form":"fill","stem":"一个「220 V 1100 W」的电热水壶正常工作 10 min，消耗的电能为 ______ kW·h。","ans":["0.183"],"why":"W=Pt=1.1 kW × (10/60) h ≈ 0.183 kW·h。用 kW·h 时，功率用 kW、时间用 h。","traps":{"11":"功率用成了 1100 kW。","660000":"这是焦耳值 6.6×10⁵ J，不是 kW·h。"}},{"id":"eh-02","topic":"electric-heat","cap":"c","form":"fill","stem":"一个电热器电阻 44 Ω，接在 220 V 电源上，通电 5 min 产生的热量为 ______ J。","ans":["3.3×10⁵"],"why":"纯电阻电器：Q=W=U²t/R=220²×300/44=48400×300/44=3.3×10⁵ J。","traps":{"48400":"只算了功率。","1.1×10⁵":"时间用了 100 s 或算错。"}},{"id":"he-03","topic":"heat-engine","cap":"c","form":"fill","stem":"一台热机消耗 2 kg 燃料，燃料热值 4×10⁷ J/kg，做的有用功为 2.4×10⁷ J，则热机效率为 ______ %。","ans":["30"],"why":"Q放=mq=2×4×10⁷=8×10⁷ J；η=W有/Q放=2.4×10⁷/8×10⁷=30%。","traps":{"60":"忘了乘质量 2 kg。"}},{"id":"sp-01","topic":"syn-pressure-buoyancy","cap":"c","form":"fill","stem":"一个重 64 N 的空鱼缸放在水平桌面上，底面积 200 cm²，鱼缸对桌面的压强为 ______ Pa。","ans":["3200"],"why":"p=F/S=64/(200×10⁻⁴)=64/0.02=3200 Pa。关键在 cm² 换成 m²。","traps":{"6400":"面积用了 0.01 m²。","0.32":"面积没换算。"}},{"id":"sp-02","topic":"syn-pressure-buoyancy","cap":"c","form":"fill","stem":"上题中若鱼缸水深 0.2 m，水对鱼缸底的压强为 ______ Pa，水对缸底的压力为 ______ N。（ρ水=1.0×10³ kg/m³，g 取 10 N/kg）","ans":["2000","40"],"why":"p=ρgh=10³×10×0.2=2000 Pa；F=pS=2000×0.02=40 N。","traps":{"64":"把鱼缸对桌面的压力当成了水对缸底的压力。","200":"p 算错一个数量级。"}},{"id":"se-03","topic":"syn-electric","cap":"c","form":"fill","stem":"电源电压 4.5 V，R₁=5 Ω 与滑动变阻器串联。当滑变阻值为 10 Ω 时，电路电流为 ______ A，滑变两端电压为 ______ V。","ans":["0.3","3"],"why":"R总=5+10=15 Ω，I=4.5/15=0.3 A；U滑=IR滑=0.3×10=3 V。","traps":{"0.9":"只除了 R₁。","1.5":"滑变电压用错了电阻。"}},{"id":"sh-02","topic":"syn-heat-electric","cap":"c","form":"fill","stem":"一个电热器「220 V 500 W」正常工作 10 min 放出的热量是 ______ J。若 5 kg 水吸收这些热量的 80%，水温升高 ______ ℃。［c水=4.2×10³ J/(kg·℃)］","ans":["3×10⁵","11.4"],"why":"Q=Pt=500×600=3×10⁵ J；有效吸热=3×10⁵×0.8=2.4×10⁵ J；Δt=2.4×10⁵/(4.2×10³×5)≈11.4 ℃。","traps":{"14.3":"忘了乘 80%。"}},{"id":"sf-03","topic":"syn-force-work","cap":"c","form":"fill","stem":"沿长 4 m、高 1 m 的斜面，用 125 N 的力把 400 N 的物体匀速推上顶端。有用功 ______ J，总功 ______ J，效率 ______ %。","ans":["400","500","80"],"why":"W有=Gh=400×1=400 J；W总=Fs=125×4=500 J；η=400/500=80%。","traps":{"100":"效率算错。","1600":"W有 用了 G×斜面长。"}}]).forEach(function(q){ BY[q.id]=q; });
+  ([{"id":"ub-01","topic":"syn-pressure-buoyancy","cap":"c","form":"fill","stem":"一个底面积 200 cm² 的鱼缸放在水平桌面上，鱼缸与水的总重 64 N。鱼缸对桌面的压强是 ______ Pa。","ans":["3200"],"why":"p=F/S，F=G=64 N，S=200 cm²=2×10⁻² m²；p=64/(2×10⁻²)=3200 Pa。关键是 cm² 换成 m²。","traps":{"6400":"面积换成 0.01 m² 了。","0.32":"没有把 cm² 换成 m²（200 cm²=0.02 m²）。"}},{"id":"se-01","topic":"syn-electric","cap":"c","form":"fill","stem":"电源电压 6 V 保持不变，定值电阻 R₁=10 Ω 与滑动变阻器 R₂ 串联。当 R₂=20 Ω 时，电路中的电流为 ______ A，R₁ 两端电压为 ______ V。","ans":["0.2","2"],"why":"总电阻 10+20=30 Ω，I=6/30=0.2 A；U₁=IR₁=0.2×10=2 V。这是综合计算的第一步：先求总电流，再分压。","traps":{"6":"误以为 R₁ 分得全部电压。","0.6":"只除以了 R₁。"}},{"id":"se-02","topic":"syn-electric","cap":"e","form":"sel","stem":"小灯泡与滑动变阻器串联，当滑动变阻器阻值增大时（　　）","opts":["灯泡变亮","灯泡变暗","灯泡亮度不变","电路总功率变大"],"ans":1,"why":"滑变阻值增大 → 总电阻增大 → 电流减小 → 灯泡实际功率 P=I²R 减小 → 变暗。","traps":{"0":"阻值增大电流减小，灯变暗。","3":"总电阻增大，总功率 P=U²/R 减小。"}},{"id":"sh-01","topic":"syn-heat-electric","cap":"c","form":"fill","stem":"一个「220 V 1000 W」的电热水壶正常工作 5 min，消耗的电能是 ______ J；若这些热量全部被 2 kg 的水吸收，水温升高 ______ ℃。［c水=4.2×10³ J/(kg·℃)］","ans":["3×10⁵","35.7"],"why":"W=Pt=1000×300=3×10⁵ J；Q=cmΔt → Δt=Q/(cm)=3×10⁵/(4.2×10³×2)≈35.7 ℃。","traps":{"5000":"5 min 没换成 300 s。","71.4":"忘了乘质量 2 kg。"}},{"id":"sf-01","topic":"syn-force-work","cap":"c","form":"fill","stem":"用沿斜面向上 50 N 的力，把重 100 N 的物体沿长 2 m、高 1 m 的斜面匀速拉上顶端。总功是 ______ J，有用功是 ______ J，机械效率是 ______ %。","ans":["100","100","100"],"why":"W总=Fs=50×2=100 J；W有=Gh=100×1=100 J；η=100/100=100%（题设未计摩擦）。","traps":{"50":"总功用成了 F 本体。","200":"W有 用成了 G×斜面长。"}},{"id":"sf-02","topic":"syn-force-work","cap":"e","form":"sel","stem":"关于斜面的机械效率，下列说法正确的是（　　）","opts":["斜面越陡机械效率越低","斜面越缓越省力，但机械效率可能越低","斜面的机械效率一定等于 100%","斜面的机械效率与摩擦力无关"],"ans":1,"why":"斜面越缓越省力，但物体在斜面上移动距离更长、克服摩擦做的额外功更多，效率降低。","traps":{"0":"斜面越陡效率越高（额外功占比小）。","2":"有摩擦就不可能 100%。","3":"摩擦是额外功的主要来源。"}},{"id":"sp-01","topic":"syn-pressure-buoyancy","cap":"e","form":"sel","stem":"一个装满水的容器放在水平桌面上，若往水里放入一块漂浮的木块（水未溢出），则容器对桌面的压力（　　）","opts":["变大","变小","不变","无法判断"],"ans":0,"why":"木块漂浮时排开水的重力等于木块重力，水位升高但总重（容器+水+木块）增加，所以对桌面的压力变大。","traps":{"1":"水未溢出，没有东西减少。","2":"木块有重量，加进去总重一定增加。"}},{"id":"sp-02","topic":"syn-pressure-buoyancy","cap":"c","form":"fill","stem":"上题中若鱼缸水深 0.2 m，水对鱼缸底的压强为 ______ Pa，水对缸底的压力为 ______ N。（ρ水=1.0×10³ kg/m³，g 取 10 N/kg）","ans":["2000","40"],"why":"p=ρgh=10³×10×0.2=2000 Pa；F=pS=2000×0.02=40 N。","traps":{"64":"把鱼缸对桌面的压力当成了水对缸底的压力。","200":"p 算错一个数量级。"}},{"id":"se-03","topic":"syn-electric","cap":"c","form":"fill","stem":"电源电压 4.5 V，R₁=5 Ω 与滑动变阻器串联。当滑变阻值为 10 Ω 时，电路电流为 ______ A，滑变两端电压为 ______ V。","ans":["0.3","3"],"why":"R总=5+10=15 Ω，I=4.5/15=0.3 A；U滑=IR滑=0.3×10=3 V。","traps":{"0.9":"只除了 R₁。","1.5":"滑变电压用错了电阻。"}},{"id":"sh-02","topic":"syn-heat-electric","cap":"c","form":"fill","stem":"一个电热器「220 V 500 W」正常工作 10 min 放出的热量是 ______ J。若 5 kg 水吸收这些热量的 80%，水温升高 ______ ℃。［c水=4.2×10³ J/(kg·℃)］","ans":["3×10⁵","11.4"],"why":"Q=Pt=500×600=3×10⁵ J；有效吸热=3×10⁵×0.8=2.4×10⁵ J；Δt=2.4×10⁵/(4.2×10³×5)≈11.4 ℃。","traps":{"14.3":"忘了乘 80%。"}},{"id":"sf-03","topic":"syn-force-work","cap":"c","form":"fill","stem":"沿长 4 m、高 1 m 的斜面，用 125 N 的力把 400 N 的物体匀速推上顶端。有用功 ______ J，总功 ______ J，效率 ______ %。","ans":["400","500","80"],"why":"W有=Gh=400×1=400 J；W总=Fs=125×4=500 J；η=400/500=80%。","traps":{"100":"效率算错。","1600":"W有 用了 G×斜面长。"}}]).forEach(function(q){ BY[q.id]=q; });
   window.__QS = BY;
-  var qids = Object.keys(BY);
 
   function escH(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
   function norm(x){ return String(x).trim().replace(/[，,\s]/g,'').replace(/[−–—]/g,'-'); }
 
-  function initQ(qid){
+  window.initQ = function(qid){
     var q = BY[qid]; if(!q) return;
     var box = document.querySelector('.q[data-qid="'+qid+'"]'); if(!box) return;
     var fb = document.getElementById('fb-'+qid);
@@ -703,10 +386,28 @@
       if(btn) btn.addEventListener('click', submit);
       if(inp) inp.addEventListener('keydown', function(e){ if(e.key==='Enter') submit(); });
     }
-  }
+  };
+})();
 
-  window.initQ = initQ;
-  qids.forEach(initQ);
+(function(){
+  var ALL = [{"id":"ub-01","topic":"syn-pressure-buoyancy","cap":"c","form":"fill","stem":"一个底面积 200 cm² 的鱼缸放在水平桌面上，鱼缸与水的总重 64 N。鱼缸对桌面的压强是 ______ Pa。","ans":["3200"],"why":"p=F/S，F=G=64 N，S=200 cm²=2×10⁻² m²；p=64/(2×10⁻²)=3200 Pa。关键是 cm² 换成 m²。","traps":{"6400":"面积换成 0.01 m² 了。","0.32":"没有把 cm² 换成 m²（200 cm²=0.02 m²）。"}},{"id":"se-01","topic":"syn-electric","cap":"c","form":"fill","stem":"电源电压 6 V 保持不变，定值电阻 R₁=10 Ω 与滑动变阻器 R₂ 串联。当 R₂=20 Ω 时，电路中的电流为 ______ A，R₁ 两端电压为 ______ V。","ans":["0.2","2"],"why":"总电阻 10+20=30 Ω，I=6/30=0.2 A；U₁=IR₁=0.2×10=2 V。这是综合计算的第一步：先求总电流，再分压。","traps":{"6":"误以为 R₁ 分得全部电压。","0.6":"只除以了 R₁。"}},{"id":"se-02","topic":"syn-electric","cap":"e","form":"sel","stem":"小灯泡与滑动变阻器串联，当滑动变阻器阻值增大时（　　）","opts":["灯泡变亮","灯泡变暗","灯泡亮度不变","电路总功率变大"],"ans":1,"why":"滑变阻值增大 → 总电阻增大 → 电流减小 → 灯泡实际功率 P=I²R 减小 → 变暗。","traps":{"0":"阻值增大电流减小，灯变暗。","3":"总电阻增大，总功率 P=U²/R 减小。"}},{"id":"sh-01","topic":"syn-heat-electric","cap":"c","form":"fill","stem":"一个「220 V 1000 W」的电热水壶正常工作 5 min，消耗的电能是 ______ J；若这些热量全部被 2 kg 的水吸收，水温升高 ______ ℃。［c水=4.2×10³ J/(kg·℃)］","ans":["3×10⁵","35.7"],"why":"W=Pt=1000×300=3×10⁵ J；Q=cmΔt → Δt=Q/(cm)=3×10⁵/(4.2×10³×2)≈35.7 ℃。","traps":{"5000":"5 min 没换成 300 s。","71.4":"忘了乘质量 2 kg。"}},{"id":"sf-01","topic":"syn-force-work","cap":"c","form":"fill","stem":"用沿斜面向上 50 N 的力，把重 100 N 的物体沿长 2 m、高 1 m 的斜面匀速拉上顶端。总功是 ______ J，有用功是 ______ J，机械效率是 ______ %。","ans":["100","100","100"],"why":"W总=Fs=50×2=100 J；W有=Gh=100×1=100 J；η=100/100=100%（题设未计摩擦）。","traps":{"50":"总功用成了 F 本体。","200":"W有 用成了 G×斜面长。"}},{"id":"sf-02","topic":"syn-force-work","cap":"e","form":"sel","stem":"关于斜面的机械效率，下列说法正确的是（　　）","opts":["斜面越陡机械效率越低","斜面越缓越省力，但机械效率可能越低","斜面的机械效率一定等于 100%","斜面的机械效率与摩擦力无关"],"ans":1,"why":"斜面越缓越省力，但物体在斜面上移动距离更长、克服摩擦做的额外功更多，效率降低。","traps":{"0":"斜面越陡效率越高（额外功占比小）。","2":"有摩擦就不可能 100%。","3":"摩擦是额外功的主要来源。"}},{"id":"sp-01","topic":"syn-pressure-buoyancy","cap":"e","form":"sel","stem":"一个装满水的容器放在水平桌面上，若往水里放入一块漂浮的木块（水未溢出），则容器对桌面的压力（　　）","opts":["变大","变小","不变","无法判断"],"ans":0,"why":"木块漂浮时排开水的重力等于木块重力，水位升高但总重（容器+水+木块）增加，所以对桌面的压力变大。","traps":{"1":"水未溢出，没有东西减少。","2":"木块有重量，加进去总重一定增加。"}},{"id":"sp-02","topic":"syn-pressure-buoyancy","cap":"c","form":"fill","stem":"上题中若鱼缸水深 0.2 m，水对鱼缸底的压强为 ______ Pa，水对缸底的压力为 ______ N。（ρ水=1.0×10³ kg/m³，g 取 10 N/kg）","ans":["2000","40"],"why":"p=ρgh=10³×10×0.2=2000 Pa；F=pS=2000×0.02=40 N。","traps":{"64":"把鱼缸对桌面的压力当成了水对缸底的压力。","200":"p 算错一个数量级。"}},{"id":"se-03","topic":"syn-electric","cap":"c","form":"fill","stem":"电源电压 4.5 V，R₁=5 Ω 与滑动变阻器串联。当滑变阻值为 10 Ω 时，电路电流为 ______ A，滑变两端电压为 ______ V。","ans":["0.3","3"],"why":"R总=5+10=15 Ω，I=4.5/15=0.3 A；U滑=IR滑=0.3×10=3 V。","traps":{"0.9":"只除了 R₁。","1.5":"滑变电压用错了电阻。"}},{"id":"sh-02","topic":"syn-heat-electric","cap":"c","form":"fill","stem":"一个电热器「220 V 500 W」正常工作 10 min 放出的热量是 ______ J。若 5 kg 水吸收这些热量的 80%，水温升高 ______ ℃。［c水=4.2×10³ J/(kg·℃)］","ans":["3×10⁵","11.4"],"why":"Q=Pt=500×600=3×10⁵ J；有效吸热=3×10⁵×0.8=2.4×10⁵ J；Δt=2.4×10⁵/(4.2×10³×5)≈11.4 ℃。","traps":{"14.3":"忘了乘 80%。"}},{"id":"sf-03","topic":"syn-force-work","cap":"c","form":"fill","stem":"沿长 4 m、高 1 m 的斜面，用 125 N 的力把 400 N 的物体匀速推上顶端。有用功 ______ J，总功 ______ J，效率 ______ %。","ans":["400","500","80"],"why":"W有=Gh=400×1=400 J；W总=Fs=125×4=500 J；η=400/500=80%。","traps":{"100":"效率算错。","1600":"W有 用了 G×斜面长。"}}];
+  var BY = {}; ALL.forEach(function(q){ BY[q.id]=q; });
+  window.__QS = BY;
+  ALL.forEach(function(q){ initQ(q.id); });
+
+  // 模型卡切换
+  var cards = document.querySelectorAll('.model-card');
+  var panels = document.querySelectorAll('[data-model-panel]');
+  cards.forEach(function(c){
+    c.addEventListener('click', function(){
+      var id = c.dataset.model;
+      cards.forEach(function(x){ x.classList.remove('on'); });
+      c.classList.add('on');
+      panels.forEach(function(p){
+        p.classList.toggle('on', p.dataset.modelPanel === id);
+      });
+    });
+  });
 })();
 </script>
 <script>

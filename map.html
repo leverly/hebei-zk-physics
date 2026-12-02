@@ -34,542 +34,710 @@
 </div></header>
 <main class="wrap">
 
-<div class="page-head">
+<div class="page-head" style="padding-bottom:12px">
   <div class="crumb"><a href="index.html">首页</a> / 知识地图</div>
   <h1>知识地图</h1>
-  <p class="lede">按课标三级主题铺开的 57 个知识点。
-  每个知识点标出<b>要练哪几项能力</b>、<b>在哪种题型里出现</b>、<b>挂着哪个必做实验</b>。
-  点击进入知识点页：讲清楚 → 例题 → 练。</p>
+  <p class="lede">57 个知识点按课标三级主题铺开。每个知识点标出要练的能力点、在哪种题型里出现、挂着哪个必做实验。</p>
 </div>
 
-<div class="note" style="margin-bottom:22px">
-  <b>能力点图例：</b>
-  <span class="tag k" style="margin:0 4px">识记辨析</span>
-  <span class="tag e" style="margin:0 4px">理解应用</span>
-  <span class="tag x" style="margin:0 4px">实验探究</span>
-  <span class="tag c" style="margin:0 4px">计算</span>
-  <span class="tag d" style="margin:0 4px">作图</span>
-  —— 同一个知识点可能对应多项能力，练的时候要分清是哪一项弱。
+<div class="map-overview">
+  <div class="map-donut">
+    <div class="donut-wrap">
+    <svg viewBox="0 0 168 168" width="168" height="168" class="donut"><circle cx="84" cy="84" r="72" fill="none"
+      stroke="var(--c-wave)" stroke-width="24"
+      stroke-dasharray="111.11 341.28"
+      stroke-dashoffset="0.00"
+      transform="rotate(-90 84 84)"
+      style="transition:stroke-dasharray .6s var(--ease)"/><circle cx="84" cy="84" r="72" fill="none"
+      stroke="var(--c-mech)" stroke-width="24"
+      stroke-dasharray="230.16 222.23"
+      stroke-dashoffset="-111.11"
+      transform="rotate(-90 84 84)"
+      style="transition:stroke-dasharray .6s var(--ease)"/><circle cx="84" cy="84" r="72" fill="none"
+      stroke="var(--c-elec)" stroke-width="24"
+      stroke-dasharray="71.43 380.96"
+      stroke-dashoffset="-341.28"
+      transform="rotate(-90 84 84)"
+      style="transition:stroke-dasharray .6s var(--ease)"/><circle cx="84" cy="84" r="72" fill="none"
+      stroke="var(--c-heat)" stroke-width="24"
+      stroke-dasharray="39.68 412.71"
+      stroke-dashoffset="-412.71"
+      transform="rotate(-90 84 84)"
+      style="transition:stroke-dasharray .6s var(--ease)"/></svg>
+    
+  </div>
+  </div>
+  <div class="map-legend">
+    
+      <div class="ml-row">
+        <span class="dl-dot" style="background:var(--c-wave)"></span>
+        <span>物质</span>
+        <b>14</b>
+      </div>
+      <div class="ml-row">
+        <span class="dl-dot" style="background:var(--c-mech)"></span>
+        <span>运动与相互作用</span>
+        <b>29</b>
+      </div>
+      <div class="ml-row">
+        <span class="dl-dot" style="background:var(--c-elec)"></span>
+        <span>能量</span>
+        <b>9</b>
+      </div>
+      <div class="ml-row">
+        <span class="dl-dot" style="background:var(--c-heat)"></span>
+        <span>综合</span>
+        <b>5</b>
+      </div>
+  </div>
+  <div class="map-caps">
+    <div class="mc-title">能力点图例</div>
+    <div class="stat-strip">
+      <span class="stat-pill"><i style="background:var(--accent)"></i>识记辨析</span><span class="stat-pill"><i style="background:var(--purple)"></i>理解应用</span><span class="stat-pill"><i style="background:var(--ok)"></i>实验探究</span><span class="stat-pill"><i style="background:var(--gold)"></i>计算</span><span class="stat-pill"><i style="background:var(--rose)"></i>作图</span>
+    </div>
+  </div>
 </div>
 
-<section class="theme-block">
-      <div class="theme-head">
-        <span class="theme-dot" style="background:var(--c-wave)"></span>
-        <h2>物质</h2>
-        <span class="cnt">14 个知识点</span>
+<div id="mapTabs">
+  <div class="tabs"><button class="tab-btn on" data-theme-tab="物质">
+      <span style="color:var(--c-wave)">🧊</span>
+      物质<span class="cnt">14</span>
+    </button><button class="tab-btn" data-theme-tab="运动与相互作用">
+      <span style="color:var(--c-mech)">⚙️</span>
+      运动与相互作用<span class="cnt">29</span>
+    </button><button class="tab-btn" data-theme-tab="能量">
+      <span style="color:var(--c-elec)">⚡</span>
+      能量<span class="cnt">9</span>
+    </button><button class="tab-btn" data-theme-tab="综合">
+      <span style="color:var(--c-heat)">🔗</span>
+      综合<span class="cnt">5</span>
+    </button></div>
+  <div class="tab-panel on" data-theme-panel="物质">
+      <div class="theme-banner" style="--tc:var(--c-wave)">
+        <span class="tb-icon">🧊</span>
+        <div>
+          <b>物质</b>
+          <p>密度、物态变化、分子与内能、新材料</p>
+        </div>
+        <span class="tb-cnt">14<small>个知识点</small></span>
       </div>
       
-      <div class="sub-block">
-        <div class="sub-title">物质的属性</div>
-        <div class="topic-grid">
-          <a class="topic-card" href="topic/mass.html">
-              <div class="nm">质量<span class="book-badge">九全</span></div>
-              <div class="nt">质量的单位与换算（1 kg=1000 g）、天平的使用规则（放平、归零、左物右码、砝码由大到小）。</div>
-              <div class="meta">
-                <span class="tag k">识记辨析</span><span class="tag e">理解应用</span>
-                <span class="qn">4 题</span>
-              </div>
-            </a><a class="topic-card" href="topic/density.html">
-              <div class="nm">密度<span class="book-badge">九全</span></div>
-              <div class="nt">ρ=m/V 及变形；单位 g/cm³ 与 kg/m³ 换算（1 g/cm³=10³ kg/m³）；测密度两种路径（先测质量后测体积 / 先测体积后测质量会导致什么偏差）。</div>
-              <div class="meta">
-                <span class="tag k">识记辨析</span><span class="tag e">理解应用</span><span class="tag x">实验探究</span><span class="tag c">计算</span>
-                <span class="qn">5 题</span>
-              </div>
-            </a><a class="topic-card" href="topic/density-app.html">
-              <div class="nm">密度的应用<span class="book-badge">九全</span></div>
-              <div class="nt">鉴别物质、判断空心实心、合金密度、样品含沙量。核心是「用 ρ=m/V 反推未知量」。</div>
-              <div class="meta">
-                <span class="tag e">理解应用</span><span class="tag c">计算</span>
-                <span class="qn">2 题</span>
-              </div>
-            </a><a class="topic-card" href="topic/heat-capacity.html">
-              <div class="nm">比热容<span class="book-badge">九全</span></div>
-              <div class="nt">c=Q/(mΔt)；水的比热容大（4.2×10³ J/(kg·℃)）的两种应用——调温、作冷却剂。实验要控制「质量相同、加热相同」。</div>
-              <div class="meta">
-                <span class="tag k">识记辨析</span><span class="tag e">理解应用</span><span class="tag x">实验探究</span><span class="tag c">计算</span>
-                <span class="qn">4 题</span>
-              </div>
-            </a><a class="topic-card" href="topic/heat-calc.html">
-              <div class="nm">热量计算与热平衡<span class="book-badge">九全</span></div>
-              <div class="nt">Q吸=cmΔt、Q放=cmΔt；不计热损失时 Q吸=Q放（热平衡方程）；Δt 是「温度变化量」不是末温。</div>
-              <div class="meta">
-                <span class="tag e">理解应用</span><span class="tag c">计算</span>
-                <span class="qn">2 题</span>
-              </div>
-            </a><a class="topic-card" href="topic/unit-estimate.html">
-              <div class="nm">物理量与估测<span class="book-badge">八上</span></div>
-              <div class="nt">常考估测：中学生质量约 50 kg、身高 1.6 m、体温 37 ℃、脉搏 70 次/分、步行速度约 1.1 m/s、教室高约 3 m、电功率（灯泡 40 W、空调 1000 W）。**每年选择第 1 题几乎必考。**</div>
-              <div class="meta">
-                <span class="tag k">识记辨析</span>
-                <span class="qn">3 题</span>
-              </div>
-            </a><a class="topic-card" href="topic/unit-convert.html">
-              <div class="nm">单位与换算<span class="book-badge">八上</span></div>
-              <div class="nt">长度（1 m=100 cm=10³ mm）、面积（1 m²=10⁴ cm²）、体积（1 L=1 dm³=10⁻³ m³=10³ cm³）、质量（1 t=10³ kg）、速度（1 m/s=3.6 km/h）、密度（1 g/cm³=10³ kg/m³）。**换算是填空第一大失分点。**</div>
-              <div class="meta">
-                <span class="tag k">识记辨析</span><span class="tag e">理解应用</span>
-                <span class="qn">4 题</span>
-              </div>
-            </a>
+      <div class="acc open">
+        <div class="acc-head">
+          <span class="acc-arrow">▸</span>
+          <span class="acc-title">物质的属性</span>
+          <span class="acc-meta">7 个知识点</span>
+        </div>
+        <div class="acc-body">
+          <div class="topic-grid">
+            <a class="topic-card" href="topic/mass.html">
+                <div class="nm">质量<span class="book-badge">九全</span></div>
+                <div class="nt">质量的单位与换算（1 kg=1000 g）、天平的使用规则（放平、归零、左物右码、砝码由大到小）。</div>
+                <div class="meta">
+                  <span class="tag k">识记辨析</span><span class="tag e">理解应用</span>
+                  <span class="qn">4 题</span>
+                </div>
+              </a><a class="topic-card" href="topic/density.html">
+                <div class="nm">密度<span class="book-badge">九全</span></div>
+                <div class="nt">ρ=m/V 及变形；单位 g/cm³ 与 kg/m³ 换算（1 g/cm³=10³ kg/m³）；测密度两种路径（先测质量后测体积 / 先测体积后测质量会导致什么偏差）。</div>
+                <div class="meta">
+                  <span class="tag k">识记辨析</span><span class="tag e">理解应用</span><span class="tag x">实验探究</span><span class="tag c">计算</span>
+                  <span class="qn">5 题</span>
+                </div>
+              </a><a class="topic-card" href="topic/density-app.html">
+                <div class="nm">密度的应用<span class="book-badge">九全</span></div>
+                <div class="nt">鉴别物质、判断空心实心、合金密度、样品含沙量。核心是「用 ρ=m/V 反推未知量」。</div>
+                <div class="meta">
+                  <span class="tag e">理解应用</span><span class="tag c">计算</span>
+                  <span class="qn">2 题</span>
+                </div>
+              </a><a class="topic-card" href="topic/heat-capacity.html">
+                <div class="nm">比热容<span class="book-badge">九全</span></div>
+                <div class="nt">c=Q/(mΔt)；水的比热容大（4.2×10³ J/(kg·℃)）的两种应用——调温、作冷却剂。实验要控制「质量相同、加热相同」。</div>
+                <div class="meta">
+                  <span class="tag k">识记辨析</span><span class="tag e">理解应用</span><span class="tag x">实验探究</span><span class="tag c">计算</span>
+                  <span class="qn">4 题</span>
+                </div>
+              </a><a class="topic-card" href="topic/heat-calc.html">
+                <div class="nm">热量计算与热平衡<span class="book-badge">九全</span></div>
+                <div class="nt">Q吸=cmΔt、Q放=cmΔt；不计热损失时 Q吸=Q放（热平衡方程）；Δt 是「温度变化量」不是末温。</div>
+                <div class="meta">
+                  <span class="tag e">理解应用</span><span class="tag c">计算</span>
+                  <span class="qn">2 题</span>
+                </div>
+              </a><a class="topic-card" href="topic/unit-estimate.html">
+                <div class="nm">物理量与估测<span class="book-badge">八上</span></div>
+                <div class="nt">常考估测：中学生质量约 50 kg、身高 1.6 m、体温 37 ℃、脉搏 70 次/分、步行速度约 1.1 m/s、教室高约 3 m、电功率（灯泡 40 W、空调 1000 W）。**每年选择第 1 题几乎必考。**</div>
+                <div class="meta">
+                  <span class="tag k">识记辨析</span>
+                  <span class="qn">3 题</span>
+                </div>
+              </a><a class="topic-card" href="topic/unit-convert.html">
+                <div class="nm">单位与换算<span class="book-badge">八上</span></div>
+                <div class="nt">长度（1 m=100 cm=10³ mm）、面积（1 m²=10⁴ cm²）、体积（1 L=1 dm³=10⁻³ m³=10³ cm³）、质量（1 t=10³ kg）、速度（1 m/s=3.6 km/h）、密度（1 g/cm³=10³ kg/m³）。**换算是填空第一大失分点。**</div>
+                <div class="meta">
+                  <span class="tag k">识记辨析</span><span class="tag e">理解应用</span>
+                  <span class="qn">4 题</span>
+                </div>
+              </a>
+          </div>
         </div>
       </div>
-      <div class="sub-block">
-        <div class="sub-title">物质的形态与变化</div>
-        <div class="topic-grid">
-          <a class="topic-card" href="topic/states.html">
-              <div class="nm">温度与温度计<span class="book-badge">八上</span></div>
-              <div class="nt">温度计原理（液体热胀冷缩）、读数（视线与液柱上表面相平）、体温计的特殊构造（缩口、可离体读数）。</div>
-              <div class="meta">
-                <span class="tag k">识记辨析</span><span class="tag x">实验探究</span>
-                <span class="qn">2 题</span>
-              </div>
-            </a><a class="topic-card" href="topic/states-melt.html">
-              <div class="nm">熔化与凝固<span class="book-badge">八上</span></div>
-              <div class="nt">晶体有熔点、非晶体没有；熔化吸热温度不变（晶体）；图像识别（平台段是熔化过程）。</div>
-              <div class="meta">
-                <span class="tag k">识记辨析</span><span class="tag e">理解应用</span><span class="tag x">实验探究</span>
-                <span class="qn">3 题</span>
-              </div>
-            </a><a class="topic-card" href="topic/states-vapor.html">
-              <div class="nm">汽化与液化<span class="book-badge">八上</span></div>
-              <div class="nt">蒸发与沸腾的区别；沸点与气压的关系；液化两种方式（降温、压缩体积）；「白气」是小液滴不是水蒸气。</div>
-              <div class="meta">
-                <span class="tag k">识记辨析</span><span class="tag e">理解应用</span><span class="tag x">实验探究</span>
-                <span class="qn">4 题</span>
-              </div>
-            </a><a class="topic-card" href="topic/states-sublime.html">
-              <div class="nm">升华与凝华<span class="book-badge">八上</span></div>
-              <div class="nt">升华吸热（干冰、樟脑丸变小）、凝华放热（霜、雾凇）。判断口诀：看「由什么变什么」。</div>
-              <div class="meta">
-                <span class="tag k">识记辨析</span>
-                <span class="qn">2 题</span>
-              </div>
-            </a>
+      <div class="acc">
+        <div class="acc-head">
+          <span class="acc-arrow">▸</span>
+          <span class="acc-title">物质的形态与变化</span>
+          <span class="acc-meta">4 个知识点</span>
+        </div>
+        <div class="acc-body">
+          <div class="topic-grid">
+            <a class="topic-card" href="topic/states.html">
+                <div class="nm">温度与温度计<span class="book-badge">八上</span></div>
+                <div class="nt">温度计原理（液体热胀冷缩）、读数（视线与液柱上表面相平）、体温计的特殊构造（缩口、可离体读数）。</div>
+                <div class="meta">
+                  <span class="tag k">识记辨析</span><span class="tag x">实验探究</span>
+                  <span class="qn">2 题</span>
+                </div>
+              </a><a class="topic-card" href="topic/states-melt.html">
+                <div class="nm">熔化与凝固<span class="book-badge">八上</span></div>
+                <div class="nt">晶体有熔点、非晶体没有；熔化吸热温度不变（晶体）；图像识别（平台段是熔化过程）。</div>
+                <div class="meta">
+                  <span class="tag k">识记辨析</span><span class="tag e">理解应用</span><span class="tag x">实验探究</span>
+                  <span class="qn">3 题</span>
+                </div>
+              </a><a class="topic-card" href="topic/states-vapor.html">
+                <div class="nm">汽化与液化<span class="book-badge">八上</span></div>
+                <div class="nt">蒸发与沸腾的区别；沸点与气压的关系；液化两种方式（降温、压缩体积）；「白气」是小液滴不是水蒸气。</div>
+                <div class="meta">
+                  <span class="tag k">识记辨析</span><span class="tag e">理解应用</span><span class="tag x">实验探究</span>
+                  <span class="qn">4 题</span>
+                </div>
+              </a><a class="topic-card" href="topic/states-sublime.html">
+                <div class="nm">升华与凝华<span class="book-badge">八上</span></div>
+                <div class="nt">升华吸热（干冰、樟脑丸变小）、凝华放热（霜、雾凇）。判断口诀：看「由什么变什么」。</div>
+                <div class="meta">
+                  <span class="tag k">识记辨析</span>
+                  <span class="qn">2 题</span>
+                </div>
+              </a>
+          </div>
         </div>
       </div>
-      <div class="sub-block">
-        <div class="sub-title">物质的结构与尺度</div>
-        <div class="topic-grid">
-          <a class="topic-card" href="topic/molecule.html">
-              <div class="nm">分子热运动与内能<span class="book-badge">九全</span></div>
-              <div class="nt">扩散现象说明分子在不停做无规则运动；温度越高越剧烈；分子间同时存在引力和斥力。</div>
-              <div class="meta">
-                <span class="tag k">识记辨析</span><span class="tag e">理解应用</span>
-                <span class="qn">2 题</span>
-              </div>
-            </a><a class="topic-card" href="topic/micro-world.html">
-              <div class="nm">微观世界与尺度<span class="book-badge">九全</span></div>
-              <div class="nt">物质由分子、原子组成，原子由原子核和电子组成；尺度数量级（分子 10⁻¹⁰ m、原子核 10⁻¹⁵ m）；纳米材料。</div>
-              <div class="meta">
-                <span class="tag k">识记辨析</span>
-                <span class="qn">2 题</span>
-              </div>
-            </a><a class="topic-card" href="topic/new-material.html">
-              <div class="nm">新材料及其应用<span class="book-badge">九全</span></div>
-              <div class="nt">半导体（二极管单向导电）、超导体（零电阻，用于输电和磁悬浮）、纳米材料。考法多为「下列材料适合做什么」。</div>
-              <div class="meta">
-                <span class="tag k">识记辨析</span>
-                <span class="qn">2 题</span>
-              </div>
-            </a>
+      <div class="acc">
+        <div class="acc-head">
+          <span class="acc-arrow">▸</span>
+          <span class="acc-title">物质的结构与尺度</span>
+          <span class="acc-meta">3 个知识点</span>
+        </div>
+        <div class="acc-body">
+          <div class="topic-grid">
+            <a class="topic-card" href="topic/molecule.html">
+                <div class="nm">分子热运动与内能<span class="book-badge">九全</span></div>
+                <div class="nt">扩散现象说明分子在不停做无规则运动；温度越高越剧烈；分子间同时存在引力和斥力。</div>
+                <div class="meta">
+                  <span class="tag k">识记辨析</span><span class="tag e">理解应用</span>
+                  <span class="qn">2 题</span>
+                </div>
+              </a><a class="topic-card" href="topic/micro-world.html">
+                <div class="nm">微观世界与尺度<span class="book-badge">九全</span></div>
+                <div class="nt">物质由分子、原子组成，原子由原子核和电子组成；尺度数量级（分子 10⁻¹⁰ m、原子核 10⁻¹⁵ m）；纳米材料。</div>
+                <div class="meta">
+                  <span class="tag k">识记辨析</span>
+                  <span class="qn">2 题</span>
+                </div>
+              </a><a class="topic-card" href="topic/new-material.html">
+                <div class="nm">新材料及其应用<span class="book-badge">九全</span></div>
+                <div class="nt">半导体（二极管单向导电）、超导体（零电阻，用于输电和磁悬浮）、纳米材料。考法多为「下列材料适合做什么」。</div>
+                <div class="meta">
+                  <span class="tag k">识记辨析</span>
+                  <span class="qn">2 题</span>
+                </div>
+              </a>
+          </div>
         </div>
       </div>
-    </section><section class="theme-block">
-      <div class="theme-head">
-        <span class="theme-dot" style="background:var(--c-mech)"></span>
-        <h2>运动与相互作用</h2>
-        <span class="cnt">29 个知识点</span>
+    </div><div class="tab-panel" data-theme-panel="运动与相互作用">
+      <div class="theme-banner" style="--tc:var(--c-mech)">
+        <span class="tb-icon">⚙️</span>
+        <div>
+          <b>运动与相互作用</b>
+          <p>力学主干 + 声光 + 电和磁</p>
+        </div>
+        <span class="tb-cnt">29<small>个知识点</small></span>
       </div>
       
-      <div class="sub-block">
-        <div class="sub-title">多种多样的运动形式</div>
-        <div class="topic-grid">
-          <a class="topic-card" href="topic/motion-basic.html">
-              <div class="nm">机械运动与参照物<span class="book-badge">八上</span></div>
-              <div class="nt">运动和静止的相对性；参照物选择决定运动描述；不能选研究对象自身作参照物。</div>
-              <div class="meta">
-                <span class="tag k">识记辨析</span><span class="tag e">理解应用</span>
-                <span class="qn">2 题</span>
-              </div>
-            </a><a class="topic-card" href="topic/speed.html">
-              <div class="nm">速度<span class="book-badge">八上</span></div>
-              <div class="nt">v=s/t 及变形；单位 m/s 与 km/h 换算（1 m/s=3.6 km/h）；平均速度不是速度的平均值。</div>
-              <div class="meta">
-                <span class="tag k">识记辨析</span><span class="tag e">理解应用</span><span class="tag x">实验探究</span><span class="tag c">计算</span>
-                <span class="qn">4 题</span>
-              </div>
-            </a>
+      <div class="acc open">
+        <div class="acc-head">
+          <span class="acc-arrow">▸</span>
+          <span class="acc-title">多种多样的运动形式</span>
+          <span class="acc-meta">2 个知识点</span>
+        </div>
+        <div class="acc-body">
+          <div class="topic-grid">
+            <a class="topic-card" href="topic/motion-basic.html">
+                <div class="nm">机械运动与参照物<span class="book-badge">八上</span></div>
+                <div class="nt">运动和静止的相对性；参照物选择决定运动描述；不能选研究对象自身作参照物。</div>
+                <div class="meta">
+                  <span class="tag k">识记辨析</span><span class="tag e">理解应用</span>
+                  <span class="qn">2 题</span>
+                </div>
+              </a><a class="topic-card" href="topic/speed.html">
+                <div class="nm">速度<span class="book-badge">八上</span></div>
+                <div class="nt">v=s/t 及变形；单位 m/s 与 km/h 换算（1 m/s=3.6 km/h）；平均速度不是速度的平均值。</div>
+                <div class="meta">
+                  <span class="tag k">识记辨析</span><span class="tag e">理解应用</span><span class="tag x">实验探究</span><span class="tag c">计算</span>
+                  <span class="qn">4 题</span>
+                </div>
+              </a>
+          </div>
         </div>
       </div>
-      <div class="sub-block">
-        <div class="sub-title">机械运动和力</div>
-        <div class="topic-grid">
-          <a class="topic-card" href="topic/force-basic.html">
-              <div class="nm">力的概念与三要素<span class="book-badge">八下</span></div>
-              <div class="nt">力是物体对物体的作用（施力物体同时是受力物体）；三要素（大小、方向、作用点）影响效果；力的示意图画法。</div>
-              <div class="meta">
-                <span class="tag k">识记辨析</span><span class="tag e">理解应用</span><span class="tag d">作图</span>
-                <span class="qn">2 题</span>
-              </div>
-            </a><a class="topic-card" href="topic/gravity.html">
-              <div class="nm">重力<span class="book-badge">八下</span></div>
-              <div class="nt">G=mg，g=9.8 N/kg（粗算取 10）；方向竖直向下（不是垂直向下）；重心不一定在物体上。</div>
-              <div class="meta">
-                <span class="tag k">识记辨析</span><span class="tag e">理解应用</span><span class="tag c">计算</span>
-                <span class="qn">3 题</span>
-              </div>
-            </a><a class="topic-card" href="topic/elasticity.html">
-              <div class="nm">弹力与弹簧测力计<span class="book-badge">八下</span></div>
-              <div class="nt">弹簧测力计原理（弹性限度内伸长与拉力成正比）；使用前调零、测力方向与轴线一致。</div>
-              <div class="meta">
-                <span class="tag k">识记辨析</span><span class="tag x">实验探究</span>
-                <span class="qn">2 题</span>
-              </div>
-            </a><a class="topic-card" href="topic/friction.html">
-              <div class="nm">摩擦力<span class="book-badge">八下</span></div>
-              <div class="nt">滑动摩擦力与压力和接触面粗糙度有关，与接触面积、速度无关；实验必须「匀速直线拉动」（二力平衡）。</div>
-              <div class="meta">
-                <span class="tag k">识记辨析</span><span class="tag e">理解应用</span><span class="tag x">实验探究</span>
-                <span class="qn">3 题</span>
-              </div>
-            </a><a class="topic-card" href="topic/force-balance.html">
-              <div class="nm">二力平衡与牛顿第一定律<span class="book-badge">八下</span></div>
-              <div class="nt">二力平衡四条件（同体、等大、反向、共线）；惯性是属性不是力（不能说「受惯性作用」）。</div>
-              <div class="meta">
-                <span class="tag k">识记辨析</span><span class="tag e">理解应用</span>
-                <span class="qn">3 题</span>
-              </div>
-            </a><a class="topic-card" href="topic/pressure-solid.html">
-              <div class="nm">固体压强<span class="book-badge">八下</span></div>
-              <div class="nt">p=F/S；增大减小压强的方法；**只有柱状物体才能用 p=ρgh**（这是最常被误用的公式）。</div>
-              <div class="meta">
-                <span class="tag k">识记辨析</span><span class="tag e">理解应用</span><span class="tag c">计算</span>
-                <span class="qn">4 题</span>
-              </div>
-            </a><a class="topic-card" href="topic/pressure-liquid.html">
-              <div class="nm">液体压强<span class="book-badge">八下</span></div>
-              <div class="nt">p=ρ液gh，只与液体密度和深度有关，与容器形状、液体总量无关；深度是「从自由液面往下量」。</div>
-              <div class="meta">
-                <span class="tag k">识记辨析</span><span class="tag e">理解应用</span><span class="tag x">实验探究</span><span class="tag c">计算</span>
-                <span class="qn">4 题</span>
-              </div>
-            </a><a class="topic-card" href="topic/pressure-gas.html">
-              <div class="nm">大气压强与流体压强<span class="book-badge">八下</span></div>
-              <div class="nt">1 标准大气压≈1.0×10⁵ Pa（支持 76 cm 水银柱）；流速越大压强越小（飞机升力、火车站黄线）。</div>
-              <div class="meta">
-                <span class="tag k">识记辨析</span><span class="tag e">理解应用</span>
-                <span class="qn">2 题</span>
-              </div>
-            </a><a class="topic-card" href="topic/buoyancy.html">
-              <div class="nm">浮力<span class="book-badge">八下</span></div>
-              <div class="nt">F浮=ρ液gV排——V 是**排开液体体积**不是物体体积；漂浮时 V排&lt;V物，浸没时相等；称重法 F浮=G−F拉。</div>
-              <div class="meta">
-                <span class="tag k">识记辨析</span><span class="tag e">理解应用</span><span class="tag x">实验探究</span><span class="tag c">计算</span>
-                <span class="qn">5 题</span>
-              </div>
-            </a><a class="topic-card" href="topic/buoyancy-float.html">
-              <div class="nm">物体的浮沉条件<span class="book-badge">八下</span></div>
-              <div class="nt">比较 F浮 与 G：上浮/下沉/悬浮/漂浮；密度比较法 ρ物 与 ρ液；轮船（空心）、潜水艇（改自重）、气球（改体积）。</div>
-              <div class="meta">
-                <span class="tag k">识记辨析</span><span class="tag e">理解应用</span><span class="tag c">计算</span>
-                <span class="qn">3 题</span>
-              </div>
-            </a><a class="topic-card" href="topic/lever.html">
-              <div class="nm">杠杆<span class="book-badge">八下</span></div>
-              <div class="nt">F1L1=F2L2；力臂是**支点到力的作用线的距离**（不是支点到作用点的距离）；省力杠杆费距离。</div>
-              <div class="meta">
-                <span class="tag k">识记辨析</span><span class="tag e">理解应用</span><span class="tag x">实验探究</span><span class="tag c">计算</span><span class="tag d">作图</span>
-                <span class="qn">4 题</span>
-              </div>
-            </a><a class="topic-card" href="topic/pulley.html">
-              <div class="nm">滑轮与滑轮组<span class="book-badge">八下</span></div>
-              <div class="nt">定滑轮改方向不省力、动滑轮省一半力但费一倍距离；n 段绳承担物重时 F=G/n（不计摩擦和动滑轮重）。</div>
-              <div class="meta">
-                <span class="tag k">识记辨析</span><span class="tag e">理解应用</span><span class="tag c">计算</span><span class="tag d">作图</span>
-                <span class="qn">4 题</span>
-              </div>
-            </a>
+      <div class="acc">
+        <div class="acc-head">
+          <span class="acc-arrow">▸</span>
+          <span class="acc-title">机械运动和力</span>
+          <span class="acc-meta">12 个知识点</span>
+        </div>
+        <div class="acc-body">
+          <div class="topic-grid">
+            <a class="topic-card" href="topic/force-basic.html">
+                <div class="nm">力的概念与三要素<span class="book-badge">八下</span></div>
+                <div class="nt">力是物体对物体的作用（施力物体同时是受力物体）；三要素（大小、方向、作用点）影响效果；力的示意图画法。</div>
+                <div class="meta">
+                  <span class="tag k">识记辨析</span><span class="tag e">理解应用</span><span class="tag d">作图</span>
+                  <span class="qn">2 题</span>
+                </div>
+              </a><a class="topic-card" href="topic/gravity.html">
+                <div class="nm">重力<span class="book-badge">八下</span></div>
+                <div class="nt">G=mg，g=9.8 N/kg（粗算取 10）；方向竖直向下（不是垂直向下）；重心不一定在物体上。</div>
+                <div class="meta">
+                  <span class="tag k">识记辨析</span><span class="tag e">理解应用</span><span class="tag c">计算</span>
+                  <span class="qn">3 题</span>
+                </div>
+              </a><a class="topic-card" href="topic/elasticity.html">
+                <div class="nm">弹力与弹簧测力计<span class="book-badge">八下</span></div>
+                <div class="nt">弹簧测力计原理（弹性限度内伸长与拉力成正比）；使用前调零、测力方向与轴线一致。</div>
+                <div class="meta">
+                  <span class="tag k">识记辨析</span><span class="tag x">实验探究</span>
+                  <span class="qn">2 题</span>
+                </div>
+              </a><a class="topic-card" href="topic/friction.html">
+                <div class="nm">摩擦力<span class="book-badge">八下</span></div>
+                <div class="nt">滑动摩擦力与压力和接触面粗糙度有关，与接触面积、速度无关；实验必须「匀速直线拉动」（二力平衡）。</div>
+                <div class="meta">
+                  <span class="tag k">识记辨析</span><span class="tag e">理解应用</span><span class="tag x">实验探究</span>
+                  <span class="qn">3 题</span>
+                </div>
+              </a><a class="topic-card" href="topic/force-balance.html">
+                <div class="nm">二力平衡与牛顿第一定律<span class="book-badge">八下</span></div>
+                <div class="nt">二力平衡四条件（同体、等大、反向、共线）；惯性是属性不是力（不能说「受惯性作用」）。</div>
+                <div class="meta">
+                  <span class="tag k">识记辨析</span><span class="tag e">理解应用</span>
+                  <span class="qn">3 题</span>
+                </div>
+              </a><a class="topic-card" href="topic/pressure-solid.html">
+                <div class="nm">固体压强<span class="book-badge">八下</span></div>
+                <div class="nt">p=F/S；增大减小压强的方法；**只有柱状物体才能用 p=ρgh**（这是最常被误用的公式）。</div>
+                <div class="meta">
+                  <span class="tag k">识记辨析</span><span class="tag e">理解应用</span><span class="tag c">计算</span>
+                  <span class="qn">4 题</span>
+                </div>
+              </a><a class="topic-card" href="topic/pressure-liquid.html">
+                <div class="nm">液体压强<span class="book-badge">八下</span></div>
+                <div class="nt">p=ρ液gh，只与液体密度和深度有关，与容器形状、液体总量无关；深度是「从自由液面往下量」。</div>
+                <div class="meta">
+                  <span class="tag k">识记辨析</span><span class="tag e">理解应用</span><span class="tag x">实验探究</span><span class="tag c">计算</span>
+                  <span class="qn">4 题</span>
+                </div>
+              </a><a class="topic-card" href="topic/pressure-gas.html">
+                <div class="nm">大气压强与流体压强<span class="book-badge">八下</span></div>
+                <div class="nt">1 标准大气压≈1.0×10⁵ Pa（支持 76 cm 水银柱）；流速越大压强越小（飞机升力、火车站黄线）。</div>
+                <div class="meta">
+                  <span class="tag k">识记辨析</span><span class="tag e">理解应用</span>
+                  <span class="qn">2 题</span>
+                </div>
+              </a><a class="topic-card" href="topic/buoyancy.html">
+                <div class="nm">浮力<span class="book-badge">八下</span></div>
+                <div class="nt">F浮=ρ液gV排——V 是**排开液体体积**不是物体体积；漂浮时 V排&lt;V物，浸没时相等；称重法 F浮=G−F拉。</div>
+                <div class="meta">
+                  <span class="tag k">识记辨析</span><span class="tag e">理解应用</span><span class="tag x">实验探究</span><span class="tag c">计算</span>
+                  <span class="qn">5 题</span>
+                </div>
+              </a><a class="topic-card" href="topic/buoyancy-float.html">
+                <div class="nm">物体的浮沉条件<span class="book-badge">八下</span></div>
+                <div class="nt">比较 F浮 与 G：上浮/下沉/悬浮/漂浮；密度比较法 ρ物 与 ρ液；轮船（空心）、潜水艇（改自重）、气球（改体积）。</div>
+                <div class="meta">
+                  <span class="tag k">识记辨析</span><span class="tag e">理解应用</span><span class="tag c">计算</span>
+                  <span class="qn">3 题</span>
+                </div>
+              </a><a class="topic-card" href="topic/lever.html">
+                <div class="nm">杠杆<span class="book-badge">八下</span></div>
+                <div class="nt">F1L1=F2L2；力臂是**支点到力的作用线的距离**（不是支点到作用点的距离）；省力杠杆费距离。</div>
+                <div class="meta">
+                  <span class="tag k">识记辨析</span><span class="tag e">理解应用</span><span class="tag x">实验探究</span><span class="tag c">计算</span><span class="tag d">作图</span>
+                  <span class="qn">4 题</span>
+                </div>
+              </a><a class="topic-card" href="topic/pulley.html">
+                <div class="nm">滑轮与滑轮组<span class="book-badge">八下</span></div>
+                <div class="nt">定滑轮改方向不省力、动滑轮省一半力但费一倍距离；n 段绳承担物重时 F=G/n（不计摩擦和动滑轮重）。</div>
+                <div class="meta">
+                  <span class="tag k">识记辨析</span><span class="tag e">理解应用</span><span class="tag c">计算</span><span class="tag d">作图</span>
+                  <span class="qn">4 题</span>
+                </div>
+              </a>
+          </div>
         </div>
       </div>
-      <div class="sub-block">
-        <div class="sub-title">声和光</div>
-        <div class="topic-grid">
-          <a class="topic-card" href="topic/sound.html">
-              <div class="nm">声现象<span class="book-badge">八上</span></div>
-              <div class="nt">声由振动产生、靠介质传播（真空不能传声）；音调看频率、响度看振幅、音色看材料结构（**三者的区分是高频考点**）。</div>
-              <div class="meta">
-                <span class="tag k">识记辨析</span><span class="tag e">理解应用</span>
-                <span class="qn">3 题</span>
-              </div>
-            </a><a class="topic-card" href="topic/sound-use.html">
-              <div class="nm">噪声控制与声的利用<span class="book-badge">八上</span></div>
-              <div class="nt">控制噪声三条途径（声源处、传播中、人耳处）；超声波（B 超、声呐、清洗）与次声波（地震、海啸）；分贝是响度等级单位。</div>
-              <div class="meta">
-                <span class="tag k">识记辨析</span><span class="tag e">理解应用</span>
-                <span class="qn">2 题</span>
-              </div>
-            </a><a class="topic-card" href="topic/light-straight.html">
-              <div class="nm">光的直线传播<span class="book-badge">八上</span></div>
-              <div class="nt">同种均匀介质中沿直线传播；影子、小孔成像、日食月食；光速 3×10⁸ m/s。</div>
-              <div class="meta">
-                <span class="tag k">识记辨析</span><span class="tag e">理解应用</span>
-                <span class="qn">1 题</span>
-              </div>
-            </a><a class="topic-card" href="topic/light-reflect.html">
-              <div class="nm">光的反射<span class="book-badge">八上</span></div>
-              <div class="nt">反射定律三句话（共面、分居、等角）；镜面反射与漫反射都遵守定律；作图必须画法线（虚线）和角度。</div>
-              <div class="meta">
-                <span class="tag k">识记辨析</span><span class="tag e">理解应用</span><span class="tag x">实验探究</span><span class="tag d">作图</span>
-                <span class="qn">2 题</span>
-              </div>
-            </a><a class="topic-card" href="topic/mirror-image.html">
-              <div class="nm">平面镜成像<span class="book-badge">八上</span></div>
-              <div class="nt">像与物等大、到镜面距离相等、连线垂直镜面、**虚像**；实验用玻璃板（便于确定像的位置）、用两支相同蜡烛。</div>
-              <div class="meta">
-                <span class="tag k">识记辨析</span><span class="tag e">理解应用</span><span class="tag x">实验探究</span><span class="tag d">作图</span>
-                <span class="qn">2 题</span>
-              </div>
-            </a><a class="topic-card" href="topic/light-refract.html">
-              <div class="nm">光的折射<span class="book-badge">八上</span></div>
-              <div class="nt">从空气斜射入水/玻璃：折射角小于入射角；反之大于；垂直入射时不改变方向。看水里的鱼比实际位置浅。</div>
-              <div class="meta">
-                <span class="tag k">识记辨析</span><span class="tag e">理解应用</span><span class="tag d">作图</span>
-                <span class="qn">3 题</span>
-              </div>
-            </a><a class="topic-card" href="topic/lens.html">
-              <div class="nm">透镜及其应用<span class="book-badge">八上</span></div>
-              <div class="nt">凸透镜会聚、凹透镜发散；成像规律（u&gt;2f 倒立缩小实像…）；**「物近像远像变大」**；照相机/投影仪/放大镜对应哪个区间。</div>
-              <div class="meta">
-                <span class="tag k">识记辨析</span><span class="tag e">理解应用</span><span class="tag x">实验探究</span><span class="tag d">作图</span>
-                <span class="qn">4 题</span>
-              </div>
-            </a>
+      <div class="acc">
+        <div class="acc-head">
+          <span class="acc-arrow">▸</span>
+          <span class="acc-title">声和光</span>
+          <span class="acc-meta">7 个知识点</span>
+        </div>
+        <div class="acc-body">
+          <div class="topic-grid">
+            <a class="topic-card" href="topic/sound.html">
+                <div class="nm">声现象<span class="book-badge">八上</span></div>
+                <div class="nt">声由振动产生、靠介质传播（真空不能传声）；音调看频率、响度看振幅、音色看材料结构（**三者的区分是高频考点**）。</div>
+                <div class="meta">
+                  <span class="tag k">识记辨析</span><span class="tag e">理解应用</span>
+                  <span class="qn">3 题</span>
+                </div>
+              </a><a class="topic-card" href="topic/sound-use.html">
+                <div class="nm">噪声控制与声的利用<span class="book-badge">八上</span></div>
+                <div class="nt">控制噪声三条途径（声源处、传播中、人耳处）；超声波（B 超、声呐、清洗）与次声波（地震、海啸）；分贝是响度等级单位。</div>
+                <div class="meta">
+                  <span class="tag k">识记辨析</span><span class="tag e">理解应用</span>
+                  <span class="qn">2 题</span>
+                </div>
+              </a><a class="topic-card" href="topic/light-straight.html">
+                <div class="nm">光的直线传播<span class="book-badge">八上</span></div>
+                <div class="nt">同种均匀介质中沿直线传播；影子、小孔成像、日食月食；光速 3×10⁸ m/s。</div>
+                <div class="meta">
+                  <span class="tag k">识记辨析</span><span class="tag e">理解应用</span>
+                  <span class="qn">1 题</span>
+                </div>
+              </a><a class="topic-card" href="topic/light-reflect.html">
+                <div class="nm">光的反射<span class="book-badge">八上</span></div>
+                <div class="nt">反射定律三句话（共面、分居、等角）；镜面反射与漫反射都遵守定律；作图必须画法线（虚线）和角度。</div>
+                <div class="meta">
+                  <span class="tag k">识记辨析</span><span class="tag e">理解应用</span><span class="tag x">实验探究</span><span class="tag d">作图</span>
+                  <span class="qn">2 题</span>
+                </div>
+              </a><a class="topic-card" href="topic/mirror-image.html">
+                <div class="nm">平面镜成像<span class="book-badge">八上</span></div>
+                <div class="nt">像与物等大、到镜面距离相等、连线垂直镜面、**虚像**；实验用玻璃板（便于确定像的位置）、用两支相同蜡烛。</div>
+                <div class="meta">
+                  <span class="tag k">识记辨析</span><span class="tag e">理解应用</span><span class="tag x">实验探究</span><span class="tag d">作图</span>
+                  <span class="qn">2 题</span>
+                </div>
+              </a><a class="topic-card" href="topic/light-refract.html">
+                <div class="nm">光的折射<span class="book-badge">八上</span></div>
+                <div class="nt">从空气斜射入水/玻璃：折射角小于入射角；反之大于；垂直入射时不改变方向。看水里的鱼比实际位置浅。</div>
+                <div class="meta">
+                  <span class="tag k">识记辨析</span><span class="tag e">理解应用</span><span class="tag d">作图</span>
+                  <span class="qn">3 题</span>
+                </div>
+              </a><a class="topic-card" href="topic/lens.html">
+                <div class="nm">透镜及其应用<span class="book-badge">八上</span></div>
+                <div class="nt">凸透镜会聚、凹透镜发散；成像规律（u&gt;2f 倒立缩小实像…）；**「物近像远像变大」**；照相机/投影仪/放大镜对应哪个区间。</div>
+                <div class="meta">
+                  <span class="tag k">识记辨析</span><span class="tag e">理解应用</span><span class="tag x">实验探究</span><span class="tag d">作图</span>
+                  <span class="qn">4 题</span>
+                </div>
+              </a>
+          </div>
         </div>
       </div>
-      <div class="sub-block">
-        <div class="sub-title">电和磁</div>
-        <div class="topic-grid">
-          <a class="topic-card" href="topic/em-wave.html">
-              <div class="nm">电磁波与现代通信<span class="book-badge">九全</span></div>
-              <div class="nt">电磁波在真空中传播速度 3×10⁸ m/s；波速=波长×频率；手机、WiFi、北斗都用电磁波。</div>
-              <div class="meta">
-                <span class="tag k">识记辨析</span>
-                <span class="qn">2 题</span>
-              </div>
-            </a><a class="topic-card" href="topic/circuit-basic.html">
-              <div class="nm">电路基础与电流电压<span class="book-badge">九全</span></div>
-              <div class="nt">串并联识别；电流表串联、电压表并联；量程与分度值；电路图规范画法（元件符号、导线横平竖直）。</div>
-              <div class="meta">
-                <span class="tag k">识记辨析</span><span class="tag e">理解应用</span><span class="tag x">实验探究</span><span class="tag d">作图</span>
-                <span class="qn">2 题</span>
-              </div>
-            </a><a class="topic-card" href="topic/circuit-series.html">
-              <div class="nm">串并联电路的规律<span class="book-badge">九全</span></div>
-              <div class="nt">串联 I 相等、U 相加、R 相加；并联 U 相等、I 相加、1/R=1/R1+1/R2；实验结论句式要写「在串联电路中」。</div>
-              <div class="meta">
-                <span class="tag k">识记辨析</span><span class="tag e">理解应用</span><span class="tag x">实验探究</span><span class="tag c">计算</span>
-                <span class="qn">4 题</span>
-              </div>
-            </a><a class="topic-card" href="topic/resistance.html">
-              <div class="nm">电阻与变阻器<span class="book-badge">九全</span></div>
-              <div class="nt">电阻是导体本身的性质（与材料、长度、横截面积、温度有关，**与电压电流无关**）；滑动变阻器「一上一下」接法。</div>
-              <div class="meta">
-                <span class="tag k">识记辨析</span><span class="tag e">理解应用</span><span class="tag x">实验探究</span>
-                <span class="qn">3 题</span>
-              </div>
-            </a><a class="topic-card" href="topic/ohm-law.html">
-              <div class="nm">欧姆定律<span class="book-badge">九全</span></div>
-              <div class="nt">I=U/R；**同一段导体、同一时刻**才成立；伏安法测电阻（R=U/I）与「探究 I 与 U 关系」的区别（前者要多次测量求平均，后者要控制 R 不变）。</div>
-              <div class="meta">
-                <span class="tag k">识记辨析</span><span class="tag e">理解应用</span><span class="tag x">实验探究</span><span class="tag c">计算</span>
-                <span class="qn">4 题</span>
-              </div>
-            </a><a class="topic-card" href="topic/ohm-safety.html">
-              <div class="nm">家庭电路与安全用电<span class="book-badge">九全</span></div>
-              <div class="nt">火线零线判别（试电笔）、三孔插座与接地、开关接火线、总功率过大或短路导致跳闸。</div>
-              <div class="meta">
-                <span class="tag k">识记辨析</span><span class="tag e">理解应用</span>
-                <span class="qn">2 题</span>
-              </div>
-            </a><a class="topic-card" href="topic/magnetism.html">
-              <div class="nm">磁现象与电流的磁效应<span class="book-badge">九全</span></div>
-              <div class="nt">磁极间作用、磁感线（磁体外部 N→S）；奥斯特实验；安培定则（右手螺旋）判断通电螺线管极性。</div>
-              <div class="meta">
-                <span class="tag k">识记辨析</span><span class="tag e">理解应用</span><span class="tag x">实验探究</span><span class="tag d">作图</span>
-                <span class="qn">4 题</span>
-              </div>
-            </a><a class="topic-card" href="topic/induction.html">
-              <div class="nm">电磁感应<span class="book-badge">九全</span></div>
-              <div class="nt">闭合电路的一部分导体做**切割磁感线**运动才产生感应电流；发电机原理；与电动机原理（通电导体在磁场中受力）要分清。</div>
-              <div class="meta">
-                <span class="tag k">识记辨析</span><span class="tag e">理解应用</span><span class="tag x">实验探究</span>
-                <span class="qn">3 题</span>
-              </div>
-            </a>
+      <div class="acc">
+        <div class="acc-head">
+          <span class="acc-arrow">▸</span>
+          <span class="acc-title">电和磁</span>
+          <span class="acc-meta">8 个知识点</span>
+        </div>
+        <div class="acc-body">
+          <div class="topic-grid">
+            <a class="topic-card" href="topic/em-wave.html">
+                <div class="nm">电磁波与现代通信<span class="book-badge">九全</span></div>
+                <div class="nt">电磁波在真空中传播速度 3×10⁸ m/s；波速=波长×频率；手机、WiFi、北斗都用电磁波。</div>
+                <div class="meta">
+                  <span class="tag k">识记辨析</span>
+                  <span class="qn">2 题</span>
+                </div>
+              </a><a class="topic-card" href="topic/circuit-basic.html">
+                <div class="nm">电路基础与电流电压<span class="book-badge">九全</span></div>
+                <div class="nt">串并联识别；电流表串联、电压表并联；量程与分度值；电路图规范画法（元件符号、导线横平竖直）。</div>
+                <div class="meta">
+                  <span class="tag k">识记辨析</span><span class="tag e">理解应用</span><span class="tag x">实验探究</span><span class="tag d">作图</span>
+                  <span class="qn">2 题</span>
+                </div>
+              </a><a class="topic-card" href="topic/circuit-series.html">
+                <div class="nm">串并联电路的规律<span class="book-badge">九全</span></div>
+                <div class="nt">串联 I 相等、U 相加、R 相加；并联 U 相等、I 相加、1/R=1/R1+1/R2；实验结论句式要写「在串联电路中」。</div>
+                <div class="meta">
+                  <span class="tag k">识记辨析</span><span class="tag e">理解应用</span><span class="tag x">实验探究</span><span class="tag c">计算</span>
+                  <span class="qn">4 题</span>
+                </div>
+              </a><a class="topic-card" href="topic/resistance.html">
+                <div class="nm">电阻与变阻器<span class="book-badge">九全</span></div>
+                <div class="nt">电阻是导体本身的性质（与材料、长度、横截面积、温度有关，**与电压电流无关**）；滑动变阻器「一上一下」接法。</div>
+                <div class="meta">
+                  <span class="tag k">识记辨析</span><span class="tag e">理解应用</span><span class="tag x">实验探究</span>
+                  <span class="qn">3 题</span>
+                </div>
+              </a><a class="topic-card" href="topic/ohm-law.html">
+                <div class="nm">欧姆定律<span class="book-badge">九全</span></div>
+                <div class="nt">I=U/R；**同一段导体、同一时刻**才成立；伏安法测电阻（R=U/I）与「探究 I 与 U 关系」的区别（前者要多次测量求平均，后者要控制 R 不变）。</div>
+                <div class="meta">
+                  <span class="tag k">识记辨析</span><span class="tag e">理解应用</span><span class="tag x">实验探究</span><span class="tag c">计算</span>
+                  <span class="qn">4 题</span>
+                </div>
+              </a><a class="topic-card" href="topic/ohm-safety.html">
+                <div class="nm">家庭电路与安全用电<span class="book-badge">九全</span></div>
+                <div class="nt">火线零线判别（试电笔）、三孔插座与接地、开关接火线、总功率过大或短路导致跳闸。</div>
+                <div class="meta">
+                  <span class="tag k">识记辨析</span><span class="tag e">理解应用</span>
+                  <span class="qn">2 题</span>
+                </div>
+              </a><a class="topic-card" href="topic/magnetism.html">
+                <div class="nm">磁现象与电流的磁效应<span class="book-badge">九全</span></div>
+                <div class="nt">磁极间作用、磁感线（磁体外部 N→S）；奥斯特实验；安培定则（右手螺旋）判断通电螺线管极性。</div>
+                <div class="meta">
+                  <span class="tag k">识记辨析</span><span class="tag e">理解应用</span><span class="tag x">实验探究</span><span class="tag d">作图</span>
+                  <span class="qn">4 题</span>
+                </div>
+              </a><a class="topic-card" href="topic/induction.html">
+                <div class="nm">电磁感应<span class="book-badge">九全</span></div>
+                <div class="nt">闭合电路的一部分导体做**切割磁感线**运动才产生感应电流；发电机原理；与电动机原理（通电导体在磁场中受力）要分清。</div>
+                <div class="meta">
+                  <span class="tag k">识记辨析</span><span class="tag e">理解应用</span><span class="tag x">实验探究</span>
+                  <span class="qn">3 题</span>
+                </div>
+              </a>
+          </div>
         </div>
       </div>
-    </section><section class="theme-block">
-      <div class="theme-head">
-        <span class="theme-dot" style="background:var(--c-elec)"></span>
-        <h2>能量</h2>
-        <span class="cnt">9 个知识点</span>
+    </div><div class="tab-panel" data-theme-panel="能量">
+      <div class="theme-banner" style="--tc:var(--c-elec)">
+        <span class="tb-icon">⚡</span>
+        <div>
+          <b>能量</b>
+          <p>功和能、电功率、热机、能量守恒</p>
+        </div>
+        <span class="tb-cnt">9<small>个知识点</small></span>
       </div>
       
-      <div class="sub-block">
-        <div class="sub-title">机械能</div>
-        <div class="topic-grid">
-          <a class="topic-card" href="topic/work-power.html">
-              <div class="nm">功和功率<span class="book-badge">八下</span></div>
-              <div class="nt">W=Fs（s 是沿力方向的距离，垂直无功）；P=W/t=Fv（机车启动常用）。</div>
-              <div class="meta">
-                <span class="tag k">识记辨析</span><span class="tag e">理解应用</span><span class="tag c">计算</span>
-                <span class="qn">4 题</span>
-              </div>
-            </a><a class="topic-card" href="topic/mech-efficiency.html">
-              <div class="nm">机械效率<span class="book-badge">八下</span></div>
-              <div class="nt">η=W有/W总；滑轮组 η=G/(nF)=G/(G+G动)；**机械效率永远小于 1**，与省力与否无关。</div>
-              <div class="meta">
-                <span class="tag k">识记辨析</span><span class="tag e">理解应用</span><span class="tag c">计算</span>
-                <span class="qn">3 题</span>
-              </div>
-            </a><a class="topic-card" href="topic/mech-energy.html">
-              <div class="nm">动能、势能与机械能转化<span class="book-badge">八下</span></div>
-              <div class="nt">动能看质量和速度、重力势能看质量和高度；滚摆/单摆的能量转化；机械能守恒的条件（只有重力做功）。</div>
-              <div class="meta">
-                <span class="tag k">识记辨析</span><span class="tag e">理解应用</span>
-                <span class="qn">4 题</span>
-              </div>
-            </a>
+      <div class="acc open">
+        <div class="acc-head">
+          <span class="acc-arrow">▸</span>
+          <span class="acc-title">机械能</span>
+          <span class="acc-meta">3 个知识点</span>
+        </div>
+        <div class="acc-body">
+          <div class="topic-grid">
+            <a class="topic-card" href="topic/work-power.html">
+                <div class="nm">功和功率<span class="book-badge">八下</span></div>
+                <div class="nt">W=Fs（s 是沿力方向的距离，垂直无功）；P=W/t=Fv（机车启动常用）。</div>
+                <div class="meta">
+                  <span class="tag k">识记辨析</span><span class="tag e">理解应用</span><span class="tag c">计算</span>
+                  <span class="qn">4 题</span>
+                </div>
+              </a><a class="topic-card" href="topic/mech-efficiency.html">
+                <div class="nm">机械效率<span class="book-badge">八下</span></div>
+                <div class="nt">η=W有/W总；滑轮组 η=G/(nF)=G/(G+G动)；**机械效率永远小于 1**，与省力与否无关。</div>
+                <div class="meta">
+                  <span class="tag k">识记辨析</span><span class="tag e">理解应用</span><span class="tag c">计算</span>
+                  <span class="qn">3 题</span>
+                </div>
+              </a><a class="topic-card" href="topic/mech-energy.html">
+                <div class="nm">动能、势能与机械能转化<span class="book-badge">八下</span></div>
+                <div class="nt">动能看质量和速度、重力势能看质量和高度；滚摆/单摆的能量转化；机械能守恒的条件（只有重力做功）。</div>
+                <div class="meta">
+                  <span class="tag k">识记辨析</span><span class="tag e">理解应用</span>
+                  <span class="qn">4 题</span>
+                </div>
+              </a>
+          </div>
         </div>
       </div>
-      <div class="sub-block">
-        <div class="sub-title">电磁能</div>
-        <div class="topic-grid">
-          <a class="topic-card" href="topic/power.html">
-              <div class="nm">电功率<span class="book-badge">九全</span></div>
-              <div class="nt">P=UI=I²R=U²/R；额定功率与实际功率的区别；**纯电阻电路才能用 I²R 和 U²/R**（含电动机时不成立）。</div>
-              <div class="meta">
-                <span class="tag k">识记辨析</span><span class="tag e">理解应用</span><span class="tag x">实验探究</span><span class="tag c">计算</span>
-                <span class="qn">4 题</span>
-              </div>
-            </a><a class="topic-card" href="topic/electric-heat.html">
-              <div class="nm">电热与焦耳定律<span class="book-badge">九全</span></div>
-              <div class="nt">Q=I²Rt；纯电阻时 Q=W，非纯电阻时 Q&lt;W；电热器与电动机的能量分配。</div>
-              <div class="meta">
-                <span class="tag k">识记辨析</span><span class="tag e">理解应用</span><span class="tag c">计算</span>
-                <span class="qn">3 题</span>
-              </div>
-            </a><a class="topic-card" href="topic/power-measure.html">
-              <div class="nm">测量小灯泡的电功率<span class="book-badge">九全</span></div>
-              <div class="nt">与伏安法测电阻的区别：要调滑变使电压等于额定电压；**不能求平均功率**（额定只有一个值）。</div>
-              <div class="meta">
-                <span class="tag x">实验探究</span><span class="tag e">理解应用</span>
-                <span class="qn">2 题</span>
-              </div>
-            </a>
+      <div class="acc">
+        <div class="acc-head">
+          <span class="acc-arrow">▸</span>
+          <span class="acc-title">电磁能</span>
+          <span class="acc-meta">3 个知识点</span>
+        </div>
+        <div class="acc-body">
+          <div class="topic-grid">
+            <a class="topic-card" href="topic/power.html">
+                <div class="nm">电功率<span class="book-badge">九全</span></div>
+                <div class="nt">P=UI=I²R=U²/R；额定功率与实际功率的区别；**纯电阻电路才能用 I²R 和 U²/R**（含电动机时不成立）。</div>
+                <div class="meta">
+                  <span class="tag k">识记辨析</span><span class="tag e">理解应用</span><span class="tag x">实验探究</span><span class="tag c">计算</span>
+                  <span class="qn">4 题</span>
+                </div>
+              </a><a class="topic-card" href="topic/electric-heat.html">
+                <div class="nm">电热与焦耳定律<span class="book-badge">九全</span></div>
+                <div class="nt">Q=I²Rt；纯电阻时 Q=W，非纯电阻时 Q&lt;W；电热器与电动机的能量分配。</div>
+                <div class="meta">
+                  <span class="tag k">识记辨析</span><span class="tag e">理解应用</span><span class="tag c">计算</span>
+                  <span class="qn">3 题</span>
+                </div>
+              </a><a class="topic-card" href="topic/power-measure.html">
+                <div class="nm">测量小灯泡的电功率<span class="book-badge">九全</span></div>
+                <div class="nt">与伏安法测电阻的区别：要调滑变使电压等于额定电压；**不能求平均功率**（额定只有一个值）。</div>
+                <div class="meta">
+                  <span class="tag x">实验探究</span><span class="tag e">理解应用</span>
+                  <span class="qn">2 题</span>
+                </div>
+              </a>
+          </div>
         </div>
       </div>
-      <div class="sub-block">
-        <div class="sub-title">内能</div>
-        <div class="topic-grid">
-          <a class="topic-card" href="topic/internal-energy.html">
-              <div class="nm">内能与热传递<span class="book-badge">九全</span></div>
-              <div class="nt">改变内能两种方式（做功、热传递）；热传递方向（高温→低温）、传递的是热量不是温度。</div>
-              <div class="meta">
-                <span class="tag k">识记辨析</span><span class="tag e">理解应用</span>
-                <span class="qn">3 题</span>
-              </div>
-            </a><a class="topic-card" href="topic/heat-engine.html">
-              <div class="nm">热机与热值<span class="book-badge">九全</span></div>
-              <div class="nt">四冲程（吸气、压缩、做功、排气），做功冲程内能→机械能；Q放=mq；热机效率 η=W有/Q放。</div>
-              <div class="meta">
-                <span class="tag k">识记辨析</span><span class="tag e">理解应用</span><span class="tag c">计算</span>
-                <span class="qn">4 题</span>
-              </div>
-            </a>
+      <div class="acc">
+        <div class="acc-head">
+          <span class="acc-arrow">▸</span>
+          <span class="acc-title">内能</span>
+          <span class="acc-meta">2 个知识点</span>
+        </div>
+        <div class="acc-body">
+          <div class="topic-grid">
+            <a class="topic-card" href="topic/internal-energy.html">
+                <div class="nm">内能与热传递<span class="book-badge">九全</span></div>
+                <div class="nt">改变内能两种方式（做功、热传递）；热传递方向（高温→低温）、传递的是热量不是温度。</div>
+                <div class="meta">
+                  <span class="tag k">识记辨析</span><span class="tag e">理解应用</span>
+                  <span class="qn">3 题</span>
+                </div>
+              </a><a class="topic-card" href="topic/heat-engine.html">
+                <div class="nm">热机与热值<span class="book-badge">九全</span></div>
+                <div class="nt">四冲程（吸气、压缩、做功、排气），做功冲程内能→机械能；Q放=mq；热机效率 η=W有/Q放。</div>
+                <div class="meta">
+                  <span class="tag k">识记辨析</span><span class="tag e">理解应用</span><span class="tag c">计算</span>
+                  <span class="qn">4 题</span>
+                </div>
+              </a>
+          </div>
         </div>
       </div>
-      <div class="sub-block">
-        <div class="sub-title">能量守恒</div>
-        <div class="topic-grid">
-          <a class="topic-card" href="topic/energy-conservation.html">
-              <div class="nm">能量守恒与能源<span class="book-badge">九全</span></div>
-              <div class="nt">能量守恒定律（转化/转移中总量不变）；可再生能源与不可再生能源；核能（裂变/聚变）。</div>
-              <div class="meta">
-                <span class="tag k">识记辨析</span>
-                <span class="qn">2 题</span>
-              </div>
-            </a>
+      <div class="acc">
+        <div class="acc-head">
+          <span class="acc-arrow">▸</span>
+          <span class="acc-title">能量守恒</span>
+          <span class="acc-meta">1 个知识点</span>
+        </div>
+        <div class="acc-body">
+          <div class="topic-grid">
+            <a class="topic-card" href="topic/energy-conservation.html">
+                <div class="nm">能量守恒与能源<span class="book-badge">九全</span></div>
+                <div class="nt">能量守恒定律（转化/转移中总量不变）；可再生能源与不可再生能源；核能（裂变/聚变）。</div>
+                <div class="meta">
+                  <span class="tag k">识记辨析</span>
+                  <span class="qn">2 题</span>
+                </div>
+              </a>
+          </div>
         </div>
       </div>
-    </section><section class="theme-block">
-      <div class="theme-head">
-        <span class="theme-dot" style="background:var(--c-heat)"></span>
-        <h2>综合</h2>
-        <span class="cnt">5 个知识点</span>
+    </div><div class="tab-panel" data-theme-panel="综合">
+      <div class="theme-banner" style="--tc:var(--c-heat)">
+        <span class="tb-icon">🔗</span>
+        <div>
+          <b>综合</b>
+          <p>跨章节综合题、跨学科实践</p>
+        </div>
+        <span class="tb-cnt">5<small>个知识点</small></span>
       </div>
       
-      <div class="sub-block">
-        <div class="sub-title">力学综合</div>
-        <div class="topic-grid">
-          <a class="topic-card" href="topic/syn-pressure-buoyancy.html">
-              <div class="nm">压强与浮力综合<span class="book-badge">八下</span></div>
-              <div class="nt">2025 卷计算第 19 题的实际形态：同一容器里先求固体压强、再求液体压强、再求浮力。核心是分清「哪个面积、哪个深度」。</div>
-              <div class="meta">
-                <span class="tag e">理解应用</span><span class="tag c">计算</span>
-                <span class="qn">3 题</span>
-              </div>
-            </a><a class="topic-card" href="topic/syn-force-work.html">
-              <div class="nm">力与功的综合<span class="book-badge">八下</span></div>
-              <div class="nt">「斜面 + 拉力」「滑轮组 + 浮力」这类跨知识点题：先受力分析，再算功，最后算效率。</div>
-              <div class="meta">
-                <span class="tag e">理解应用</span><span class="tag c">计算</span>
-                <span class="qn">3 题</span>
-              </div>
-            </a>
+      <div class="acc open">
+        <div class="acc-head">
+          <span class="acc-arrow">▸</span>
+          <span class="acc-title">力学综合</span>
+          <span class="acc-meta">2 个知识点</span>
+        </div>
+        <div class="acc-body">
+          <div class="topic-grid">
+            <a class="topic-card" href="topic/syn-pressure-buoyancy.html">
+                <div class="nm">压强与浮力综合<span class="book-badge">八下</span></div>
+                <div class="nt">2025 卷计算第 19 题的实际形态：同一容器里先求固体压强、再求液体压强、再求浮力。核心是分清「哪个面积、哪个深度」。</div>
+                <div class="meta">
+                  <span class="tag e">理解应用</span><span class="tag c">计算</span>
+                  <span class="qn">3 题</span>
+                </div>
+              </a><a class="topic-card" href="topic/syn-force-work.html">
+                <div class="nm">力与功的综合<span class="book-badge">八下</span></div>
+                <div class="nt">「斜面 + 拉力」「滑轮组 + 浮力」这类跨知识点题：先受力分析，再算功，最后算效率。</div>
+                <div class="meta">
+                  <span class="tag e">理解应用</span><span class="tag c">计算</span>
+                  <span class="qn">3 题</span>
+                </div>
+              </a>
+          </div>
         </div>
       </div>
-      <div class="sub-block">
-        <div class="sub-title">电学综合</div>
-        <div class="topic-grid">
-          <a class="topic-card" href="topic/syn-electric.html">
-              <div class="nm">电学综合<span class="book-badge">九全</span></div>
-              <div class="nt">2025 卷计算第 20 题的实际形态：滑动变阻器 + 小灯泡 I-U 图像 + 电源电压范围。核心是「图像上找点、串联分压」。</div>
-              <div class="meta">
-                <span class="tag e">理解应用</span><span class="tag c">计算</span>
-                <span class="qn">3 题</span>
-              </div>
-            </a>
+      <div class="acc">
+        <div class="acc-head">
+          <span class="acc-arrow">▸</span>
+          <span class="acc-title">电学综合</span>
+          <span class="acc-meta">1 个知识点</span>
+        </div>
+        <div class="acc-body">
+          <div class="topic-grid">
+            <a class="topic-card" href="topic/syn-electric.html">
+                <div class="nm">电学综合<span class="book-badge">九全</span></div>
+                <div class="nt">2025 卷计算第 20 题的实际形态：滑动变阻器 + 小灯泡 I-U 图像 + 电源电压范围。核心是「图像上找点、串联分压」。</div>
+                <div class="meta">
+                  <span class="tag e">理解应用</span><span class="tag c">计算</span>
+                  <span class="qn">3 题</span>
+                </div>
+              </a>
+          </div>
         </div>
       </div>
-      <div class="sub-block">
-        <div class="sub-title">跨学科实践</div>
-        <div class="topic-grid">
-          <a class="topic-card" href="topic/syn-cross.html">
-              <div class="nm">跨学科实践<span class="book-badge">九全</span></div>
-              <div class="nt">2025 卷实验第 17 题已出现（自制杠杆测密度）。特征是「给定生活器材，自己设计步骤」，不按课本实验套路。</div>
-              <div class="meta">
-                <span class="tag e">理解应用</span><span class="tag x">实验探究</span>
-                <span class="qn">2 题</span>
-              </div>
-            </a>
+      <div class="acc">
+        <div class="acc-head">
+          <span class="acc-arrow">▸</span>
+          <span class="acc-title">跨学科实践</span>
+          <span class="acc-meta">1 个知识点</span>
+        </div>
+        <div class="acc-body">
+          <div class="topic-grid">
+            <a class="topic-card" href="topic/syn-cross.html">
+                <div class="nm">跨学科实践<span class="book-badge">九全</span></div>
+                <div class="nt">2025 卷实验第 17 题已出现（自制杠杆测密度）。特征是「给定生活器材，自己设计步骤」，不按课本实验套路。</div>
+                <div class="meta">
+                  <span class="tag e">理解应用</span><span class="tag x">实验探究</span>
+                  <span class="qn">2 题</span>
+                </div>
+              </a>
+          </div>
         </div>
       </div>
-      <div class="sub-block">
-        <div class="sub-title">能量综合</div>
-        <div class="topic-grid">
-          <a class="topic-card" href="topic/syn-heat-electric.html">
-              <div class="nm">电热综合<span class="book-badge">九全</span></div>
-              <div class="nt">电热器把电能转为内能：W=Q，结合 cmΔt 求效率或时间。多档位电路（高温档/低温档按功率高低判）。</div>
-              <div class="meta">
-                <span class="tag e">理解应用</span><span class="tag c">计算</span>
-                <span class="qn">2 题</span>
-              </div>
-            </a>
+      <div class="acc">
+        <div class="acc-head">
+          <span class="acc-arrow">▸</span>
+          <span class="acc-title">能量综合</span>
+          <span class="acc-meta">1 个知识点</span>
+        </div>
+        <div class="acc-body">
+          <div class="topic-grid">
+            <a class="topic-card" href="topic/syn-heat-electric.html">
+                <div class="nm">电热综合<span class="book-badge">九全</span></div>
+                <div class="nt">电热器把电能转为内能：W=Q，结合 cmΔt 求效率或时间。多档位电路（高温档/低温档按功率高低判）。</div>
+                <div class="meta">
+                  <span class="tag e">理解应用</span><span class="tag c">计算</span>
+                  <span class="qn">2 题</span>
+                </div>
+              </a>
+          </div>
         </div>
       </div>
-    </section>
+    </div>
+</div>
+
+<div class="note" style="margin-top:22px">
+  同一个知识点可能对应多项能力。练的时候要分清是哪一项弱——识记弱就回去看图表，
+  实验弱就去对照实验卡，计算弱就练四段式写全。
+</div>
 
 </main>
 <footer class="foot"><div class="foot-in">
@@ -588,7 +756,34 @@
 </div></footer>
 
 <script src="assets/app.js"></script>
-
+<script>
+function initTabs(root){
+  var box = document.querySelector(root); if(!box) return;
+  var btns = box.querySelectorAll('.tab-btn');
+  var panels = box.querySelectorAll('.tab-panel');
+  for(var i=0;i<btns.length;i++){
+    (function(btn, idx){
+      btn.addEventListener('click', function(){
+        for(var k=0;k<btns.length;k++) btns[k].classList.remove('on');
+        for(var m=0;m<panels.length;m++) panels[m].classList.remove('on');
+        btn.classList.add('on');
+        if(panels[idx]) panels[idx].classList.add('on');
+      });
+    })(btns[i], i);
+  }
+}
+function initAcc(sel){
+  var items = document.querySelectorAll(sel || '.acc');
+  for(var i=0;i<items.length;i++){
+    (function(it){
+      var head = it.querySelector('.acc-head');
+      if(!head) return;
+      head.addEventListener('click', function(){ it.classList.toggle('open'); });
+    })(items[i]);
+  }
+}
+</script>
+<script>initTabs('#mapTabs'); initAcc('.acc');</script>
 <script>
 (function(){
   var K='hbzk-phy-theme-v1';

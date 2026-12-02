@@ -34,7 +34,7 @@
 </div></header>
 <main class="wrap">
 
-<div class="page-head tp-head">
+<div class="page-head tp-head" style="padding-bottom:10px">
   <div class="crumb"><a href="../index.html">首页</a> / <a href="../map.html">知识地图</a> / 比热容</div>
   <h1>比热容</h1>
   <p class="tp-note">c=Q/(mΔt)；水的比热容大（4.2×10³ J/(kg·℃)）的两种应用——调温、作冷却剂。实验要控制「质量相同、加热相同」。</p>
@@ -45,7 +45,9 @@
   </div>
 </div>
 
-<div class="tp-sec"><h2>核心公式</h2>
+<div class="tp-layout">
+  <div class="tp-main">
+    <div class="tp-sec" style="margin-top:6px"><h2>核心公式</h2>
     <div class="formula-box">
       
         <div class="formula-row">
@@ -57,19 +59,16 @@
           <span class="formula-n">求比热容</span>
         </div>
     </div></div>
-
-<div class="tp-sec"><h2>关键结论</h2>
+    <div class="tp-sec"><h2>关键结论</h2>
     <ul class="key-list">
       <li>水的比热容 4.2×10³ J/(kg·℃)，在常见物质中很大。</li><li>比热容大的两个应用：调节温度（沿海温差小）、作冷却剂（汽车水箱）。</li><li>实验要点：控制「质量相同」「加热相同时间」（用同一热源保证吸热相同）。</li>
     </ul></div>
-
-
+    
     <div class="cond-box">
       <div class="cond-title">⚠ 适用条件（最容易被忽略）</div>
       <ul><li>Q=cmΔt 只适用于「不发生物态变化」的吸放热。</li><li>晶体熔化时吸热但温度不变，不能用这个公式算。</li></ul>
     </div>
-
-
+    
     <div class="tp-sec">
       <h2>典型反例：这样写会扣分</h2>
       <div class="trap-list">
@@ -86,12 +85,29 @@
           </div>
       </div>
     </div>
+    
+  </div>
+  <aside class="tp-side">
+    <div class="tp-side-card">
+      <div class="tsc-title">这个知识点</div>
+      <div class="tsc-row"><span>能力点</span><b>4 项</b></div>
+      <div class="tsc-row"><span>卷面形式</span><b>4 种</b></div>
+      <div class="tsc-row"><span>配套题量</span><b>4 题</b></div>
+      <div class="tsc-row"><span>必做实验</span><b>0 个</b></div>
+      <a class="btn primary sm" href="#practice" style="margin-top:12px;width:100%;justify-content:center">直接练这 4 题</a>
+    </div>
+    <div class="tp-side-card">
+      <div class="tsc-title">同主题考点</div>
+      <a class="tsc-link" href="mass.html">质量</a><a class="tsc-link" href="density.html">密度</a><a class="tsc-link" href="density-app.html">密度的应用</a><a class="tsc-link" href="states.html">温度与温度计</a><a class="tsc-link" href="states-melt.html">熔化与凝固</a><a class="tsc-link" href="states-vapor.html">汽化与液化</a>
+    </div>
+  </aside>
+</div>
 
-
-
-<div class="tp-sec">
-  <h2>练一练（4 题）</h2>
-  <div class="q" data-qid="mo-03">
+<div class="tp-sec" id="practice" style="margin-top:26px">
+  
+    <details class="q-collapse" open>
+      <summary>开始练（4 题）· 每题答完给解析</summary>
+      <div class="q" data-qid="mo-03">
     <div class="q-head">
       <span class="q-id">mo-03</span>
       <span class="tag k">识记辨析</span>
@@ -158,6 +174,7 @@
       </div>
     <div class="q-fb" id="fb-mo-09"></div>
   </div>
+    </details>
 </div>
 
 </main>
@@ -177,17 +194,17 @@
 </div></footer>
 
 <script src="../assets/app.js"></script>
+
 <script>
 (function(){
   var BY = {};
   ([{"id":"mo-03","topic":"heat-capacity","cap":"k","form":"sel","stem":"沿海地区昼夜温差比内陆小，主要因为水的（　　）","opts":["密度大","比热容大","沸点高","传热慢"],"ans":1,"why":"水的比热容大，吸收或放出相同热量时温度变化小，所以沿海昼夜温差小。","traps":{"0":"密度与调温无关。","3":"「传热慢」不是比热容的表述，比热容讲的是温度变化的难易。"}},{"id":"mo-04","topic":"heat-capacity","cap":"c","form":"fill","stem":"质量为 2 kg 的水，温度从 20 ℃ 升高到 70 ℃，吸收的热量是 ______ J。［c水=4.2×10³ J/(kg·℃)］","ans":["4.2×10⁵"],"why":"Q=cmΔt=4.2×10³×2×50=4.2×10⁵ J。关键是 Δt 用「t−t₀」即 70−20=50 ℃。","traps":{"5.88×10⁵":"用了末温 70 当 Δt，忘了减初温。","4.2×10³":"忘了乘质量。"}},{"id":"mo-08","topic":"heat-capacity","cap":"e","form":"sel","stem":"汽车发动机用水作冷却剂，主要因为水（　　）","opts":["密度大","比热容大","沸点高","价格便宜"],"ans":1,"why":"比热容大意味着同样升温能吸收更多热量，冷却效果好。","traps":{"2":"沸点高不是主要原因，比热容大才是。"}},{"id":"mo-09","topic":"heat-capacity","cap":"c","form":"fill","stem":"质量 500 g 的水，温度从 80 ℃ 降到 20 ℃，放出的热量是 ______ J。［c水=4.2×10³ J/(kg·℃)］","ans":["1.26×10⁵"],"why":"Q=cmΔt=4.2×10³×0.5×60=1.26×10⁵ J。Δt=80−20=60 ℃，质量要换成 0.5 kg。","traps":{"2.1×10⁵":"质量用成了 0.5 但 Δt 用了末温。","1.26×10⁸":"质量没换成 kg（用了 500）。"}}]).forEach(function(q){ BY[q.id]=q; });
   window.__QS = BY;
-  var qids = Object.keys(BY);
 
   function escH(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
   function norm(x){ return String(x).trim().replace(/[，,\s]/g,'').replace(/[−–—]/g,'-'); }
 
-  function initQ(qid){
+  window.initQ = function(qid){
     var q = BY[qid]; if(!q) return;
     var box = document.querySelector('.q[data-qid="'+qid+'"]'); if(!box) return;
     var fb = document.getElementById('fb-'+qid);
@@ -246,10 +263,12 @@
       if(btn) btn.addEventListener('click', submit);
       if(inp) inp.addEventListener('keydown', function(e){ if(e.key==='Enter') submit(); });
     }
-  }
+  };
+})();
 
-  window.initQ = initQ;
-  qids.forEach(initQ);
+(function(){
+  var qids = Object.keys(window.__QS || {});
+  qids.forEach(function(id){ window.initQ(id); });
 })();
 </script>
 <script>

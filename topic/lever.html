@@ -34,7 +34,7 @@
 </div></header>
 <main class="wrap">
 
-<div class="page-head tp-head">
+<div class="page-head tp-head" style="padding-bottom:10px">
   <div class="crumb"><a href="../index.html">首页</a> / <a href="../map.html">知识地图</a> / 杠杆</div>
   <h1>杠杆</h1>
   <p class="tp-note">F1L1=F2L2；力臂是**支点到力的作用线的距离**（不是支点到作用点的距离）；省力杠杆费距离。</p>
@@ -45,7 +45,9 @@
   </div>
 </div>
 
-<div class="tp-sec"><h2>核心公式</h2>
+<div class="tp-layout">
+  <div class="tp-main">
+    <div class="tp-sec" style="margin-top:6px"><h2>核心公式</h2>
     <div class="formula-box">
       
         <div class="formula-row">
@@ -53,19 +55,16 @@
           <span class="formula-n">杠杆平衡条件</span>
         </div>
     </div></div>
-
-<div class="tp-sec"><h2>关键结论</h2>
+    <div class="tp-sec"><h2>关键结论</h2>
     <ul class="key-list">
       <li>力臂 = 支点到**力的作用线**的垂直距离，不是支点到作用点的距离。</li><li>L₁ > L₂ 省力杠杆（费距离）；L₁ < L₂ 费力杠杆（省距离）。</li><li>力的作用线过支点时，力臂为 0，该力不产生转动效果。</li>
     </ul></div>
-
-
+    
     <div class="cond-box">
       <div class="cond-title">⚠ 适用条件（最容易被忽略）</div>
       <ul><li>杠杆平衡指静止或匀速转动。</li><li>力臂一定垂直于力的作用线。</li></ul>
     </div>
-
-
+    
     <div class="tp-sec">
       <h2>典型反例：这样写会扣分</h2>
       <div class="trap-list">
@@ -82,8 +81,7 @@
           </div>
       </div>
     </div>
-
-
+    
   <div class="tp-sec">
     <h2>挂靠的必做实验</h2>
     <div class="exp-link">
@@ -93,10 +91,28 @@
       <a href="../experiment.html#E14">看实验要点 →</a></div>
     </div>
   </div>
+  </div>
+  <aside class="tp-side">
+    <div class="tp-side-card">
+      <div class="tsc-title">这个知识点</div>
+      <div class="tsc-row"><span>能力点</span><b>5 项</b></div>
+      <div class="tsc-row"><span>卷面形式</span><b>4 种</b></div>
+      <div class="tsc-row"><span>配套题量</span><b>4 题</b></div>
+      <div class="tsc-row"><span>必做实验</span><b>1 个</b></div>
+      <a class="btn primary sm" href="#practice" style="margin-top:12px;width:100%;justify-content:center">直接练这 4 题</a>
+    </div>
+    <div class="tp-side-card">
+      <div class="tsc-title">同主题考点</div>
+      <a class="tsc-link" href="motion-basic.html">机械运动与参照物</a><a class="tsc-link" href="speed.html">速度</a><a class="tsc-link" href="force-basic.html">力的概念与三要素</a><a class="tsc-link" href="gravity.html">重力</a><a class="tsc-link" href="elasticity.html">弹力与弹簧测力计</a><a class="tsc-link" href="friction.html">摩擦力</a>
+    </div>
+  </aside>
+</div>
 
-<div class="tp-sec">
-  <h2>练一练（4 题）</h2>
-  <div class="q" data-qid="lv-01">
+<div class="tp-sec" id="practice" style="margin-top:26px">
+  
+    <details class="q-collapse" open>
+      <summary>开始练（4 题）· 每题答完给解析</summary>
+      <div class="q" data-qid="lv-01">
     <div class="q-head">
       <span class="q-id">lv-01</span>
       <span class="tag k">识记辨析</span>
@@ -163,6 +179,7 @@
       </div>
     <div class="q-fb" id="fb-lv-04"></div>
   </div>
+    </details>
 </div>
 
 </main>
@@ -182,17 +199,17 @@
 </div></footer>
 
 <script src="../assets/app.js"></script>
+
 <script>
 (function(){
   var BY = {};
   ([{"id":"lv-01","topic":"lever","cap":"k","form":"sel","stem":"关于力臂，下列说法正确的是（　　）","opts":["力臂是支点到力的作用点的距离","力臂是支点到力的作用线的距离","力臂一定在杠杆上","力的作用线通过支点时力臂最大"],"ans":1,"why":"力臂是支点到力的作用线的垂直距离。作用线过支点时力臂为 0，该力不产生转动效果。","traps":{"0":"是到「作用线」的距离，不是到「作用点」。","2":"力臂可能不在杠杆上（如斜着拉）。","3":"过支点时力臂为 0，最小。"}},{"id":"lv-02","topic":"lever","cap":"c","form":"fill","stem":"一根杠杆动力臂为 0.4 m，阻力臂为 0.1 m，阻力为 200 N，则所需动力为 ______ N。这是 ______（选填「省力」或「费力」）杠杆。","ans":["50","省力"],"why":"F₁L₁=F₂L₂ → F₁=F₂L₂/L₁=200×0.1/0.4=50 N。动力臂大于阻力臂，省力。","traps":{"800":"把比例算反了。","费力":"动力臂长于阻力臂是省力杠杆。"}},{"id":"lv-03","topic":"lever","cap":"e","form":"sel","stem":"下列工具中，属于省力杠杆的是（　　）","opts":["钓鱼竿","镊子","开瓶器","筷子"],"ans":2,"why":"开瓶器动力臂大于阻力臂，是省力杠杆。钓鱼竿、镊子、筷子都是费力杠杆。","traps":{"0":"钓鱼竿是费力杠杆，但省距离。"}},{"id":"lv-04","topic":"lever","cap":"c","form":"fill","stem":"一根杠杆动力臂 0.6 m、阻力臂 0.2 m、阻力 300 N，则动力为 ______ N；这是 ______ 杠杆。","ans":["100","省力"],"why":"F₁=F₂L₂/L₁=300×0.2/0.6=100 N。动力臂长于阻力臂，省力。","traps":{"900":"把比例算反。"}}]).forEach(function(q){ BY[q.id]=q; });
   window.__QS = BY;
-  var qids = Object.keys(BY);
 
   function escH(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
   function norm(x){ return String(x).trim().replace(/[，,\s]/g,'').replace(/[−–—]/g,'-'); }
 
-  function initQ(qid){
+  window.initQ = function(qid){
     var q = BY[qid]; if(!q) return;
     var box = document.querySelector('.q[data-qid="'+qid+'"]'); if(!box) return;
     var fb = document.getElementById('fb-'+qid);
@@ -251,10 +268,12 @@
       if(btn) btn.addEventListener('click', submit);
       if(inp) inp.addEventListener('keydown', function(e){ if(e.key==='Enter') submit(); });
     }
-  }
+  };
+})();
 
-  window.initQ = initQ;
-  qids.forEach(initQ);
+(function(){
+  var qids = Object.keys(window.__QS || {});
+  qids.forEach(function(id){ window.initQ(id); });
 })();
 </script>
 <script>

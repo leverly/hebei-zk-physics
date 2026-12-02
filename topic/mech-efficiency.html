@@ -34,7 +34,7 @@
 </div></header>
 <main class="wrap">
 
-<div class="page-head tp-head">
+<div class="page-head tp-head" style="padding-bottom:10px">
   <div class="crumb"><a href="../index.html">首页</a> / <a href="../map.html">知识地图</a> / 机械效率</div>
   <h1>机械效率</h1>
   <p class="tp-note">η=W有/W总；滑轮组 η=G/(nF)=G/(G+G动)；**机械效率永远小于 1**，与省力与否无关。</p>
@@ -45,7 +45,9 @@
   </div>
 </div>
 
-<div class="tp-sec"><h2>核心公式</h2>
+<div class="tp-layout">
+  <div class="tp-main">
+    <div class="tp-sec" style="margin-top:6px"><h2>核心公式</h2>
     <div class="formula-box">
       
         <div class="formula-row">
@@ -57,19 +59,16 @@
           <span class="formula-n">不计绳重和摩擦时</span>
         </div>
     </div></div>
-
-<div class="tp-sec"><h2>关键结论</h2>
+    <div class="tp-sec"><h2>关键结论</h2>
     <ul class="key-list">
       <li>W总 = W有 + W额外，所以 η 永远小于 1。</li><li>提高效率的方法：减小额外功（减轻动滑轮、加润滑油）。</li><li>同一滑轮组，所提物重越大，效率越高。</li>
     </ul></div>
-
-
+    
     <div class="cond-box">
       <div class="cond-title">⚠ 适用条件（最容易被忽略）</div>
       <ul><li>η 是比值，没有单位，用百分数表示。</li></ul>
     </div>
-
-
+    
     <div class="tp-sec">
       <h2>典型反例：这样写会扣分</h2>
       <div class="trap-list">
@@ -86,12 +85,29 @@
           </div>
       </div>
     </div>
+    
+  </div>
+  <aside class="tp-side">
+    <div class="tp-side-card">
+      <div class="tsc-title">这个知识点</div>
+      <div class="tsc-row"><span>能力点</span><b>3 项</b></div>
+      <div class="tsc-row"><span>卷面形式</span><b>3 种</b></div>
+      <div class="tsc-row"><span>配套题量</span><b>3 题</b></div>
+      <div class="tsc-row"><span>必做实验</span><b>0 个</b></div>
+      <a class="btn primary sm" href="#practice" style="margin-top:12px;width:100%;justify-content:center">直接练这 3 题</a>
+    </div>
+    <div class="tp-side-card">
+      <div class="tsc-title">同主题考点</div>
+      <a class="tsc-link" href="work-power.html">功和功率</a><a class="tsc-link" href="mech-energy.html">动能、势能与机械能转化</a><a class="tsc-link" href="power.html">电功率</a><a class="tsc-link" href="electric-heat.html">电热与焦耳定律</a><a class="tsc-link" href="power-measure.html">测量小灯泡的电功率</a><a class="tsc-link" href="internal-energy.html">内能与热传递</a>
+    </div>
+  </aside>
+</div>
 
-
-
-<div class="tp-sec">
-  <h2>练一练（3 题）</h2>
-  <div class="q" data-qid="wp-03">
+<div class="tp-sec" id="practice" style="margin-top:26px">
+  
+    <details class="q-collapse" open>
+      <summary>开始练（3 题）· 每题答完给解析</summary>
+      <div class="q" data-qid="wp-03">
     <div class="q-head">
       <span class="q-id">wp-03</span>
       <span class="tag e">理解应用</span>
@@ -137,6 +153,7 @@
       </div>
     <div class="q-fb" id="fb-wp-07"></div>
   </div>
+    </details>
 </div>
 
 </main>
@@ -156,17 +173,17 @@
 </div></footer>
 
 <script src="../assets/app.js"></script>
+
 <script>
 (function(){
   var BY = {};
   ([{"id":"wp-03","topic":"mech-efficiency","cap":"e","form":"sel","stem":"关于机械效率，下列说法正确的是（　　）","opts":["机械效率可能大于 1","省力的机械效率一定高","机械效率总小于 1","机械效率与所提物重无关"],"ans":2,"why":"W总=W有+W额外，总有额外功，所以 η=W有/W总 总小于 1。与省不省力无关。","traps":{"0":"额外功不可能为 0（摩擦、动滑轮自重）。","1":"省力与效率无关，费力杠杆（如钓鱼竿）可能效率更高。","3":"物重增大时同滑轮组效率会提高。"}},{"id":"wp-04","topic":"mech-efficiency","cap":"c","form":"fill","stem":"用滑轮组把重 400 N 的物体匀速提高 2 m，绳子自由端移动 6 m，拉力为 160 N。有用功是 ______ J，总功是 ______ J，机械效率是 ______ %。","ans":["800","960","83.3"],"why":"W有=Gh=400×2=800 J；W总=Fs=160×6=960 J；η=800/960≈83.3%。","traps":{"90":"用 800/… 算错分母。","66.7":"η 算成了 G/(nF) 里的某种错值。"}},{"id":"wp-07","topic":"mech-efficiency","cap":"c","form":"fill","stem":"用滑轮组把 600 N 的物体提高 1 m，拉力 250 N，绳端移动 3 m。有用功 ______ J，总功 ______ J，机械效率 ______ %。","ans":["600","750","80"],"why":"W有=Gh=600×1=600 J；W总=Fs=250×3=750 J；η=600/750=80%。","traps":{"100":"η 算错。","450":"W总算错。"}}]).forEach(function(q){ BY[q.id]=q; });
   window.__QS = BY;
-  var qids = Object.keys(BY);
 
   function escH(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
   function norm(x){ return String(x).trim().replace(/[，,\s]/g,'').replace(/[−–—]/g,'-'); }
 
-  function initQ(qid){
+  window.initQ = function(qid){
     var q = BY[qid]; if(!q) return;
     var box = document.querySelector('.q[data-qid="'+qid+'"]'); if(!box) return;
     var fb = document.getElementById('fb-'+qid);
@@ -225,10 +242,12 @@
       if(btn) btn.addEventListener('click', submit);
       if(inp) inp.addEventListener('keydown', function(e){ if(e.key==='Enter') submit(); });
     }
-  }
+  };
+})();
 
-  window.initQ = initQ;
-  qids.forEach(initQ);
+(function(){
+  var qids = Object.keys(window.__QS || {});
+  qids.forEach(function(id){ window.initQ(id); });
 })();
 </script>
 <script>

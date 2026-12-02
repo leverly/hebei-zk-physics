@@ -34,7 +34,7 @@
 </div></header>
 <main class="wrap">
 
-<div class="page-head tp-head">
+<div class="page-head tp-head" style="padding-bottom:10px">
   <div class="crumb"><a href="../index.html">首页</a> / <a href="../map.html">知识地图</a> / 重力</div>
   <h1>重力</h1>
   <p class="tp-note">G=mg，g=9.8 N/kg（粗算取 10）；方向竖直向下（不是垂直向下）；重心不一定在物体上。</p>
@@ -45,7 +45,9 @@
   </div>
 </div>
 
-<div class="tp-sec"><h2>核心公式</h2>
+<div class="tp-layout">
+  <div class="tp-main">
+    <div class="tp-sec" style="margin-top:6px"><h2>核心公式</h2>
     <div class="formula-box">
       
         <div class="formula-row">
@@ -53,19 +55,16 @@
           <span class="formula-n">g 取 9.8 N/kg，粗略计算取 10 N/kg</span>
         </div>
     </div></div>
-
-<div class="tp-sec"><h2>关键结论</h2>
+    <div class="tp-sec"><h2>关键结论</h2>
     <ul class="key-list">
       <li>重力方向**竖直向下**（指向地心），不是「垂直向下」。</li><li>重心不一定在物体上（如圆环的重心在圆心）。</li><li>g 随纬度、高度变化，月球上约是地球的 1/6。</li>
     </ul></div>
-
-
+    
     <div class="cond-box">
       <div class="cond-title">⚠ 适用条件（最容易被忽略）</div>
       <ul><li>G=mg 中的 g 在同一地点是常数。</li></ul>
     </div>
-
-
+    
     <div class="tp-sec">
       <h2>典型反例：这样写会扣分</h2>
       <div class="trap-list">
@@ -82,12 +81,29 @@
           </div>
       </div>
     </div>
+    
+  </div>
+  <aside class="tp-side">
+    <div class="tp-side-card">
+      <div class="tsc-title">这个知识点</div>
+      <div class="tsc-row"><span>能力点</span><b>3 项</b></div>
+      <div class="tsc-row"><span>卷面形式</span><b>2 种</b></div>
+      <div class="tsc-row"><span>配套题量</span><b>3 题</b></div>
+      <div class="tsc-row"><span>必做实验</span><b>0 个</b></div>
+      <a class="btn primary sm" href="#practice" style="margin-top:12px;width:100%;justify-content:center">直接练这 3 题</a>
+    </div>
+    <div class="tp-side-card">
+      <div class="tsc-title">同主题考点</div>
+      <a class="tsc-link" href="motion-basic.html">机械运动与参照物</a><a class="tsc-link" href="speed.html">速度</a><a class="tsc-link" href="force-basic.html">力的概念与三要素</a><a class="tsc-link" href="elasticity.html">弹力与弹簧测力计</a><a class="tsc-link" href="friction.html">摩擦力</a><a class="tsc-link" href="force-balance.html">二力平衡与牛顿第一定律</a>
+    </div>
+  </aside>
+</div>
 
-
-
-<div class="tp-sec">
-  <h2>练一练（3 题）</h2>
-  <div class="q" data-qid="fo-02">
+<div class="tp-sec" id="practice" style="margin-top:26px">
+  
+    <details class="q-collapse" open>
+      <summary>开始练（3 题）· 每题答完给解析</summary>
+      <div class="q" data-qid="fo-02">
     <div class="q-head">
       <span class="q-id">fo-02</span>
       <span class="tag c">计算</span>
@@ -133,6 +149,7 @@
       </div>
     <div class="q-fb" id="fb-fo-08"></div>
   </div>
+    </details>
 </div>
 
 </main>
@@ -152,17 +169,17 @@
 </div></footer>
 
 <script src="../assets/app.js"></script>
+
 <script>
 (function(){
   var BY = {};
   ([{"id":"fo-02","topic":"gravity","cap":"c","form":"fill","stem":"一个质量为 5 kg 的物体受到的重力是 ______ N（g 取 10 N/kg）；重力的方向总是 ______。","ans":["50","竖直向下"],"why":"G=mg=5×10=50 N；重力方向竖直向下（指向地心方向），不是「垂直向下」。","traps":{"5":"忘了乘 g。","垂直向下":"「竖直」与「垂直」不同：竖直是固定指向地心，垂直是垂直于某个面。"}},{"id":"fo-07","topic":"gravity","cap":"e","form":"sel","stem":"关于重力，下列说法正确的是（　　）","opts":["重力的方向总是垂直向下","重心一定在物体上","重力的大小与质量成正比","重力就是质量"],"ans":2,"why":"G=mg，重力与质量成正比。方向是竖直向下，重心不一定在物体上（圆环）。","traps":{"0":"是「竖直向下」，不是垂直。","1":"圆环的重心在圆心，不在环上。"}},{"id":"fo-08","topic":"gravity","cap":"c","form":"fill","stem":"一个物体的重力是 98 N，它的质量是 ______ kg。（g 取 9.8 N/kg）","ans":["10"],"why":"m=G/g=98/9.8=10 kg。","traps":{"960.4":"把除法做成了乘法。"}}]).forEach(function(q){ BY[q.id]=q; });
   window.__QS = BY;
-  var qids = Object.keys(BY);
 
   function escH(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
   function norm(x){ return String(x).trim().replace(/[，,\s]/g,'').replace(/[−–—]/g,'-'); }
 
-  function initQ(qid){
+  window.initQ = function(qid){
     var q = BY[qid]; if(!q) return;
     var box = document.querySelector('.q[data-qid="'+qid+'"]'); if(!box) return;
     var fb = document.getElementById('fb-'+qid);
@@ -221,10 +238,12 @@
       if(btn) btn.addEventListener('click', submit);
       if(inp) inp.addEventListener('keydown', function(e){ if(e.key==='Enter') submit(); });
     }
-  }
+  };
+})();
 
-  window.initQ = initQ;
-  qids.forEach(initQ);
+(function(){
+  var qids = Object.keys(window.__QS || {});
+  qids.forEach(function(id){ window.initQ(id); });
 })();
 </script>
 <script>

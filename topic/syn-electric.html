@@ -34,7 +34,7 @@
 </div></header>
 <main class="wrap">
 
-<div class="page-head tp-head">
+<div class="page-head tp-head" style="padding-bottom:10px">
   <div class="crumb"><a href="../index.html">首页</a> / <a href="../map.html">知识地图</a> / 电学综合</div>
   <h1>电学综合</h1>
   <p class="tp-note">2025 卷计算第 20 题的实际形态：滑动变阻器 + 小灯泡 I-U 图像 + 电源电压范围。核心是「图像上找点、串联分压」。</p>
@@ -45,7 +45,9 @@
   </div>
 </div>
 
-<div class="tp-sec"><h2>核心公式</h2>
+<div class="tp-layout">
+  <div class="tp-main">
+    <div class="tp-sec" style="margin-top:6px"><h2>核心公式</h2>
     <div class="formula-box">
       
         <div class="formula-row">
@@ -57,19 +59,16 @@
           <span class="formula-n">串联分压</span>
         </div>
     </div></div>
-
-<div class="tp-sec"><h2>关键结论</h2>
+    <div class="tp-sec"><h2>关键结论</h2>
     <ul class="key-list">
       <li>2025 卷计算第 20 题：滑动变阻器 + 小灯泡 I-U 图像 + 电源电压范围。</li><li>解题顺序：从图像找点 → 求灯丝电阻 → 串联分压求电源电压。</li><li>求「电源电压范围」时，用滑变的最大值和最小值分别代入。</li>
     </ul></div>
-
-
+    
     <div class="cond-box">
       <div class="cond-title">⚠ 适用条件（最容易被忽略）</div>
       <ul><li>串联电路中电流处处相等，这是所有计算的出发点。</li></ul>
     </div>
-
-
+    
     <div class="tp-sec">
       <h2>典型反例：这样写会扣分</h2>
       <div class="trap-list">
@@ -81,12 +80,29 @@
           </div>
       </div>
     </div>
+    
+  </div>
+  <aside class="tp-side">
+    <div class="tp-side-card">
+      <div class="tsc-title">这个知识点</div>
+      <div class="tsc-row"><span>能力点</span><b>2 项</b></div>
+      <div class="tsc-row"><span>卷面形式</span><b>1 种</b></div>
+      <div class="tsc-row"><span>配套题量</span><b>3 题</b></div>
+      <div class="tsc-row"><span>必做实验</span><b>0 个</b></div>
+      <a class="btn primary sm" href="#practice" style="margin-top:12px;width:100%;justify-content:center">直接练这 3 题</a>
+    </div>
+    <div class="tp-side-card">
+      <div class="tsc-title">同主题考点</div>
+      <a class="tsc-link" href="syn-pressure-buoyancy.html">压强与浮力综合</a><a class="tsc-link" href="syn-cross.html">跨学科实践</a><a class="tsc-link" href="syn-heat-electric.html">电热综合</a><a class="tsc-link" href="syn-force-work.html">力与功的综合</a>
+    </div>
+  </aside>
+</div>
 
-
-
-<div class="tp-sec">
-  <h2>练一练（3 题）</h2>
-  <div class="q" data-qid="se-01">
+<div class="tp-sec" id="practice" style="margin-top:26px">
+  
+    <details class="q-collapse" open>
+      <summary>开始练（3 题）· 每题答完给解析</summary>
+      <div class="q" data-qid="se-01">
     <div class="q-head">
       <span class="q-id">se-01</span>
       <span class="tag c">计算</span>
@@ -132,6 +148,7 @@
       </div>
     <div class="q-fb" id="fb-se-03"></div>
   </div>
+    </details>
 </div>
 
 </main>
@@ -151,17 +168,17 @@
 </div></footer>
 
 <script src="../assets/app.js"></script>
+
 <script>
 (function(){
   var BY = {};
   ([{"id":"se-01","topic":"syn-electric","cap":"c","form":"fill","stem":"电源电压 6 V 保持不变，定值电阻 R₁=10 Ω 与滑动变阻器 R₂ 串联。当 R₂=20 Ω 时，电路中的电流为 ______ A，R₁ 两端电压为 ______ V。","ans":["0.2","2"],"why":"总电阻 10+20=30 Ω，I=6/30=0.2 A；U₁=IR₁=0.2×10=2 V。这是综合计算的第一步：先求总电流，再分压。","traps":{"6":"误以为 R₁ 分得全部电压。","0.6":"只除以了 R₁。"}},{"id":"se-02","topic":"syn-electric","cap":"e","form":"sel","stem":"小灯泡与滑动变阻器串联，当滑动变阻器阻值增大时（　　）","opts":["灯泡变亮","灯泡变暗","灯泡亮度不变","电路总功率变大"],"ans":1,"why":"滑变阻值增大 → 总电阻增大 → 电流减小 → 灯泡实际功率 P=I²R 减小 → 变暗。","traps":{"0":"阻值增大电流减小，灯变暗。","3":"总电阻增大，总功率 P=U²/R 减小。"}},{"id":"se-03","topic":"syn-electric","cap":"c","form":"fill","stem":"电源电压 4.5 V，R₁=5 Ω 与滑动变阻器串联。当滑变阻值为 10 Ω 时，电路电流为 ______ A，滑变两端电压为 ______ V。","ans":["0.3","3"],"why":"R总=5+10=15 Ω，I=4.5/15=0.3 A；U滑=IR滑=0.3×10=3 V。","traps":{"0.9":"只除了 R₁。","1.5":"滑变电压用错了电阻。"}}]).forEach(function(q){ BY[q.id]=q; });
   window.__QS = BY;
-  var qids = Object.keys(BY);
 
   function escH(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
   function norm(x){ return String(x).trim().replace(/[，,\s]/g,'').replace(/[−–—]/g,'-'); }
 
-  function initQ(qid){
+  window.initQ = function(qid){
     var q = BY[qid]; if(!q) return;
     var box = document.querySelector('.q[data-qid="'+qid+'"]'); if(!box) return;
     var fb = document.getElementById('fb-'+qid);
@@ -220,10 +237,12 @@
       if(btn) btn.addEventListener('click', submit);
       if(inp) inp.addEventListener('keydown', function(e){ if(e.key==='Enter') submit(); });
     }
-  }
+  };
+})();
 
-  window.initQ = initQ;
-  qids.forEach(initQ);
+(function(){
+  var qids = Object.keys(window.__QS || {});
+  qids.forEach(function(id){ window.initQ(id); });
 })();
 </script>
 <script>

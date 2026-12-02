@@ -34,7 +34,7 @@
 </div></header>
 <main class="wrap">
 
-<div class="page-head tp-head">
+<div class="page-head tp-head" style="padding-bottom:10px">
   <div class="crumb"><a href="../index.html">首页</a> / <a href="../map.html">知识地图</a> / 电功率</div>
   <h1>电功率</h1>
   <p class="tp-note">P=UI=I²R=U²/R；额定功率与实际功率的区别；**纯电阻电路才能用 I²R 和 U²/R**（含电动机时不成立）。</p>
@@ -45,7 +45,9 @@
   </div>
 </div>
 
-<div class="tp-sec"><h2>核心公式</h2>
+<div class="tp-layout">
+  <div class="tp-main">
+    <div class="tp-sec" style="margin-top:6px"><h2>核心公式</h2>
     <div class="formula-box">
       
         <div class="formula-row">
@@ -57,19 +59,16 @@
           <span class="formula-n">**只适用于纯电阻电路**</span>
         </div>
     </div></div>
-
-<div class="tp-sec"><h2>关键结论</h2>
+    <div class="tp-sec"><h2>关键结论</h2>
     <ul class="key-list">
       <li>额定功率：额定电压下的功率；实际功率随实际电压变化。</li><li>灯的亮度由**实际功率**决定，不是额定功率。</li><li>「220 V 100 W」表示额定电压 220 V、额定功率 100 W。</li>
     </ul></div>
-
-
+    
     <div class="cond-box">
       <div class="cond-title">⚠ 适用条件（最容易被忽略）</div>
       <ul><li>P=UI 普遍适用；P=I²R 和 P=U²/R 只适用纯电阻。</li></ul>
     </div>
-
-
+    
     <div class="tp-sec">
       <h2>典型反例：这样写会扣分</h2>
       <div class="trap-list">
@@ -86,12 +85,29 @@
           </div>
       </div>
     </div>
+    
+  </div>
+  <aside class="tp-side">
+    <div class="tp-side-card">
+      <div class="tsc-title">这个知识点</div>
+      <div class="tsc-row"><span>能力点</span><b>4 项</b></div>
+      <div class="tsc-row"><span>卷面形式</span><b>4 种</b></div>
+      <div class="tsc-row"><span>配套题量</span><b>4 题</b></div>
+      <div class="tsc-row"><span>必做实验</span><b>0 个</b></div>
+      <a class="btn primary sm" href="#practice" style="margin-top:12px;width:100%;justify-content:center">直接练这 4 题</a>
+    </div>
+    <div class="tp-side-card">
+      <div class="tsc-title">同主题考点</div>
+      <a class="tsc-link" href="work-power.html">功和功率</a><a class="tsc-link" href="mech-efficiency.html">机械效率</a><a class="tsc-link" href="mech-energy.html">动能、势能与机械能转化</a><a class="tsc-link" href="electric-heat.html">电热与焦耳定律</a><a class="tsc-link" href="power-measure.html">测量小灯泡的电功率</a><a class="tsc-link" href="internal-energy.html">内能与热传递</a>
+    </div>
+  </aside>
+</div>
 
-
-
-<div class="tp-sec">
-  <h2>练一练（4 题）</h2>
-  <div class="q" data-qid="pw-01">
+<div class="tp-sec" id="practice" style="margin-top:26px">
+  
+    <details class="q-collapse" open>
+      <summary>开始练（4 题）· 每题答完给解析</summary>
+      <div class="q" data-qid="pw-01">
     <div class="q-head">
       <span class="q-id">pw-01</span>
       <span class="tag e">理解应用</span>
@@ -158,6 +174,7 @@
         </div></div>
     <div class="q-fb" id="fb-pw-06"></div>
   </div>
+    </details>
 </div>
 
 </main>
@@ -177,17 +194,17 @@
 </div></footer>
 
 <script src="../assets/app.js"></script>
+
 <script>
 (function(){
   var BY = {};
   ([{"id":"pw-01","topic":"power","cap":"e","form":"sel","stem":"关于电功率公式，下列说法正确的是（　　）","opts":["任何情况下都能用 P=U²/R","P=UI 适用于所有用电器","额定功率与实际功率总是相等","电功率越大用电器做功越多"],"ans":1,"why":"P=UI 是电功率的定义式，普遍适用。P=U²/R 和 P=I²R 只适用于纯电阻电路。","traps":{"0":"含电动机等非纯电阻时 U²/R 不成立。","2":"实际电压不等于额定电压时两者不等。","3":"还要看时间，W=Pt。"}},{"id":"pw-02","topic":"power","cap":"c","form":"fill","stem":"一个标有「220 V 100 W」的灯泡，正常发光时通过它的电流是 ______ A，灯丝电阻是 ______ Ω。","ans":["0.45","484"],"why":"I=P/U=100/220≈0.45 A；R=U²/P=220²/100=484 Ω。也可用 R=U/I=220/0.45≈484 Ω。","traps":{"2.2":"电阻用 R=P/U² 算错。"}},{"id":"pw-05","topic":"power","cap":"c","form":"fill","stem":"一个「220 V 1100 W」的电热水壶正常工作 10 min，消耗的电能为 ______ kW·h。","ans":["0.183"],"why":"W=Pt=1.1 kW × (10/60) h ≈ 0.183 kW·h。用 kW·h 时，功率用 kW、时间用 h。","traps":{"11":"功率用成了 1100 kW。","660000":"这是焦耳值 6.6×10⁵ J，不是 kW·h。"}},{"id":"pw-06","topic":"power","cap":"e","form":"sel","stem":"两个灯泡「220 V 40 W」和「220 V 100 W」串联接在 220 V 电源上，则（　　）","opts":["100 W 的灯更亮","40 W 的灯更亮","两灯一样亮","无法判断"],"ans":1,"why":"串联时电阻大的分压多、实际功率大。40 W 灯的电阻更大（R=U²/P），所以更亮。灯的亮度看实际功率。","traps":{"0":"额定功率大不等于串联时亮——这是经典陷阱。"}}]).forEach(function(q){ BY[q.id]=q; });
   window.__QS = BY;
-  var qids = Object.keys(BY);
 
   function escH(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
   function norm(x){ return String(x).trim().replace(/[，,\s]/g,'').replace(/[−–—]/g,'-'); }
 
-  function initQ(qid){
+  window.initQ = function(qid){
     var q = BY[qid]; if(!q) return;
     var box = document.querySelector('.q[data-qid="'+qid+'"]'); if(!box) return;
     var fb = document.getElementById('fb-'+qid);
@@ -246,10 +263,12 @@
       if(btn) btn.addEventListener('click', submit);
       if(inp) inp.addEventListener('keydown', function(e){ if(e.key==='Enter') submit(); });
     }
-  }
+  };
+})();
 
-  window.initQ = initQ;
-  qids.forEach(initQ);
+(function(){
+  var qids = Object.keys(window.__QS || {});
+  qids.forEach(function(id){ window.initQ(id); });
 })();
 </script>
 <script>
