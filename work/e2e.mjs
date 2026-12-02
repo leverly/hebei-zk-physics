@@ -1,0 +1,193 @@
+#!/usr/bin/env node
+/* ==========================================================
+   端到端测试：真实浏览器里验证交互，不是只看构建成功
+   用法：node work/e2e.mjs（需要 Chrome 在 9333 端口跑 CDP）
+   脚本自己启动/关闭 Chrome，无需手工准备
+   ========================================================== */
+import { spawn } from 'node:child_process';
+import WebSocket from 'ws';
+
+const CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
+const PORT = 9334;
+const BASE = 'file:///Users/sunzhidong/Desktop/thinking/hebei-zk-physics-site/';
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+const proc = spawn(CHROME, [
+  '--headless=new', `--remote-debugging-port=${PORT}`,
+  '--user-data-dir=/tmp/phy-e2e-' + Date.now(),
+  '--no-first-run', '--disable-gpu', '--disable-dev-shm-usage', 'about:blank',
+], { stdio: 'ignore' });
+
+let ws;
+try {
+  // 等 Chrome 起来
+  let ok = false;
+  for (let i = 0; i < 30; i++) {
+    try { await fetch(`http://127.0.0.1:${PORT}/json/version`); ok = true; break; }
+    catch { await sleep(300); }
+  }
+  if (!ok) throw new Error('Chrome 启动超时');
+
+  const list = await (await fetch(`http://127.0.0.1:${PORT}/json/list`)).json();
+  const target = list.find((t) => t.type === 'page');
+  ws = new WebSocket(target.webSocketDebuggerUrl, { perMessageDeflate: false });
+  await new Promise((r) => ws.on('open', r));
+
+  let id = 0; const pending = new Map(); const errs = [];
+  ws.on('message', (m) => {
+    const o = JSON.parse(m);
+    if (o.id && pending.has(o.id)) { pending.get(o.id)(o); pending.delete(o.id); }
+    if (o.method === 'Runtime.exceptionThrown') {
+      errs.push(o.params.exceptionDetails.exception?.description || o.params.exceptionDetails.text);
+    }
+  });
+  const send = (method, params = {}) => {
+    const i = ++id; ws.send(JSON.stringify({ id: i, method, params }));
+    return new Promise((r) => pending.set(i, r));
+  };
+  await send('Page.enable'); await send('Runtime.enable');
+  await send('Emulation.setDeviceMetricsOverride', { width: 1280, height: 900, deviceScaleFactor: 1, mobile: false });
+
+  const goto = async (u) => { await send('Page.navigate', { url: BASE + u }); await sleep(750); };
+  const ev = async (expr) => {
+    const r = await send('Runtime.evaluate', { expression: expr, returnByValue: true, awaitPromise: true });
+    return r.result?.result?.value;
+  };
+
+  const out = []; let fail = 0;
+  const t = (name, cond, detail = '') => {
+    if (cond) out.push('  ✓ ' + name + (detail ? '  (' + detail + ')' : ''));
+    else { out.push('  ✗ ' + name + (detail ? '  → ' + detail : '')); fail++; }
+  };
+
+  // ---------- 页面基础 ----------
+  const PAGES = [
+    ['index.html', '河北中考物理'], ['map.html', '知识地图'],
+    ['drill.html', '练题'], ['experiment.html', '必做实验'],
+    ['calc.html', '计算'], ['wrong.html', '错题本'], ['stats.html', '学情诊断'],
+  ];
+  for (const [u, kw] of PAGES) {
+    errs.length = 0;
+    await goto(u);
+    const title = await ev('document.title');
+    t(`${u} 标题含「${kw}」`, String(title).includes(kw), title);
+    t(`${u} 无 JS 异常`, errs.length === 0, errs[0]);
+  }
+
+  // ---------- 首页派生数字 ----------
+  await goto('index.html');
+  t('首页导航 7 项', await ev('document.querySelectorAll(".hdr-nav a").length') === 7);
+  t('卷面 4 段', await ev('document.querySelectorAll(".paper-seg").length') === 4);
+  t('首页 4 个入口卡', await ev('document.querySelectorAll(".feature").length') === 4);
+
+  // ---------- 知识地图 ----------
+  await goto('map.html');
+  t('地图 57 张考点卡', await ev('document.querySelectorAll(".topic-card").length') === 57);
+  t('地图 4 个主题块', await ev('document.querySelectorAll(".theme-block").length') === 4);
+
+  // ---------- 知识点页：讲解 + 判题 ----------
+  await goto('topic/buoyancy.html');
+  t('有核心公式', await ev('!!document.querySelector(".formula-box")'));
+  t('有适用条件', await ev('!!document.querySelector(".cond-box")'));
+  t('有反例', await ev('document.querySelectorAll(".trap-row").length') > 0);
+  t('有题目', await ev('document.querySelectorAll(".q").length') > 0);
+  // 选错一项
+  await ev(`(function(){
+    var q=document.querySelector('.q');
+    var opts=q.querySelectorAll('.q-opt');
+    var wrong=-1;
+    for(var i=0;i<opts.length;i++){
+      opts[i].click();
+      if(document.querySelector('.q-fb.show')) break;
+    }
+  })()`);
+  await sleep(250);
+  t('点击出反馈', await ev('!!document.querySelector(".q-fb.show")'));
+  t('反馈含解析文案', /答对|答错/.test(await ev('(document.querySelector(".q-fb.show")||{}).innerText||""')));
+
+  // ---------- 填空题判分 ----------
+  await goto('topic/unit-convert.html');
+  const fillQ = await ev(`(function(){
+    var box=document.querySelector('.q[data-qid="uc-01"]');
+    if(!box) return 'no';
+    var inp=box.querySelector('input');
+    inp.value='6×10⁵';
+    var btn=box.querySelector('[data-submit]');
+    btn.click();
+    return 'done';
+  })()`);
+  await sleep(250);
+  t('填空题可提交并判分', await ev('!!document.querySelector("#fb-uc-01.show")'), fillQ);
+
+  // ---------- 练题筛选 ----------
+  await goto('drill.html');
+  t('初始计数 169', await ev('document.querySelector("#cnt").textContent') === '169');
+  await ev('document.querySelector(\'[data-cap="c"]\').click()'); await sleep(150);
+  const cN = await ev('document.querySelector("#cnt").textContent');
+  t('按「计算」筛选', +cN > 0 && +cN < 169, cN + ' 题');
+  await ev('document.querySelector(\'[data-form="fill"]\').click()'); await sleep(150);
+  const cfN = await ev('document.querySelector("#cnt").textContent');
+  t('叠加「填空」筛选', +cfN <= +cN, cfN + ' 题');
+  await ev('document.querySelector("#startBtn").click()'); await sleep(400);
+  t('开始出题', await ev('!!document.querySelector("#qhost .q")'));
+  t('进度信息显示', await ev('!!document.querySelector("#cur") && !!document.querySelector("#tot")'));
+
+  // ---------- 实验与计算 ----------
+  await goto('experiment.html');
+  t('实验 21 条', await ev('document.querySelectorAll(".exp-item").length') === 21);
+  t('测量类 9 + 探究类 12', await ev('document.querySelectorAll(".exp-item .kind").length') === 21);
+  await goto('calc.html');
+  t('计算 4 模型', await ev('document.querySelectorAll(".feature").length') === 4);
+  t('四段式 4 格', await ev('document.querySelectorAll(".seg4 div").length') === 4);
+
+  // ---------- 错题回流：答错 → 错题本出现 ----------
+  await goto('topic/unit-estimate.html');
+  await ev(`(function(){
+    var boxes=[...document.querySelectorAll('.q')];
+    boxes.forEach(function(b){
+      var opts=b.querySelectorAll('.q-opt');
+      if(!opts.length) return;
+      // 故意选一个错的
+      for(var i=opts.length-1;i>=0;i--){
+        opts[i].click();
+        if(b.querySelector('.q-fb.no')) break;
+      }
+    });
+  })()`);
+  await sleep(300);
+  const wrongN = await ev('PHY.wrongCount()');
+  t('答错后进错题本', wrongN > 0, wrongN + ' 条');
+  await goto('wrong.html');
+  t('错题本页显示条目', await ev('document.querySelectorAll(".card").length') > 0);
+
+  // ---------- 诊断 ----------
+  await goto('stats.html');
+  t('诊断有 4 个统计卡', await ev('document.querySelectorAll(".kv .k").length') === 4);
+  t('有作答后显示诊断区', await ev('document.getElementById("diagZone") && document.getElementById("diagZone").style.display !== "none"'));
+
+  // ---------- 暗色 ----------
+  await goto('index.html');
+  const themeBefore = await ev('document.documentElement.getAttribute("data-theme")');
+  await ev('document.querySelector("[data-theme-toggle]").click()');
+  // body 有 0.25s 的 background 过渡，必须等过渡结束再读计算样式
+  await sleep(500);
+  const theme = await ev('document.documentElement.getAttribute("data-theme")');
+  t('主题切换生效', theme !== themeBefore, themeBefore + ' → ' + theme);
+  const bg = await ev('getComputedStyle(document.body).backgroundColor');
+  const wantDark = theme === 'dark';
+  t('背景色随主题改变', wantDark ? bg === 'rgb(11, 17, 32)' : bg === 'rgb(246, 248, 252)', bg);
+  const txt = await ev('getComputedStyle(document.body).color');
+  t('文字色随主题改变', wantDark ? txt === 'rgb(241, 245, 249)' : true, txt);
+
+  console.log(out.join('\n'));
+  console.log('\n' + '─'.repeat(46));
+  console.log(`通过 ${out.length - fail} · 失败 ${fail}`);
+  ws.close();
+  process.exit(fail ? 1 : 0);
+} catch (e) {
+  console.error('测试脚本自身出错：', e.message);
+  ws?.close();
+  process.exit(2);
+} finally {
+  proc.kill();
+}

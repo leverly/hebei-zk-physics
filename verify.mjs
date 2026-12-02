@@ -1,0 +1,236 @@
+#!/usr/bin/env node
+/* ==========================================================
+   校验器：所有派生数字与结构必须自洽，否则 exit 1
+   用法：node verify.mjs
+   ========================================================== */
+import { readFileSync, existsSync, readdirSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+import { TOPICS, CAP_NAME, FORM_NAME, FORM_SCORE, TOPIC_STATS } from './src/topics.mjs';
+import { EXPERIMENTS } from './src/exams.mjs';
+import { QUESTIONS as QUESTIONS1 } from './src/questions.mjs';
+import { QUESTIONS2 } from './src/questions2.mjs';
+import { LESSONS } from './src/lessons.mjs';
+import { NAV } from './work/shell.mjs';
+
+const QUESTIONS = [...QUESTIONS1, ...QUESTIONS2];
+
+const __dir = dirname(fileURLToPath(import.meta.url));
+let fail = 0, pass = 0;
+const ok = (cond, label, detail = '') => {
+  if (cond) { pass++; console.log('  ✓ ' + label + (detail ? '  (' + detail + ')' : '')); }
+  else { fail++; console.log('  ✗ ' + label + (detail ? '  → ' + detail : '')); }
+};
+
+const readHtml = (rel) => readFileSync(join(__dir, rel), 'utf8');
+
+/* ==================== 一、考点表完整性 ==================== */
+console.log('\n【一】考点表');
+ok(TOPICS.length >= 50, `知识点数量 ≥ 50`, `${TOPICS.length} 个`);
+const ids = TOPICS.map((t) => t.id);
+ok(new Set(ids).size === ids.length, '考点 id 唯一');
+ok(TOPICS.every((t) => t.name && t.theme && t.sub && t.note), '每个考点都有名称/主题/二级主题/说明');
+ok(TOPICS.every((t) => t.caps.length > 0), '每个考点至少标一项能力点');
+ok(TOPICS.every((t) => t.forms.length > 0), '每个考点至少标一种卷面形式');
+const badCap = TOPICS.filter((t) => t.caps.some((c) => !CAP_NAME[c]));
+ok(badCap.length === 0, '能力点代码全部合法', badCap.map((t) => t.id).join(','));
+const badForm = TOPICS.filter((t) => t.forms.some((f) => !FORM_NAME[f]));
+ok(badForm.length === 0, '卷面形式代码全部合法', badForm.map((t) => t.id).join(','));
+const books = new Set(TOPICS.map((t) => t.book));
+ok([...books].every((b) => ['8a', '8b', '9'].includes(b)), '教材册次取值合法', [...books].join(','));
+const themes = new Set(TOPICS.map((t) => t.theme));
+ok(themes.size === 4, '一级主题 4 个', [...themes].join(' / '));
+
+/* ==================== 二、实验与考点挂靠 ==================== */
+console.log('\n【二】实验挂靠');
+ok(EXPERIMENTS.length === 21, '必做实验 21 个（课标 2022：测量 9 + 探究 12）', `${EXPERIMENTS.length} 个`);
+const mCnt = EXPERIMENTS.filter((e) => e.kind === 'measure').length;
+const iCnt = EXPERIMENTS.filter((e) => e.kind === 'inquiry').length;
+ok(mCnt === 9, '测量类 9 个', `${mCnt} 个`);
+ok(iCnt === 12, '探究类 12 个', `${iCnt} 个`);
+const expIds = new Set(EXPERIMENTS.map((e) => e.id));
+const badExpRef = [];
+for (const t of TOPICS) for (const e of t.exps) if (!expIds.has(e)) badExpRef.push(`${t.id}→${e}`);
+ok(badExpRef.length === 0, '考点引用的实验都存在', badExpRef.join(','));
+const usedExp = new Set();
+for (const t of TOPICS) for (const e of t.exps) usedExp.add(e);
+const orphanExp = EXPERIMENTS.filter((e) => !usedExp.has(e.id));
+ok(orphanExp.length === 0, '没有未挂靠考点的实验', orphanExp.map((e) => e.id).join(','));
+const expTopicOk = EXPERIMENTS.filter((e) => !ids.includes(e.topic));
+ok(expTopicOk.length === 0, '每个实验的 topic 字段指向真实考点', expTopicOk.map((e) => e.id).join(','));
+
+/* ==================== 三、题库 ==================== */
+console.log('\n【三】题库');
+ok(QUESTIONS.length >= 150, `题目数 ≥ 150`, `${QUESTIONS.length} 道`);
+const qids = QUESTIONS.map((q) => q.id);
+ok(new Set(qids).size === qids.length, '题目 id 唯一', `${qids.length} 个`);
+const badTopic = QUESTIONS.filter((q) => !ids.includes(q.topic));
+ok(badTopic.length === 0, '每题的考点引用有效', badTopic.map((q) => q.id).join(','));
+const covered = new Set(QUESTIONS.map((q) => q.topic));
+const uncovered = ids.filter((id) => !covered.has(id));
+ok(uncovered.length === 0, '每个考点都有题', uncovered.length ? '缺：' + uncovered.join(',') : `${covered.size}/${ids.length}`);
+const badQCap = QUESTIONS.filter((q) => !CAP_NAME[q.cap]);
+ok(badQCap.length === 0, '每题能力点合法', badQCap.map((q) => q.id).join(','));
+const badQForm = QUESTIONS.filter((q) => !FORM_NAME[q.form]);
+ok(badQForm.length === 0, '每题题型合法', badQForm.map((q) => q.id).join(','));
+const noWhy = QUESTIONS.filter((q) => !q.why || !q.why.trim());
+ok(noWhy.length === 0, '每题都有解析 why', noWhy.map((q) => q.id).join(','));
+
+/* 选择题专项 */
+const sel = QUESTIONS.filter((q) => q.form === 'sel');
+ok(sel.every((q) => Array.isArray(q.opts) && q.opts.length === 4), '选择题都是 4 个选项',
+  `异常：${sel.filter((q) => !q.opts || q.opts.length !== 4).map((q) => q.id).join(',')}`);
+const badAns = sel.filter((q) => !(Number.isInteger(q.ans) && q.ans >= 0 && q.ans < q.opts.length));
+ok(badAns.length === 0, '选择题答案索引合法', badAns.map((q) => q.id).join(','));
+const trapToAns = [];
+for (const q of sel) {
+  if (!q.traps) continue;
+  for (const k of Object.keys(q.traps)) {
+    if (+k === q.ans) trapToAns.push(q.id);
+    if (+k < 0 || +k >= q.opts.length) trapToAns.push(q.id + '(越界)');
+  }
+}
+ok(trapToAns.length === 0, '干扰项分析不指向正确答案', trapToAns.join(','));
+const noTrap = sel.filter((q) => !q.traps || Object.keys(q.traps).length === 0);
+ok(noTrap.length === 0, '选择题都配了干扰项分析', noTrap.map((q) => q.id).join(','));
+
+/* 填空题专项 */
+const fill = QUESTIONS.filter((q) => q.form === 'fill');
+ok(fill.every((q) => Array.isArray(q.ans) && q.ans.length > 0), '填空题都有答案',
+  fill.filter((q) => !Array.isArray(q.ans) || !q.ans.length).map((q) => q.id).join(','));
+
+/* ==================== 四、页面与死链 ==================== */
+console.log('\n【四】页面与死链');
+const pages = ['index.html', 'map.html', 'drill.html', 'wrong.html', 'stats.html', 'experiment.html', 'calc.html'];
+for (const p of pages) ok(existsSync(join(__dir, p)), `${p} 存在`);
+for (const t of TOPICS) ok(existsSync(join(__dir, 'topic', t.id + '.html')), `topic/${t.id}.html 存在`);
+
+/* 遍历所有 html 里的 href，检查本地链接 */
+const allHtml = [];
+function walk(d, pre = '') {
+  for (const f of readdirSync(join(__dir, d))) {
+    const rel = pre ? pre + '/' + f : f;
+    if (f.endsWith('.html')) allHtml.push(rel);
+  }
+}
+walk('.');
+const dead = [];
+for (const h of allHtml) {
+  const src = readHtml(h);
+  const dir = h.includes('/') ? h.slice(0, h.lastIndexOf('/')) : '';
+  const re = /href="([^"#:]+\.html)(#[^"]*)?"/g;
+  let m;
+  while ((m = re.exec(src))) {
+    const target = m[1];
+    if (target.startsWith('http')) continue;
+    // 跳过 JS 模板字符串拼出来的动态链接（含引号或加号）
+    if (target.includes("'") || target.includes('+')) continue;
+    const p = target.startsWith('/') ? target.slice(1) : (dir ? dir + '/' + target : target);
+    const norm = p.replace(/\/\.\//g, '/');
+    if (!existsSync(join(__dir, norm))) dead.push(`${h} → ${target}`);
+  }
+}
+ok(dead.length === 0, '无死链', dead.slice(0, 8).join(' | '));
+
+/* ==================== 五、导航一致性 ==================== */
+console.log('\n【五】导航一致性');
+const navLabels = NAV.map((n) => n.label);
+for (const p of pages) {
+  const src = readHtml(p);
+  const navHtml = /<nav class="hdr-nav">([\s\S]*?)<\/nav>/.exec(src);
+  if (!navHtml) { ok(false, `${p} 有导航`); continue; }
+  const labels = [...navHtml[1].matchAll(/>([^<]+)<\/a>/g)].map((m) => m[1].trim());
+  ok(JSON.stringify(labels) === JSON.stringify(navLabels), `${p} 导航项与 NAV 一致`,
+    labels.join('/'));
+}
+
+/* ==================== 六、派生数字（页面必须与数据一致） ==================== */
+console.log('\n【六】派生数字');
+const home = readHtml('index.html');
+ok(home.includes(`${TOPIC_STATS.total}`), '首页出现知识点总数', `期望 ${TOPIC_STATS.total}`);
+ok(home.includes(`${EXPERIMENTS.length}`), '首页出现实验总数', `期望 ${EXPERIMENTS.length}`);
+ok(home.includes(`${QUESTIONS.length}`), '首页出现题目总数', `期望 ${QUESTIONS.length}`);
+
+const map = readHtml('map.html');
+const mapCards = (map.match(/class="topic-card"/g) || []).length;
+ok(mapCards === TOPIC_STATS.total, '知识地图的考点卡数 = 考点总数', `${mapCards} vs ${TOPIC_STATS.total}`);
+
+const expPage = readHtml('experiment.html');
+const expItems = (expPage.match(/class="exp-item"/g) || []).length;
+ok(expItems === EXPERIMENTS.length, '实验页条目数 = 实验总数', `${expItems} vs ${EXPERIMENTS.length}`);
+
+/* 卷面分值合计必须 = 60 */
+const PAPER_SCORE = FORM_SCORE.sel + FORM_SCORE.fill + FORM_SCORE.exp + FORM_SCORE.calc;
+ok(PAPER_SCORE === 60, '按题型的卷面分值合计 = 60', `${PAPER_SCORE}`);
+ok(FORM_SCORE.sel === 20 && FORM_SCORE.fill === 20 && FORM_SCORE.exp === 12 && FORM_SCORE.calc === 8,
+  '卷面分值与 2025/2026 卷实证一致（20/20/12/8）',
+  `${FORM_SCORE.sel}/${FORM_SCORE.fill}/${FORM_SCORE.exp}/${FORM_SCORE.calc}`);
+
+/* ==================== 七、禁用表述（不存在的文件不能说） ==================== */
+console.log('\n【七】禁用表述');
+const FORBIDDEN = ['考试说明', '考试大纲', '必考族', '逐年拆解'];
+for (const h of allHtml) {
+  const src = readHtml(h);
+  // 只允许出现在明确的否定语境里（「已取消…考试说明」）
+  for (const w of FORBIDDEN) {
+    if (!src.includes(w)) continue;
+    const idx = src.indexOf(w);
+    const ctx = src.slice(Math.max(0, idx - 40), idx + w.length + 10);
+    const negated = /取消|不存在|没有|不做|不是官方/.test(ctx);
+    if (!negated) { ok(false, `${h} 不能出现「${w}」`, ctx.replace(/\s+/g, ' ')); }
+  }
+}
+ok(true, '禁用表述检查完成（允许出现在否定语境）');
+
+/* ==================== 八、暗色与响应式结构 ==================== */
+console.log('\n【八】主题与外壳');
+const css = readFileSync(join(__dir, 'assets/style.css'), 'utf8');
+ok(css.includes('[data-theme="dark"]'), 'CSS 有暗色变量块');
+ok((css.match(/--track:/g) || []).length >= 2, '中性块走变量（--track 明暗各一份）');
+for (const p of pages) {
+  const src = readHtml(p);
+  ok(src.includes('data-theme-toggle'), `${p} 有主题切换按钮`);
+  ok(src.includes("localStorage.getItem('hbzk-phy-theme-v1')"), `${p} head 内有主题初始化`);
+}
+/* 硬编码浅色（暗色下会变亮块） */
+const badHard = [];
+for (const p of pages) {
+  const src = readHtml(p);
+  for (const c of ['#e2e8f0', '#cbd5e1', '#eef3f8', '#f6f8fc']) {
+    if (src.includes(c)) badHard.push(`${p}:${c}`);
+  }
+}
+ok(badHard.length === 0, '页面无残留浅色硬编码', badHard.slice(0, 5).join(','));
+
+/* ==================== 九、讲解覆盖与题目注入 ==================== */
+console.log('\n【九】讲解与题目注入');
+const lessonIds = Object.keys(LESSONS);
+const noLesson = ids.filter((id) => !lessonIds.includes(id));
+ok(noLesson.length === 0, '每个考点都有「讲清楚」层', noLesson.join(','));
+const orphanLesson = lessonIds.filter((id) => !ids.includes(id));
+ok(orphanLesson.length === 0, '没有对不上考点的讲解', orphanLesson.join(','));
+const noKey = ids.filter((id) => !LESSONS[id] || !LESSONS[id].keys || !LESSONS[id].keys.length);
+ok(noKey.length === 0, '每个考点都有关键结论', noKey.join(','));
+/* 物理特有：公式类考点必须有「适用条件」，否则学生会把公式当万能钥匙 */
+const formulaTopics = ids.filter((id) => LESSONS[id] && LESSONS[id].formula && LESSONS[id].formula.length);
+const noCond = formulaTopics.filter((id) => !LESSONS[id].cond || !LESSONS[id].cond.length);
+ok(noCond.length === 0, '有公式的考点都写了适用条件', noCond.join(','));
+console.log(`  （有公式的考点 ${formulaTopics.length} 个，有反例的 ${ids.filter((id) => LESSONS[id] && LESSONS[id].traps && LESSONS[id].traps.length).length} 个）`);
+
+for (const t of TOPICS) {
+  const qs = QUESTIONS.filter((q) => q.topic === t.id);
+  if (!qs.length) continue;
+  const src = readHtml(`topic/${t.id}.html`);
+  ok(src.includes('window.initQ'), `topic/${t.id}.html 注入了判题逻辑`);
+  // 只数 DOM 里的题目容器，不能数注入脚本里的选择器字符串
+  const injected = (src.match(/<div class="q" data-qid="/g) || []).length;
+  ok(injected === qs.length, `topic/${t.id}.html 的题数 = 该考点题数`, `${injected} vs ${qs.length}`);
+  ok(src.includes('核心公式') || src.includes('关键结论'), `topic/${t.id}.html 有讲解内容`);
+}
+
+/* ==================== 汇总 ==================== */
+console.log('\n' + '─'.repeat(50));
+console.log(`通过 ${pass} · 失败 ${fail}`);
+if (fail) { console.log('\n有失败项，构建不可发布。'); process.exit(1); }
+console.log('全部通过。');

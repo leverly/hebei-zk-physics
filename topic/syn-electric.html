@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>电学综合 · 河北中考领航 · 物理</title>
+<meta name="description" content="2025 卷计算第 20 题的实际形态：滑动变阻器 + 小灯泡 I-U 图像 + 电源电压范围。核心是「图像上找点、串联分压」。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%232563eb'/%3E%3Cstop offset='1' stop-color='%234f46e5'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='9' fill='url(%23g)'/%3E%3Ctext x='16' y='23' font-family='system-ui,sans-serif' font-size='15' font-weight='800' fill='%23fff' text-anchor='middle'%3E⚛%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/style.css">
+<script>
+(function(){try{
+  var m=localStorage.getItem('hbzk-phy-theme-v1');
+  var h=new Date().getHours();
+  var t=(m==='light'||m==='dark')?m:((h>=19||h<6)?'dark':'light');
+  document.documentElement.setAttribute('data-theme',t);
+}catch(e){
+  var h2=new Date().getHours();
+  document.documentElement.setAttribute('data-theme',(h2>=19||h2<6)?'dark':'light');
+}})();
+</script>
+</head>
+<body data-base="../">
+<header class="hdr"><div class="hdr-in">
+  <a class="logo" href="../index.html">
+    <span class="logo-mark">物理</span>
+    <span>河北中考领航</span>
+    <span class="logo-badge">物理</span>
+  </a>
+  <nav class="hdr-nav">
+    <a href="../index.html">首页</a><a href="../map.html" class="on">知识地图</a><a href="../drill.html">练题</a><a href="../experiment.html">实验</a><a href="../calc.html">计算</a><a href="../wrong.html">错题本</a><a href="../stats.html">学情诊断</a>
+  </nav>
+  <button class="theme-btn" data-theme-toggle aria-label="切换主题">☾</button>
+</div></header>
+<main class="wrap">
+
+<div class="page-head tp-head">
+  <div class="crumb"><a href="../index.html">首页</a> / <a href="../map.html">知识地图</a> / 电学综合</div>
+  <h1>电学综合</h1>
+  <p class="tp-note">2025 卷计算第 20 题的实际形态：滑动变阻器 + 小灯泡 I-U 图像 + 电源电压范围。核心是「图像上找点、串联分压」。</p>
+  <div class="tp-caps">
+    <span class="tag" style="background:var(--c-heat-soft);color:var(--c-heat)">综合 · 电学综合</span>
+    <span class="tag e">理解应用</span><span class="tag c">计算</span>
+    <span class="tag" style="background:var(--seg-bg);color:var(--seg-fg)">计算</span>
+  </div>
+</div>
+
+<div class="tp-sec"><h2>核心公式</h2>
+    <div class="formula-box">
+      
+        <div class="formula-row">
+          <code class="formula-e">I = U/R总</code>
+          <span class="formula-n">先求总电阻再求电流</span>
+        </div>
+        <div class="formula-row">
+          <code class="formula-e">U₁ = I·R₁</code>
+          <span class="formula-n">串联分压</span>
+        </div>
+    </div></div>
+
+<div class="tp-sec"><h2>关键结论</h2>
+    <ul class="key-list">
+      <li>2025 卷计算第 20 题：滑动变阻器 + 小灯泡 I-U 图像 + 电源电压范围。</li><li>解题顺序：从图像找点 → 求灯丝电阻 → 串联分压求电源电压。</li><li>求「电源电压范围」时，用滑变的最大值和最小值分别代入。</li>
+    </ul></div>
+
+
+    <div class="cond-box">
+      <div class="cond-title">⚠ 适用条件（最容易被忽略）</div>
+      <ul><li>串联电路中电流处处相等，这是所有计算的出发点。</li></ul>
+    </div>
+
+
+    <div class="tp-sec">
+      <h2>典型反例：这样写会扣分</h2>
+      <div class="trap-list">
+        
+          <div class="trap-row">
+            <div class="trap-bad"><span class="trap-x">✗</span>把图像上的点当定值电阻用</div>
+            <div class="trap-good"><span class="trap-v">✓</span>灯丝电阻随温度变化，不同点电阻不同</div>
+            <div class="trap-why">小灯泡不是定值电阻，这是图像题的陷阱。</div>
+          </div>
+      </div>
+    </div>
+
+
+
+<div class="tp-sec">
+  <h2>练一练（3 题）</h2>
+  <div class="q" data-qid="se-01">
+    <div class="q-head">
+      <span class="q-id">se-01</span>
+      <span class="tag c">计算</span>
+      <span class="tag" style="background:var(--seg-bg);color:var(--seg-fg)">填空</span>
+    </div>
+    <div class="q-stem">电源电压 6 V 保持不变，定值电阻 R₁=10 Ω 与滑动变阻器 R₂ 串联。当 R₂=20 Ω 时，电路中的电流为 ______ A，R₁ 两端电压为 ______ V。</div>
+    <div class="q-fill">
+        <input type="text" placeholder="填答案" data-q="se-01" autocomplete="off">
+        <button class="btn primary sm" data-submit="se-01">提交</button>
+      </div>
+    <div class="q-fb" id="fb-se-01"></div>
+  </div><div class="q" data-qid="se-02">
+    <div class="q-head">
+      <span class="q-id">se-02</span>
+      <span class="tag e">理解应用</span>
+      <span class="tag" style="background:var(--seg-bg);color:var(--seg-fg)">选择</span>
+    </div>
+    <div class="q-stem">小灯泡与滑动变阻器串联，当滑动变阻器阻值增大时（　　）</div>
+    <div class="q-opts">
+        <div class="q-opt" data-i="0" data-q="se-02">
+          <span class="oi">A</span><span>灯泡变亮</span>
+        </div>
+        <div class="q-opt" data-i="1" data-q="se-02">
+          <span class="oi">B</span><span>灯泡变暗</span>
+        </div>
+        <div class="q-opt" data-i="2" data-q="se-02">
+          <span class="oi">C</span><span>灯泡亮度不变</span>
+        </div>
+        <div class="q-opt" data-i="3" data-q="se-02">
+          <span class="oi">D</span><span>电路总功率变大</span>
+        </div></div>
+    <div class="q-fb" id="fb-se-02"></div>
+  </div><div class="q" data-qid="se-03">
+    <div class="q-head">
+      <span class="q-id">se-03</span>
+      <span class="tag c">计算</span>
+      <span class="tag" style="background:var(--seg-bg);color:var(--seg-fg)">填空</span>
+    </div>
+    <div class="q-stem">电源电压 4.5 V，R₁=5 Ω 与滑动变阻器串联。当滑变阻值为 10 Ω 时，电路电流为 ______ A，滑变两端电压为 ______ V。</div>
+    <div class="q-fill">
+        <input type="text" placeholder="填答案" data-q="se-03" autocomplete="off">
+        <button class="btn primary sm" data-submit="se-03">提交</button>
+      </div>
+    <div class="q-fb" id="fb-se-03"></div>
+  </div>
+</div>
+
+</main>
+<footer class="foot"><div class="foot-in">
+  <div><b style="color:var(--text-2)">河北中考领航 · 物理</b> · 初三物理总复习 · 知识点 × 能力点</div>
+  <div style="margin-top:6px">
+    依据《义务教育物理课程标准（2022 年版）》与河北省初中学业水平考试试卷结构整理。
+    考点表尚未用真题逐题校准，粒度与权重为课标推定。
+  </div>
+  <div style="margin-top:6px">
+    <a href="../index.html">首页</a> ·
+    <a href="../map.html">知识地图</a> ·
+    <a href="../drill.html">练题</a> ·
+    <a href="../experiment.html">实验</a> ·
+    <a href="../stats.html">学情诊断</a>
+  </div>
+</div></footer>
+
+<script src="../assets/app.js"></script>
+<script>
+(function(){
+  var BY = {};
+  ([{"id":"se-01","topic":"syn-electric","cap":"c","form":"fill","stem":"电源电压 6 V 保持不变，定值电阻 R₁=10 Ω 与滑动变阻器 R₂ 串联。当 R₂=20 Ω 时，电路中的电流为 ______ A，R₁ 两端电压为 ______ V。","ans":["0.2","2"],"why":"总电阻 10+20=30 Ω，I=6/30=0.2 A；U₁=IR₁=0.2×10=2 V。这是综合计算的第一步：先求总电流，再分压。","traps":{"6":"误以为 R₁ 分得全部电压。","0.6":"只除以了 R₁。"}},{"id":"se-02","topic":"syn-electric","cap":"e","form":"sel","stem":"小灯泡与滑动变阻器串联，当滑动变阻器阻值增大时（　　）","opts":["灯泡变亮","灯泡变暗","灯泡亮度不变","电路总功率变大"],"ans":1,"why":"滑变阻值增大 → 总电阻增大 → 电流减小 → 灯泡实际功率 P=I²R 减小 → 变暗。","traps":{"0":"阻值增大电流减小，灯变暗。","3":"总电阻增大，总功率 P=U²/R 减小。"}},{"id":"se-03","topic":"syn-electric","cap":"c","form":"fill","stem":"电源电压 4.5 V，R₁=5 Ω 与滑动变阻器串联。当滑变阻值为 10 Ω 时，电路电流为 ______ A，滑变两端电压为 ______ V。","ans":["0.3","3"],"why":"R总=5+10=15 Ω，I=4.5/15=0.3 A；U滑=IR滑=0.3×10=3 V。","traps":{"0.9":"只除了 R₁。","1.5":"滑变电压用错了电阻。"}}]).forEach(function(q){ BY[q.id]=q; });
+  window.__QS = BY;
+  var qids = Object.keys(BY);
+
+  function escH(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+  function norm(x){ return String(x).trim().replace(/[，,\s]/g,'').replace(/[−–—]/g,'-'); }
+
+  function initQ(qid){
+    var q = BY[qid]; if(!q) return;
+    var box = document.querySelector('.q[data-qid="'+qid+'"]'); if(!box) return;
+    var fb = document.getElementById('fb-'+qid);
+    var done = false;
+
+    function show(ok, picked){
+      done = true;
+      if(window.PHY){
+        PHY.record(qid, ok);
+        if(ok){ if(PHY.isWrong(qid)) PHY.markRight(qid); }
+        else PHY.markWrong(qid);
+      }
+      fb.className = 'q-fb show ' + (ok?'ok':'no');
+      var html = '<b>' + (ok?'✓ 答对了':'✗ 答错了') + '</b>' + escH(q.why);
+      if(!ok && q.traps){
+        var tk = (q.form==='sel' && typeof picked==='number') ? picked : norm(picked||'');
+        var tip = q.traps[tk];
+        if(tip) html += '<div class="trap"><b>你这一项：</b>' + escH(tip) + '</div>';
+      }
+      if(!ok && q.form==='fill'){
+        html += '<div class="trap"><b>正确答案：</b>' + escH(q.ans.join(' / ')) + '</div>';
+      }
+      fb.innerHTML = html;
+    }
+
+    if(q.form==='sel'){
+      var opts = box.querySelectorAll('.q-opt');
+      for(var i=0;i<opts.length;i++){
+        (function(el){
+          el.addEventListener('click', function(){
+            if(done) return;
+            var idx = +el.dataset.i;
+            var ok = (idx === q.ans);
+            var all = box.querySelectorAll('.q-opt');
+            for(var k=0;k<all.length;k++){
+              all[k].setAttribute('disabled','');
+              if(k===q.ans) all[k].classList.add('right');
+              else if(k===idx) all[k].classList.add('wrong');
+            }
+            show(ok, idx);
+          });
+        })(opts[i]);
+      }
+    } else {
+      var inp = box.querySelector('input');
+      var btn = box.querySelector('[data-submit]');
+      function submit(){
+        if(done) return;
+        var v = inp.value;
+        if(!v.trim()) return;
+        var ok = (q.ans||[]).some(function(a){ return norm(a)===norm(v); });
+        inp.setAttribute('disabled','');
+        if(btn) btn.style.display='none';
+        show(ok, v);
+      }
+      if(btn) btn.addEventListener('click', submit);
+      if(inp) inp.addEventListener('keydown', function(e){ if(e.key==='Enter') submit(); });
+    }
+  }
+
+  window.initQ = initQ;
+  qids.forEach(initQ);
+})();
+</script>
+<script>
+(function(){
+  var K='hbzk-phy-theme-v1';
+  var btn=document.querySelector('[data-theme-toggle]');
+  function paint(){
+    var t=document.documentElement.getAttribute('data-theme');
+    if(btn) btn.textContent = t==='dark' ? '☀' : '☾';
+  }
+  paint();
+  if(btn) btn.addEventListener('click',function(){
+    var t=document.documentElement.getAttribute('data-theme');
+    var n=t==='dark'?'light':'dark';
+    document.documentElement.setAttribute('data-theme',n);
+    try{localStorage.setItem(K,n);}catch(e){}
+    paint();
+  });
+})();
+</script>
+</body>
+</html>

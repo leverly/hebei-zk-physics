@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>压强与浮力综合 · 河北中考领航 · 物理</title>
+<meta name="description" content="2025 卷计算第 19 题的实际形态：同一容器里先求固体压强、再求液体压强、再求浮力。核心是分清「哪个面积、哪个深度」。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%232563eb'/%3E%3Cstop offset='1' stop-color='%234f46e5'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='9' fill='url(%23g)'/%3E%3Ctext x='16' y='23' font-family='system-ui,sans-serif' font-size='15' font-weight='800' fill='%23fff' text-anchor='middle'%3E⚛%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/style.css">
+<script>
+(function(){try{
+  var m=localStorage.getItem('hbzk-phy-theme-v1');
+  var h=new Date().getHours();
+  var t=(m==='light'||m==='dark')?m:((h>=19||h<6)?'dark':'light');
+  document.documentElement.setAttribute('data-theme',t);
+}catch(e){
+  var h2=new Date().getHours();
+  document.documentElement.setAttribute('data-theme',(h2>=19||h2<6)?'dark':'light');
+}})();
+</script>
+</head>
+<body data-base="../">
+<header class="hdr"><div class="hdr-in">
+  <a class="logo" href="../index.html">
+    <span class="logo-mark">物理</span>
+    <span>河北中考领航</span>
+    <span class="logo-badge">物理</span>
+  </a>
+  <nav class="hdr-nav">
+    <a href="../index.html">首页</a><a href="../map.html" class="on">知识地图</a><a href="../drill.html">练题</a><a href="../experiment.html">实验</a><a href="../calc.html">计算</a><a href="../wrong.html">错题本</a><a href="../stats.html">学情诊断</a>
+  </nav>
+  <button class="theme-btn" data-theme-toggle aria-label="切换主题">☾</button>
+</div></header>
+<main class="wrap">
+
+<div class="page-head tp-head">
+  <div class="crumb"><a href="../index.html">首页</a> / <a href="../map.html">知识地图</a> / 压强与浮力综合</div>
+  <h1>压强与浮力综合</h1>
+  <p class="tp-note">2025 卷计算第 19 题的实际形态：同一容器里先求固体压强、再求液体压强、再求浮力。核心是分清「哪个面积、哪个深度」。</p>
+  <div class="tp-caps">
+    <span class="tag" style="background:var(--c-heat-soft);color:var(--c-heat)">综合 · 力学综合</span>
+    <span class="tag e">理解应用</span><span class="tag c">计算</span>
+    <span class="tag" style="background:var(--seg-bg);color:var(--seg-fg)">计算</span>
+  </div>
+</div>
+
+<div class="tp-sec"><h2>核心公式</h2>
+    <div class="formula-box">
+      
+        <div class="formula-row">
+          <code class="formula-e">p固 = F/S</code>
+          <span class="formula-n">容器对桌面的压强</span>
+        </div>
+        <div class="formula-row">
+          <code class="formula-e">p液 = ρgh</code>
+          <span class="formula-n">液体对容器底的压强</span>
+        </div>
+        <div class="formula-row">
+          <code class="formula-e">F浮 = ρ液gV排</code>
+          <span class="formula-n">物体受到的浮力</span>
+        </div>
+    </div></div>
+
+<div class="tp-sec"><h2>关键结论</h2>
+    <ul class="key-list">
+      <li>这类题的顺序固定：先求固体压强，再求液体压强，最后求浮力。</li><li>分清「哪个面积、哪个深度、哪个体积」是全部关键。</li><li>2025 卷计算第 19 题就是这个形态：鱼缸 + 假山石。</li>
+    </ul></div>
+
+
+    <div class="cond-box">
+      <div class="cond-title">⚠ 适用条件（最容易被忽略）</div>
+      <ul><li>计算液体对容器底的压力时，F = pS = ρghS，不一定等于液体重力（非柱形容器）。</li></ul>
+    </div>
+
+
+    <div class="tp-sec">
+      <h2>典型反例：这样写会扣分</h2>
+      <div class="trap-list">
+        
+          <div class="trap-row">
+            <div class="trap-bad"><span class="trap-x">✗</span>求液体压强时用了容器的底面积</div>
+            <div class="trap-good"><span class="trap-v">✓</span>液体压强用 p=ρgh，不需要面积</div>
+            <div class="trap-why">面积是算固体压强和压力时才用。</div>
+          </div>
+          <div class="trap-row">
+            <div class="trap-bad"><span class="trap-x">✗</span>求浮力时把假山石的体积当成了鱼缸的容积</div>
+            <div class="trap-good"><span class="trap-v">✓</span>V排 是物体浸入部分的体积</div>
+            <div class="trap-why">两个体积完全不是一回事。</div>
+          </div>
+      </div>
+    </div>
+
+
+
+<div class="tp-sec">
+  <h2>练一练（3 题）</h2>
+  <div class="q" data-qid="ub-01">
+    <div class="q-head">
+      <span class="q-id">ub-01</span>
+      <span class="tag c">计算</span>
+      <span class="tag" style="background:var(--seg-bg);color:var(--seg-fg)">填空</span>
+    </div>
+    <div class="q-stem">一个底面积 200 cm² 的鱼缸放在水平桌面上，鱼缸与水的总重 64 N。鱼缸对桌面的压强是 ______ Pa。</div>
+    <div class="q-fill">
+        <input type="text" placeholder="填答案" data-q="ub-01" autocomplete="off">
+        <button class="btn primary sm" data-submit="ub-01">提交</button>
+      </div>
+    <div class="q-fb" id="fb-ub-01"></div>
+  </div><div class="q" data-qid="sp-01">
+    <div class="q-head">
+      <span class="q-id">sp-01</span>
+      <span class="tag c">计算</span>
+      <span class="tag" style="background:var(--seg-bg);color:var(--seg-fg)">填空</span>
+    </div>
+    <div class="q-stem">一个重 64 N 的空鱼缸放在水平桌面上，底面积 200 cm²，鱼缸对桌面的压强为 ______ Pa。</div>
+    <div class="q-fill">
+        <input type="text" placeholder="填答案" data-q="sp-01" autocomplete="off">
+        <button class="btn primary sm" data-submit="sp-01">提交</button>
+      </div>
+    <div class="q-fb" id="fb-sp-01"></div>
+  </div><div class="q" data-qid="sp-02">
+    <div class="q-head">
+      <span class="q-id">sp-02</span>
+      <span class="tag c">计算</span>
+      <span class="tag" style="background:var(--seg-bg);color:var(--seg-fg)">填空</span>
+    </div>
+    <div class="q-stem">上题中若鱼缸水深 0.2 m，水对鱼缸底的压强为 ______ Pa，水对缸底的压力为 ______ N。（ρ水=1.0×10³ kg/m³，g 取 10 N/kg）</div>
+    <div class="q-fill">
+        <input type="text" placeholder="填答案" data-q="sp-02" autocomplete="off">
+        <button class="btn primary sm" data-submit="sp-02">提交</button>
+      </div>
+    <div class="q-fb" id="fb-sp-02"></div>
+  </div>
+</div>
+
+</main>
+<footer class="foot"><div class="foot-in">
+  <div><b style="color:var(--text-2)">河北中考领航 · 物理</b> · 初三物理总复习 · 知识点 × 能力点</div>
+  <div style="margin-top:6px">
+    依据《义务教育物理课程标准（2022 年版）》与河北省初中学业水平考试试卷结构整理。
+    考点表尚未用真题逐题校准，粒度与权重为课标推定。
+  </div>
+  <div style="margin-top:6px">
+    <a href="../index.html">首页</a> ·
+    <a href="../map.html">知识地图</a> ·
+    <a href="../drill.html">练题</a> ·
+    <a href="../experiment.html">实验</a> ·
+    <a href="../stats.html">学情诊断</a>
+  </div>
+</div></footer>
+
+<script src="../assets/app.js"></script>
+<script>
+(function(){
+  var BY = {};
+  ([{"id":"ub-01","topic":"syn-pressure-buoyancy","cap":"c","form":"fill","stem":"一个底面积 200 cm² 的鱼缸放在水平桌面上，鱼缸与水的总重 64 N。鱼缸对桌面的压强是 ______ Pa。","ans":["3200"],"why":"p=F/S，F=G=64 N，S=200 cm²=2×10⁻² m²；p=64/(2×10⁻²)=3200 Pa。关键是 cm² 换成 m²。","traps":{"6400":"面积换成 0.01 m² 了。","0.32":"没有把 cm² 换成 m²（200 cm²=0.02 m²）。"}},{"id":"sp-01","topic":"syn-pressure-buoyancy","cap":"c","form":"fill","stem":"一个重 64 N 的空鱼缸放在水平桌面上，底面积 200 cm²，鱼缸对桌面的压强为 ______ Pa。","ans":["3200"],"why":"p=F/S=64/(200×10⁻⁴)=64/0.02=3200 Pa。关键在 cm² 换成 m²。","traps":{"6400":"面积用了 0.01 m²。","0.32":"面积没换算。"}},{"id":"sp-02","topic":"syn-pressure-buoyancy","cap":"c","form":"fill","stem":"上题中若鱼缸水深 0.2 m，水对鱼缸底的压强为 ______ Pa，水对缸底的压力为 ______ N。（ρ水=1.0×10³ kg/m³，g 取 10 N/kg）","ans":["2000","40"],"why":"p=ρgh=10³×10×0.2=2000 Pa；F=pS=2000×0.02=40 N。","traps":{"64":"把鱼缸对桌面的压力当成了水对缸底的压力。","200":"p 算错一个数量级。"}}]).forEach(function(q){ BY[q.id]=q; });
+  window.__QS = BY;
+  var qids = Object.keys(BY);
+
+  function escH(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+  function norm(x){ return String(x).trim().replace(/[，,\s]/g,'').replace(/[−–—]/g,'-'); }
+
+  function initQ(qid){
+    var q = BY[qid]; if(!q) return;
+    var box = document.querySelector('.q[data-qid="'+qid+'"]'); if(!box) return;
+    var fb = document.getElementById('fb-'+qid);
+    var done = false;
+
+    function show(ok, picked){
+      done = true;
+      if(window.PHY){
+        PHY.record(qid, ok);
+        if(ok){ if(PHY.isWrong(qid)) PHY.markRight(qid); }
+        else PHY.markWrong(qid);
+      }
+      fb.className = 'q-fb show ' + (ok?'ok':'no');
+      var html = '<b>' + (ok?'✓ 答对了':'✗ 答错了') + '</b>' + escH(q.why);
+      if(!ok && q.traps){
+        var tk = (q.form==='sel' && typeof picked==='number') ? picked : norm(picked||'');
+        var tip = q.traps[tk];
+        if(tip) html += '<div class="trap"><b>你这一项：</b>' + escH(tip) + '</div>';
+      }
+      if(!ok && q.form==='fill'){
+        html += '<div class="trap"><b>正确答案：</b>' + escH(q.ans.join(' / ')) + '</div>';
+      }
+      fb.innerHTML = html;
+    }
+
+    if(q.form==='sel'){
+      var opts = box.querySelectorAll('.q-opt');
+      for(var i=0;i<opts.length;i++){
+        (function(el){
+          el.addEventListener('click', function(){
+            if(done) return;
+            var idx = +el.dataset.i;
+            var ok = (idx === q.ans);
+            var all = box.querySelectorAll('.q-opt');
+            for(var k=0;k<all.length;k++){
+              all[k].setAttribute('disabled','');
+              if(k===q.ans) all[k].classList.add('right');
+              else if(k===idx) all[k].classList.add('wrong');
+            }
+            show(ok, idx);
+          });
+        })(opts[i]);
+      }
+    } else {
+      var inp = box.querySelector('input');
+      var btn = box.querySelector('[data-submit]');
+      function submit(){
+        if(done) return;
+        var v = inp.value;
+        if(!v.trim()) return;
+        var ok = (q.ans||[]).some(function(a){ return norm(a)===norm(v); });
+        inp.setAttribute('disabled','');
+        if(btn) btn.style.display='none';
+        show(ok, v);
+      }
+      if(btn) btn.addEventListener('click', submit);
+      if(inp) inp.addEventListener('keydown', function(e){ if(e.key==='Enter') submit(); });
+    }
+  }
+
+  window.initQ = initQ;
+  qids.forEach(initQ);
+})();
+</script>
+<script>
+(function(){
+  var K='hbzk-phy-theme-v1';
+  var btn=document.querySelector('[data-theme-toggle]');
+  function paint(){
+    var t=document.documentElement.getAttribute('data-theme');
+    if(btn) btn.textContent = t==='dark' ? '☀' : '☾';
+  }
+  paint();
+  if(btn) btn.addEventListener('click',function(){
+    var t=document.documentElement.getAttribute('data-theme');
+    var n=t==='dark'?'light':'dark';
+    document.documentElement.setAttribute('data-theme',n);
+    try{localStorage.setItem(K,n);}catch(e){}
+    paint();
+  });
+})();
+</script>
+</body>
+</html>

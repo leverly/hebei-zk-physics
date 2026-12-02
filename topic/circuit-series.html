@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>串并联电路的规律 · 河北中考领航 · 物理</title>
+<meta name="description" content="串联 I 相等、U 相加、R 相加；并联 U 相等、I 相加、1/R=1/R1+1/R2；实验结论句式要写「在串联电路中」。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%232563eb'/%3E%3Cstop offset='1' stop-color='%234f46e5'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='9' fill='url(%23g)'/%3E%3Ctext x='16' y='23' font-family='system-ui,sans-serif' font-size='15' font-weight='800' fill='%23fff' text-anchor='middle'%3E⚛%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/style.css">
+<script>
+(function(){try{
+  var m=localStorage.getItem('hbzk-phy-theme-v1');
+  var h=new Date().getHours();
+  var t=(m==='light'||m==='dark')?m:((h>=19||h<6)?'dark':'light');
+  document.documentElement.setAttribute('data-theme',t);
+}catch(e){
+  var h2=new Date().getHours();
+  document.documentElement.setAttribute('data-theme',(h2>=19||h2<6)?'dark':'light');
+}})();
+</script>
+</head>
+<body data-base="../">
+<header class="hdr"><div class="hdr-in">
+  <a class="logo" href="../index.html">
+    <span class="logo-mark">物理</span>
+    <span>河北中考领航</span>
+    <span class="logo-badge">物理</span>
+  </a>
+  <nav class="hdr-nav">
+    <a href="../index.html">首页</a><a href="../map.html" class="on">知识地图</a><a href="../drill.html">练题</a><a href="../experiment.html">实验</a><a href="../calc.html">计算</a><a href="../wrong.html">错题本</a><a href="../stats.html">学情诊断</a>
+  </nav>
+  <button class="theme-btn" data-theme-toggle aria-label="切换主题">☾</button>
+</div></header>
+<main class="wrap">
+
+<div class="page-head tp-head">
+  <div class="crumb"><a href="../index.html">首页</a> / <a href="../map.html">知识地图</a> / 串并联电路的规律</div>
+  <h1>串并联电路的规律</h1>
+  <p class="tp-note">串联 I 相等、U 相加、R 相加；并联 U 相等、I 相加、1/R=1/R1+1/R2；实验结论句式要写「在串联电路中」。</p>
+  <div class="tp-caps">
+    <span class="tag" style="background:var(--c-mech-soft);color:var(--c-mech)">运动与相互作用 · 电和磁</span>
+    <span class="tag k">识记辨析</span><span class="tag e">理解应用</span><span class="tag x">实验探究</span><span class="tag c">计算</span>
+    <span class="tag" style="background:var(--seg-bg);color:var(--seg-fg)">选择</span><span class="tag" style="background:var(--seg-bg);color:var(--seg-fg)">填空</span><span class="tag" style="background:var(--seg-bg);color:var(--seg-fg)">实验探究</span><span class="tag" style="background:var(--seg-bg);color:var(--seg-fg)">计算</span>
+  </div>
+</div>
+
+<div class="tp-sec"><h2>核心公式</h2>
+    <div class="formula-box">
+      
+        <div class="formula-row">
+          <code class="formula-e">串联：I=I₁=I₂，U=U₁+U₂，R=R₁+R₂</code>
+          <span class="formula-n">电流处处相等</span>
+        </div>
+        <div class="formula-row">
+          <code class="formula-e">并联：U=U₁=U₂，I=I₁+I₂，1/R=1/R₁+1/R₂</code>
+          <span class="formula-n">电压处处相等</span>
+        </div>
+    </div></div>
+
+<div class="tp-sec"><h2>关键结论</h2>
+    <ul class="key-list">
+      <li>串联分压：电阻大的分得多（U₁:U₂ = R₁:R₂）。</li><li>并联分流：电阻小的分得多（I₁:I₂ = R₂:R₁）。</li><li>并联总电阻小于任一支路电阻。</li>
+    </ul></div>
+
+
+    <div class="cond-box">
+      <div class="cond-title">⚠ 适用条件（最容易被忽略）</div>
+      <ul><li>并联公式只适用于两个电阻，三个以上要用 1/R = Σ1/Ri。</li></ul>
+    </div>
+
+
+    <div class="tp-sec">
+      <h2>典型反例：这样写会扣分</h2>
+      <div class="trap-list">
+        
+          <div class="trap-row">
+            <div class="trap-bad"><span class="trap-x">✗</span>并联总电阻用 R₁+R₂ 算</div>
+            <div class="trap-good"><span class="trap-v">✓</span>1/R = 1/R₁ + 1/R₂</div>
+            <div class="trap-why">并联相当于增加了导体的横截面积，总电阻变小。</div>
+          </div>
+          <div class="trap-row">
+            <div class="trap-bad"><span class="trap-x">✗</span>串联时认为电流被电阻「消耗」了</div>
+            <div class="trap-good"><span class="trap-v">✓</span>串联电流处处相等</div>
+            <div class="trap-why">电流不会变小，是电压在分配。</div>
+          </div>
+      </div>
+    </div>
+
+
+  <div class="tp-sec">
+    <h2>挂靠的必做实验</h2>
+    <div class="exp-link">
+      <span class="ei">🔬</span>
+      <div><b>探究串联电路和并联电路中电流、电压的特点</b>
+      <p>探究类实验 · 考试注意「操作规范」与「数据记录」</p>
+      <a href="../experiment.html#E20">看实验要点 →</a></div>
+    </div>
+  </div>
+
+<div class="tp-sec">
+  <h2>练一练（4 题）</h2>
+  <div class="q" data-qid="ci-02">
+    <div class="q-head">
+      <span class="q-id">ci-02</span>
+      <span class="tag e">理解应用</span>
+      <span class="tag" style="background:var(--seg-bg);color:var(--seg-fg)">选择</span>
+    </div>
+    <div class="q-stem">两个电阻 R₁=10 Ω、R₂=20 Ω 串联接在 6 V 电源上，则（　　）</div>
+    <div class="q-opts">
+        <div class="q-opt" data-i="0" data-q="ci-02">
+          <span class="oi">A</span><span>R₁ 两端电压大于 R₂ 两端电压</span>
+        </div>
+        <div class="q-opt" data-i="1" data-q="ci-02">
+          <span class="oi">B</span><span>通过 R₁ 的电流大于通过 R₂ 的电流</span>
+        </div>
+        <div class="q-opt" data-i="2" data-q="ci-02">
+          <span class="oi">C</span><span>R₁ 两端电压为 4 V</span>
+        </div>
+        <div class="q-opt" data-i="3" data-q="ci-02">
+          <span class="oi">D</span><span>总电阻为 30 Ω，总电流为 0.2 A</span>
+        </div></div>
+    <div class="q-fb" id="fb-ci-02"></div>
+  </div><div class="q" data-qid="ci-04">
+    <div class="q-head">
+      <span class="q-id">ci-04</span>
+      <span class="tag e">理解应用</span>
+      <span class="tag" style="background:var(--seg-bg);color:var(--seg-fg)">填空</span>
+    </div>
+    <div class="q-stem">两个电阻并联，R₁=10 Ω、R₂=15 Ω，则总电阻是 ______ Ω。</div>
+    <div class="q-fill">
+        <input type="text" placeholder="填答案" data-q="ci-04" autocomplete="off">
+        <button class="btn primary sm" data-submit="ci-04">提交</button>
+      </div>
+    <div class="q-fb" id="fb-ci-04"></div>
+  </div><div class="q" data-qid="ci-06">
+    <div class="q-head">
+      <span class="q-id">ci-06</span>
+      <span class="tag c">计算</span>
+      <span class="tag" style="background:var(--seg-bg);color:var(--seg-fg)">填空</span>
+    </div>
+    <div class="q-stem">R₁=6 Ω 与 R₂=3 Ω 并联，总电阻为 ______ Ω。</div>
+    <div class="q-fill">
+        <input type="text" placeholder="填答案" data-q="ci-06" autocomplete="off">
+        <button class="btn primary sm" data-submit="ci-06">提交</button>
+      </div>
+    <div class="q-fb" id="fb-ci-06"></div>
+  </div><div class="q" data-qid="ci-07">
+    <div class="q-head">
+      <span class="q-id">ci-07</span>
+      <span class="tag e">理解应用</span>
+      <span class="tag" style="background:var(--seg-bg);color:var(--seg-fg)">选择</span>
+    </div>
+    <div class="q-stem">两个电阻串联，R₁=5 Ω、R₂=10 Ω，则它们两端的电压之比 U₁:U₂ 为（　　）</div>
+    <div class="q-opts">
+        <div class="q-opt" data-i="0" data-q="ci-07">
+          <span class="oi">A</span><span>1:2</span>
+        </div>
+        <div class="q-opt" data-i="1" data-q="ci-07">
+          <span class="oi">B</span><span>2:1</span>
+        </div>
+        <div class="q-opt" data-i="2" data-q="ci-07">
+          <span class="oi">C</span><span>1:1</span>
+        </div>
+        <div class="q-opt" data-i="3" data-q="ci-07">
+          <span class="oi">D</span><span>1:3</span>
+        </div></div>
+    <div class="q-fb" id="fb-ci-07"></div>
+  </div>
+</div>
+
+</main>
+<footer class="foot"><div class="foot-in">
+  <div><b style="color:var(--text-2)">河北中考领航 · 物理</b> · 初三物理总复习 · 知识点 × 能力点</div>
+  <div style="margin-top:6px">
+    依据《义务教育物理课程标准（2022 年版）》与河北省初中学业水平考试试卷结构整理。
+    考点表尚未用真题逐题校准，粒度与权重为课标推定。
+  </div>
+  <div style="margin-top:6px">
+    <a href="../index.html">首页</a> ·
+    <a href="../map.html">知识地图</a> ·
+    <a href="../drill.html">练题</a> ·
+    <a href="../experiment.html">实验</a> ·
+    <a href="../stats.html">学情诊断</a>
+  </div>
+</div></footer>
+
+<script src="../assets/app.js"></script>
+<script>
+(function(){
+  var BY = {};
+  ([{"id":"ci-02","topic":"circuit-series","cap":"e","form":"sel","stem":"两个电阻 R₁=10 Ω、R₂=20 Ω 串联接在 6 V 电源上，则（　　）","opts":["R₁ 两端电压大于 R₂ 两端电压","通过 R₁ 的电流大于通过 R₂ 的电流","R₁ 两端电压为 4 V","总电阻为 30 Ω，总电流为 0.2 A"],"ans":3,"why":"串联总电阻 R=10+20=30 Ω，I=U/R=6/30=0.2 A。因此 D 全对。","traps":{"0":"串联中电阻大的分压多，R₂ 电压更大（R₂ 分得 4 V）。","1":"串联电流处处相等。","2":"U₁=IR₁=0.2×10=2 V，不是 4 V——4 V 是 R₂ 的。"}},{"id":"ci-04","topic":"circuit-series","cap":"e","form":"fill","stem":"两个电阻并联，R₁=10 Ω、R₂=15 Ω，则总电阻是 ______ Ω。","ans":["6"],"why":"1/R=1/10+1/15=3/30+2/30=5/30，R=6 Ω。并联总电阻小于任一支路电阻。","traps":{"25":"把并联当串联相加。","12.5":"直接求了算术平均。"}},{"id":"ci-06","topic":"circuit-series","cap":"c","form":"fill","stem":"R₁=6 Ω 与 R₂=3 Ω 并联，总电阻为 ______ Ω。","ans":["2"],"why":"1/R=1/6+1/3=1/6+2/6=3/6，R=2 Ω。并联总电阻小于任何一个分电阻。","traps":{"9":"把并联当串联相加。","4.5":"求了算术平均。"}},{"id":"ci-07","topic":"circuit-series","cap":"e","form":"sel","stem":"两个电阻串联，R₁=5 Ω、R₂=10 Ω，则它们两端的电压之比 U₁:U₂ 为（　　）","opts":["1:2","2:1","1:1","1:3"],"ans":0,"why":"串联电流相等，U=IR，所以 U₁:U₂=R₁:R₂=5:10=1:2。串联分压与电阻成正比。","traps":{"1":"方向反了。"}}]).forEach(function(q){ BY[q.id]=q; });
+  window.__QS = BY;
+  var qids = Object.keys(BY);
+
+  function escH(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+  function norm(x){ return String(x).trim().replace(/[，,\s]/g,'').replace(/[−–—]/g,'-'); }
+
+  function initQ(qid){
+    var q = BY[qid]; if(!q) return;
+    var box = document.querySelector('.q[data-qid="'+qid+'"]'); if(!box) return;
+    var fb = document.getElementById('fb-'+qid);
+    var done = false;
+
+    function show(ok, picked){
+      done = true;
+      if(window.PHY){
+        PHY.record(qid, ok);
+        if(ok){ if(PHY.isWrong(qid)) PHY.markRight(qid); }
+        else PHY.markWrong(qid);
+      }
+      fb.className = 'q-fb show ' + (ok?'ok':'no');
+      var html = '<b>' + (ok?'✓ 答对了':'✗ 答错了') + '</b>' + escH(q.why);
+      if(!ok && q.traps){
+        var tk = (q.form==='sel' && typeof picked==='number') ? picked : norm(picked||'');
+        var tip = q.traps[tk];
+        if(tip) html += '<div class="trap"><b>你这一项：</b>' + escH(tip) + '</div>';
+      }
+      if(!ok && q.form==='fill'){
+        html += '<div class="trap"><b>正确答案：</b>' + escH(q.ans.join(' / ')) + '</div>';
+      }
+      fb.innerHTML = html;
+    }
+
+    if(q.form==='sel'){
+      var opts = box.querySelectorAll('.q-opt');
+      for(var i=0;i<opts.length;i++){
+        (function(el){
+          el.addEventListener('click', function(){
+            if(done) return;
+            var idx = +el.dataset.i;
+            var ok = (idx === q.ans);
+            var all = box.querySelectorAll('.q-opt');
+            for(var k=0;k<all.length;k++){
+              all[k].setAttribute('disabled','');
+              if(k===q.ans) all[k].classList.add('right');
+              else if(k===idx) all[k].classList.add('wrong');
+            }
+            show(ok, idx);
+          });
+        })(opts[i]);
+      }
+    } else {
+      var inp = box.querySelector('input');
+      var btn = box.querySelector('[data-submit]');
+      function submit(){
+        if(done) return;
+        var v = inp.value;
+        if(!v.trim()) return;
+        var ok = (q.ans||[]).some(function(a){ return norm(a)===norm(v); });
+        inp.setAttribute('disabled','');
+        if(btn) btn.style.display='none';
+        show(ok, v);
+      }
+      if(btn) btn.addEventListener('click', submit);
+      if(inp) inp.addEventListener('keydown', function(e){ if(e.key==='Enter') submit(); });
+    }
+  }
+
+  window.initQ = initQ;
+  qids.forEach(initQ);
+})();
+</script>
+<script>
+(function(){
+  var K='hbzk-phy-theme-v1';
+  var btn=document.querySelector('[data-theme-toggle]');
+  function paint(){
+    var t=document.documentElement.getAttribute('data-theme');
+    if(btn) btn.textContent = t==='dark' ? '☀' : '☾';
+  }
+  paint();
+  if(btn) btn.addEventListener('click',function(){
+    var t=document.documentElement.getAttribute('data-theme');
+    var n=t==='dark'?'light':'dark';
+    document.documentElement.setAttribute('data-theme',n);
+    try{localStorage.setItem(K,n);}catch(e){}
+    paint();
+  });
+})();
+</script>
+</body>
+</html>

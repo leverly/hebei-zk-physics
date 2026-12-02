@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>电功率 · 河北中考领航 · 物理</title>
+<meta name="description" content="P=UI=I²R=U²/R；额定功率与实际功率的区别；**纯电阻电路才能用 I²R 和 U²/R**（含电动机时不成立）。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%232563eb'/%3E%3Cstop offset='1' stop-color='%234f46e5'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='9' fill='url(%23g)'/%3E%3Ctext x='16' y='23' font-family='system-ui,sans-serif' font-size='15' font-weight='800' fill='%23fff' text-anchor='middle'%3E⚛%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/style.css">
+<script>
+(function(){try{
+  var m=localStorage.getItem('hbzk-phy-theme-v1');
+  var h=new Date().getHours();
+  var t=(m==='light'||m==='dark')?m:((h>=19||h<6)?'dark':'light');
+  document.documentElement.setAttribute('data-theme',t);
+}catch(e){
+  var h2=new Date().getHours();
+  document.documentElement.setAttribute('data-theme',(h2>=19||h2<6)?'dark':'light');
+}})();
+</script>
+</head>
+<body data-base="../">
+<header class="hdr"><div class="hdr-in">
+  <a class="logo" href="../index.html">
+    <span class="logo-mark">物理</span>
+    <span>河北中考领航</span>
+    <span class="logo-badge">物理</span>
+  </a>
+  <nav class="hdr-nav">
+    <a href="../index.html">首页</a><a href="../map.html" class="on">知识地图</a><a href="../drill.html">练题</a><a href="../experiment.html">实验</a><a href="../calc.html">计算</a><a href="../wrong.html">错题本</a><a href="../stats.html">学情诊断</a>
+  </nav>
+  <button class="theme-btn" data-theme-toggle aria-label="切换主题">☾</button>
+</div></header>
+<main class="wrap">
+
+<div class="page-head tp-head">
+  <div class="crumb"><a href="../index.html">首页</a> / <a href="../map.html">知识地图</a> / 电功率</div>
+  <h1>电功率</h1>
+  <p class="tp-note">P=UI=I²R=U²/R；额定功率与实际功率的区别；**纯电阻电路才能用 I²R 和 U²/R**（含电动机时不成立）。</p>
+  <div class="tp-caps">
+    <span class="tag" style="background:var(--c-elec-soft);color:var(--c-elec)">能量 · 电磁能</span>
+    <span class="tag k">识记辨析</span><span class="tag e">理解应用</span><span class="tag x">实验探究</span><span class="tag c">计算</span>
+    <span class="tag" style="background:var(--seg-bg);color:var(--seg-fg)">选择</span><span class="tag" style="background:var(--seg-bg);color:var(--seg-fg)">填空</span><span class="tag" style="background:var(--seg-bg);color:var(--seg-fg)">实验探究</span><span class="tag" style="background:var(--seg-bg);color:var(--seg-fg)">计算</span>
+  </div>
+</div>
+
+<div class="tp-sec"><h2>核心公式</h2>
+    <div class="formula-box">
+      
+        <div class="formula-row">
+          <code class="formula-e">P = UI</code>
+          <span class="formula-n">定义式，普遍适用</span>
+        </div>
+        <div class="formula-row">
+          <code class="formula-e">P = I²R = U²/R</code>
+          <span class="formula-n">**只适用于纯电阻电路**</span>
+        </div>
+    </div></div>
+
+<div class="tp-sec"><h2>关键结论</h2>
+    <ul class="key-list">
+      <li>额定功率：额定电压下的功率；实际功率随实际电压变化。</li><li>灯的亮度由**实际功率**决定，不是额定功率。</li><li>「220 V 100 W」表示额定电压 220 V、额定功率 100 W。</li>
+    </ul></div>
+
+
+    <div class="cond-box">
+      <div class="cond-title">⚠ 适用条件（最容易被忽略）</div>
+      <ul><li>P=UI 普遍适用；P=I²R 和 P=U²/R 只适用纯电阻。</li></ul>
+    </div>
+
+
+    <div class="tp-sec">
+      <h2>典型反例：这样写会扣分</h2>
+      <div class="trap-list">
+        
+          <div class="trap-row">
+            <div class="trap-bad"><span class="trap-x">✗</span>任何电路都用 P=U²/R</div>
+            <div class="trap-good"><span class="trap-v">✓</span>非纯电阻电路（含电动机）不能用</div>
+            <div class="trap-why">电动机把电能部分转化为机械能，不是全部转为热。</div>
+          </div>
+          <div class="trap-row">
+            <div class="trap-bad"><span class="trap-x">✗</span>认为额定功率大的灯一定更亮</div>
+            <div class="trap-good"><span class="trap-v">✓</span>看实际功率</div>
+            <div class="trap-why">两个灯串联时，电阻大的分压多、实际功率反而大。</div>
+          </div>
+      </div>
+    </div>
+
+
+
+<div class="tp-sec">
+  <h2>练一练（4 题）</h2>
+  <div class="q" data-qid="pw-01">
+    <div class="q-head">
+      <span class="q-id">pw-01</span>
+      <span class="tag e">理解应用</span>
+      <span class="tag" style="background:var(--seg-bg);color:var(--seg-fg)">选择</span>
+    </div>
+    <div class="q-stem">关于电功率公式，下列说法正确的是（　　）</div>
+    <div class="q-opts">
+        <div class="q-opt" data-i="0" data-q="pw-01">
+          <span class="oi">A</span><span>任何情况下都能用 P=U²/R</span>
+        </div>
+        <div class="q-opt" data-i="1" data-q="pw-01">
+          <span class="oi">B</span><span>P=UI 适用于所有用电器</span>
+        </div>
+        <div class="q-opt" data-i="2" data-q="pw-01">
+          <span class="oi">C</span><span>额定功率与实际功率总是相等</span>
+        </div>
+        <div class="q-opt" data-i="3" data-q="pw-01">
+          <span class="oi">D</span><span>电功率越大用电器做功越多</span>
+        </div></div>
+    <div class="q-fb" id="fb-pw-01"></div>
+  </div><div class="q" data-qid="pw-02">
+    <div class="q-head">
+      <span class="q-id">pw-02</span>
+      <span class="tag c">计算</span>
+      <span class="tag" style="background:var(--seg-bg);color:var(--seg-fg)">填空</span>
+    </div>
+    <div class="q-stem">一个标有「220 V 100 W」的灯泡，正常发光时通过它的电流是 ______ A，灯丝电阻是 ______ Ω。</div>
+    <div class="q-fill">
+        <input type="text" placeholder="填答案" data-q="pw-02" autocomplete="off">
+        <button class="btn primary sm" data-submit="pw-02">提交</button>
+      </div>
+    <div class="q-fb" id="fb-pw-02"></div>
+  </div><div class="q" data-qid="pw-05">
+    <div class="q-head">
+      <span class="q-id">pw-05</span>
+      <span class="tag c">计算</span>
+      <span class="tag" style="background:var(--seg-bg);color:var(--seg-fg)">填空</span>
+    </div>
+    <div class="q-stem">一个「220 V 1100 W」的电热水壶正常工作 10 min，消耗的电能为 ______ kW·h。</div>
+    <div class="q-fill">
+        <input type="text" placeholder="填答案" data-q="pw-05" autocomplete="off">
+        <button class="btn primary sm" data-submit="pw-05">提交</button>
+      </div>
+    <div class="q-fb" id="fb-pw-05"></div>
+  </div><div class="q" data-qid="pw-06">
+    <div class="q-head">
+      <span class="q-id">pw-06</span>
+      <span class="tag e">理解应用</span>
+      <span class="tag" style="background:var(--seg-bg);color:var(--seg-fg)">选择</span>
+    </div>
+    <div class="q-stem">两个灯泡「220 V 40 W」和「220 V 100 W」串联接在 220 V 电源上，则（　　）</div>
+    <div class="q-opts">
+        <div class="q-opt" data-i="0" data-q="pw-06">
+          <span class="oi">A</span><span>100 W 的灯更亮</span>
+        </div>
+        <div class="q-opt" data-i="1" data-q="pw-06">
+          <span class="oi">B</span><span>40 W 的灯更亮</span>
+        </div>
+        <div class="q-opt" data-i="2" data-q="pw-06">
+          <span class="oi">C</span><span>两灯一样亮</span>
+        </div>
+        <div class="q-opt" data-i="3" data-q="pw-06">
+          <span class="oi">D</span><span>无法判断</span>
+        </div></div>
+    <div class="q-fb" id="fb-pw-06"></div>
+  </div>
+</div>
+
+</main>
+<footer class="foot"><div class="foot-in">
+  <div><b style="color:var(--text-2)">河北中考领航 · 物理</b> · 初三物理总复习 · 知识点 × 能力点</div>
+  <div style="margin-top:6px">
+    依据《义务教育物理课程标准（2022 年版）》与河北省初中学业水平考试试卷结构整理。
+    考点表尚未用真题逐题校准，粒度与权重为课标推定。
+  </div>
+  <div style="margin-top:6px">
+    <a href="../index.html">首页</a> ·
+    <a href="../map.html">知识地图</a> ·
+    <a href="../drill.html">练题</a> ·
+    <a href="../experiment.html">实验</a> ·
+    <a href="../stats.html">学情诊断</a>
+  </div>
+</div></footer>
+
+<script src="../assets/app.js"></script>
+<script>
+(function(){
+  var BY = {};
+  ([{"id":"pw-01","topic":"power","cap":"e","form":"sel","stem":"关于电功率公式，下列说法正确的是（　　）","opts":["任何情况下都能用 P=U²/R","P=UI 适用于所有用电器","额定功率与实际功率总是相等","电功率越大用电器做功越多"],"ans":1,"why":"P=UI 是电功率的定义式，普遍适用。P=U²/R 和 P=I²R 只适用于纯电阻电路。","traps":{"0":"含电动机等非纯电阻时 U²/R 不成立。","2":"实际电压不等于额定电压时两者不等。","3":"还要看时间，W=Pt。"}},{"id":"pw-02","topic":"power","cap":"c","form":"fill","stem":"一个标有「220 V 100 W」的灯泡，正常发光时通过它的电流是 ______ A，灯丝电阻是 ______ Ω。","ans":["0.45","484"],"why":"I=P/U=100/220≈0.45 A；R=U²/P=220²/100=484 Ω。也可用 R=U/I=220/0.45≈484 Ω。","traps":{"2.2":"电阻用 R=P/U² 算错。"}},{"id":"pw-05","topic":"power","cap":"c","form":"fill","stem":"一个「220 V 1100 W」的电热水壶正常工作 10 min，消耗的电能为 ______ kW·h。","ans":["0.183"],"why":"W=Pt=1.1 kW × (10/60) h ≈ 0.183 kW·h。用 kW·h 时，功率用 kW、时间用 h。","traps":{"11":"功率用成了 1100 kW。","660000":"这是焦耳值 6.6×10⁵ J，不是 kW·h。"}},{"id":"pw-06","topic":"power","cap":"e","form":"sel","stem":"两个灯泡「220 V 40 W」和「220 V 100 W」串联接在 220 V 电源上，则（　　）","opts":["100 W 的灯更亮","40 W 的灯更亮","两灯一样亮","无法判断"],"ans":1,"why":"串联时电阻大的分压多、实际功率大。40 W 灯的电阻更大（R=U²/P），所以更亮。灯的亮度看实际功率。","traps":{"0":"额定功率大不等于串联时亮——这是经典陷阱。"}}]).forEach(function(q){ BY[q.id]=q; });
+  window.__QS = BY;
+  var qids = Object.keys(BY);
+
+  function escH(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+  function norm(x){ return String(x).trim().replace(/[，,\s]/g,'').replace(/[−–—]/g,'-'); }
+
+  function initQ(qid){
+    var q = BY[qid]; if(!q) return;
+    var box = document.querySelector('.q[data-qid="'+qid+'"]'); if(!box) return;
+    var fb = document.getElementById('fb-'+qid);
+    var done = false;
+
+    function show(ok, picked){
+      done = true;
+      if(window.PHY){
+        PHY.record(qid, ok);
+        if(ok){ if(PHY.isWrong(qid)) PHY.markRight(qid); }
+        else PHY.markWrong(qid);
+      }
+      fb.className = 'q-fb show ' + (ok?'ok':'no');
+      var html = '<b>' + (ok?'✓ 答对了':'✗ 答错了') + '</b>' + escH(q.why);
+      if(!ok && q.traps){
+        var tk = (q.form==='sel' && typeof picked==='number') ? picked : norm(picked||'');
+        var tip = q.traps[tk];
+        if(tip) html += '<div class="trap"><b>你这一项：</b>' + escH(tip) + '</div>';
+      }
+      if(!ok && q.form==='fill'){
+        html += '<div class="trap"><b>正确答案：</b>' + escH(q.ans.join(' / ')) + '</div>';
+      }
+      fb.innerHTML = html;
+    }
+
+    if(q.form==='sel'){
+      var opts = box.querySelectorAll('.q-opt');
+      for(var i=0;i<opts.length;i++){
+        (function(el){
+          el.addEventListener('click', function(){
+            if(done) return;
+            var idx = +el.dataset.i;
+            var ok = (idx === q.ans);
+            var all = box.querySelectorAll('.q-opt');
+            for(var k=0;k<all.length;k++){
+              all[k].setAttribute('disabled','');
+              if(k===q.ans) all[k].classList.add('right');
+              else if(k===idx) all[k].classList.add('wrong');
+            }
+            show(ok, idx);
+          });
+        })(opts[i]);
+      }
+    } else {
+      var inp = box.querySelector('input');
+      var btn = box.querySelector('[data-submit]');
+      function submit(){
+        if(done) return;
+        var v = inp.value;
+        if(!v.trim()) return;
+        var ok = (q.ans||[]).some(function(a){ return norm(a)===norm(v); });
+        inp.setAttribute('disabled','');
+        if(btn) btn.style.display='none';
+        show(ok, v);
+      }
+      if(btn) btn.addEventListener('click', submit);
+      if(inp) inp.addEventListener('keydown', function(e){ if(e.key==='Enter') submit(); });
+    }
+  }
+
+  window.initQ = initQ;
+  qids.forEach(initQ);
+})();
+</script>
+<script>
+(function(){
+  var K='hbzk-phy-theme-v1';
+  var btn=document.querySelector('[data-theme-toggle]');
+  function paint(){
+    var t=document.documentElement.getAttribute('data-theme');
+    if(btn) btn.textContent = t==='dark' ? '☀' : '☾';
+  }
+  paint();
+  if(btn) btn.addEventListener('click',function(){
+    var t=document.documentElement.getAttribute('data-theme');
+    var n=t==='dark'?'light':'dark';
+    document.documentElement.setAttribute('data-theme',n);
+    try{localStorage.setItem(K,n);}catch(e){}
+    paint();
+  });
+})();
+</script>
+</body>
+</html>
