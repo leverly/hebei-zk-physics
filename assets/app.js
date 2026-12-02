@@ -228,6 +228,20 @@
   P.judgeFillDetail = function (q, inputs) {
     var ans = q.ans || [];
     var arr = Array.isArray(inputs) ? inputs : [inputs];
+    if (q.unordered && ans.length > 1) {
+      var used = ans.map(function () { return false; });
+      var perBlank = ans.map(function (_, i) {
+        var val = arr[i] == null ? '' : arr[i];
+        for (var j = 0; j < ans.length; j++) {
+          if (!used[j] && P.matchBlank(ans[j], val)) {
+            used[j] = true;
+            return true;
+          }
+        }
+        return false;
+      });
+      return { ok: ans.length > 0 && perBlank.every(Boolean), perBlank: perBlank };
+    }
     var perBlank = ans.map(function (exp, i) {
       return P.matchBlank(exp, arr[i] == null ? '' : arr[i]);
     });

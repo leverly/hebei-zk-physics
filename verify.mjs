@@ -150,6 +150,9 @@ ok(!PHY.matchBlank('4.2×10⁵', '42000'), '科学计数法错误数量级判错
 ok(PHY.matchBlank('2×10⁻⁴', '2*10^-4') && PHY.matchBlank('2×10⁻⁴', '0.0002') && !PHY.matchBlank('2×10⁻⁴', '0.002'),
   '负指数科学计数法判分正确');
 ok(PHY.judgeFill({ ans: [['安培', '右手螺旋'], 'N'] }, ['右手螺旋', 'n']) === true, '同义词与大小写归一化生效');
+ok(PHY.judgeFill({ ans: ['做功', '热传递'], unordered: true }, ['热传递', '做功']) === true
+  && PHY.judgeFill({ ans: ['做功', '热传递'], unordered: true }, ['做功', '做功']) === false,
+  '无顺序要求的多空题支持换序且拒绝重复填写');
 
 /* ==================== 四、页面与死链 ==================== */
 console.log('\n【四】页面与死链');

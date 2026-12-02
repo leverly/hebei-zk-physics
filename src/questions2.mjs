@@ -500,7 +500,7 @@ export const QUESTIONS2 = [
     traps: { 0: '电动机是「电生动」，不是「动生电」。' } },
 
   /* ---------- 能量 ---------- */
-  { id: 'ie-01', topic: 'internal-energy', cap: 'e', form: 'fill',
+  { id: 'ie-01', topic: 'internal-energy', cap: 'e', form: 'fill', unordered: true,
     stem: '改变内能的两种方式是 ______ 和 ______，它们在改变内能上是等效的。',
     ans: ['做功', '热传递'],
     why: '两种方式都能改变内能，效果等效但本质不同：做功是能量转化，热传递是能量转移。',
