@@ -11,13 +11,25 @@ import { TOPICS, CAP_NAME, FORM_NAME, FORM_SCORE, TOPIC_STATS } from './src/topi
 import { EXPERIMENTS } from './src/exams.mjs';
 import { QUESTIONS as QUESTIONS1 } from './src/questions.mjs';
 import { QUESTIONS2 } from './src/questions2.mjs';
+import { QUESTIONS_VISUAL } from './src/questions-visual.mjs';
+import { DRAWINGS } from './src/drawings.mjs';
 import { LESSONS } from './src/lessons.mjs';
 import {
   donutChart, radarChart, stackedBar, barChart, miniRing,
   CHART_CSS, CLIENT_CHARTS, CLIENT_TABS,
 } from './work/charts.mjs';
+import { renderDiagram, DIAGRAM_CSS } from './work/diagrams.mjs';
 
-const QUESTIONS = [...QUESTIONS1, ...QUESTIONS2];
+const QUESTIONS = [...QUESTIONS1, ...QUESTIONS2, ...QUESTIONS_VISUAL];
+const SVG_MAP = {};
+for (const q of QUESTIONS) {
+  if (q.diagram) SVG_MAP[q.id] = renderDiagram(q.diagram);
+}
+const DRAWINGS_BY_TOPIC = new Map();
+for (const d of DRAWINGS) {
+  if (!DRAWINGS_BY_TOPIC.has(d.topic)) DRAWINGS_BY_TOPIC.set(d.topic, []);
+  DRAWINGS_BY_TOPIC.get(d.topic).push(d);
+}
 import {
   SITE, NAV, TOKENS, HEAD_CSS, COMMON_CSS, THEME_INIT, THEME_SCRIPT,
   headerHtml, footerHtml, page,
@@ -71,8 +83,8 @@ const PAPER = [
 ];
 const PAPER_TOTAL = PAPER.reduce((a, p) => a + p.score, 0);
 
-/* 站点 CSS = 三块拼起来 */
-const CSS = TOKENS + HEAD_CSS + COMMON_CSS + CHART_CSS + localCss();
+/* 站点 CSS = 四块拼起来 */
+const CSS = TOKENS + HEAD_CSS + COMMON_CSS + CHART_CSS + DIAGRAM_CSS + localCss();
 function localCss() {
   return `
 /* ---------- 首页 ---------- */
@@ -888,12 +900,126 @@ function buildTopicPage(t) {
 <div class="tp-sec" id="practice" style="margin-top:26px">
   ${qHtml}
 </div>
+${(() => {
+  const tds = DRAWINGS_BY_TOPIC.get(t.id) || [];
+  if (!tds.length) return '';
+  return `<div class="tp-sec" id="drawing" style="margin-top:26px">
+    <div class="sec-h" style="margin-bottom:14px"><div>
+      <span class="kicker">DRAWING SELF-CHECK</span>
+      <h2>本考点作图自查（${tds.length} 张）</h2>
+    </div><a class="btn ghost sm" href="../draw.html">全部 ${DRAWINGS.length} 类作图 →</a></div>
+    ${tds.map((d) => renderDrawingCard(d, '../')).join('')}
+  </div>`;
+})()}
 `;
+  const topicDrawings = DRAWINGS_BY_TOPIC.get(t.id) || [];
   return page({
     title: t.name, desc: t.note,
     active: 'map', base: '../', body,
-    script: questionScript(qs),
+    script: questionScript(qs) + (topicDrawings.length ? drawingCardScript(topicDrawings) : ''),
   });
+}
+
+/* 作图自查卡 HTML（draw.html 与知识点页共用） */
+function renderDrawingCard(d, base = '') {
+  const t = TOPIC_BY_ID.get(d.topic) || {};
+  return `<div class="dr-card" id="${d.id}" data-drid="${d.id}">
+    <div class="dr-head">
+      <span class="q-id">${d.id}</span>
+      <span class="tag d">作图</span>
+      <span class="tag" style="background:var(--seg-bg);color:var(--seg-fg)">${esc(d.cat)}</span>
+      <a class="tag" href="${base}topic/${d.topic}.html" style="background:var(--bg-3);color:var(--text-2);text-decoration:none">${esc(t.name || d.topic)}</a>
+      <span class="dr-status" data-status="${d.id}" style="display:none"></span>
+    </div>
+    <h3 class="dr-title">${esc(d.title)}</h3>
+    <p class="dr-prompt">${esc(d.prompt)}</p>
+    <div class="dr-act">
+      <button class="btn sm" type="button" data-reveal="${d.id}">展开标准图与评分点</button>
+    </div>
+    <div class="dr-reveal" data-panel="${d.id}" style="display:none">
+      ${renderDiagram(d.diagram)}
+      <div class="dr-pit"><b>河北阅卷扣分点：</b>${esc(d.pitfall)}</div>
+      <div class="dr-checks">
+        ${d.checks.map((c, i) => `<label class="dr-chk"><input type="checkbox" data-dr="${d.id}" data-ci="${i}"><span>${esc(c)}</span></label>`).join('')}
+      </div>
+      <div class="dr-act">
+        <button class="btn primary sm" type="button" data-drsub="${d.id}">提交自查（记入学情）</button>
+        <button class="btn ghost sm" type="button" data-drall="${d.id}">全部画对 · 一键全选</button>
+      </div>
+      <div class="q-fb" id="fb-${d.id}"></div>
+    </div>
+  </div>`;
+}
+
+/* 作图自查卡交互脚本 */
+function drawingCardScript(cards) {
+  return `
+(function(){
+  var CARDS = ${JSON.stringify(cards.map((d) => ({ id: d.id, title: d.title, checks: d.checks, pitfall: d.pitfall })))};
+  function escH(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+  CARDS.forEach(function(d){
+    var box = document.querySelector('.dr-card[data-drid="'+d.id+'"]');
+    if(!box) return;
+    var revBtn = box.querySelector('[data-reveal="'+d.id+'"]');
+    var panel = box.querySelector('[data-panel="'+d.id+'"]');
+    var subBtn = box.querySelector('[data-drsub="'+d.id+'"]');
+    var allBtn = box.querySelector('[data-drall="'+d.id+'"]');
+    var stBadge = box.querySelector('[data-status="'+d.id+'"]');
+    var fb = document.getElementById('fb-'+d.id);
+
+    function syncBadge(){
+      if(!window.PHY || !stBadge) return;
+      var s = PHY.statOf(d.id);
+      if(!s.seen) return;
+      stBadge.style.display = 'inline-block';
+      if(PHY.isWrong(d.id)){
+        stBadge.className = 'dr-status no';
+        stBadge.textContent = '待补画（已入错题本）';
+      } else {
+        stBadge.className = 'dr-status ok';
+        stBadge.textContent = '已自查通过 · ' + s.ok + '/' + s.seen;
+      }
+    }
+    syncBadge();
+
+    if(revBtn && panel){
+      revBtn.addEventListener('click', function(){
+        var open = panel.style.display !== 'none';
+        panel.style.display = open ? 'none' : 'block';
+        revBtn.textContent = open ? '展开标准图与评分点' : '收起标准图';
+      });
+    }
+    if(allBtn){
+      allBtn.addEventListener('click', function(){
+        box.querySelectorAll('input[type="checkbox"]').forEach(function(cb){ cb.checked = true; });
+      });
+    }
+    if(subBtn){
+      subBtn.addEventListener('click', function(){
+        var cbs = Array.prototype.slice.call(box.querySelectorAll('input[type="checkbox"]'));
+        var missed = [];
+        cbs.forEach(function(cb, i){
+          var lab = cb.closest('.dr-chk');
+          if(lab){ lab.classList.remove('hit','miss'); lab.classList.add(cb.checked ? 'hit' : 'miss'); }
+          if(!cb.checked) missed.push(d.checks[i]);
+        });
+        var ok = missed.length === 0;
+        if(window.PHY){
+          PHY.record(d.id, ok);
+          if(ok){ if(PHY.isWrong(d.id)) PHY.markRight(d.id); }
+          else PHY.markWrong(d.id);
+        }
+        fb.className = 'q-fb show ' + (ok ? 'ok' : 'no');
+        fb.innerHTML = ok
+          ? '<b>✓ 本张作图自查全部达标</b>已记入学情诊断「作图」能力轴。'
+          : '<b>✗ 漏了 ' + missed.length + ' 条评分点（已记入错题本）</b>漏项：' + escH(missed.join('；'));
+        syncBadge();
+        if(window.__onDrawUpdate) window.__onDrawUpdate();
+      });
+    }
+  });
+})();
+`;
 }
 
 /* 单题 HTML（知识点页与练题页共用结构） */
@@ -920,6 +1046,7 @@ function renderQuestion(q) {
       <span class="tag" style="background:var(--seg-bg);color:var(--seg-fg)">${FORM_NAME[q.form]}</span>
     </div>
     <div class="q-stem">${esc(q.stem)}</div>
+    ${q.diagram ? renderDiagram(q.diagram) : ''}
     ${optsHtml}
     <div class="q-fb" id="fb-${q.id}"></div>
   </div>`;
@@ -1102,6 +1229,7 @@ function buildDrill() {
   const drillScript = `
 (function(){
   var ALL = ${JSON.stringify(QUESTIONS)};
+  var SVG_MAP = ${JSON.stringify(SVG_MAP)};
   var TOPICS = ${JSON.stringify(TOPICS.map((t) => ({ id: t.id, name: t.name, theme: t.theme })))};
   var TMAP = {}; TOPICS.forEach(function(t){ TMAP[t.id]=t; });
   var CAP = ${JSON.stringify(CAP_NAME)};
@@ -1176,7 +1304,7 @@ function buildDrill() {
       + '<span class="tag '+q.cap+'">'+CAP[q.cap]+'</span>'
       + '<span class="tag" style="background:var(--seg-bg);color:var(--seg-fg)">'+(q.form==='sel'?'选择':'填空')+'</span>'
       + '<a class="tag" href="topic/'+q.topic+'.html" style="background:var(--bg-3);color:var(--text-2);text-decoration:none">'+esc(t.name||q.topic)+'</a>'
-      + '</div><div class="q-stem">'+esc(q.stem)+'</div>'+optsHtml
+      + '</div><div class="q-stem">'+esc(q.stem)+'</div>'+(SVG_MAP[q.id]||'')+optsHtml
       + '<div class="q-fb" id="fbx"></div></div>';
 
     var fb = $('#fbx');
@@ -1333,6 +1461,8 @@ function buildWrong() {
   const script = `
 (function(){
   var ALL = ${JSON.stringify(QUESTIONS)};
+  var DR_ALL = ${JSON.stringify(DRAWINGS)};
+  var SVG_MAP = ${JSON.stringify(SVG_MAP)};
   var TOPICS = ${JSON.stringify(TOPICS.map((t) => ({ id: t.id, name: t.name })))};
   var TMAP = {}; TOPICS.forEach(function(t){ TMAP[t.id]=t; });
   var CAP = ${JSON.stringify(CAP_NAME)};
@@ -1352,10 +1482,29 @@ function buildWrong() {
       host.innerHTML = '<div class="empty">错题本是空的。<a href="drill.html">去练几道题 →</a></div>';
       return;
     }
-    // 按加入时间升序（旧的先清）
-    var qs = ALL.filter(function(q){ return ids.indexOf(q.id)!==-1; })
-      .sort(function(a,b){ return (w[a.id].added||0)-(w[b.id].added||0); });
-    host.innerHTML = qs.map(function(q){
+    var qItems = ALL.filter(function(q){ return ids.indexOf(q.id)!==-1; })
+      .map(function(q){ return { kind:'q', item:q, added:w[q.id].added||0 }; });
+    var dItems = DR_ALL.filter(function(d){ return ids.indexOf(d.id)!==-1; })
+      .map(function(d){ return { kind:'d', item:d, added:w[d.id].added||0 }; });
+    var merged = qItems.concat(dItems).sort(function(a,b){ return a.added - b.added; });
+    host.innerHTML = merged.map(function(entry){
+      if(entry.kind==='d'){
+        var d = entry.item, td = TMAP[d.topic]||{}, rd = w[d.id];
+        return '<div class="card" style="margin-bottom:11px">'
+          + '<div style="display:flex;align-items:center;gap:8px;margin-bottom:7px;flex-wrap:wrap">'
+          + '<span class="q-id">'+d.id+'</span>'
+          + '<span class="tag d">作图</span>'
+          + '<a class="tag" href="topic/'+d.topic+'.html" style="background:var(--bg-3);color:var(--text-2);text-decoration:none">'+esc(td.name||d.topic)+'</a>'
+          + '<span style="font-size:11.5px;color:var(--gold);margin-left:auto">已连对 '+(rd.streak||0)+'/3</span>'
+          + '</div>'
+          + '<div style="font-size:14px;font-weight:700;margin-bottom:4px">'+esc(d.title)+'</div>'
+          + '<div style="font-size:13.5px;line-height:1.75">'+esc(d.prompt)+'</div>'
+          + '<div style="margin-top:9px;display:flex;align-items:center;gap:12px;flex-wrap:wrap">'
+          + '<a class="btn sm primary" href="draw.html#'+d.id+'">去作图自查卡重画 →</a>'
+          + '<span style="font-size:12px;color:var(--text-3)">'+esc(d.pitfall)+'</span>'
+          + '</div></div>';
+      }
+      var q = entry.item;
       var t = TMAP[q.topic]||{};
       var r = w[q.id];
       return '<div class="card" style="margin-bottom:11px">'
@@ -1366,6 +1515,7 @@ function buildWrong() {
         + '<span style="font-size:11.5px;color:var(--gold);margin-left:auto">已连对 '+(r.streak||0)+'/3</span>'
         + '</div>'
         + '<div style="font-size:13.5px;line-height:1.75">'+esc(q.stem)+'</div>'
+        + (SVG_MAP[q.id]||'')
         + '<details style="margin-top:9px"><summary style="font-size:12.5px;color:var(--accent);cursor:pointer">看答案与解析</summary>'
         + '<div style="font-size:12.5px;color:var(--text-2);margin-top:8px;line-height:1.75">'
         + '<b style="color:var(--ok)">答案：</b>'+esc(window.PHY && PHY.formatAns ? PHY.formatAns(q) : (q.form==='sel'?'ABCD'[q.ans]:q.ans.join(' / ')))
@@ -1375,8 +1525,11 @@ function buildWrong() {
   }
   document.getElementById('redo').addEventListener('click', function(){
     var w = window.PHY ? PHY.wrongAll() : {};
-    if(!Object.keys(w).length){ alert('错题本是空的'); return; }
-    sessionStorage.setItem('phy-redo', JSON.stringify(Object.keys(w)));
+    var allIds = Object.keys(w);
+    if(!allIds.length){ alert('错题本是空的'); return; }
+    var qIds = allIds.filter(function(id){ return ALL.some(function(q){ return q.id===id; }); });
+    if(!qIds.length){ location.href = 'draw.html'; return; }
+    sessionStorage.setItem('phy-redo', JSON.stringify(qIds));
     location.href = 'drill.html';
   });
   document.getElementById('clear').addEventListener('click', function(){
@@ -1456,7 +1609,10 @@ function buildStats() {
 `;
   const script = `
 (function(){
-  var ALL = ${JSON.stringify(QUESTIONS)};
+  var ALL = ${JSON.stringify([
+    ...QUESTIONS.map((q) => ({ id: q.id, topic: q.topic, cap: q.cap })),
+    ...DRAWINGS.map((d) => ({ id: d.id, topic: d.topic, cap: d.cap })),
+  ])};
   var TOPICS = ${JSON.stringify(TOPICS.map((t) => ({ id: t.id, name: t.name, theme: t.theme })))};
   var CAP = ${JSON.stringify(CAP_NAME)};
   function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
@@ -1823,6 +1979,69 @@ function buildCalc() {
 }
 
 /* ==========================================================
+   9. 作图自查页（光学 / 力学 / 电学 8 类河北必考作图）
+   ========================================================== */
+function buildDraw() {
+  const cats = ['全部', '光学', '力学', '电学'];
+  const tabsHtml = cats.map((cat, idx) => {
+    const cnt = cat === '全部' ? DRAWINGS.length : DRAWINGS.filter((d) => d.cat === cat).length;
+    return `<button class="chip${idx === 0 ? ' on' : ''}" data-cat="${cat}">${cat}（${cnt}）</button>`;
+  }).join('');
+
+  const body = `
+<div class="page-head">
+  <div class="crumb"><a href="index.html">首页</a> / 作图自查</div>
+  <h1>物理作图自查</h1>
+  <p class="lede">中考作图题不能靠机判代替动笔：先在草稿纸上画完，再展开标准图逐条勾选阅卷评分点。自查结果写入本机记录，直接点亮学情诊断里的<b>「作图」</b>能力轴。</p>
+  <div class="stat-strip" style="margin-top:14px">
+    <span class="stat-pill"><i style="background:var(--accent)"></i>共 <b>${DRAWINGS.length}</b> 类必考作图</span>
+    <span class="stat-pill"><i style="background:var(--ok)"></i>已通过 <b id="drPass">0</b> / ${DRAWINGS.length}</span>
+  </div>
+</div>
+
+<div id="drawTabs" style="margin-top:8px">
+  <div class="chips" style="margin-bottom:14px">${tabsHtml}</div>
+  <div id="drawList">
+    ${DRAWINGS.map((d) => `<div data-drcat="${esc(d.cat)}">${renderDrawingCard(d, '')}</div>`).join('')}
+  </div>
+</div>
+`;
+  const pageScript = `
+(function(){
+  var IDS = ${JSON.stringify(DRAWINGS.map((d) => d.id))};
+  function updateCount(){
+    if(!window.PHY) return;
+    var pass = 0;
+    IDS.forEach(function(id){
+      var s = PHY.statOf(id);
+      if(s.seen && !PHY.isWrong(id) && s.ok > 0) pass++;
+    });
+    var el = document.getElementById('drPass');
+    if(el) el.textContent = pass;
+  }
+  window.__onDrawUpdate = updateCount;
+  updateCount();
+  var btns = document.querySelectorAll('#drawTabs .chip');
+  var rows = document.querySelectorAll('#drawList [data-drcat]');
+  btns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var cat = btn.dataset.cat;
+      btns.forEach(function(b){ b.classList.remove('on'); });
+      btn.classList.add('on');
+      rows.forEach(function(r){
+        r.style.display = (cat === '全部' || r.dataset.drcat === cat) ? 'block' : 'none';
+      });
+    });
+  });
+})();
+`;
+  return page({
+    title: '作图自查', desc: '河北中考光学、力学、电学 8 类必考作图标准图与阅卷评分点自查卡。',
+    active: 'draw', body, base: '', script: drawingCardScript(DRAWINGS) + pageScript,
+  });
+}
+
+/* ==========================================================
    主流程
    ========================================================== */
 function main() {
@@ -1835,6 +2054,7 @@ function main() {
   write('stats.html', buildStats());
   write('experiment.html', buildExperiment());
   write('calc.html', buildCalc());
+  write('draw.html', buildDraw());
 
   for (const t of TOPICS) write(`topic/${t.id}.html`, buildTopicPage(t));
 

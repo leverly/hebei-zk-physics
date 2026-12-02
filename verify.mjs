@@ -12,10 +12,13 @@ import { TOPICS, CAP_NAME, FORM_NAME, FORM_SCORE, TOPIC_STATS } from './src/topi
 import { EXPERIMENTS } from './src/exams.mjs';
 import { QUESTIONS as QUESTIONS1 } from './src/questions.mjs';
 import { QUESTIONS2 } from './src/questions2.mjs';
+import { QUESTIONS_VISUAL } from './src/questions-visual.mjs';
+import { DRAWINGS } from './src/drawings.mjs';
 import { LESSONS } from './src/lessons.mjs';
 import { NAV } from './work/shell.mjs';
+import { renderDiagram } from './work/diagrams.mjs';
 
-const QUESTIONS = [...QUESTIONS1, ...QUESTIONS2];
+const QUESTIONS = [...QUESTIONS1, ...QUESTIONS2, ...QUESTIONS_VISUAL];
 
 const __dir = dirname(fileURLToPath(import.meta.url));
 let fail = 0, pass = 0;
@@ -92,9 +95,17 @@ ok(dupStem.length === 0, '没有重复题干', dupStem.join(','));
 /* 题必须能独立成卷：练题页是随机打散的、计算页按模型筛，题目会被单独抽出来。
    所以题干不能出现「上题中」「如图」这类依赖上下文/图片的表述——
    站内一张图都没有，依赖图的题学生没法做。 */
-const contextDep = QUESTIONS.filter((q) => /上题|上一题|同上|此题中|如图|图中|下图|上图|下表|表中/.test(q.stem));
-ok(contextDep.length === 0, '题干不依赖上一题或图片（可独立作答）',
+const contextDep = QUESTIONS.filter((q) =>
+  /上题|上一题|同上|此题中/.test(q.stem)
+  || (!q.diagram && /如图|图中|下图|上图|下表|表中/.test(q.stem))
+);
+ok(contextDep.length === 0, '题干不依赖上一题，无配图题不依赖图片（可独立作答）',
   contextDep.map((q) => q.id).join(','));
+const badDiag = QUESTIONS.filter((q) => q.diagram).filter((q) => {
+  const s = renderDiagram(q.diagram);
+  return !s.includes('<svg') || s.includes('NaN') || s.includes('undefined');
+});
+ok(badDiag.length === 0, '所有配图题 SVG 渲染合法无 NaN/undefined', badDiag.map((q) => q.id).join(','));
 
 /* 选择题专项 */
 const sel = QUESTIONS.filter((q) => q.form === 'sel');
@@ -123,7 +134,7 @@ ok(blankMismatch.length === 0, '填空题题干空数与答案数组长度一致
 
 /* 源码静态检查：traps 对象不得有重复键 */
 const dupTrapKeys = [];
-for (const rel of ['src/questions.mjs', 'src/questions2.mjs']) {
+for (const rel of ['src/questions.mjs', 'src/questions2.mjs', 'src/questions-visual.mjs']) {
   const raw = readFileSync(join(__dir, rel), 'utf8');
   for (const m of raw.matchAll(/id:\s*'([^']+)'[\s\S]*?traps:\s*\{([\s\S]*?)\}\s*\}/g)) {
     const qid = m[1], body = m[2];
@@ -160,9 +171,19 @@ ok(PHY.findFillTrap(se01, ['6', '2'], [false, true]) === ''
   && PHY.findFillTrap(se01, ['0.2', '6'], [true, false]).includes('全部电压'),
   '多空题按空位匹配错因，避免跨空误提示');
 
+/* 作图自查卡完整性与 SVG 合法性 */
+ok(DRAWINGS.length >= 8, `作图自查卡数量充足`, `${DRAWINGS.length} 张`);
+const badDrawTopic = DRAWINGS.filter((d) => !ids.includes(d.topic));
+ok(badDrawTopic.length === 0, '每张作图自查卡归属知识点存在', badDrawTopic.map((d) => d.id).join(','));
+const badDrawSvg = DRAWINGS.filter((d) => {
+  const s = renderDiagram(d.diagram);
+  return !s.includes('<svg') || s.includes('NaN') || s.includes('undefined') || !Array.isArray(d.checks) || d.checks.length < 3;
+});
+ok(badDrawSvg.length === 0, '所有作图自查卡 SVG 合法且评分点 ≥ 3 条', badDrawSvg.map((d) => d.id).join(','));
+
 /* ==================== 四、页面与死链 ==================== */
 console.log('\n【四】页面与死链');
-const pages = ['index.html', 'map.html', 'drill.html', 'wrong.html', 'stats.html', 'experiment.html', 'calc.html'];
+const pages = ['index.html', 'map.html', 'drill.html', 'wrong.html', 'stats.html', 'experiment.html', 'calc.html', 'draw.html'];
 for (const p of pages) ok(existsSync(join(__dir, p)), `${p} 存在`);
 for (const t of TOPICS) ok(existsSync(join(__dir, 'topic', t.id + '.html')), `topic/${t.id}.html 存在`);
 

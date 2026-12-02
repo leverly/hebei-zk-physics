@@ -28,7 +28,7 @@
     <span class="logo-badge">物理</span>
   </a>
   <nav class="hdr-nav">
-    <a href="../index.html">首页</a><a href="../map.html" class="on">知识地图</a><a href="../drill.html">练题</a><a href="../experiment.html">实验</a><a href="../calc.html">计算</a><a href="../wrong.html">错题本</a><a href="../stats.html">学情诊断</a>
+    <a href="../index.html">首页</a><a href="../map.html" class="on">知识地图</a><a href="../drill.html">练题</a><a href="../experiment.html">实验</a><a href="../calc.html">计算</a><a href="../draw.html">作图</a><a href="../wrong.html">错题本</a><a href="../stats.html">学情诊断</a>
   </nav>
   <button class="theme-btn" data-theme-toggle aria-label="切换主题">☾</button>
 </div></header>
@@ -112,6 +112,7 @@
       <span class="tag" style="background:var(--seg-bg);color:var(--seg-fg)">选择</span>
     </div>
     <div class="q-stem">关于力的说法正确的是（　　）</div>
+    
     <div class="q-opts">
         <div class="q-opt" data-i="0" data-q="fo-01">
           <span class="oi">A</span><span>一个物体也能产生力的作用</span>
@@ -133,6 +134,7 @@
       <span class="tag" style="background:var(--seg-bg);color:var(--seg-fg)">选择</span>
     </div>
     <div class="q-stem">画力的示意图时，下列做法正确的是（　　）</div>
+    
     <div class="q-opts">
         <div class="q-opt" data-i="0" data-q="fo-06">
           <span class="oi">A</span><span>箭头画在作用点上</span>
@@ -150,6 +152,50 @@
   </div>
     </details>
 </div>
+<div class="tp-sec" id="drawing" style="margin-top:26px">
+    <div class="sec-h" style="margin-bottom:14px"><div>
+      <span class="kicker">DRAWING SELF-CHECK</span>
+      <h2>本考点作图自查（1 张）</h2>
+    </div><a class="btn ghost sm" href="../draw.html">全部 8 类作图 →</a></div>
+    <div class="dr-card" id="dr-force" data-drid="dr-force">
+    <div class="dr-head">
+      <span class="q-id">dr-force</span>
+      <span class="tag d">作图</span>
+      <span class="tag" style="background:var(--seg-bg);color:var(--seg-fg)">力学</span>
+      <a class="tag" href="../topic/force-basic.html" style="background:var(--bg-3);color:var(--text-2);text-decoration:none">力的概念与三要素</a>
+      <span class="dr-status" data-status="dr-force" style="display:none"></span>
+    </div>
+    <h3 class="dr-title">斜面物体受力示意图</h3>
+    <p class="dr-prompt">一个木块静止在粗糙斜面上，请画出木块所受重力 G、支持力 F支 和摩擦力 f 的示意图。</p>
+    <div class="dr-act">
+      <button class="btn sm" type="button" data-reveal="dr-force">展开标准图与评分点</button>
+    </div>
+    <div class="dr-reveal" data-panel="dr-force" style="display:none">
+      <figure class="q-fig"><svg viewBox="0 0 360 200" width="100%" style="max-width:360px;height:auto;display:block" role="img" aria-label="斜面物体受力示意图">
+    <polygon points="48,168 308,168 308,54" fill="var(--surface-2)" stroke="var(--text)" stroke-width="1.8"/>
+    <g transform="translate(186,108) rotate(-23.7)">
+      <rect x="-26" y="-28" width="52" height="28" rx="3" fill="var(--accent-soft)" stroke="var(--text)" stroke-width="1.6"/>
+    </g>
+    <circle cx="180" cy="96" r="3.5" fill="var(--text)"/>
+    <line x1="180.0" y1="96.0" x2="180.0" y2="160.0" stroke="var(--rose)" stroke-width="2.3" stroke-linecap="round"/><polygon points="180.0,160.0 176.8,153.0 183.2,153.0" fill="var(--rose)"/>
+    <line x1="180.0" y1="96.0" x2="154.0" y2="38.0" stroke="var(--accent)" stroke-width="2.3" stroke-linecap="round"/><polygon points="154.0,38.0 159.8,43.1 153.9,45.7" fill="var(--accent)"/>
+    <line x1="180.0" y1="96.0" x2="232.0" y2="73.0" stroke="var(--ok)" stroke-width="2.3" stroke-linecap="round"/><polygon points="232.0,73.0 226.9,78.8 224.3,72.9" fill="var(--ok)"/>
+    <text x="188" y="156" font-size="12.5" font-weight="700" fill="var(--rose)" font-family="ui-monospace,SF Mono,Menlo,Consolas,monospace">G（竖直向下）</text>
+    <text x="92" y="42" font-size="12.5" font-weight="700" fill="var(--accent)" font-family="ui-monospace,SF Mono,Menlo,Consolas,monospace">F支（垂直斜面）</text>
+    <text x="236" y="70" font-size="12.5" font-weight="700" fill="var(--ok)" font-family="ui-monospace,SF Mono,Menlo,Consolas,monospace">f（沿斜面向上）</text>
+  </svg><figcaption class="q-fig-cap">斜面静止木块受力标准作图范例</figcaption></figure>
+      <div class="dr-pit"><b>河北阅卷扣分点：</b>高频扣分：把重力画成垂直斜面，或漏画静摩擦力 f / 漏标字母。</div>
+      <div class="dr-checks">
+        <label class="dr-chk"><input type="checkbox" data-dr="dr-force" data-ci="0"><span>三个力的作用点统一画在木块的重心（几何中心）</span></label><label class="dr-chk"><input type="checkbox" data-dr="dr-force" data-ci="1"><span>重力 G 方向竖直向下（垂直于水平面，不是垂直斜面）</span></label><label class="dr-chk"><input type="checkbox" data-dr="dr-force" data-ci="2"><span>支持力 F支 方向垂直于斜面向上</span></label><label class="dr-chk"><input type="checkbox" data-dr="dr-force" data-ci="3"><span>静摩擦力 f 方向沿斜面向上，且每个力都标箭头与字母</span></label>
+      </div>
+      <div class="dr-act">
+        <button class="btn primary sm" type="button" data-drsub="dr-force">提交自查（记入学情）</button>
+        <button class="btn ghost sm" type="button" data-drall="dr-force">全部画对 · 一键全选</button>
+      </div>
+      <div class="q-fb" id="fb-dr-force"></div>
+    </div>
+  </div>
+  </div>
 
 </main>
 <footer class="foot"><div class="foot-in">
@@ -276,6 +322,72 @@
 (function(){
   var qids = Object.keys(window.__QS || {});
   qids.forEach(function(id){ window.initQ(id); });
+})();
+
+(function(){
+  var CARDS = [{"id":"dr-force","title":"斜面物体受力示意图","checks":["三个力的作用点统一画在木块的重心（几何中心）","重力 G 方向竖直向下（垂直于水平面，不是垂直斜面）","支持力 F支 方向垂直于斜面向上","静摩擦力 f 方向沿斜面向上，且每个力都标箭头与字母"],"pitfall":"高频扣分：把重力画成垂直斜面，或漏画静摩擦力 f / 漏标字母。"}];
+  function escH(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+  CARDS.forEach(function(d){
+    var box = document.querySelector('.dr-card[data-drid="'+d.id+'"]');
+    if(!box) return;
+    var revBtn = box.querySelector('[data-reveal="'+d.id+'"]');
+    var panel = box.querySelector('[data-panel="'+d.id+'"]');
+    var subBtn = box.querySelector('[data-drsub="'+d.id+'"]');
+    var allBtn = box.querySelector('[data-drall="'+d.id+'"]');
+    var stBadge = box.querySelector('[data-status="'+d.id+'"]');
+    var fb = document.getElementById('fb-'+d.id);
+
+    function syncBadge(){
+      if(!window.PHY || !stBadge) return;
+      var s = PHY.statOf(d.id);
+      if(!s.seen) return;
+      stBadge.style.display = 'inline-block';
+      if(PHY.isWrong(d.id)){
+        stBadge.className = 'dr-status no';
+        stBadge.textContent = '待补画（已入错题本）';
+      } else {
+        stBadge.className = 'dr-status ok';
+        stBadge.textContent = '已自查通过 · ' + s.ok + '/' + s.seen;
+      }
+    }
+    syncBadge();
+
+    if(revBtn && panel){
+      revBtn.addEventListener('click', function(){
+        var open = panel.style.display !== 'none';
+        panel.style.display = open ? 'none' : 'block';
+        revBtn.textContent = open ? '展开标准图与评分点' : '收起标准图';
+      });
+    }
+    if(allBtn){
+      allBtn.addEventListener('click', function(){
+        box.querySelectorAll('input[type="checkbox"]').forEach(function(cb){ cb.checked = true; });
+      });
+    }
+    if(subBtn){
+      subBtn.addEventListener('click', function(){
+        var cbs = Array.prototype.slice.call(box.querySelectorAll('input[type="checkbox"]'));
+        var missed = [];
+        cbs.forEach(function(cb, i){
+          var lab = cb.closest('.dr-chk');
+          if(lab){ lab.classList.remove('hit','miss'); lab.classList.add(cb.checked ? 'hit' : 'miss'); }
+          if(!cb.checked) missed.push(d.checks[i]);
+        });
+        var ok = missed.length === 0;
+        if(window.PHY){
+          PHY.record(d.id, ok);
+          if(ok){ if(PHY.isWrong(d.id)) PHY.markRight(d.id); }
+          else PHY.markWrong(d.id);
+        }
+        fb.className = 'q-fb show ' + (ok ? 'ok' : 'no');
+        fb.innerHTML = ok
+          ? '<b>✓ 本张作图自查全部达标</b>已记入学情诊断「作图」能力轴。'
+          : '<b>✗ 漏了 ' + missed.length + ' 条评分点（已记入错题本）</b>漏项：' + escH(missed.join('；'));
+        syncBadge();
+        if(window.__onDrawUpdate) window.__onDrawUpdate();
+      });
+    }
+  });
 })();
 </script>
 <script>

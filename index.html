@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <title>河北中考物理 · 初三总复习 · 河北中考领航 · 物理</title>
-<meta name="description" content="57 个知识点、21 个必做实验、169 道精选题。按知识点 × 能力点组织，覆盖河北中考物理笔试 60 分。">
+<meta name="description" content="57 个知识点、21 个必做实验、183 道精选题。按知识点 × 能力点组织，覆盖河北中考物理笔试 60 分。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%232563eb'/%3E%3Cstop offset='1' stop-color='%234f46e5'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='9' fill='url(%23g)'/%3E%3Ctext x='16' y='23' font-family='system-ui,sans-serif' font-size='15' font-weight='800' fill='%23fff' text-anchor='middle'%3E⚛%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="assets/style.css">
 <script>
@@ -28,7 +28,7 @@
     <span class="logo-badge">物理</span>
   </a>
   <nav class="hdr-nav">
-    <a href="index.html" class="on">首页</a><a href="map.html">知识地图</a><a href="drill.html">练题</a><a href="experiment.html">实验</a><a href="calc.html">计算</a><a href="wrong.html">错题本</a><a href="stats.html">学情诊断</a>
+    <a href="index.html" class="on">首页</a><a href="map.html">知识地图</a><a href="drill.html">练题</a><a href="experiment.html">实验</a><a href="calc.html">计算</a><a href="draw.html">作图</a><a href="wrong.html">错题本</a><a href="stats.html">学情诊断</a>
   </nav>
   <button class="theme-btn" data-theme-toggle aria-label="切换主题">☾</button>
 </div></header>
@@ -67,7 +67,7 @@
         </div>
         <div class="today-goal">
           <div class="today-goal-row">
-            <span>已覆盖 <b id="tSeen">0</b> / <b>169</b> 题</span>
+            <span>已覆盖 <b id="tSeen">0</b> / <b>183</b> 题</span>
             <span class="today-pct" id="tRate">—</span>
           </div>
           <div class="bar"><i id="tBar" style="width:0%"></i></div>
@@ -80,7 +80,7 @@
       <div class="mission-list">
         <a class="mission-item" href="drill.html">
           <span class="mi-ico blue">✏️</span>
-          <span class="mi-main"><b>第一步：按薄弱项练题</b><small>169 道 · 可按知识点/能力点/题型筛</small></span>
+          <span class="mi-main"><b>第一步：按薄弱项练题</b><small>183 道 · 可按知识点/能力点/题型筛</small></span>
           <span class="mi-go">开始 →</span>
         </a>
         <a class="mission-item" href="experiment.html">
@@ -100,7 +100,7 @@
   <div class="stats">
     <div class="stat"><b>57</b><span>个知识点</span><small>课标三级主题全覆盖</small></div>
     <div class="stat"><b>21</b><span>个必做实验</span><small>测量 9 + 探究 12</small></div>
-    <div class="stat"><b>169</b><span>道精选题</span><small>每个考点至少 1 题</small></div>
+    <div class="stat"><b>183</b><span>道精选题</span><small>每个考点至少 1 题</small></div>
     <div class="stat"><b>5</b><span>个能力点</span><small>识记 / 理解 / 实验 / 计算 / 作图</small></div>
   </div>
 </section>
@@ -218,7 +218,7 @@
     </a>
     <a class="feature" href="drill.html">
       <span class="ico">练</span>
-      <b>练题 · 169 道</b>
+      <b>练题 · 183 道</b>
       <p>可按知识点、能力点、题型三个维度筛。每题答完给「为什么对 + 另外三个错在哪」。</p>
       <span class="go">按薄弱项练 →</span>
     </a>
@@ -286,7 +286,7 @@
     set('tRate', t.seen ? Math.round(t.rate*100)+'%' : '—');
     /* 进度条表示「题池覆盖度」，不是正确率——
        只做过几题时正确率会是 0%，进度条不动，看起来像坏的。 */
-    var pct = Math.round(t.covered / 169 * 100);
+    var pct = Math.round(t.covered / 183 * 100);
     var bar = document.getElementById('tBar');
     if(bar) bar.style.width = Math.min(100, pct) + '%';
   }
