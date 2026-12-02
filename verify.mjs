@@ -153,6 +153,8 @@ ok(PHY.judgeFill({ ans: [['安培', '右手螺旋'], 'N'] }, ['右手螺旋', 'n
 ok(PHY.judgeFill({ ans: ['做功', '热传递'], unordered: true }, ['热传递', '做功']) === true
   && PHY.judgeFill({ ans: ['做功', '热传递'], unordered: true }, ['做功', '做功']) === false,
   '无顺序要求的多空题支持换序且拒绝重复填写');
+ok(!PHY.matchBlank('0.2', '0.2%') && PHY.matchBlank(['80', '80%'], '80%'),
+  '非百分比题拒绝带百分号，百分比空显式支持百分号');
 
 /* ==================== 四、页面与死链 ==================== */
 console.log('\n【四】页面与死链');

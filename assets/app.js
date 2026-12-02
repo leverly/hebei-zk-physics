@@ -203,10 +203,9 @@
     for (var i = 0; i < cands.length; i++) {
       var nt = P.normBlank(cands[i]);
       if (!nt) continue;
-      var nuCmp = (!/%$/.test(nt) && /%$/.test(nu)) ? nu.slice(0, -1) : nu;
-      if (nt.toLowerCase() === nuCmp.toLowerCase()) return true;
+      if (nt.toLowerCase() === nu.toLowerCase()) return true;
       var tn = P.parseNum(nt);
-      var un = P.parseNum(nuCmp);
+      var un = P.parseNum(nu);
       if (isFinite(tn) && isFinite(un)) {
         var tol = Math.max(1e-9, Math.abs(tn) * 1e-6);
         if (Math.abs(tn - un) <= tol) return true;
