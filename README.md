@@ -143,6 +143,28 @@ node work/e2e.mjs     # 端到端测试（真实浏览器，42 项）
 
 **注入验证过**：故意改错分值（60→61）、故意加死链，断言都能抓到并报出具体位置。
 
+
+## 部署
+
+已上线：**https://leverly.github.io/hebei-zk-physics/**
+
+- 仓库：`leverly/hebei-zk-physics`（公开），main 分支根目录，GitHub Pages Legacy build
+- 全站相对路径 + 无外部请求，因此子路径部署可直接工作（`/hebei-zk-physics/` 下已验证）
+- `.nojekyll` 已就位
+
+改完内容后：
+
+```bash
+node build.mjs            # 重建
+node verify.mjs           # 299 条断言
+node work/e2e.mjs         # 本地浏览器 42 项
+git add -A && git commit -m "..." && git push
+node work/live-check.mjs  # 线上验收 13 项（推送后必跑）
+```
+
+**推送后必须跑 `work/live-check.mjs`**：本地通过不等于线上可用——子路径、相对链接、
+https 下的 localStorage 行为都可能不同。
+
 ## 已知限制
 
 - **考点表未用真题逐题校准**（用户暂无真题）。粒度与权重按课标推定，可能有偏差。
