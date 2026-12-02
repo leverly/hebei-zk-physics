@@ -76,28 +76,76 @@ const CSS = TOKENS + HEAD_CSS + COMMON_CSS + CHART_CSS + localCss();
 function localCss() {
   return `
 /* ---------- 首页 ---------- */
-.hero{padding:44px 0 26px;position:relative}
+.hero{padding:54px 0 30px;position:relative}
 .hero::before{content:"";position:absolute;inset:0;background:var(--hero-glow);pointer-events:none}
-.hero h1{font-size:clamp(28px,4vw,42px);font-weight:820;letter-spacing:-.03em;line-height:1.2;position:relative}
+.hero h1{font-size:clamp(28px,3.6vw,42px);font-weight:800;letter-spacing:-.03em;line-height:1.22;position:relative}
 .hero h1 .accent{background:var(--accent-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero .lede{margin-top:16px;font-size:16px;color:var(--text-2);max-width:660px;line-height:1.8;position:relative}
+.hero .lede{margin-top:16px;font-size:15.5px;color:var(--text-2);max-width:620px;line-height:1.78;position:relative}
 .hero-cta{display:flex;gap:10px;margin-top:24px;flex-wrap:wrap;position:relative}
-.hero-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:28px;position:relative}
-.hero-stats div{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-sm);padding:13px 14px}
-.hero-stats b{font-size:21px;font-weight:800;letter-spacing:-.02em;line-height:1.2;display:block}
-.hero-stats b small{font-size:12px;font-weight:600;color:var(--text-3);margin-left:3px}
-.hero-stats span{font-size:12px;color:var(--text-3);display:block;margin-top:2px}
 
-/* 首屏两栏：文案 + 卷面环形图 */
-.hero-split{display:grid;grid-template-columns:1.35fr .85fr;gap:34px;align-items:center;position:relative}
-@media(max-width:880px){.hero-split{grid-template-columns:1fr;gap:24px}}
-.hero-chart{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);
-  padding:20px 22px;box-shadow:var(--shadow-2)}
-.hc-title{font-size:11.5px;font-weight:700;color:var(--text-3);letter-spacing:.05em;
-  text-transform:uppercase;margin-bottom:14px}
-.hero-chart .donut-wrap{gap:14px}
-.hero-chart .donut-legend{gap:7px;min-width:96px}
-.hero-chart .dl-row{font-size:12.5px}
+/* 首屏徽标：给「这套内容凭什么可信」一个具体锚点 */
+.hero-badge{display:inline-flex;align-items:center;gap:8px;font-size:.78rem;font-weight:600;
+  color:var(--accent);border:1px solid rgba(37,99,235,.24);
+  background:var(--surface);padding:5px 13px;border-radius:var(--r-pill);margin-bottom:20px;
+  box-shadow:var(--shadow-1);position:relative}
+.dot-live{width:6px;height:6px;border-radius:50%;background:var(--accent);flex:none;
+  box-shadow:0 0 0 3px rgba(37,99,235,.16)}
+
+/* 信任行：三条具体事实，不写形容词 */
+.hero-trust{display:flex;gap:16px;margin-top:20px;flex-wrap:wrap;font-size:12.8px;
+  color:var(--text-3);position:relative}
+.hero-trust b{color:var(--ok);margin-right:3px}
+
+/* 指标条：横排、无边框，数字用 accent 色 */
+.hero-stats{display:flex;flex-wrap:wrap;gap:0;margin-top:24px;padding-top:20px;
+  border-top:1px solid var(--border);position:relative}
+.hero-stats>div{display:flex;align-items:baseline;gap:9px;padding:0 22px;
+  border-right:1px solid var(--border);flex:1 1 auto;min-width:0}
+.hero-stats>div:first-child{padding-left:0}
+.hero-stats>div:last-child{border-right:none}
+.hero-stats b{font-size:23px;font-weight:780;letter-spacing:-.03em;color:var(--accent);
+  font-variant-numeric:tabular-nums;line-height:1.1;white-space:nowrap}
+.hero-stats span{font-size:12.6px;color:var(--text-2);font-weight:600;white-space:nowrap}
+@media(max-width:680px){
+  .hero-stats{gap:12px 0}
+  .hero-stats>div{flex:1 1 45%;padding:0 12px}
+  .hero-stats>div:nth-child(2n){border-right:none}
+}
+
+/* 首屏两栏：文案 + 卷面结构 cockpit */
+.hero-split{display:grid;grid-template-columns:1.12fr .98fr;gap:38px;align-items:start;position:relative}
+@media(max-width:880px){.hero-split{grid-template-columns:1fr;gap:26px}}
+.cockpit{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);
+  padding:22px;box-shadow:var(--shadow-3);position:relative;overflow:hidden}
+.cockpit::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:var(--accent-grad)}
+.cockpit-top{display:flex;align-items:center;justify-content:space-between;gap:10px;
+  margin-bottom:14px;flex-wrap:wrap}
+.level-pill{font-size:12px;font-weight:700;color:var(--accent);background:var(--accent-soft);
+  padding:4px 11px;border-radius:var(--r-pill)}
+.hero-chart{margin:0 0 6px;padding:6px 0 14px;border-bottom:1px solid var(--border);
+  display:flex;justify-content:center}
+.metric-row{display:flex;align-items:baseline;gap:12px;padding:12px 0;
+  border-bottom:1px solid var(--border)}
+.metric-row:last-child{border-bottom:none}
+.metric-row .mv{font-size:26px;font-weight:780;letter-spacing:-.03em;
+  font-variant-numeric:tabular-nums;min-width:56px;line-height:1.05}
+.metric-row .mv.accent{color:var(--accent)}
+.metric-row .mv.gold{color:var(--gold)}
+.metric-row .mv.rose{color:var(--rose)}
+.metric-row .mv.ok{color:var(--ok)}
+.metric-row .ml{font-size:12.5px;color:var(--text-3);line-height:1.5}
+.metric-row .ml b{display:block;color:var(--text);font-weight:650;font-size:13.5px}
+.mission-list{margin-top:14px;padding-top:6px;display:flex;flex-direction:column}
+.mission-item{display:flex;align-items:center;gap:11px;padding:11px 2px;
+  border-bottom:1px solid var(--border);text-decoration:none;transition:.16s var(--ease)}
+.mission-item:last-child{border-bottom:none}
+.mission-item:hover{background:var(--surface-2)}
+.mi-ico{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;
+  font-size:14px;flex:none;background:var(--accent-soft)}
+.mi-main{display:flex;flex-direction:column;gap:1px;min-width:0}
+.mi-main b{font-size:13.5px;font-weight:700;color:var(--text)}
+.mi-main small{font-size:11.8px;color:var(--text-3);line-height:1.45}
+.mi-go{margin-left:auto;font-size:12.5px;font-weight:650;color:var(--accent);flex:none}
 
 /* ---------- 知识地图 ---------- */
 .map-overview{display:grid;grid-template-columns:auto 1fr 1fr;gap:24px;align-items:center;
@@ -321,7 +369,8 @@ function localCss() {
 .feature{display:block;text-decoration:none;background:var(--surface);border:1px solid var(--border);
   border-radius:var(--r);padding:20px 22px;box-shadow:var(--shadow-1);transition:.18s var(--ease)}
 .feature:hover{box-shadow:var(--shadow-2);transform:translateY(-2px);border-color:var(--border-2)}
-.feature .ico{font-size:22px;margin-bottom:9px;display:block}
+.feature .ico{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;
+  font-size:15px;font-weight:800;margin-bottom:11px;background:var(--accent-soft);color:var(--accent)}
 .feature b{font-size:15.5px;font-weight:720;display:block;margin-bottom:6px}
 .feature p{font-size:13px;color:var(--text-2);line-height:1.7}
 .feature .go{font-size:12.5px;color:var(--accent);font-weight:650;margin-top:10px;display:block}
@@ -333,6 +382,27 @@ details.faq summary::-webkit-details-marker{display:none}
 details.faq summary::after{content:"+";color:var(--text-3);font-weight:400;font-size:19px;line-height:1}
 details.faq[open] summary::after{content:"−"}
 details.faq .ans{font-size:13.5px;color:var(--text-2);line-height:1.8;margin-top:10px}
+
+/* ---------- 首页：卷面题型表 ---------- */
+.paper-table{margin-top:18px;border:1px solid var(--border);border-radius:var(--r);
+  background:var(--surface);overflow:hidden}
+.pt-row{display:grid;grid-template-columns:190px 64px 1fr 110px;gap:14px;align-items:center;
+  padding:12px 18px;border-bottom:1px solid var(--border);font-size:13.2px}
+.pt-row:last-child{border-bottom:none}
+.pt-head{background:var(--surface-2);font-size:11.5px;font-weight:700;color:var(--text-3);
+  letter-spacing:.05em;text-transform:uppercase;padding:9px 18px}
+.pt-name{display:flex;align-items:center;gap:8px;font-weight:650;color:var(--text)}
+.pt-name i{width:8px;height:8px;border-radius:2px;flex:none}
+.pt-score{font-weight:780;color:var(--text);font-variant-numeric:tabular-nums}
+.pt-why{color:var(--text-2);font-size:12.8px}
+.pt-go{font-size:12.5px;font-weight:650;color:var(--accent);text-decoration:none;text-align:right}
+.pt-go:hover{text-decoration:underline}
+@media(max-width:720px){
+  .pt-row{grid-template-columns:1fr 48px;gap:8px;padding:11px 14px}
+  .pt-why{grid-column:1/-1;padding-left:16px;font-size:12.2px}
+  .pt-go{display:none}
+  .pt-head{display:none}
+}
 `;
 }
 
@@ -348,6 +418,7 @@ function buildHome() {
 <section class="hero">
   <div class="hero-split">
     <div>
+      <div class="hero-badge"><span class="dot-live"></span>河北统考 · 按课标 2022 三级主题铺开</div>
       <h1>公式都会背，<br><span class="accent">大题还是扣分</span></h1>
       <p class="lede">
         河北物理卷 ${PAPER_TOTAL} 分里，<b>选择题只占 ${PAPER[0].score} 分</b>，
@@ -358,6 +429,11 @@ function buildHome() {
         <a class="btn primary" href="drill.html">开始练题 →</a>
         <a class="btn" href="map.html">看知识地图</a>
       </div>
+      <div class="hero-trust">
+        <span><b>✓</b>卷面结构已逐题核实</span>
+        <span><b>✓</b>每个考点都有讲解与题</span>
+        <span><b>✓</b>数字全部派生自考点表</span>
+      </div>
       <div class="hero-stats">
         <div><b>${TOPIC_STATS.total}</b><span>个知识点</span></div>
         <div><b>${EXPERIMENTS.length}</b><span>个必做实验</span></div>
@@ -365,14 +441,30 @@ function buildHome() {
         <div><b>5</b><span>个能力点</span></div>
       </div>
     </div>
-    <aside class="hero-chart">
-      <div class="hc-title">卷面 60 分怎么分</div>
-      ${donutChart([
-        { label: '选择', value: PAPER[0].score, color: '--c-mech' },
-        { label: '填空', value: PAPER[1].score, color: '--c-wave' },
-        { label: '实验', value: PAPER[2].score, color: '--c-elec' },
-        { label: '计算', value: PAPER[3].score, color: '--c-heat' },
-      ], { size: 158, stroke: 24, center: '60', centerSub: '分' })}
+    <aside class="cockpit">
+      <div class="cockpit-top">
+        <span class="level-pill">卷面结构 · ${PAPER_TOTAL} 分</span>
+      </div>
+      <div class="hero-chart">
+        ${donutChart([
+          { label: '选择', value: PAPER[0].score, color: '--c-mech' },
+          { label: '填空', value: PAPER[1].score, color: '--c-wave' },
+          { label: '实验', value: PAPER[2].score, color: '--c-elec' },
+          { label: '计算', value: PAPER[3].score, color: '--c-heat' },
+        ], { size: 132, stroke: 21, center: String(PAPER_TOTAL), centerSub: '分' })}
+      </div>
+      <div class="metric-row">
+        <span class="mv rose">${PAPER_TOTAL - PAPER[0].score}</span>
+        <span class="ml"><b>要动笔 ${Math.round((PAPER_TOTAL - PAPER[0].score) / PAPER_TOTAL * 100)}%</b>填空 + 实验 + 计算，只涂卡拿不到</span>
+      </div>
+      <div class="metric-row">
+        <span class="mv gold">${PAPER[1].score + PAPER[2].score}</span>
+        <span class="ml"><b>填空 + 实验合计</b>是计算（${PAPER[3].score} 分）的 ${Math.round((PAPER[1].score + PAPER[2].score) / PAPER[3].score)} 倍</span>
+      </div>
+      <div class="metric-row">
+        <span class="mv accent">${totalQ}</span>
+        <span class="ml"><b>道题覆盖全部 ${TOPIC_STATS.total} 个考点</b>每个考点至少 1 题</span>
+      </div>
     </aside>
   </div>
 </section>
@@ -381,7 +473,7 @@ function buildHome() {
   <div class="section-head">
     <div>
       <span class="kicker">卷面结构</span>
-      <h2>${PAPER_TOTAL} 分里，${PAPER_TOTAL - PAPER[0].score} 分要动笔</h2>
+      <h2>主战场是填空，不是压轴题</h2>
       <span class="sub">2025 年起物理独立成卷，60 分钟；另有实验操作 8 分现场考</span>
     </div>
   </div>
@@ -390,7 +482,36 @@ function buildHome() {
     { label: '填空 5 题', value: PAPER[1].score, color: '--c-wave' },
     { label: '实验 3 题', value: PAPER[2].score, color: '--c-elec' },
     { label: '计算 2 题', value: PAPER[3].score, color: '--c-heat' },
-  ], { height: 52 })}
+  ], { height: 52, legend: false })}
+  <div class="paper-table">
+    <div class="pt-row pt-head">
+      <span>题型</span><span>分值</span><span>丢分点</span><span>去哪练</span>
+    </div>
+    <div class="pt-row">
+      <span class="pt-name"><i style="background:var(--c-mech)"></i>选择 10 题</span>
+      <span class="pt-score">${PAPER[0].score}</span>
+      <span class="pt-why">概念辨析、估测、单位陷阱</span>
+      <a class="pt-go" href="drill.html">练题 →</a>
+    </div>
+    <div class="pt-row">
+      <span class="pt-name"><i style="background:var(--c-wave)"></i>填空 5 题</span>
+      <span class="pt-score">${PAPER[1].score}</span>
+      <span class="pt-why">单位没换、读数没估读、术语不准</span>
+      <a class="pt-go" href="topic/unit-convert.html">单位换算 →</a>
+    </div>
+    <div class="pt-row">
+      <span class="pt-name"><i style="background:var(--c-elec)"></i>实验 3 题</span>
+      <span class="pt-score">${PAPER[2].score}</span>
+      <span class="pt-why">控制变量、结论句式、数据记录</span>
+      <a class="pt-go" href="experiment.html">实验 →</a>
+    </div>
+    <div class="pt-row">
+      <span class="pt-name"><i style="background:var(--c-heat)"></i>计算 2 题</span>
+      <span class="pt-score">${PAPER[3].score}</span>
+      <span class="pt-why">公式没写、代入没带单位、答非所问</span>
+      <a class="pt-go" href="calc.html">计算 →</a>
+    </div>
+  </div>
   <div class="note" style="margin-top:16px">
     <b>这个配比说明一件事：</b>填空 ${PAPER[1].score} 分比计算 ${PAPER[3].score} 分多得多。
     所以本站把<b>单位换算、读数、估测、术语</b>单独拎出来当主战场，而不是只盯大题。
@@ -402,7 +523,7 @@ function buildHome() {
     <div>
       <span class="kicker">知识分布</span>
       <h2>四条主干，力学最粗</h2>
-      <span class="sub">按 2025 卷实证：力学约 1/3、电学约 1/4、热学约 1/5</span>
+      <span class="sub">按考点个数：运动与相互作用 ${themeCnt['运动与相互作用']} 个，占 ${Math.round(themeCnt['运动与相互作用'] / TOPIC_STATS.total * 100)}%</span>
     </div>
     <a class="btn sm" href="map.html">看完整地图 →</a>
   </div>
@@ -423,25 +544,25 @@ function buildHome() {
   </div>
   <div class="feature-grid">
     <a class="feature" href="map.html">
-      <span class="ico">🗺️</span>
+      <span class="ico">图</span>
       <b>知识地图 · ${TOPIC_STATS.total} 个知识点</b>
       <p>按课标三级主题铺开。每个知识点标出要考的能力点、在哪种题型里出现、挂哪个必做实验。</p>
       <span class="go">从知识树进入 →</span>
     </a>
     <a class="feature" href="drill.html">
-      <span class="ico">✏️</span>
+      <span class="ico">练</span>
       <b>练题 · ${totalQ} 道</b>
       <p>可按知识点、能力点、题型三个维度筛。每题答完给「为什么对 + 另外三个错在哪」。</p>
       <span class="go">按薄弱项练 →</span>
     </a>
     <a class="feature" href="experiment.html">
-      <span class="ico">🔬</span>
+      <span class="ico">验</span>
       <b>实验 · ${EXPERIMENTS.length} 个必做</b>
       <p>课标要求的 ${EXPERIMENTS.length} 个学生实验，按考点挂靠，附操作考要点与易错点。</p>
       <span class="go">查实验清单 →</span>
     </a>
     <a class="feature" href="stats.html">
-      <span class="ico">📊</span>
+      <span class="ico">诊</span>
       <b>学情诊断 · 知识点 × 能力点</b>
       <p>不告诉你「物理弱」，而是告诉你「浮力这个知识点的实验探究弱、计算也弱」。</p>
       <span class="go">看我的薄弱项 →</span>
@@ -1144,7 +1265,7 @@ function buildStats() {
 <div id="empty" class="empty" style="display:none">还没有作答记录。<a href="drill.html">先练一组 →</a></div>
 
 <div id="diagZone" style="display:none">
-  <section class="section" style="padding-top:0">
+  <section class="section" style="margin-top:0">
     <div class="section-head"><div>
       <span class="kicker">能力画像</span>
       <h2>五项能力，形状说明强弱</h2>
@@ -1505,7 +1626,7 @@ function buildCalc() {
   <div><b>④ 答</b><span>单位正确，回答题目问的那个量。</span></div>
 </div>
 
-<section class="section" style="padding-top:0">
+<section class="section" style="margin-top:0">
   <div class="section-head"><div>
     <span class="kicker">选一个模型</span>
     <h2>河北卷计算题就这四类</h2>

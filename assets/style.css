@@ -119,13 +119,13 @@ img,svg{max-width:100%}
 .crumb a:hover{color:var(--accent)}
 .page-head h1{font-size:clamp(26px,3.4vw,34px);font-weight:800;letter-spacing:-.025em;line-height:1.25}
 .page-head .lede{margin-top:12px;font-size:15px;color:var(--text-2);max-width:760px;line-height:1.8}
-.kicker{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.09em;
-  text-transform:uppercase;color:var(--accent);margin-bottom:8px}
-.section{padding:30px 0}
+.kicker{display:inline-block;font-family:var(--mono);font-size:.72rem;font-weight:600;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+.section{margin:54px 0}
 .section-head{display:flex;align-items:flex-end;justify-content:space-between;
-  gap:16px;margin-bottom:18px;flex-wrap:wrap}
-.section-head h2{font-size:clamp(19px,2.2vw,23px);font-weight:780;letter-spacing:-.02em}
-.section-head .sub{display:block;margin-top:5px;font-size:13px;color:var(--text-3);line-height:1.6}
+  gap:16px;margin-bottom:24px;flex-wrap:wrap}
+.section-head h2{font-size:clamp(21px,2.4vw,27px);font-weight:780;letter-spacing:-.025em}
+.section-head .sub{display:block;margin-top:6px;font-size:13.2px;color:var(--text-3);line-height:1.6}
 
 .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);
   padding:22px;box-shadow:var(--shadow-1);transition:.18s var(--ease)}
@@ -168,8 +168,8 @@ img,svg{max-width:100%}
 .kv .k b{display:block;font-size:22px;font-weight:800;letter-spacing:-.02em;line-height:1.2}
 .kv .k span{display:block;font-size:12px;color:var(--text-3);margin-top:3px}
 
-.foot{border-top:1px solid var(--border);margin-top:40px;padding:26px 0;
-  background:var(--surface-2)}
+.foot{border-top:1px solid var(--border);margin-top:60px;padding:30px 0 40px;
+  background:transparent}
 .foot-in{max-width:var(--max);margin:0 auto;padding:0 24px;
   font-size:12.5px;color:var(--text-3);line-height:1.9}
 .foot a{color:var(--text-3);text-decoration:none}
@@ -266,28 +266,76 @@ img,svg{max-width:100%}
 .stat-pill i{width:8px;height:8px;border-radius:50%;display:inline-block}
 
 /* ---------- 首页 ---------- */
-.hero{padding:44px 0 26px;position:relative}
+.hero{padding:54px 0 30px;position:relative}
 .hero::before{content:"";position:absolute;inset:0;background:var(--hero-glow);pointer-events:none}
-.hero h1{font-size:clamp(28px,4vw,42px);font-weight:820;letter-spacing:-.03em;line-height:1.2;position:relative}
+.hero h1{font-size:clamp(28px,3.6vw,42px);font-weight:800;letter-spacing:-.03em;line-height:1.22;position:relative}
 .hero h1 .accent{background:var(--accent-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero .lede{margin-top:16px;font-size:16px;color:var(--text-2);max-width:660px;line-height:1.8;position:relative}
+.hero .lede{margin-top:16px;font-size:15.5px;color:var(--text-2);max-width:620px;line-height:1.78;position:relative}
 .hero-cta{display:flex;gap:10px;margin-top:24px;flex-wrap:wrap;position:relative}
-.hero-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:28px;position:relative}
-.hero-stats div{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-sm);padding:13px 14px}
-.hero-stats b{font-size:21px;font-weight:800;letter-spacing:-.02em;line-height:1.2;display:block}
-.hero-stats b small{font-size:12px;font-weight:600;color:var(--text-3);margin-left:3px}
-.hero-stats span{font-size:12px;color:var(--text-3);display:block;margin-top:2px}
 
-/* 首屏两栏：文案 + 卷面环形图 */
-.hero-split{display:grid;grid-template-columns:1.35fr .85fr;gap:34px;align-items:center;position:relative}
-@media(max-width:880px){.hero-split{grid-template-columns:1fr;gap:24px}}
-.hero-chart{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);
-  padding:20px 22px;box-shadow:var(--shadow-2)}
-.hc-title{font-size:11.5px;font-weight:700;color:var(--text-3);letter-spacing:.05em;
-  text-transform:uppercase;margin-bottom:14px}
-.hero-chart .donut-wrap{gap:14px}
-.hero-chart .donut-legend{gap:7px;min-width:96px}
-.hero-chart .dl-row{font-size:12.5px}
+/* 首屏徽标：给「这套内容凭什么可信」一个具体锚点 */
+.hero-badge{display:inline-flex;align-items:center;gap:8px;font-size:.78rem;font-weight:600;
+  color:var(--accent);border:1px solid rgba(37,99,235,.24);
+  background:var(--surface);padding:5px 13px;border-radius:var(--r-pill);margin-bottom:20px;
+  box-shadow:var(--shadow-1);position:relative}
+.dot-live{width:6px;height:6px;border-radius:50%;background:var(--accent);flex:none;
+  box-shadow:0 0 0 3px rgba(37,99,235,.16)}
+
+/* 信任行：三条具体事实，不写形容词 */
+.hero-trust{display:flex;gap:16px;margin-top:20px;flex-wrap:wrap;font-size:12.8px;
+  color:var(--text-3);position:relative}
+.hero-trust b{color:var(--ok);margin-right:3px}
+
+/* 指标条：横排、无边框，数字用 accent 色 */
+.hero-stats{display:flex;flex-wrap:wrap;gap:0;margin-top:24px;padding-top:20px;
+  border-top:1px solid var(--border);position:relative}
+.hero-stats>div{display:flex;align-items:baseline;gap:9px;padding:0 22px;
+  border-right:1px solid var(--border);flex:1 1 auto;min-width:0}
+.hero-stats>div:first-child{padding-left:0}
+.hero-stats>div:last-child{border-right:none}
+.hero-stats b{font-size:23px;font-weight:780;letter-spacing:-.03em;color:var(--accent);
+  font-variant-numeric:tabular-nums;line-height:1.1;white-space:nowrap}
+.hero-stats span{font-size:12.6px;color:var(--text-2);font-weight:600;white-space:nowrap}
+@media(max-width:680px){
+  .hero-stats{gap:12px 0}
+  .hero-stats>div{flex:1 1 45%;padding:0 12px}
+  .hero-stats>div:nth-child(2n){border-right:none}
+}
+
+/* 首屏两栏：文案 + 卷面结构 cockpit */
+.hero-split{display:grid;grid-template-columns:1.12fr .98fr;gap:38px;align-items:start;position:relative}
+@media(max-width:880px){.hero-split{grid-template-columns:1fr;gap:26px}}
+.cockpit{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);
+  padding:22px;box-shadow:var(--shadow-3);position:relative;overflow:hidden}
+.cockpit::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:var(--accent-grad)}
+.cockpit-top{display:flex;align-items:center;justify-content:space-between;gap:10px;
+  margin-bottom:14px;flex-wrap:wrap}
+.level-pill{font-size:12px;font-weight:700;color:var(--accent);background:var(--accent-soft);
+  padding:4px 11px;border-radius:var(--r-pill)}
+.hero-chart{margin:0 0 6px;padding:6px 0 14px;border-bottom:1px solid var(--border);
+  display:flex;justify-content:center}
+.metric-row{display:flex;align-items:baseline;gap:12px;padding:12px 0;
+  border-bottom:1px solid var(--border)}
+.metric-row:last-child{border-bottom:none}
+.metric-row .mv{font-size:26px;font-weight:780;letter-spacing:-.03em;
+  font-variant-numeric:tabular-nums;min-width:56px;line-height:1.05}
+.metric-row .mv.accent{color:var(--accent)}
+.metric-row .mv.gold{color:var(--gold)}
+.metric-row .mv.rose{color:var(--rose)}
+.metric-row .mv.ok{color:var(--ok)}
+.metric-row .ml{font-size:12.5px;color:var(--text-3);line-height:1.5}
+.metric-row .ml b{display:block;color:var(--text);font-weight:650;font-size:13.5px}
+.mission-list{margin-top:14px;padding-top:6px;display:flex;flex-direction:column}
+.mission-item{display:flex;align-items:center;gap:11px;padding:11px 2px;
+  border-bottom:1px solid var(--border);text-decoration:none;transition:.16s var(--ease)}
+.mission-item:last-child{border-bottom:none}
+.mission-item:hover{background:var(--surface-2)}
+.mi-ico{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;
+  font-size:14px;flex:none;background:var(--accent-soft)}
+.mi-main{display:flex;flex-direction:column;gap:1px;min-width:0}
+.mi-main b{font-size:13.5px;font-weight:700;color:var(--text)}
+.mi-main small{font-size:11.8px;color:var(--text-3);line-height:1.45}
+.mi-go{margin-left:auto;font-size:12.5px;font-weight:650;color:var(--accent);flex:none}
 
 /* ---------- 知识地图 ---------- */
 .map-overview{display:grid;grid-template-columns:auto 1fr 1fr;gap:24px;align-items:center;
@@ -511,7 +559,8 @@ img,svg{max-width:100%}
 .feature{display:block;text-decoration:none;background:var(--surface);border:1px solid var(--border);
   border-radius:var(--r);padding:20px 22px;box-shadow:var(--shadow-1);transition:.18s var(--ease)}
 .feature:hover{box-shadow:var(--shadow-2);transform:translateY(-2px);border-color:var(--border-2)}
-.feature .ico{font-size:22px;margin-bottom:9px;display:block}
+.feature .ico{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;
+  font-size:15px;font-weight:800;margin-bottom:11px;background:var(--accent-soft);color:var(--accent)}
 .feature b{font-size:15.5px;font-weight:720;display:block;margin-bottom:6px}
 .feature p{font-size:13px;color:var(--text-2);line-height:1.7}
 .feature .go{font-size:12.5px;color:var(--accent);font-weight:650;margin-top:10px;display:block}
@@ -523,3 +572,24 @@ details.faq summary::-webkit-details-marker{display:none}
 details.faq summary::after{content:"+";color:var(--text-3);font-weight:400;font-size:19px;line-height:1}
 details.faq[open] summary::after{content:"−"}
 details.faq .ans{font-size:13.5px;color:var(--text-2);line-height:1.8;margin-top:10px}
+
+/* ---------- 首页：卷面题型表 ---------- */
+.paper-table{margin-top:18px;border:1px solid var(--border);border-radius:var(--r);
+  background:var(--surface);overflow:hidden}
+.pt-row{display:grid;grid-template-columns:190px 64px 1fr 110px;gap:14px;align-items:center;
+  padding:12px 18px;border-bottom:1px solid var(--border);font-size:13.2px}
+.pt-row:last-child{border-bottom:none}
+.pt-head{background:var(--surface-2);font-size:11.5px;font-weight:700;color:var(--text-3);
+  letter-spacing:.05em;text-transform:uppercase;padding:9px 18px}
+.pt-name{display:flex;align-items:center;gap:8px;font-weight:650;color:var(--text)}
+.pt-name i{width:8px;height:8px;border-radius:2px;flex:none}
+.pt-score{font-weight:780;color:var(--text);font-variant-numeric:tabular-nums}
+.pt-why{color:var(--text-2);font-size:12.8px}
+.pt-go{font-size:12.5px;font-weight:650;color:var(--accent);text-decoration:none;text-align:right}
+.pt-go:hover{text-decoration:underline}
+@media(max-width:720px){
+  .pt-row{grid-template-columns:1fr 48px;gap:8px;padding:11px 14px}
+  .pt-why{grid-column:1/-1;padding-left:16px;font-size:12.2px}
+  .pt-go{display:none}
+  .pt-head{display:none}
+}

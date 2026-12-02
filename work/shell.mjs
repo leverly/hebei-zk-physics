@@ -149,13 +149,13 @@ export const COMMON_CSS = `
 .crumb a:hover{color:var(--accent)}
 .page-head h1{font-size:clamp(26px,3.4vw,34px);font-weight:800;letter-spacing:-.025em;line-height:1.25}
 .page-head .lede{margin-top:12px;font-size:15px;color:var(--text-2);max-width:760px;line-height:1.8}
-.kicker{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.09em;
-  text-transform:uppercase;color:var(--accent);margin-bottom:8px}
-.section{padding:30px 0}
+.kicker{display:inline-block;font-family:var(--mono);font-size:.72rem;font-weight:600;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+.section{margin:54px 0}
 .section-head{display:flex;align-items:flex-end;justify-content:space-between;
-  gap:16px;margin-bottom:18px;flex-wrap:wrap}
-.section-head h2{font-size:clamp(19px,2.2vw,23px);font-weight:780;letter-spacing:-.02em}
-.section-head .sub{display:block;margin-top:5px;font-size:13px;color:var(--text-3);line-height:1.6}
+  gap:16px;margin-bottom:24px;flex-wrap:wrap}
+.section-head h2{font-size:clamp(21px,2.4vw,27px);font-weight:780;letter-spacing:-.025em}
+.section-head .sub{display:block;margin-top:6px;font-size:13.2px;color:var(--text-3);line-height:1.6}
 
 .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);
   padding:22px;box-shadow:var(--shadow-1);transition:.18s var(--ease)}
@@ -198,8 +198,8 @@ export const COMMON_CSS = `
 .kv .k b{display:block;font-size:22px;font-weight:800;letter-spacing:-.02em;line-height:1.2}
 .kv .k span{display:block;font-size:12px;color:var(--text-3);margin-top:3px}
 
-.foot{border-top:1px solid var(--border);margin-top:40px;padding:26px 0;
-  background:var(--surface-2)}
+.foot{border-top:1px solid var(--border);margin-top:60px;padding:30px 0 40px;
+  background:transparent}
 .foot-in{max-width:var(--max);margin:0 auto;padding:0 24px;
   font-size:12.5px;color:var(--text-3);line-height:1.9}
 .foot a{color:var(--text-3);text-decoration:none}

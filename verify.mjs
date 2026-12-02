@@ -266,6 +266,23 @@ for (const p of pages) {
   const scripts = [...src.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => m[1]).join('\n');
   ok(/function\s+initTabs\s*\(/.test(scripts), `${p} 有 tabs 结构就必须定义 initTabs`);
 }
+/* ==================== 十一、设计系统一致性 ====================
+   与英语站共用同一套 token 与节奏。改回小间距/去 mono 标签会让全站观感降级，
+   这类退化构建器不会报错，只能在这里守。 */
+console.log('\n【十一】设计系统');
+ok(/\.section\{margin:54px 0\}/.test(css), '区块间距走 margin:54px（与英语站一致）');
+ok(!/\.section\{padding:30px 0\}/.test(css), '区块间距没有退回 padding:30px');
+ok(/\.kicker\{[^}]*font-family:var\(--mono\)/.test(css), 'kicker 用 mono 字体（编辑感来源）');
+ok(/\.section-head h2\{font-size:clamp\(21px,2\.4vw,27px\)/.test(css), 'h2 字号与英语站同档');
+ok(/\.foot\{[^}]*background:transparent/.test(css), '页脚无灰底带（不抢区块权重）');
+const homeSrc = readHtml('index.html');
+ok(homeSrc.includes('class="hero-badge"'), '首屏有来源徽标');
+ok(homeSrc.includes('class="hero-trust"'), '首屏信任行存在');
+ok(homeSrc.includes('class="cockpit"'), '首屏右栏用 cockpit 而非裸图卡');
+ok(homeSrc.includes('class="metric-row"'), 'cockpit 里有指标行');
+ok(!/class="ico">[\u{1F300}-\u{1FAFF}]/u.test(homeSrc), '入口卡不用 emoji');
+ok(homeSrc.includes('class="paper-table"'), '卷面结构区有题型/丢分点/去向表');
+
 console.log('\n' + '─'.repeat(50));
 console.log(`通过 ${pass} · 失败 ${fail}`);
 if (fail) { console.log('\n有失败项，构建不可发布。'); process.exit(1); }
