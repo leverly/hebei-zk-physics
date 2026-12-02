@@ -117,7 +117,7 @@
           <span class="oi">A</span><span>闭合电路的一部分导体在磁场中运动就一定产生感应电流</span>
         </div>
         <div class="q-opt" data-i="1" data-q="mg-03">
-          <span class="oi">B</span><span>产生感应电流的条件是导体做切割磁感线运动</span>
+          <span class="oi">B</span><span>闭合电路的一部分导体在磁场中做切割磁感线运动会产生感应电流</span>
         </div>
         <div class="q-opt" data-i="2" data-q="mg-03">
           <span class="oi">C</span><span>发电机是根据通电导体在磁场中受力原理制成的</span>
@@ -134,7 +134,7 @@
     </div>
     <div class="q-stem">产生感应电流的条件是：______ 电路的一部分导体做 ______ 磁感线运动。</div>
     <div class="q-fill">
-        <input type="text" placeholder="填答案" data-q="in-01" autocomplete="off">
+        <label class="q-blank"><span class="q-blab">第 1 空</span><input type="text" placeholder="填第 1 空" data-q="in-01" data-bi="0" autocomplete="off"></label><label class="q-blank"><span class="q-blab">第 2 空</span><input type="text" placeholder="填第 2 空" data-q="in-01" data-bi="1" autocomplete="off"></label>
         <button class="btn primary sm" data-submit="in-01">提交</button>
       </div>
     <div class="q-fb" id="fb-in-01"></div>
@@ -184,7 +184,7 @@
 <script>
 (function(){
   var BY = {};
-  ([{"id":"mg-03","topic":"induction","cap":"e","form":"sel","stem":"关于电磁感应现象，下列说法正确的是（　　）","opts":["闭合电路的一部分导体在磁场中运动就一定产生感应电流","产生感应电流的条件是导体做切割磁感线运动","发电机是根据通电导体在磁场中受力原理制成的","电磁感应现象是奥斯特发现的"],"ans":1,"why":"必须是「闭合电路」+「一部分导体」+「做切割磁感线运动」三个条件同时满足。","traps":{"0":"沿磁感线方向运动（不切割）不产生电流。","2":"发电机是电磁感应；电动机才是通电受力。","3":"奥斯特发现的是电流的磁效应，法拉第发现电磁感应。"}},{"id":"in-01","topic":"induction","cap":"e","form":"fill","stem":"产生感应电流的条件是：______ 电路的一部分导体做 ______ 磁感线运动。","ans":["闭合","切割"],"why":"两个条件同时满足才产生感应电流：电路闭合、导体做切割磁感线运动。","traps":{"断开":"断开电路没有电流。"}},{"id":"in-02","topic":"induction","cap":"e","form":"sel","stem":"下列设备中，利用电磁感应原理工作的是（　　）","opts":["电动机","发电机","电热水器","电磁铁"],"ans":1,"why":"发电机是电磁感应（机械能→电能）；电动机是通电导体受力（电能→机械能）。","traps":{"0":"电动机是「电生动」，不是「动生电」。"}}]).forEach(function(q){ BY[q.id]=q; });
+  ([{"id":"mg-03","topic":"induction","cap":"e","form":"sel","stem":"关于电磁感应现象，下列说法正确的是（　　）","opts":["闭合电路的一部分导体在磁场中运动就一定产生感应电流","闭合电路的一部分导体在磁场中做切割磁感线运动会产生感应电流","发电机是根据通电导体在磁场中受力原理制成的","电磁感应现象是奥斯特发现的"],"ans":1,"why":"必须是「闭合电路」+「一部分导体」+「做切割磁感线运动」三个条件同时满足。","traps":{"0":"沿磁感线方向运动（不切割）不产生电流。","2":"发电机是电磁感应；电动机才是通电受力。","3":"奥斯特发现的是电流的磁效应，法拉第发现电磁感应。"}},{"id":"in-01","topic":"induction","cap":"e","form":"fill","stem":"产生感应电流的条件是：______ 电路的一部分导体做 ______ 磁感线运动。","ans":["闭合","切割"],"why":"两个条件同时满足才产生感应电流：电路闭合、导体做切割磁感线运动。","traps":{"断开":"断开电路没有电流。"}},{"id":"in-02","topic":"induction","cap":"e","form":"sel","stem":"下列设备中，利用电磁感应原理工作的是（　　）","opts":["电动机","发电机","电热水器","电磁铁"],"ans":1,"why":"发电机是电磁感应（机械能→电能）；电动机是通电导体受力（电能→机械能）。","traps":{"0":"电动机是「电生动」，不是「动生电」。"}}]).forEach(function(q){ BY[q.id]=q; });
   window.__QS = BY;
 
   function escH(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
@@ -196,7 +196,24 @@
     var fb = document.getElementById('fb-'+qid);
     var done = false;
 
-    function show(ok, picked){
+    function findFillTrap(q, vals, perBlank){
+      if(!q.traps) return '';
+      var keys = Object.keys(q.traps);
+      for(var i=0;i<vals.length;i++){
+        if(perBlank && perBlank[i]) continue;
+        var v = vals[i];
+        if(!v) continue;
+        for(var j=0;j<keys.length;j++){
+          var k = keys[j];
+          if(window.PHY && PHY.matchBlank ? PHY.matchBlank(k, v) : norm(k)===norm(v)){
+            return q.traps[k];
+          }
+        }
+      }
+      return '';
+    }
+
+    function show(ok, picked, perBlank){
       done = true;
       if(window.PHY){
         PHY.record(qid, ok);
@@ -206,12 +223,14 @@
       fb.className = 'q-fb show ' + (ok?'ok':'no');
       var html = '<b>' + (ok?'✓ 答对了':'✗ 答错了') + '</b>' + escH(q.why);
       if(!ok && q.traps){
-        var tk = (q.form==='sel' && typeof picked==='number') ? picked : norm(picked||'');
-        var tip = q.traps[tk];
+        var tip = (q.form==='sel' && typeof picked==='number')
+          ? q.traps[picked]
+          : findFillTrap(q, Array.isArray(picked)?picked:[picked], perBlank);
         if(tip) html += '<div class="trap"><b>你这一项：</b>' + escH(tip) + '</div>';
       }
       if(!ok && q.form==='fill'){
-        html += '<div class="trap"><b>正确答案：</b>' + escH(q.ans.join(' / ')) + '</div>';
+        var ansTxt = (window.PHY && PHY.formatAns) ? PHY.formatAns(q) : q.ans.join(' / ');
+        html += '<div class="trap"><b>正确答案：</b>' + escH(ansTxt) + '</div>';
       }
       fb.innerHTML = html;
     }
@@ -235,19 +254,33 @@
         })(opts[i]);
       }
     } else {
-      var inp = box.querySelector('input');
+      var inps = Array.prototype.slice.call(box.querySelectorAll('input'));
       var btn = box.querySelector('[data-submit]');
       function submit(){
         if(done) return;
-        var v = inp.value;
-        if(!v.trim()) return;
-        var ok = (q.ans||[]).some(function(a){ return norm(a)===norm(v); });
-        inp.setAttribute('disabled','');
+        for(var k=0;k<inps.length;k++){
+          if(!inps[k].value.trim()){ inps[k].focus(); return; }
+        }
+        var vals = inps.map(function(el){ return el.value; });
+        var res = (window.PHY && PHY.judgeFillDetail)
+          ? PHY.judgeFillDetail(q, vals)
+          : { ok: (q.ans||[]).every(function(a,i){ return norm(Array.isArray(a)?a[0]:a)===norm(vals[i]||''); }),
+              perBlank: (q.ans||[]).map(function(a,i){ return norm(Array.isArray(a)?a[0]:a)===norm(vals[i]||''); }) };
+        inps.forEach(function(el, i){
+          el.setAttribute('disabled','');
+          el.classList.add(res.perBlank[i] ? 'right' : 'wrong');
+        });
         if(btn) btn.style.display='none';
-        show(ok, v);
+        show(res.ok, vals, res.perBlank);
       }
       if(btn) btn.addEventListener('click', submit);
-      if(inp) inp.addEventListener('keydown', function(e){ if(e.key==='Enter') submit(); });
+      inps.forEach(function(inp, idx){
+        inp.addEventListener('keydown', function(e){
+          if(e.key!=='Enter') return;
+          if(idx < inps.length - 1 && !inps[idx + 1].value.trim()){ inps[idx + 1].focus(); return; }
+          submit();
+        });
+      });
     }
   };
 })();

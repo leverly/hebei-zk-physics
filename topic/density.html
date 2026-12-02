@@ -145,7 +145,7 @@
     </div>
     <div class="q-stem">一个体积为 200 cm³ 的铝球，质量为 540 g。铝的密度为 2.7×10³ kg/m³，则铝球的密度为 ______ g/cm³，该球是 ______（选填「实心」或「空心」）的。</div>
     <div class="q-fill">
-        <input type="text" placeholder="填答案" data-q="dn-02" autocomplete="off">
+        <label class="q-blank"><span class="q-blab">第 1 空</span><input type="text" placeholder="填第 1 空" data-q="dn-02" data-bi="0" autocomplete="off"></label><label class="q-blank"><span class="q-blab">第 2 空</span><input type="text" placeholder="填第 2 空" data-q="dn-02" data-bi="1" autocomplete="off"></label>
         <button class="btn primary sm" data-submit="dn-02">提交</button>
       </div>
     <div class="q-fb" id="fb-dn-02"></div>
@@ -157,7 +157,7 @@
     </div>
     <div class="q-stem">某金属块质量 89 g，体积 10 cm³。它的密度是 ______ g/cm³，合 ______ kg/m³。</div>
     <div class="q-fill">
-        <input type="text" placeholder="填答案" data-q="dn-03" autocomplete="off">
+        <label class="q-blank"><span class="q-blab">第 1 空</span><input type="text" placeholder="填第 1 空" data-q="dn-03" data-bi="0" autocomplete="off"></label><label class="q-blank"><span class="q-blab">第 2 空</span><input type="text" placeholder="填第 2 空" data-q="dn-03" data-bi="1" autocomplete="off"></label>
         <button class="btn primary sm" data-submit="dn-03">提交</button>
       </div>
     <div class="q-fb" id="fb-dn-03"></div>
@@ -190,7 +190,7 @@
     </div>
     <div class="q-stem">用量筒测石块体积：放入前水面 40 mL，放入后水面 60 mL，石块体积为 ______ cm³。若石块质量 52 g，密度为 ______ g/cm³。</div>
     <div class="q-fill">
-        <input type="text" placeholder="填答案" data-q="dn-06" autocomplete="off">
+        <label class="q-blank"><span class="q-blab">第 1 空</span><input type="text" placeholder="填第 1 空" data-q="dn-06" data-bi="0" autocomplete="off"></label><label class="q-blank"><span class="q-blab">第 2 空</span><input type="text" placeholder="填第 2 空" data-q="dn-06" data-bi="1" autocomplete="off"></label>
         <button class="btn primary sm" data-submit="dn-06">提交</button>
       </div>
     <div class="q-fb" id="fb-dn-06"></div>
@@ -231,7 +231,24 @@
     var fb = document.getElementById('fb-'+qid);
     var done = false;
 
-    function show(ok, picked){
+    function findFillTrap(q, vals, perBlank){
+      if(!q.traps) return '';
+      var keys = Object.keys(q.traps);
+      for(var i=0;i<vals.length;i++){
+        if(perBlank && perBlank[i]) continue;
+        var v = vals[i];
+        if(!v) continue;
+        for(var j=0;j<keys.length;j++){
+          var k = keys[j];
+          if(window.PHY && PHY.matchBlank ? PHY.matchBlank(k, v) : norm(k)===norm(v)){
+            return q.traps[k];
+          }
+        }
+      }
+      return '';
+    }
+
+    function show(ok, picked, perBlank){
       done = true;
       if(window.PHY){
         PHY.record(qid, ok);
@@ -241,12 +258,14 @@
       fb.className = 'q-fb show ' + (ok?'ok':'no');
       var html = '<b>' + (ok?'✓ 答对了':'✗ 答错了') + '</b>' + escH(q.why);
       if(!ok && q.traps){
-        var tk = (q.form==='sel' && typeof picked==='number') ? picked : norm(picked||'');
-        var tip = q.traps[tk];
+        var tip = (q.form==='sel' && typeof picked==='number')
+          ? q.traps[picked]
+          : findFillTrap(q, Array.isArray(picked)?picked:[picked], perBlank);
         if(tip) html += '<div class="trap"><b>你这一项：</b>' + escH(tip) + '</div>';
       }
       if(!ok && q.form==='fill'){
-        html += '<div class="trap"><b>正确答案：</b>' + escH(q.ans.join(' / ')) + '</div>';
+        var ansTxt = (window.PHY && PHY.formatAns) ? PHY.formatAns(q) : q.ans.join(' / ');
+        html += '<div class="trap"><b>正确答案：</b>' + escH(ansTxt) + '</div>';
       }
       fb.innerHTML = html;
     }
@@ -270,19 +289,33 @@
         })(opts[i]);
       }
     } else {
-      var inp = box.querySelector('input');
+      var inps = Array.prototype.slice.call(box.querySelectorAll('input'));
       var btn = box.querySelector('[data-submit]');
       function submit(){
         if(done) return;
-        var v = inp.value;
-        if(!v.trim()) return;
-        var ok = (q.ans||[]).some(function(a){ return norm(a)===norm(v); });
-        inp.setAttribute('disabled','');
+        for(var k=0;k<inps.length;k++){
+          if(!inps[k].value.trim()){ inps[k].focus(); return; }
+        }
+        var vals = inps.map(function(el){ return el.value; });
+        var res = (window.PHY && PHY.judgeFillDetail)
+          ? PHY.judgeFillDetail(q, vals)
+          : { ok: (q.ans||[]).every(function(a,i){ return norm(Array.isArray(a)?a[0]:a)===norm(vals[i]||''); }),
+              perBlank: (q.ans||[]).map(function(a,i){ return norm(Array.isArray(a)?a[0]:a)===norm(vals[i]||''); }) };
+        inps.forEach(function(el, i){
+          el.setAttribute('disabled','');
+          el.classList.add(res.perBlank[i] ? 'right' : 'wrong');
+        });
         if(btn) btn.style.display='none';
-        show(ok, v);
+        show(res.ok, vals, res.perBlank);
       }
       if(btn) btn.addEventListener('click', submit);
-      if(inp) inp.addEventListener('keydown', function(e){ if(e.key==='Enter') submit(); });
+      inps.forEach(function(inp, idx){
+        inp.addEventListener('keydown', function(e){
+          if(e.key!=='Enter') return;
+          if(idx < inps.length - 1 && !inps[idx + 1].value.trim()){ inps[idx + 1].focus(); return; }
+          submit();
+        });
+      });
     }
   };
 })();

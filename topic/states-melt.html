@@ -81,9 +81,9 @@
       <div class="tsc-title">这个知识点</div>
       <div class="tsc-row"><span>能力点</span><b>3 项</b></div>
       <div class="tsc-row"><span>卷面形式</span><b>3 种</b></div>
-      <div class="tsc-row"><span>配套题量</span><b>3 题</b></div>
+      <div class="tsc-row"><span>配套题量</span><b>2 题</b></div>
       <div class="tsc-row"><span>必做实验</span><b>0 个</b></div>
-      <a class="btn primary sm" href="#practice" style="margin-top:12px;width:100%;justify-content:center">直接练这 3 题</a>
+      <a class="btn primary sm" href="#practice" style="margin-top:12px;width:100%;justify-content:center">直接练这 2 题</a>
     </div>
     <div class="tp-side-card">
       <div class="tsc-title">同主题考点</div>
@@ -95,7 +95,7 @@
 <div class="tp-sec" id="practice" style="margin-top:26px">
   
     <details class="q-collapse" open>
-      <summary>开始练（3 题）· 每题答完给解析</summary>
+      <summary>开始练（2 题）· 每题答完给解析</summary>
       <div class="q" data-qid="st-02">
     <div class="q-head">
       <span class="q-id">st-02</span>
@@ -117,18 +117,6 @@
           <span class="oi">D</span><span>熔化过程中温度不断升高</span>
         </div></div>
     <div class="q-fb" id="fb-st-02"></div>
-  </div><div class="q" data-qid="st-06">
-    <div class="q-head">
-      <span class="q-id">st-06</span>
-      <span class="tag x">实验探究</span>
-      <span class="tag" style="background:var(--seg-bg);color:var(--seg-fg)">填空</span>
-    </div>
-    <div class="q-stem">在「探究水沸腾时温度变化特点」的实验中，水沸腾时继续加热，温度 ______（选填「升高」「降低」或「不变」）；水的沸点低于 100 ℃，说明当地大气压 ______（选填「高于」「低于」或「等于」）1 标准大气压。</div>
-    <div class="q-fill">
-        <input type="text" placeholder="填答案" data-q="st-06" autocomplete="off">
-        <button class="btn primary sm" data-submit="st-06">提交</button>
-      </div>
-    <div class="q-fb" id="fb-st-06"></div>
   </div><div class="q" data-qid="st-08">
     <div class="q-head">
       <span class="q-id">st-08</span>
@@ -137,7 +125,7 @@
     </div>
     <div class="q-stem">晶体熔化过程中，继续吸热但温度 ______，这个温度叫 ______。</div>
     <div class="q-fill">
-        <input type="text" placeholder="填答案" data-q="st-08" autocomplete="off">
+        <label class="q-blank"><span class="q-blab">第 1 空</span><input type="text" placeholder="填第 1 空" data-q="st-08" data-bi="0" autocomplete="off"></label><label class="q-blank"><span class="q-blab">第 2 空</span><input type="text" placeholder="填第 2 空" data-q="st-08" data-bi="1" autocomplete="off"></label>
         <button class="btn primary sm" data-submit="st-08">提交</button>
       </div>
     <div class="q-fb" id="fb-st-08"></div>
@@ -166,7 +154,7 @@
 <script>
 (function(){
   var BY = {};
-  ([{"id":"st-02","topic":"states-melt","cap":"e","form":"sel","stem":"某物质加热时温度随时间变化的图像是：温度先从 20 ℃ 升到 80 ℃，然后保持在 80 ℃ 不变，持续 10 min，之后又继续升高。由这些特征可知该物质（　　）","opts":["是非晶体","熔点是 80 ℃","熔化过程持续 20 min","熔化过程中温度不断升高"],"ans":1,"why":"中间那段 10 min 温度保持 80 ℃ 不变，就是熔化的平台段：有平台段说明是晶体，平台对应的温度就是熔点。","traps":{"0":"有平台段才是晶体，非晶体的温度一直在升。","2":"持续时间是平台段本身的长度（10 min），不是从 20 ℃ 开始算到结束。","3":"平台段温度不变，这正是熔化过程的特征。"}},{"id":"st-06","topic":"states-melt","cap":"x","form":"fill","stem":"在「探究水沸腾时温度变化特点」的实验中，水沸腾时继续加热，温度 ______（选填「升高」「降低」或「不变」）；水的沸点低于 100 ℃，说明当地大气压 ______（选填「高于」「低于」或「等于」）1 标准大气压。","ans":["不变","低于"],"why":"沸腾时吸热但温度不变；气压越低沸点越低，所以沸点低于 100 ℃ 说明气压低于标准值。","traps":{"升高":"沸腾过程温度不变，这是沸腾与蒸发的关键区别。","高于":"气压高沸点才高，沸点低说明气压低。"}},{"id":"st-08","topic":"states-melt","cap":"e","form":"fill","stem":"晶体熔化过程中，继续吸热但温度 ______，这个温度叫 ______。","ans":["不变","熔点"],"why":"晶体熔化时吸热全部用于破坏晶体结构，温度保持不变，这个温度就是熔点。","traps":{"升高":"这是非晶体的特征。"}}]).forEach(function(q){ BY[q.id]=q; });
+  ([{"id":"st-02","topic":"states-melt","cap":"e","form":"sel","stem":"某物质加热时温度随时间变化的图像是：温度先从 20 ℃ 升到 80 ℃，然后保持在 80 ℃ 不变，持续 10 min，之后又继续升高。由这些特征可知该物质（　　）","opts":["是非晶体","熔点是 80 ℃","熔化过程持续 20 min","熔化过程中温度不断升高"],"ans":1,"why":"中间那段 10 min 温度保持 80 ℃ 不变，就是熔化的平台段：有平台段说明是晶体，平台对应的温度就是熔点。","traps":{"0":"有平台段才是晶体，非晶体的温度一直在升。","2":"持续时间是平台段本身的长度（10 min），不是从 20 ℃ 开始算到结束。","3":"平台段温度不变，这正是熔化过程的特征。"}},{"id":"st-08","topic":"states-melt","cap":"e","form":"fill","stem":"晶体熔化过程中，继续吸热但温度 ______，这个温度叫 ______。","ans":["不变","熔点"],"why":"晶体熔化时吸热全部用于破坏晶体结构，温度保持不变，这个温度就是熔点。","traps":{"升高":"这是非晶体的特征。"}}]).forEach(function(q){ BY[q.id]=q; });
   window.__QS = BY;
 
   function escH(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
@@ -178,7 +166,24 @@
     var fb = document.getElementById('fb-'+qid);
     var done = false;
 
-    function show(ok, picked){
+    function findFillTrap(q, vals, perBlank){
+      if(!q.traps) return '';
+      var keys = Object.keys(q.traps);
+      for(var i=0;i<vals.length;i++){
+        if(perBlank && perBlank[i]) continue;
+        var v = vals[i];
+        if(!v) continue;
+        for(var j=0;j<keys.length;j++){
+          var k = keys[j];
+          if(window.PHY && PHY.matchBlank ? PHY.matchBlank(k, v) : norm(k)===norm(v)){
+            return q.traps[k];
+          }
+        }
+      }
+      return '';
+    }
+
+    function show(ok, picked, perBlank){
       done = true;
       if(window.PHY){
         PHY.record(qid, ok);
@@ -188,12 +193,14 @@
       fb.className = 'q-fb show ' + (ok?'ok':'no');
       var html = '<b>' + (ok?'✓ 答对了':'✗ 答错了') + '</b>' + escH(q.why);
       if(!ok && q.traps){
-        var tk = (q.form==='sel' && typeof picked==='number') ? picked : norm(picked||'');
-        var tip = q.traps[tk];
+        var tip = (q.form==='sel' && typeof picked==='number')
+          ? q.traps[picked]
+          : findFillTrap(q, Array.isArray(picked)?picked:[picked], perBlank);
         if(tip) html += '<div class="trap"><b>你这一项：</b>' + escH(tip) + '</div>';
       }
       if(!ok && q.form==='fill'){
-        html += '<div class="trap"><b>正确答案：</b>' + escH(q.ans.join(' / ')) + '</div>';
+        var ansTxt = (window.PHY && PHY.formatAns) ? PHY.formatAns(q) : q.ans.join(' / ');
+        html += '<div class="trap"><b>正确答案：</b>' + escH(ansTxt) + '</div>';
       }
       fb.innerHTML = html;
     }
@@ -217,19 +224,33 @@
         })(opts[i]);
       }
     } else {
-      var inp = box.querySelector('input');
+      var inps = Array.prototype.slice.call(box.querySelectorAll('input'));
       var btn = box.querySelector('[data-submit]');
       function submit(){
         if(done) return;
-        var v = inp.value;
-        if(!v.trim()) return;
-        var ok = (q.ans||[]).some(function(a){ return norm(a)===norm(v); });
-        inp.setAttribute('disabled','');
+        for(var k=0;k<inps.length;k++){
+          if(!inps[k].value.trim()){ inps[k].focus(); return; }
+        }
+        var vals = inps.map(function(el){ return el.value; });
+        var res = (window.PHY && PHY.judgeFillDetail)
+          ? PHY.judgeFillDetail(q, vals)
+          : { ok: (q.ans||[]).every(function(a,i){ return norm(Array.isArray(a)?a[0]:a)===norm(vals[i]||''); }),
+              perBlank: (q.ans||[]).map(function(a,i){ return norm(Array.isArray(a)?a[0]:a)===norm(vals[i]||''); }) };
+        inps.forEach(function(el, i){
+          el.setAttribute('disabled','');
+          el.classList.add(res.perBlank[i] ? 'right' : 'wrong');
+        });
         if(btn) btn.style.display='none';
-        show(ok, v);
+        show(res.ok, vals, res.perBlank);
       }
       if(btn) btn.addEventListener('click', submit);
-      if(inp) inp.addEventListener('keydown', function(e){ if(e.key==='Enter') submit(); });
+      inps.forEach(function(inp, idx){
+        inp.addEventListener('keydown', function(e){
+          if(e.key!=='Enter') return;
+          if(idx < inps.length - 1 && !inps[idx + 1].value.trim()){ inps[idx + 1].focus(); return; }
+          submit();
+        });
+      });
     }
   };
 })();

@@ -5,11 +5,21 @@
    脚本自己启动/关闭 Chrome，无需手工准备
    ========================================================== */
 import { spawn } from 'node:child_process';
+import { existsSync } from 'node:fs';
+import { dirname, resolve } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import WebSocket from 'ws';
 
-const CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
+const __dir = dirname(fileURLToPath(import.meta.url));
+const ROOT = resolve(__dir, '..');
+const CHROME = process.env.CHROME || [
+  '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+  '/usr/bin/google-chrome',
+  '/usr/bin/chromium',
+  '/usr/bin/chromium-browser',
+].find((p) => existsSync(p)) || 'google-chrome';
 const PORT = 9334;
-const BASE = 'file:///Users/sunzhidong/Desktop/thinking/hebei-zk-physics-site/';
+const BASE = pathToFileURL(ROOT).href + '/';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 const proc = spawn(CHROME, [
@@ -135,19 +145,47 @@ try {
   t('点击出反馈', await ev('!!document.querySelector(".q-fb.show")'));
   t('反馈含解析文案', /答对|答错/.test(await ev('(document.querySelector(".q-fb.show")||{}).innerText||""')));
 
-  // ---------- 填空题判分 ----------
+  // ---------- 填空题判分（科学计数法普通键盘 + 多空独立判分） ----------
   await goto('topic/unit-convert.html');
   const fillQ = await ev(`(function(){
     var box=document.querySelector('.q[data-qid="uc-01"]');
     if(!box) return 'no';
     var inp=box.querySelector('input');
-    inp.value='6×10⁵';
+    inp.value='6*10^5';
     var btn=box.querySelector('[data-submit]');
     btn.click();
-    return 'done';
+    return box.querySelector('#fb-uc-01').className;
   })()`);
   await sleep(250);
-  t('填空题可提交并判分', await ev('!!document.querySelector("#fb-uc-01.show")'), fillQ);
+  t('科学计数法普通键盘写法 6*10^5 判对', String(fillQ).includes('ok'), fillQ);
+
+  const multiFillWrong = await ev(`(function(){
+    var box=document.querySelector('.q[data-qid="ue-03"]');
+    if(!box) return 'no';
+    var inps=box.querySelectorAll('input');
+    if(inps.length!==2) return 'inputs='+inps.length;
+    inps[0].value='2500';
+    inps[1].value='8000';
+    box.querySelector('[data-submit]').click();
+    return box.querySelector('#fb-ue-03').className + '|' + inps[0].className + '|' + inps[1].className;
+  })()`);
+  await sleep(250);
+  t('多空填空错一空判错并逐空标色',
+    String(multiFillWrong).includes('no') && String(multiFillWrong).includes('right') && String(multiFillWrong).includes('wrong'),
+    multiFillWrong);
+
+  const multiFillRight = await ev(`(function(){
+    var box=document.querySelector('.q[data-qid="ue-04"]');
+    if(!box) return 'no';
+    var inps=box.querySelectorAll('input');
+    if(inps.length!==2) return 'inputs='+inps.length;
+    inps[0].value='20';
+    inps[1].value='1.5';
+    box.querySelector('[data-submit]').click();
+    return box.querySelector('#fb-ue-04').className;
+  })()`);
+  await sleep(250);
+  t('多空填空全对判对', String(multiFillRight).includes('ok'), multiFillRight);
 
   // ---------- 练题筛选 ----------
   await goto('drill.html');
@@ -198,6 +236,11 @@ try {
   t('答错后进错题本', wrongN > 0, wrongN + ' 条');
   await goto('wrong.html');
   t('错题本页显示条目', await ev('document.querySelectorAll(".card").length') > 0);
+  await ev('document.getElementById("redo").click()');
+  await sleep(800);
+  t('错题本「重做全部错题」自动进入练题区',
+    (await ev('location.href')).includes('drill.html') &&
+    (await ev('document.getElementById("qzone").style.display')) === 'block');
 
   // ---------- 诊断 ----------
   await goto('stats.html');

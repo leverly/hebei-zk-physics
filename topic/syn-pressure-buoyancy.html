@@ -119,7 +119,7 @@
     </div>
     <div class="q-stem">一个底面积 200 cm² 的鱼缸放在水平桌面上，鱼缸与水的总重 64 N。鱼缸对桌面的压强是 ______ Pa。</div>
     <div class="q-fill">
-        <input type="text" placeholder="填答案" data-q="ub-01" autocomplete="off">
+        <input type="text" placeholder="填答案" data-q="ub-01" data-bi="0" autocomplete="off">
         <button class="btn primary sm" data-submit="ub-01">提交</button>
       </div>
     <div class="q-fb" id="fb-ub-01"></div>
@@ -129,7 +129,7 @@
       <span class="tag e">理解应用</span>
       <span class="tag" style="background:var(--seg-bg);color:var(--seg-fg)">选择</span>
     </div>
-    <div class="q-stem">一个装满水的容器放在水平桌面上，若往水里放入一块漂浮的木块（水未溢出），则容器对桌面的压力（　　）</div>
+    <div class="q-stem">一个装满水的溢水杯放在水平桌面上，往水里轻轻放入一块漂浮的木块（排开的水溢出杯外），则溢水杯对桌面的压力（　　）</div>
     <div class="q-opts">
         <div class="q-opt" data-i="0" data-q="sp-01">
           <span class="oi">A</span><span>变大</span>
@@ -152,7 +152,7 @@
     </div>
     <div class="q-stem">一个底面积为 200 cm² 的鱼缸放在水平桌面上，缸内水深 0.2 m。水对鱼缸底的压强为 ______ Pa，水对缸底的压力为 ______ N。（ρ水=1.0×10³ kg/m³，g 取 10 N/kg）</div>
     <div class="q-fill">
-        <input type="text" placeholder="填答案" data-q="sp-02" autocomplete="off">
+        <label class="q-blank"><span class="q-blab">第 1 空</span><input type="text" placeholder="填第 1 空" data-q="sp-02" data-bi="0" autocomplete="off"></label><label class="q-blank"><span class="q-blab">第 2 空</span><input type="text" placeholder="填第 2 空" data-q="sp-02" data-bi="1" autocomplete="off"></label>
         <button class="btn primary sm" data-submit="sp-02">提交</button>
       </div>
     <div class="q-fb" id="fb-sp-02"></div>
@@ -181,7 +181,7 @@
 <script>
 (function(){
   var BY = {};
-  ([{"id":"ub-01","topic":"syn-pressure-buoyancy","cap":"c","form":"fill","stem":"一个底面积 200 cm² 的鱼缸放在水平桌面上，鱼缸与水的总重 64 N。鱼缸对桌面的压强是 ______ Pa。","ans":["3200"],"why":"p=F/S，F=G=64 N，S=200 cm²=2×10⁻² m²；p=64/(2×10⁻²)=3200 Pa。关键是 cm² 换成 m²。","traps":{"6400":"面积换成 0.01 m² 了。","0.32":"没有把 cm² 换成 m²（200 cm²=0.02 m²）。"}},{"id":"sp-01","topic":"syn-pressure-buoyancy","cap":"e","form":"sel","stem":"一个装满水的容器放在水平桌面上，若往水里放入一块漂浮的木块（水未溢出），则容器对桌面的压力（　　）","opts":["变大","变小","不变","无法判断"],"ans":0,"why":"木块漂浮时排开水的重力等于木块重力，水位升高但总重（容器+水+木块）增加，所以对桌面的压力变大。","traps":{"1":"水未溢出，没有东西减少。","2":"木块有重量，加进去总重一定增加。"}},{"id":"sp-02","topic":"syn-pressure-buoyancy","cap":"c","form":"fill","stem":"一个底面积为 200 cm² 的鱼缸放在水平桌面上，缸内水深 0.2 m。水对鱼缸底的压强为 ______ Pa，水对缸底的压力为 ______ N。（ρ水=1.0×10³ kg/m³，g 取 10 N/kg）","ans":["2000","40"],"why":"p=ρgh=10³×10×0.2=2000 Pa；F=pS=2000×0.02=40 N。","traps":{"64":"把鱼缸对桌面的压力当成了水对缸底的压力。","200":"p 算错一个数量级。"}}]).forEach(function(q){ BY[q.id]=q; });
+  ([{"id":"ub-01","topic":"syn-pressure-buoyancy","cap":"c","form":"fill","stem":"一个底面积 200 cm² 的鱼缸放在水平桌面上，鱼缸与水的总重 64 N。鱼缸对桌面的压强是 ______ Pa。","ans":["3200"],"why":"p=F/S，F=G=64 N，S=200 cm²=2×10⁻² m²；p=64/(2×10⁻²)=3200 Pa。关键是 cm² 换成 m²。","traps":{"6400":"面积换成 0.01 m² 了。","0.32":"没有把 cm² 换成 m²（200 cm²=0.02 m²）。"}},{"id":"sp-01","topic":"syn-pressure-buoyancy","cap":"e","form":"sel","stem":"一个装满水的溢水杯放在水平桌面上，往水里轻轻放入一块漂浮的木块（排开的水溢出杯外），则溢水杯对桌面的压力（　　）","opts":["变大","变小","不变","无法判断"],"ans":2,"why":"木块漂浮时 F浮=G木，由阿基米德原理 G排=F浮=G木，溢出水的重力正好等于木块重力，总重不变，所以对桌面的压力不变。","traps":{"0":"误以为放了木块总重就增加，忽略了溢出的水重力恰好等于木块重力。","1":"漂浮时溢出水重等于木块重，总重不会减小。"}},{"id":"sp-02","topic":"syn-pressure-buoyancy","cap":"c","form":"fill","stem":"一个底面积为 200 cm² 的鱼缸放在水平桌面上，缸内水深 0.2 m。水对鱼缸底的压强为 ______ Pa，水对缸底的压力为 ______ N。（ρ水=1.0×10³ kg/m³，g 取 10 N/kg）","ans":["2000","40"],"why":"p=ρgh=10³×10×0.2=2000 Pa；F=pS=2000×0.02=40 N。","traps":{"64":"把鱼缸对桌面的压力当成了水对缸底的压力。","200":"p 算错一个数量级。"}}]).forEach(function(q){ BY[q.id]=q; });
   window.__QS = BY;
 
   function escH(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
@@ -193,7 +193,24 @@
     var fb = document.getElementById('fb-'+qid);
     var done = false;
 
-    function show(ok, picked){
+    function findFillTrap(q, vals, perBlank){
+      if(!q.traps) return '';
+      var keys = Object.keys(q.traps);
+      for(var i=0;i<vals.length;i++){
+        if(perBlank && perBlank[i]) continue;
+        var v = vals[i];
+        if(!v) continue;
+        for(var j=0;j<keys.length;j++){
+          var k = keys[j];
+          if(window.PHY && PHY.matchBlank ? PHY.matchBlank(k, v) : norm(k)===norm(v)){
+            return q.traps[k];
+          }
+        }
+      }
+      return '';
+    }
+
+    function show(ok, picked, perBlank){
       done = true;
       if(window.PHY){
         PHY.record(qid, ok);
@@ -203,12 +220,14 @@
       fb.className = 'q-fb show ' + (ok?'ok':'no');
       var html = '<b>' + (ok?'✓ 答对了':'✗ 答错了') + '</b>' + escH(q.why);
       if(!ok && q.traps){
-        var tk = (q.form==='sel' && typeof picked==='number') ? picked : norm(picked||'');
-        var tip = q.traps[tk];
+        var tip = (q.form==='sel' && typeof picked==='number')
+          ? q.traps[picked]
+          : findFillTrap(q, Array.isArray(picked)?picked:[picked], perBlank);
         if(tip) html += '<div class="trap"><b>你这一项：</b>' + escH(tip) + '</div>';
       }
       if(!ok && q.form==='fill'){
-        html += '<div class="trap"><b>正确答案：</b>' + escH(q.ans.join(' / ')) + '</div>';
+        var ansTxt = (window.PHY && PHY.formatAns) ? PHY.formatAns(q) : q.ans.join(' / ');
+        html += '<div class="trap"><b>正确答案：</b>' + escH(ansTxt) + '</div>';
       }
       fb.innerHTML = html;
     }
@@ -232,19 +251,33 @@
         })(opts[i]);
       }
     } else {
-      var inp = box.querySelector('input');
+      var inps = Array.prototype.slice.call(box.querySelectorAll('input'));
       var btn = box.querySelector('[data-submit]');
       function submit(){
         if(done) return;
-        var v = inp.value;
-        if(!v.trim()) return;
-        var ok = (q.ans||[]).some(function(a){ return norm(a)===norm(v); });
-        inp.setAttribute('disabled','');
+        for(var k=0;k<inps.length;k++){
+          if(!inps[k].value.trim()){ inps[k].focus(); return; }
+        }
+        var vals = inps.map(function(el){ return el.value; });
+        var res = (window.PHY && PHY.judgeFillDetail)
+          ? PHY.judgeFillDetail(q, vals)
+          : { ok: (q.ans||[]).every(function(a,i){ return norm(Array.isArray(a)?a[0]:a)===norm(vals[i]||''); }),
+              perBlank: (q.ans||[]).map(function(a,i){ return norm(Array.isArray(a)?a[0]:a)===norm(vals[i]||''); }) };
+        inps.forEach(function(el, i){
+          el.setAttribute('disabled','');
+          el.classList.add(res.perBlank[i] ? 'right' : 'wrong');
+        });
         if(btn) btn.style.display='none';
-        show(ok, v);
+        show(res.ok, vals, res.perBlank);
       }
       if(btn) btn.addEventListener('click', submit);
-      if(inp) inp.addEventListener('keydown', function(e){ if(e.key==='Enter') submit(); });
+      inps.forEach(function(inp, idx){
+        inp.addEventListener('keydown', function(e){
+          if(e.key!=='Enter') return;
+          if(idx < inps.length - 1 && !inps[idx + 1].value.trim()){ inps[idx + 1].focus(); return; }
+          submit();
+        });
+      });
     }
   };
 })();

@@ -134,9 +134,9 @@
       <span class="tag c">计算</span>
       <span class="tag" style="background:var(--seg-bg);color:var(--seg-fg)">填空</span>
     </div>
-    <div class="q-stem">一个标有「220 V 100 W」的灯泡，正常发光时通过它的电流是 ______ A，灯丝电阻是 ______ Ω。</div>
+    <div class="q-stem">一个标有「220 V 100 W」的灯泡，正常发光时通过它的电流是 ______ A（保留两位小数），灯丝电阻是 ______ Ω。</div>
     <div class="q-fill">
-        <input type="text" placeholder="填答案" data-q="pw-02" autocomplete="off">
+        <label class="q-blank"><span class="q-blab">第 1 空</span><input type="text" placeholder="填第 1 空" data-q="pw-02" data-bi="0" autocomplete="off"></label><label class="q-blank"><span class="q-blab">第 2 空</span><input type="text" placeholder="填第 2 空" data-q="pw-02" data-bi="1" autocomplete="off"></label>
         <button class="btn primary sm" data-submit="pw-02">提交</button>
       </div>
     <div class="q-fb" id="fb-pw-02"></div>
@@ -146,9 +146,9 @@
       <span class="tag c">计算</span>
       <span class="tag" style="background:var(--seg-bg);color:var(--seg-fg)">填空</span>
     </div>
-    <div class="q-stem">一个「220 V 1100 W」的电热水壶正常工作 10 min，消耗的电能为 ______ kW·h。</div>
+    <div class="q-stem">一个「220 V 1100 W」的电热水壶正常工作 10 min，消耗的电能为 ______ kW·h（保留三位小数）。</div>
     <div class="q-fill">
-        <input type="text" placeholder="填答案" data-q="pw-05" autocomplete="off">
+        <input type="text" placeholder="填答案" data-q="pw-05" data-bi="0" autocomplete="off">
         <button class="btn primary sm" data-submit="pw-05">提交</button>
       </div>
     <div class="q-fb" id="fb-pw-05"></div>
@@ -198,7 +198,7 @@
 <script>
 (function(){
   var BY = {};
-  ([{"id":"pw-01","topic":"power","cap":"e","form":"sel","stem":"关于电功率公式，下列说法正确的是（　　）","opts":["任何情况下都能用 P=U²/R","P=UI 适用于所有用电器","额定功率与实际功率总是相等","电功率越大用电器做功越多"],"ans":1,"why":"P=UI 是电功率的定义式，普遍适用。P=U²/R 和 P=I²R 只适用于纯电阻电路。","traps":{"0":"含电动机等非纯电阻时 U²/R 不成立。","2":"实际电压不等于额定电压时两者不等。","3":"还要看时间，W=Pt。"}},{"id":"pw-02","topic":"power","cap":"c","form":"fill","stem":"一个标有「220 V 100 W」的灯泡，正常发光时通过它的电流是 ______ A，灯丝电阻是 ______ Ω。","ans":["0.45","484"],"why":"I=P/U=100/220≈0.45 A；R=U²/P=220²/100=484 Ω。也可用 R=U/I=220/0.45≈484 Ω。","traps":{"2.2":"电阻用 R=P/U² 算错。"}},{"id":"pw-05","topic":"power","cap":"c","form":"fill","stem":"一个「220 V 1100 W」的电热水壶正常工作 10 min，消耗的电能为 ______ kW·h。","ans":["0.183"],"why":"W=Pt=1.1 kW × (10/60) h ≈ 0.183 kW·h。用 kW·h 时，功率用 kW、时间用 h。","traps":{"11":"功率用成了 1100 kW。","660000":"这是焦耳值 6.6×10⁵ J，不是 kW·h。"}},{"id":"pw-06","topic":"power","cap":"e","form":"sel","stem":"两个灯泡「220 V 40 W」和「220 V 100 W」串联接在 220 V 电源上，则（　　）","opts":["100 W 的灯更亮","40 W 的灯更亮","两灯一样亮","无法判断"],"ans":1,"why":"串联时电阻大的分压多、实际功率大。40 W 灯的电阻更大（R=U²/P），所以更亮。灯的亮度看实际功率。","traps":{"0":"额定功率大不等于串联时亮——这是经典陷阱。"}}]).forEach(function(q){ BY[q.id]=q; });
+  ([{"id":"pw-01","topic":"power","cap":"e","form":"sel","stem":"关于电功率公式，下列说法正确的是（　　）","opts":["任何情况下都能用 P=U²/R","P=UI 适用于所有用电器","额定功率与实际功率总是相等","电功率越大用电器做功越多"],"ans":1,"why":"P=UI 是电功率的定义式，普遍适用。P=U²/R 和 P=I²R 只适用于纯电阻电路。","traps":{"0":"含电动机等非纯电阻时 U²/R 不成立。","2":"实际电压不等于额定电压时两者不等。","3":"还要看时间，W=Pt。"}},{"id":"pw-02","topic":"power","cap":"c","form":"fill","stem":"一个标有「220 V 100 W」的灯泡，正常发光时通过它的电流是 ______ A（保留两位小数），灯丝电阻是 ______ Ω。","ans":["0.45","484"],"why":"I=P/U=100/220≈0.45 A；R=U²/P=220²/100=484 Ω。注意求电阻时用精确式 R=U²/P，避免先四舍五入电流再除带来的误差。","traps":{"2.2":"把 P/U 算成了 U/P。","0.002":"电阻把 R=U²/P 算成了 P/U²。"}},{"id":"pw-05","topic":"power","cap":"c","form":"fill","stem":"一个「220 V 1100 W」的电热水壶正常工作 10 min，消耗的电能为 ______ kW·h（保留三位小数）。","ans":["0.183"],"why":"W=Pt=1.1 kW × (10/60) h ≈ 0.183 kW·h。用 kW·h 时，功率用 kW、时间用 h。","traps":{"11":"功率用成了 1100 kW。","660000":"这是焦耳值 6.6×10⁵ J，不是 kW·h。"}},{"id":"pw-06","topic":"power","cap":"e","form":"sel","stem":"两个灯泡「220 V 40 W」和「220 V 100 W」串联接在 220 V 电源上，则（　　）","opts":["100 W 的灯更亮","40 W 的灯更亮","两灯一样亮","无法判断"],"ans":1,"why":"串联时电阻大的分压多、实际功率大。40 W 灯的电阻更大（R=U²/P），所以更亮。灯的亮度看实际功率。","traps":{"0":"额定功率大不等于串联时亮——这是经典陷阱。"}}]).forEach(function(q){ BY[q.id]=q; });
   window.__QS = BY;
 
   function escH(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
@@ -210,7 +210,24 @@
     var fb = document.getElementById('fb-'+qid);
     var done = false;
 
-    function show(ok, picked){
+    function findFillTrap(q, vals, perBlank){
+      if(!q.traps) return '';
+      var keys = Object.keys(q.traps);
+      for(var i=0;i<vals.length;i++){
+        if(perBlank && perBlank[i]) continue;
+        var v = vals[i];
+        if(!v) continue;
+        for(var j=0;j<keys.length;j++){
+          var k = keys[j];
+          if(window.PHY && PHY.matchBlank ? PHY.matchBlank(k, v) : norm(k)===norm(v)){
+            return q.traps[k];
+          }
+        }
+      }
+      return '';
+    }
+
+    function show(ok, picked, perBlank){
       done = true;
       if(window.PHY){
         PHY.record(qid, ok);
@@ -220,12 +237,14 @@
       fb.className = 'q-fb show ' + (ok?'ok':'no');
       var html = '<b>' + (ok?'✓ 答对了':'✗ 答错了') + '</b>' + escH(q.why);
       if(!ok && q.traps){
-        var tk = (q.form==='sel' && typeof picked==='number') ? picked : norm(picked||'');
-        var tip = q.traps[tk];
+        var tip = (q.form==='sel' && typeof picked==='number')
+          ? q.traps[picked]
+          : findFillTrap(q, Array.isArray(picked)?picked:[picked], perBlank);
         if(tip) html += '<div class="trap"><b>你这一项：</b>' + escH(tip) + '</div>';
       }
       if(!ok && q.form==='fill'){
-        html += '<div class="trap"><b>正确答案：</b>' + escH(q.ans.join(' / ')) + '</div>';
+        var ansTxt = (window.PHY && PHY.formatAns) ? PHY.formatAns(q) : q.ans.join(' / ');
+        html += '<div class="trap"><b>正确答案：</b>' + escH(ansTxt) + '</div>';
       }
       fb.innerHTML = html;
     }
@@ -249,19 +268,33 @@
         })(opts[i]);
       }
     } else {
-      var inp = box.querySelector('input');
+      var inps = Array.prototype.slice.call(box.querySelectorAll('input'));
       var btn = box.querySelector('[data-submit]');
       function submit(){
         if(done) return;
-        var v = inp.value;
-        if(!v.trim()) return;
-        var ok = (q.ans||[]).some(function(a){ return norm(a)===norm(v); });
-        inp.setAttribute('disabled','');
+        for(var k=0;k<inps.length;k++){
+          if(!inps[k].value.trim()){ inps[k].focus(); return; }
+        }
+        var vals = inps.map(function(el){ return el.value; });
+        var res = (window.PHY && PHY.judgeFillDetail)
+          ? PHY.judgeFillDetail(q, vals)
+          : { ok: (q.ans||[]).every(function(a,i){ return norm(Array.isArray(a)?a[0]:a)===norm(vals[i]||''); }),
+              perBlank: (q.ans||[]).map(function(a,i){ return norm(Array.isArray(a)?a[0]:a)===norm(vals[i]||''); }) };
+        inps.forEach(function(el, i){
+          el.setAttribute('disabled','');
+          el.classList.add(res.perBlank[i] ? 'right' : 'wrong');
+        });
         if(btn) btn.style.display='none';
-        show(ok, v);
+        show(res.ok, vals, res.perBlank);
       }
       if(btn) btn.addEventListener('click', submit);
-      if(inp) inp.addEventListener('keydown', function(e){ if(e.key==='Enter') submit(); });
+      inps.forEach(function(inp, idx){
+        inp.addEventListener('keydown', function(e){
+          if(e.key!=='Enter') return;
+          if(idx < inps.length - 1 && !inps[idx + 1].value.trim()){ inps[idx + 1].focus(); return; }
+          submit();
+        });
+      });
     }
   };
 })();

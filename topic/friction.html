@@ -134,7 +134,7 @@
     </div>
     <div class="q-stem">在「探究滑动摩擦力大小与哪些因素有关」实验中，必须用弹簧测力计拉着木块做 ______ 运动，此时摩擦力大小 ______（选填「大于」「等于」或「小于」）测力计示数。</div>
     <div class="q-fill">
-        <input type="text" placeholder="填答案" data-q="fo-04" autocomplete="off">
+        <label class="q-blank"><span class="q-blab">第 1 空</span><input type="text" placeholder="填第 1 空" data-q="fo-04" data-bi="0" autocomplete="off"></label><label class="q-blank"><span class="q-blab">第 2 空</span><input type="text" placeholder="填第 2 空" data-q="fo-04" data-bi="1" autocomplete="off"></label>
         <button class="btn primary sm" data-submit="fo-04">提交</button>
       </div>
     <div class="q-fb" id="fb-fo-04"></div>
@@ -146,7 +146,7 @@
     </div>
     <div class="q-stem">把木块侧放、平放、竖放，用弹簧测力计匀速拉动，示数 ______（选填「相同」或「不同」），说明滑动摩擦力与接触面积 ______（选填「有关」或「无关」）。</div>
     <div class="q-fill">
-        <input type="text" placeholder="填答案" data-q="fo-10" autocomplete="off">
+        <label class="q-blank"><span class="q-blab">第 1 空</span><input type="text" placeholder="填第 1 空" data-q="fo-10" data-bi="0" autocomplete="off"></label><label class="q-blank"><span class="q-blab">第 2 空</span><input type="text" placeholder="填第 2 空" data-q="fo-10" data-bi="1" autocomplete="off"></label>
         <button class="btn primary sm" data-submit="fo-10">提交</button>
       </div>
     <div class="q-fb" id="fb-fo-10"></div>
@@ -175,7 +175,7 @@
 <script>
 (function(){
   var BY = {};
-  ([{"id":"fo-03","topic":"friction","cap":"k","form":"sel","stem":"关于滑动摩擦力，下列说法正确的是（　　）","opts":["接触面积越大，摩擦力越大","速度越大，摩擦力越大","压力越大，摩擦力越大","摩擦力总是阻碍物体运动"],"ans":2,"why":"滑动摩擦力大小只与压力和接触面粗糙程度有关，与接触面积、速度无关。","traps":{"0":"接触面积不影响摩擦力（这是最常见的错判）。","1":"速度不影响滑动摩擦力。","3":"摩擦力可以作动力（如传送带带动物体）。"}},{"id":"fo-04","topic":"friction","cap":"x","form":"fill","stem":"在「探究滑动摩擦力大小与哪些因素有关」实验中，必须用弹簧测力计拉着木块做 ______ 运动，此时摩擦力大小 ______（选填「大于」「等于」或「小于」）测力计示数。","ans":["匀速直线","等于"],"why":"匀速直线运动时木块处于平衡态，拉力与摩擦力是一对平衡力，大小相等——这是间接测摩擦力的原理。","traps":{"加速":"加速时拉力大于摩擦力，测出的不是摩擦力。","大于":"匀速时二力平衡，两者相等。"}},{"id":"fo-10","topic":"friction","cap":"e","form":"fill","stem":"把木块侧放、平放、竖放，用弹簧测力计匀速拉动，示数 ______（选填「相同」或「不同」），说明滑动摩擦力与接触面积 ______（选填「有关」或「无关」）。","ans":["相同","无关"],"why":"滑动摩擦力只与压力和粗糙程度有关，与接触面积无关。这是经典实验结论。","traps":{"不同":"这是最常错的一点——直觉上面积大摩擦大，实际无关。"}}]).forEach(function(q){ BY[q.id]=q; });
+  ([{"id":"fo-03","topic":"friction","cap":"k","form":"sel","stem":"关于滑动摩擦力，下列说法正确的是（　　）","opts":["接触面积越大，摩擦力越大","速度越大，摩擦力越大","压力越大，摩擦力越大","摩擦力总是阻碍物体运动"],"ans":2,"why":"滑动摩擦力大小只与压力和接触面粗糙程度有关，与接触面积、速度无关。","traps":{"0":"接触面积不影响摩擦力（这是最常见的错判）。","1":"速度不影响滑动摩擦力。","3":"摩擦力可以作动力（如传送带带动物体）。"}},{"id":"fo-04","topic":"friction","cap":"x","form":"fill","stem":"在「探究滑动摩擦力大小与哪些因素有关」实验中，必须用弹簧测力计拉着木块做 ______ 运动，此时摩擦力大小 ______（选填「大于」「等于」或「小于」）测力计示数。","ans":[["匀速直线","匀速"],"等于"],"why":"匀速直线运动时木块处于平衡态，拉力与摩擦力是一对平衡力，大小相等——这是间接测摩擦力的原理。","traps":{"加速":"加速时拉力大于摩擦力，测出的不是摩擦力。","大于":"匀速时二力平衡，两者相等。"}},{"id":"fo-10","topic":"friction","cap":"e","form":"fill","stem":"把木块侧放、平放、竖放，用弹簧测力计匀速拉动，示数 ______（选填「相同」或「不同」），说明滑动摩擦力与接触面积 ______（选填「有关」或「无关」）。","ans":["相同","无关"],"why":"滑动摩擦力只与压力和粗糙程度有关，与接触面积无关。这是经典实验结论。","traps":{"不同":"这是最常错的一点——直觉上面积大摩擦大，实际无关。"}}]).forEach(function(q){ BY[q.id]=q; });
   window.__QS = BY;
 
   function escH(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
@@ -187,7 +187,24 @@
     var fb = document.getElementById('fb-'+qid);
     var done = false;
 
-    function show(ok, picked){
+    function findFillTrap(q, vals, perBlank){
+      if(!q.traps) return '';
+      var keys = Object.keys(q.traps);
+      for(var i=0;i<vals.length;i++){
+        if(perBlank && perBlank[i]) continue;
+        var v = vals[i];
+        if(!v) continue;
+        for(var j=0;j<keys.length;j++){
+          var k = keys[j];
+          if(window.PHY && PHY.matchBlank ? PHY.matchBlank(k, v) : norm(k)===norm(v)){
+            return q.traps[k];
+          }
+        }
+      }
+      return '';
+    }
+
+    function show(ok, picked, perBlank){
       done = true;
       if(window.PHY){
         PHY.record(qid, ok);
@@ -197,12 +214,14 @@
       fb.className = 'q-fb show ' + (ok?'ok':'no');
       var html = '<b>' + (ok?'✓ 答对了':'✗ 答错了') + '</b>' + escH(q.why);
       if(!ok && q.traps){
-        var tk = (q.form==='sel' && typeof picked==='number') ? picked : norm(picked||'');
-        var tip = q.traps[tk];
+        var tip = (q.form==='sel' && typeof picked==='number')
+          ? q.traps[picked]
+          : findFillTrap(q, Array.isArray(picked)?picked:[picked], perBlank);
         if(tip) html += '<div class="trap"><b>你这一项：</b>' + escH(tip) + '</div>';
       }
       if(!ok && q.form==='fill'){
-        html += '<div class="trap"><b>正确答案：</b>' + escH(q.ans.join(' / ')) + '</div>';
+        var ansTxt = (window.PHY && PHY.formatAns) ? PHY.formatAns(q) : q.ans.join(' / ');
+        html += '<div class="trap"><b>正确答案：</b>' + escH(ansTxt) + '</div>';
       }
       fb.innerHTML = html;
     }
@@ -226,19 +245,33 @@
         })(opts[i]);
       }
     } else {
-      var inp = box.querySelector('input');
+      var inps = Array.prototype.slice.call(box.querySelectorAll('input'));
       var btn = box.querySelector('[data-submit]');
       function submit(){
         if(done) return;
-        var v = inp.value;
-        if(!v.trim()) return;
-        var ok = (q.ans||[]).some(function(a){ return norm(a)===norm(v); });
-        inp.setAttribute('disabled','');
+        for(var k=0;k<inps.length;k++){
+          if(!inps[k].value.trim()){ inps[k].focus(); return; }
+        }
+        var vals = inps.map(function(el){ return el.value; });
+        var res = (window.PHY && PHY.judgeFillDetail)
+          ? PHY.judgeFillDetail(q, vals)
+          : { ok: (q.ans||[]).every(function(a,i){ return norm(Array.isArray(a)?a[0]:a)===norm(vals[i]||''); }),
+              perBlank: (q.ans||[]).map(function(a,i){ return norm(Array.isArray(a)?a[0]:a)===norm(vals[i]||''); }) };
+        inps.forEach(function(el, i){
+          el.setAttribute('disabled','');
+          el.classList.add(res.perBlank[i] ? 'right' : 'wrong');
+        });
         if(btn) btn.style.display='none';
-        show(ok, v);
+        show(res.ok, vals, res.perBlank);
       }
       if(btn) btn.addEventListener('click', submit);
-      if(inp) inp.addEventListener('keydown', function(e){ if(e.key==='Enter') submit(); });
+      inps.forEach(function(inp, idx){
+        inp.addEventListener('keydown', function(e){
+          if(e.key!=='Enter') return;
+          if(idx < inps.length - 1 && !inps[idx + 1].value.trim()){ inps[idx + 1].focus(); return; }
+          submit();
+        });
+      });
     }
   };
 })();
