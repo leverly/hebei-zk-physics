@@ -318,59 +318,76 @@ function svgPlot(spec) {
 
 /* ==================== 3. 标准作图范例（8 种） ==================== */
 
-function svgDrawReflect() {
+function svgDrawReflect(isPrompt = false) {
   const W = 360, H = 190;
   const ox = 180, oy = 148;
   let hatch = '';
   for (let x = 44; x <= 312; x += 14) {
     hatch += `<line x1="${x}" y1="${oy}" x2="${x - 8}" y2="${oy + 10}" stroke="var(--text-3)" stroke-width="1"/>`;
   }
-  return `<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:${W}px;height:auto;display:block" role="img" aria-label="光的反射标准作图">
-    <line x1="36" y1="${oy}" x2="324" y2="${oy}" stroke="var(--text)" stroke-width="2.2"/>
-    ${hatch}
+  const ans = isPrompt ? '' : `
     <line x1="${ox}" y1="24" x2="${ox}" y2="${oy}" stroke="var(--text-3)" stroke-width="1.4" stroke-dasharray="5 4"/>
     ${rightAngle(ox, oy, 1, 0, 0, -1, 9)}
-    ${arrow(82, 46, ox, oy, { color: 'var(--accent)', sw: 2.2, mid: true })}
     ${arrow(ox, oy, 278, 46, { color: 'var(--rose)', sw: 2.2, mid: true })}
     <path d="M${ox - 24},${oy - 25} A34,34 0 0,1 ${ox},${oy - 34}" fill="none" stroke="var(--accent)" stroke-width="1.3"/>
     <path d="M${ox},${oy - 34} A34,34 0 0,1 ${ox + 24},${oy - 25}" fill="none" stroke="var(--rose)" stroke-width="1.3"/>
     <text x="${ox}" y="18" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--text-3)" font-family="${FONT}">法线（虚线）</text>
-    <text x="64" y="40" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--accent)" font-family="${FONT}">入射光线</text>
     <text x="296" y="40" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--rose)" font-family="${FONT}">反射光线</text>
     <text x="${ox - 22}" y="${oy - 39}" font-size="11" font-weight="700" fill="var(--accent)" font-family="${MONO}">i</text>
-    <text x="${ox + 15}" y="${oy - 39}" font-size="11" font-weight="700" fill="var(--rose)" font-family="${MONO}">r</text>
+    <text x="${ox + 15}" y="${oy - 39}" font-size="11" font-weight="700" fill="var(--rose)" font-family="${MONO}">r</text>`;
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:${W}px;height:auto;display:block" role="img" aria-label="${isPrompt ? '光的反射已知条件底图' : '光的反射标准作图'}">
+    <line x1="36" y1="${oy}" x2="324" y2="${oy}" stroke="var(--text)" stroke-width="2.2"/>
+    ${hatch}
+    ${arrow(82, 46, ox, oy, { color: 'var(--accent)', sw: 2.2, mid: true })}
+    <text x="64" y="40" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--accent)" font-family="${FONT}">入射光线</text>
+    ${ans}
     <text x="${ox}" y="${oy + 28}" text-anchor="middle" font-size="11.5" fill="var(--text-2)" font-family="${FONT}">O（入射点）</text>
   </svg>`;
 }
 
-function svgDrawMirror() {
+function svgDrawMirror(isPrompt = false) {
   const W = 360, H = 190;
   const mx = 180;
   let hatch = '';
   for (let y = 24; y <= 162; y += 12) {
     hatch += `<line x1="${mx}" y1="${y}" x2="${mx + 8}" y2="${y + 7}" stroke="var(--text-3)" stroke-width="1"/>`;
   }
-  return `<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:${W}px;height:auto;display:block" role="img" aria-label="平面镜成像标准作图">
-    <line x1="${mx}" y1="18" x2="${mx}" y2="170" stroke="var(--text)" stroke-width="2.2"/>
-    ${hatch}
+  const ans = isPrompt ? '' : `
     <line x1="92" y1="48" x2="268" y2="48" stroke="var(--text-3)" stroke-width="1.2" stroke-dasharray="4 3"/>
     <line x1="118" y1="138" x2="242" y2="138" stroke="var(--text-3)" stroke-width="1.2" stroke-dasharray="4 3"/>
     ${rightAngle(mx, 48, -1, 0, 0, 1, 8)}
     ${rightAngle(mx, 138, -1, 0, 0, -1, 8)}
-    ${arrow(118, 138, 92, 48, { color: 'var(--accent)', sw: 2.4 })}
     ${arrow(242, 138, 268, 48, { color: 'var(--rose)', sw: 2.2, dash: '6 4' })}
-    <text x="80" y="44" font-size="12" font-weight="700" fill="var(--accent)" font-family="${MONO}">A</text>
-    <text x="108" y="154" font-size="12" font-weight="700" fill="var(--accent)" font-family="${MONO}">B</text>
     <text x="272" y="44" font-size="12" font-weight="700" fill="var(--rose)" font-family="${MONO}">A&apos;</text>
     <text x="244" y="154" font-size="12" font-weight="700" fill="var(--rose)" font-family="${MONO}">B&apos;（虚像用虚线）</text>
-    <text x="${mx}" y="184" text-anchor="middle" font-size="11" fill="var(--text-3)" font-family="${FONT}">等距 · 垂直 · 虚像</text>
+    <text x="${mx}" y="184" text-anchor="middle" font-size="11" fill="var(--text-3)" font-family="${FONT}">等距 · 垂直 · 虚像</text>`;
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:${W}px;height:auto;display:block" role="img" aria-label="${isPrompt ? '平面镜成像已知条件底图' : '平面镜成像标准作图'}">
+    <line x1="${mx}" y1="18" x2="${mx}" y2="170" stroke="var(--text)" stroke-width="2.2"/>
+    ${hatch}
+    ${arrow(118, 138, 92, 48, { color: 'var(--accent)', sw: 2.4 })}
+    <text x="80" y="44" font-size="12" font-weight="700" fill="var(--accent)" font-family="${MONO}">A</text>
+    <text x="108" y="154" font-size="12" font-weight="700" fill="var(--accent)" font-family="${MONO}">B</text>
+    ${ans}
   </svg>`;
 }
 
-function svgDrawLens() {
+function svgDrawLens(isPrompt = false) {
   const W = 380, H = 190;
   const cx = 190, cy = 104, f = 64;
-  return `<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:${W}px;height:auto;display:block" role="img" aria-label="凸透镜三条特殊光线标准作图">
+  const ans = isPrompt ? `
+    ${arrow(46, 56, cx, 56, { color: 'var(--accent)', sw: 2, mid: true })}
+    ${arrow(46, 56, cx, cy, { color: 'var(--ok)', sw: 2, mid: true })}
+    ${arrow(46, 56, cx, 142, { color: 'var(--rose)', sw: 2, mid: true })}
+    <text x="28" y="44" font-size="11" font-weight="600" fill="var(--text-2)" font-family="${FONT}">画出 3 条入射光线经凸透镜后的折射光线</text>` : `
+    ${arrow(46, 56, cx, 56, { color: 'var(--accent)', sw: 2, mid: true })}
+    ${arrow(cx, 56, 332, 162, { color: 'var(--accent)', sw: 2, mid: true })}
+    ${arrow(46, 56, 332, 151, { color: 'var(--ok)', sw: 2, mid: true })}
+    ${arrow(46, 56, cx, 142, { color: 'var(--rose)', sw: 2, mid: true })}
+    ${arrow(cx, 142, 332, 142, { color: 'var(--rose)', sw: 2, mid: true })}
+    <text x="28" y="46" font-size="11" font-weight="600" fill="var(--accent)" font-family="${FONT}">① 平行→过F</text>
+    <text x="268" y="42" font-size="11" font-weight="600" fill="var(--ok)" font-family="${FONT}">② 过O不变向</text>
+    <text x="268" y="134" font-size="11" font-weight="600" fill="var(--rose)" font-family="${FONT}">③ 过F→平行</text>`;
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:${W}px;height:auto;display:block" role="img" aria-label="${isPrompt ? '凸透镜三条特殊光线已知条件底图' : '凸透镜三条特殊光线标准作图'}">
     <line x1="20" y1="${cy}" x2="${W - 20}" y2="${cy}" stroke="var(--text-3)" stroke-width="1.2" stroke-dasharray="6 4"/>
     <path d="M${cx},28 Q${cx + 14},${cy} ${cx},176 Q${cx - 14},${cy} ${cx},28 Z" fill="var(--accent-soft)" stroke="var(--text)" stroke-width="1.8"/>
     <circle cx="${cx}" cy="${cy}" r="3" fill="var(--text)"/>
@@ -379,61 +396,63 @@ function svgDrawLens() {
     <text x="${cx + 6}" y="${cy + 15}" font-size="11" font-weight="700" fill="var(--text)" font-family="${MONO}">O</text>
     <text x="${cx - f - 4}" y="${cy + 16}" font-size="11" font-weight="700" fill="var(--text)" font-family="${MONO}">F</text>
     <text x="${cx + f - 4}" y="${cy + 16}" font-size="11" font-weight="700" fill="var(--text)" font-family="${MONO}">F</text>
-    ${arrow(46, 56, cx, 56, { color: 'var(--accent)', sw: 2, mid: true })}
-    ${arrow(cx, 56, 332, 162, { color: 'var(--accent)', sw: 2, mid: true })}
-    ${arrow(46, 56, 332, 151, { color: 'var(--ok)', sw: 2, mid: true })}
-    ${arrow(46, 56, cx, 142, { color: 'var(--rose)', sw: 2, mid: true })}
-    ${arrow(cx, 142, 332, 142, { color: 'var(--rose)', sw: 2, mid: true })}
-    <text x="28" y="46" font-size="11" font-weight="600" fill="var(--accent)" font-family="${FONT}">① 平行→过F</text>
-    <text x="268" y="42" font-size="11" font-weight="600" fill="var(--ok)" font-family="${FONT}">② 过O不变向</text>
-    <text x="268" y="134" font-size="11" font-weight="600" fill="var(--rose)" font-family="${FONT}">③ 过F→平行</text>
+    ${ans}
   </svg>`;
 }
 
-function svgDrawForce() {
+function svgDrawForce(isPrompt = false) {
   const W = 360, H = 200;
-  // 斜面倾角约 26.6°（底边 240，高 120）
-  return `<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:${W}px;height:auto;display:block" role="img" aria-label="斜面物体受力示意图">
-    <polygon points="48,168 308,168 308,54" fill="var(--surface-2)" stroke="var(--text)" stroke-width="1.8"/>
-    <g transform="translate(186,108) rotate(-23.7)">
-      <rect x="-26" y="-28" width="52" height="28" rx="3" fill="var(--accent-soft)" stroke="var(--text)" stroke-width="1.6"/>
-    </g>
-    <circle cx="180" cy="96" r="3.5" fill="var(--text)"/>
+  const ans = isPrompt ? '' : `
     ${arrow(180, 96, 180, 160, { color: 'var(--rose)', sw: 2.3 })}
     ${arrow(180, 96, 154, 38, { color: 'var(--accent)', sw: 2.3 })}
     ${arrow(180, 96, 232, 73, { color: 'var(--ok)', sw: 2.3 })}
     <text x="188" y="156" font-size="12.5" font-weight="700" fill="var(--rose)" font-family="${MONO}">G（竖直向下）</text>
     <text x="92" y="42" font-size="12.5" font-weight="700" fill="var(--accent)" font-family="${MONO}">F支（垂直斜面）</text>
-    <text x="236" y="70" font-size="12.5" font-weight="700" fill="var(--ok)" font-family="${MONO}">f（沿斜面向上）</text>
+    <text x="236" y="70" font-size="12.5" font-weight="700" fill="var(--ok)" font-family="${MONO}">f（沿斜面向上）</text>`;
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:${W}px;height:auto;display:block" role="img" aria-label="${isPrompt ? '斜面物体已知条件底图' : '斜面物体受力示意图'}">
+    <polygon points="48,168 308,168 308,54" fill="var(--surface-2)" stroke="var(--text)" stroke-width="1.8"/>
+    <g transform="translate(186,108) rotate(-23.7)">
+      <rect x="-26" y="-28" width="52" height="28" rx="3" fill="var(--accent-soft)" stroke="var(--text)" stroke-width="1.6"/>
+    </g>
+    <circle cx="180" cy="96" r="3.5" fill="var(--text)"/>
+    ${ans}
   </svg>`;
 }
 
-function svgDrawLever() {
+function svgDrawLever(isPrompt = false) {
   const W = 360, H = 196;
   const ox = 72, oy = 148;
   const ax = 278, ay = 74;
-  return `<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:${W}px;height:auto;display:block" role="img" aria-label="杠杆最小动力与力臂作图">
+  const ans = isPrompt ? '' : `
+    <line x1="${ox}" y1="${oy}" x2="${ax}" y2="${ay}" stroke="var(--ok)" stroke-width="2" stroke-dasharray="5 3"/>
+    ${arrow(ax, ay, 256, 18, { color: 'var(--accent)', sw: 2.4 })}
+    ${rightAngle(ax, ay, -0.94, 0.34, -0.34, -0.94, 10, 'var(--ok)')}
+    <text x="264" y="28" font-size="12" font-weight="700" fill="var(--accent)" font-family="${MONO}">F₁（垂直 OA 向上）</text>
+    <text x="150" y="96" font-size="12" font-weight="700" fill="var(--ok)" font-family="${MONO}">最大力臂 l₁ = OA</text>`;
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:${W}px;height:auto;display:block" role="img" aria-label="${isPrompt ? '杠杆最小动力已知条件底图' : '杠杆最小动力与力臂作图'}">
     <line x1="${ox}" y1="${oy}" x2="${ax}" y2="${ay}" stroke="var(--text)" stroke-width="5" stroke-linecap="round"/>
     <polygon points="${ox - 12},${oy + 18} ${ox + 12},${oy + 18} ${ox},${oy}" fill="var(--surface-2)" stroke="var(--text)" stroke-width="1.6"/>
     <circle cx="${ox}" cy="${oy}" r="4" fill="var(--text)"/>
-    <line x1="${ox}" y1="${oy}" x2="${ax}" y2="${ay}" stroke="var(--ok)" stroke-width="2" stroke-dasharray="5 3"/>
-    ${arrow(ax, ay, 256, 18, { color: 'var(--accent)', sw: 2.4 })}
     ${arrow(176, 111, 176, 166, { color: 'var(--rose)', sw: 2.2 })}
-    ${rightAngle(ax, ay, -0.94, 0.34, -0.34, -0.94, 10, 'var(--ok)')}
+    ${ans}
     <text x="${ox - 18}" y="${oy + 4}" font-size="12.5" font-weight="700" fill="var(--text)" font-family="${MONO}">O</text>
     <text x="${ax + 8}" y="${ay + 4}" font-size="12.5" font-weight="700" fill="var(--text)" font-family="${MONO}">A</text>
-    <text x="264" y="28" font-size="12" font-weight="700" fill="var(--accent)" font-family="${MONO}">F₁（垂直 OA 向上）</text>
     <text x="184" y="164" font-size="12" font-weight="700" fill="var(--rose)" font-family="${MONO}">F₂</text>
-    <text x="150" y="96" font-size="12" font-weight="700" fill="var(--ok)" font-family="${MONO}">最大力臂 l₁ = OA</text>
   </svg>`;
 }
 
-function svgDrawPulley() {
+function svgDrawPulley(isPrompt = false) {
   const W = 320, H = 220;
   const cx = 148, r1 = 14, r2 = 22;
   const y1 = 64, y2 = 136;
   const ropePath = `M${cx},${y2 - r2} L${cx - r1},${y1} A${r1},${r1} 0 0,1 ${cx + r1},${y1} L${cx + r2},${y2} A${r2},${r2} 0 0,1 ${cx - r2},${y2}`;
-  return `<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:${W}px;height:auto;display:block" role="img" aria-label="滑轮组 n=3 最省力绕线作图">
+  const ans = isPrompt ? '' : `
+    <circle cx="${cx}" cy="${y2 - r2}" r="3" fill="var(--accent)"/>
+    <path d="${ropePath}" fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+    ${arrow(cx - r2, y2, cx - r2, 28, { color: 'var(--accent)', sw: 2.2 })}
+    <text x="${cx - r2 - 12}" y="38" text-anchor="end" font-size="12.5" font-weight="700" fill="var(--accent)" font-family="${MONO}">F</text>
+    <text x="196" y="162" font-size="11.5" font-weight="700" fill="var(--ok)" font-family="${MONO}">n = 3 段绳承重</text>`;
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:${W}px;height:auto;display:block" role="img" aria-label="${isPrompt ? '滑轮组绕线已知条件底图' : '滑轮组 n=3 最省力绕线作图'}">
     <line x1="68" y1="18" x2="232" y2="18" stroke="var(--text)" stroke-width="3"/>
     <line x1="${cx}" y1="18" x2="${cx}" y2="${y1}" stroke="var(--text)" stroke-width="2"/>
     <circle cx="${cx}" cy="${y1}" r="${r1}" fill="var(--surface-2)" stroke="var(--text)" stroke-width="1.8"/>
@@ -443,51 +462,49 @@ function svgDrawPulley() {
     <circle cx="${cx}" cy="${y2}" r="3" fill="var(--text)"/>
     <rect x="${cx - 22}" y="174" width="44" height="32" rx="4" fill="var(--accent-soft)" stroke="var(--text)" stroke-width="1.6"/>
     <text x="${cx}" y="195" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)" font-family="${MONO}">G</text>
-    <circle cx="${cx}" cy="${y2 - r2}" r="3" fill="var(--accent)"/>
-    <path d="${ropePath}" fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
-    ${arrow(cx - r2, y2, cx - r2, 28, { color: 'var(--accent)', sw: 2.2 })}
-    <text x="${cx - r2 - 12}" y="38" text-anchor="end" font-size="12.5" font-weight="700" fill="var(--accent)" font-family="${MONO}">F</text>
+    ${ans}
     <text x="196" y="68" font-size="11.5" fill="var(--text-2)" font-family="${FONT}">定滑轮</text>
-    <text x="196" y="140" font-size="11.5" fill="var(--text-2)" font-family="${FONT}">动滑轮（奇动偶定）</text>
-    <text x="196" y="162" font-size="11.5" font-weight="700" fill="var(--ok)" font-family="${MONO}">n = 3 段绳承重</text>
+    <text x="196" y="140" font-size="11.5" fill="var(--text-2)" font-family="${FONT}">${isPrompt ? '动滑轮' : '动滑轮（奇动偶定）'}</text>
   </svg>`;
 }
 
-function svgDrawCircuit() {
+function svgDrawCircuit(isPrompt = false) {
   const W = 380, H = 196;
-  return `<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:${W}px;height:auto;display:block" role="img" aria-label="家庭电路开关灯泡与三孔插座标准接法">
-    <line x1="56" y1="30" x2="346" y2="30" stroke="var(--rose)" stroke-width="2.2"/>
-    <line x1="56" y1="54" x2="346" y2="54" stroke="var(--accent)" stroke-width="2.2"/>
-    <line x1="56" y1="78" x2="346" y2="78" stroke="var(--ok)" stroke-width="2" stroke-dasharray="6 3"/>
-    <text x="20" y="34" font-size="11.5" font-weight="700" fill="var(--rose)" font-family="${FONT}">火线</text>
-    <text x="20" y="58" font-size="11.5" font-weight="700" fill="var(--accent)" font-family="${FONT}">零线</text>
-    <text x="20" y="82" font-size="11.5" font-weight="700" fill="var(--ok)" font-family="${FONT}">地线</text>
+  const ans = isPrompt ? '' : `
     <circle cx="106" cy="30" r="3" fill="var(--rose)"/>
     <polyline points="106,30 106,120 120,120" fill="none" stroke="var(--rose)" stroke-width="2"/>
-    <line x1="120" y1="120" x2="146" y2="108" stroke="var(--text)" stroke-width="2.2"/>
     <polyline points="148,120 174,120 174,132" fill="none" stroke="var(--rose)" stroke-width="2"/>
-    <circle cx="174" cy="146" r="14" fill="var(--surface-2)" stroke="var(--text)" stroke-width="1.8"/>
-    <line x1="165" y1="137" x2="183" y2="155" stroke="var(--text)" stroke-width="1.5"/>
-    <line x1="183" y1="137" x2="165" y2="155" stroke="var(--text)" stroke-width="1.5"/>
     <polyline points="188,146 206,146 206,54" fill="none" stroke="var(--accent)" stroke-width="2"/>
     <circle cx="206" cy="54" r="3" fill="var(--accent)"/>
-    <text x="132" y="138" text-anchor="middle" font-size="11" fill="var(--text-2)" font-family="${FONT}">开关</text>
     <text x="174" y="176" text-anchor="middle" font-size="11" fill="var(--text-2)" font-family="${FONT}">火进开关→尾</text>
-    <rect x="252" y="114" width="76" height="54" rx="8" fill="var(--surface-2)" stroke="var(--border-2)" stroke-width="1.5"/>
-    <line x1="290" y1="122" x2="290" y2="134" stroke="var(--ok)" stroke-width="3"/>
-    <line x1="270" y1="146" x2="278" y2="156" stroke="var(--accent)" stroke-width="3"/>
-    <line x1="310" y1="146" x2="302" y2="156" stroke="var(--rose)" stroke-width="3"/>
     <polyline points="290,122 290,78" fill="none" stroke="var(--ok)" stroke-width="1.8"/>
     <circle cx="290" cy="78" r="3" fill="var(--ok)"/>
     <polyline points="274,151 274,54" fill="none" stroke="var(--accent)" stroke-width="1.8"/>
     <circle cx="274" cy="54" r="3" fill="var(--accent)"/>
     <polyline points="306,151 306,30" fill="none" stroke="var(--rose)" stroke-width="1.8"/>
     <circle cx="306" cy="30" r="3" fill="var(--rose)"/>
-    <text x="290" y="182" text-anchor="middle" font-size="11" fill="var(--text-2)" font-family="${FONT}">左零 · 右火 · 上接地</text>
+    <text x="290" y="182" text-anchor="middle" font-size="11" fill="var(--text-2)" font-family="${FONT}">左零 · 右火 · 上接地</text>`;
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:${W}px;height:auto;display:block" role="img" aria-label="${isPrompt ? '家庭电路接线已知条件底图' : '家庭电路开关灯泡与三孔插座标准接法'}">
+    <line x1="56" y1="30" x2="346" y2="30" stroke="var(--rose)" stroke-width="2.2"/>
+    <line x1="56" y1="54" x2="346" y2="54" stroke="var(--accent)" stroke-width="2.2"/>
+    <line x1="56" y1="78" x2="346" y2="78" stroke="var(--ok)" stroke-width="2" stroke-dasharray="6 3"/>
+    <text x="20" y="34" font-size="11.5" font-weight="700" fill="var(--rose)" font-family="${FONT}">火线</text>
+    <text x="20" y="58" font-size="11.5" font-weight="700" fill="var(--accent)" font-family="${FONT}">零线</text>
+    <text x="20" y="82" font-size="11.5" font-weight="700" fill="var(--ok)" font-family="${FONT}">地线</text>
+    <line x1="120" y1="120" x2="146" y2="108" stroke="var(--text)" stroke-width="2.2"/>
+    <circle cx="174" cy="146" r="14" fill="var(--surface-2)" stroke="var(--text)" stroke-width="1.8"/>
+    <line x1="165" y1="137" x2="183" y2="155" stroke="var(--text)" stroke-width="1.5"/>
+    <line x1="183" y1="137" x2="165" y2="155" stroke="var(--text)" stroke-width="1.5"/>
+    <text x="132" y="138" text-anchor="middle" font-size="11" fill="var(--text-2)" font-family="${FONT}">开关</text>
+    <rect x="252" y="114" width="76" height="54" rx="8" fill="var(--surface-2)" stroke="var(--border-2)" stroke-width="1.5"/>
+    <line x1="290" y1="122" x2="290" y2="134" stroke="var(--ok)" stroke-width="3"/>
+    <line x1="270" y1="146" x2="278" y2="156" stroke="var(--accent)" stroke-width="3"/>
+    <line x1="310" y1="146" x2="302" y2="156" stroke="var(--rose)" stroke-width="3"/>
+    ${ans}
   </svg>`;
 }
 
-function svgDrawSolenoid() {
+function svgDrawSolenoid(isPrompt = false) {
   const W = 380, H = 190;
   let coils = '';
   for (let i = 0; i < 6; i++) {
@@ -495,7 +512,17 @@ function svgDrawSolenoid() {
     coils += `<path d="M${x},66 C${x + 12},54 ${x + 18},112 ${x + 12},106" fill="none" stroke="var(--accent)" stroke-width="2.2"/>`;
     coils += arrow(x + 6, 92, x + 10, 74, { color: 'var(--accent)', sw: 1.6, size: 5 });
   }
-  return `<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:${W}px;height:auto;display:block" role="img" aria-label="通电螺线管安培定则与小磁针标准作图">
+  const ans = isPrompt ? `
+    <polygon points="310,86 330,79 350,86 330,93" fill="var(--surface-2)" stroke="var(--text)" stroke-width="1.4"/>
+    <text x="330" y="70" text-anchor="middle" font-size="11" fill="var(--text-3)" font-family="${FONT}">小磁针（标 N/S）</text>` : `
+    <text x="84" y="91" text-anchor="middle" font-size="16" font-weight="800" fill="var(--rose)" font-family="${MONO}">N</text>
+    <text x="274" y="91" text-anchor="middle" font-size="16" font-weight="800" fill="var(--accent)" font-family="${MONO}">S</text>
+    <polygon points="310,86 330,79 330,93" fill="var(--rose)"/>
+    <polygon points="350,86 330,79 330,93" fill="var(--surface-2)" stroke="var(--text)" stroke-width="1.3"/>
+    <text x="316" y="72" font-size="11" font-weight="700" fill="var(--rose)" font-family="${MONO}">N</text>
+    <text x="342" y="72" font-size="11" font-weight="700" fill="var(--text-2)" font-family="${MONO}">S</text>
+    <text x="190" y="34" text-anchor="middle" font-size="11.5" fill="var(--text-2)" font-family="${FONT}">右手四指顺电流向上 → 大拇指指左（N 极）</text>`;
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:${W}px;height:auto;display:block" role="img" aria-label="${isPrompt ? '通电螺线管已知条件底图' : '通电螺线管安培定则与小磁针标准作图'}">
     <rect x="104" y="64" width="152" height="44" rx="8" fill="var(--surface-2)" stroke="var(--border-2)" stroke-width="1.6"/>
     ${coils}
     <polyline points="112,106 112,150 168,150" fill="none" stroke="var(--text-2)" stroke-width="1.8"/>
@@ -504,19 +531,14 @@ function svgDrawSolenoid() {
     <line x1="192" y1="143" x2="192" y2="157" stroke="var(--text)" stroke-width="3.6"/>
     <text x="160" y="134" font-size="12" font-weight="800" fill="var(--rose)" font-family="${MONO}">+</text>
     <text x="190" y="134" font-size="12" font-weight="800" fill="var(--text)" font-family="${MONO}">−</text>
-    <text x="84" y="91" text-anchor="middle" font-size="16" font-weight="800" fill="var(--rose)" font-family="${MONO}">N</text>
-    <text x="274" y="91" text-anchor="middle" font-size="16" font-weight="800" fill="var(--accent)" font-family="${MONO}">S</text>
-    <polygon points="310,86 330,79 330,93" fill="var(--rose)"/>
-    <polygon points="350,86 330,79 330,93" fill="var(--surface-2)" stroke="var(--text)" stroke-width="1.3"/>
-    <text x="316" y="72" font-size="11" font-weight="700" fill="var(--rose)" font-family="${MONO}">N</text>
-    <text x="342" y="72" font-size="11" font-weight="700" fill="var(--text-2)" font-family="${MONO}">S</text>
-    <text x="190" y="34" text-anchor="middle" font-size="11.5" fill="var(--text-2)" font-family="${FONT}">右手四指顺电流向上 → 大拇指指左（N 极）</text>
+    ${ans}
   </svg>`;
 }
 
 /* ==================== 统一分发入口 ==================== */
 export function renderDiagram(spec) {
   if (!spec || typeof spec !== 'object') return '';
+  const isPrompt = spec.mode === 'prompt';
   let svg = '';
   switch (spec.type) {
     case 'ruler': svg = svgRuler(spec); break;
@@ -526,14 +548,14 @@ export function renderDiagram(spec) {
     case 'meter': svg = svgMeter(spec); break;
     case 'kwh': svg = svgKwh(spec); break;
     case 'plot': svg = svgPlot(spec); break;
-    case 'draw-reflect': svg = svgDrawReflect(); break;
-    case 'draw-mirror': svg = svgDrawMirror(); break;
-    case 'draw-lens': svg = svgDrawLens(); break;
-    case 'draw-force': svg = svgDrawForce(); break;
-    case 'draw-lever': svg = svgDrawLever(); break;
-    case 'draw-pulley': svg = svgDrawPulley(); break;
-    case 'draw-circuit': svg = svgDrawCircuit(); break;
-    case 'draw-solenoid': svg = svgDrawSolenoid(); break;
+    case 'draw-reflect': svg = svgDrawReflect(isPrompt); break;
+    case 'draw-mirror': svg = svgDrawMirror(isPrompt); break;
+    case 'draw-lens': svg = svgDrawLens(isPrompt); break;
+    case 'draw-force': svg = svgDrawForce(isPrompt); break;
+    case 'draw-lever': svg = svgDrawLever(isPrompt); break;
+    case 'draw-pulley': svg = svgDrawPulley(isPrompt); break;
+    case 'draw-circuit': svg = svgDrawCircuit(isPrompt); break;
+    case 'draw-solenoid': svg = svgDrawSolenoid(isPrompt); break;
     default: return '';
   }
   const cap = spec.caption ? `<figcaption class="q-fig-cap">${esc(spec.caption)}</figcaption>` : '';

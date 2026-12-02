@@ -933,6 +933,7 @@ function renderDrawingCard(d, base = '') {
     </div>
     <h3 class="dr-title">${esc(d.title)}</h3>
     <p class="dr-prompt">${esc(d.prompt)}</p>
+    <div class="dr-given">${renderDiagram({ ...d.diagram, mode: 'prompt', caption: '已知条件底图（先在草稿纸上作图，再展开标准图核对）' })}</div>
     <div class="dr-act">
       <button class="btn sm" type="button" data-reveal="${d.id}">展开标准图与评分点</button>
     </div>
