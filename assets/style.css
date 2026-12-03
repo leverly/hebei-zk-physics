@@ -608,6 +608,37 @@ img,svg{max-width:100%}
   margin-bottom:5px;font-weight:700}
 .seg4 span{font-size:.78rem;color:var(--text-2);line-height:1.55}
 
+/* ---------- 阶段三：连问实验探究 & 四段式多问计算 ---------- */
+.q-title{font-size:15px;font-weight:720;margin-bottom:6px;color:var(--text)}
+.q-parts{display:grid;gap:10px;margin-top:12px}
+.q-part{padding:11px 14px;border:1px solid var(--border);border-radius:var(--r-sm);background:var(--bg-2)}
+.q-part-p{font-size:13.5px;line-height:1.75;color:var(--text);margin-bottom:8px}
+.q-part-lab{display:inline-block;font-family:var(--mono);font-weight:750;color:var(--accent);margin-right:6px}
+.q-part-inps{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.q-part-inps input{flex:1;min-width:120px;max-width:220px;padding:7px 11px;border:1px solid var(--border-2);
+  border-radius:8px;background:var(--surface);color:var(--text);font-size:13.5px}
+.q-part-inps input.right{border-color:var(--ok);background:var(--ok-soft)}
+.q-part-inps input.wrong{border-color:var(--rose);background:var(--rose-soft)}
+.calc-stage{margin-top:12px;padding:11px 14px;border:1px solid var(--border);border-radius:var(--r-sm);background:var(--bg-2)}
+.calc-st-h{font-size:12px;font-weight:720;color:var(--accent);letter-spacing:.02em;margin-bottom:7px}
+.calc-fopts{display:grid;gap:7px}
+.calc-fopt{text-align:left;padding:8px 12px;border:1px solid var(--border-2);border-radius:8px;
+  background:var(--surface);color:var(--text);font-size:13px;font-family:var(--mono);cursor:pointer;
+  transition:.15s var(--ease)}
+.calc-fopt:hover{border-color:var(--accent)}
+.calc-fopt.right{border-color:var(--ok);background:var(--ok-soft);color:var(--ok);font-weight:650}
+.calc-fopt.wrong{border-color:var(--rose);background:var(--rose-soft);color:var(--rose)}
+.calc-ffb{font-size:12px;margin-top:6px;line-height:1.5}
+.calc-unit{margin-top:10px;padding:9px 13px;border-left:3px solid var(--gold);border-radius:6px;
+  background:var(--bg-2);font-size:12.5px;color:var(--text-2);line-height:1.65}
+.calc-unit b{color:var(--gold);margin-right:4px}
+.calc-steps4{margin-top:10px;padding:11px 13px;border:1px solid var(--border);border-radius:8px;
+  background:var(--surface);display:grid;gap:5px;font-size:12.8px;line-height:1.65;color:var(--text-2)}
+.calc-steps4 b{color:var(--accent);margin-right:6px}
+.calc-var{margin-top:8px;padding:8px 12px;border-radius:8px;background:var(--accent-soft);
+  font-size:12.5px;line-height:1.6;color:var(--text)}
+.calc-var b{color:var(--accent);margin-right:4px}
+
 /* ---------- 首页模块卡 ---------- */
 .feature-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
 .feature{display:block;text-decoration:none;background:var(--surface);border:1px solid var(--border);
