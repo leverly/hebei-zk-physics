@@ -510,7 +510,7 @@ function svgDrawSolenoid(isPrompt = false) {
   for (let i = 0; i < 6; i++) {
     const x = 112 + i * 24;
     coils += `<path d="M${x},66 C${x + 12},54 ${x + 18},112 ${x + 12},106" fill="none" stroke="var(--accent)" stroke-width="2.2"/>`;
-    coils += arrow(x + 6, 92, x + 10, 74, { color: 'var(--accent)', sw: 1.6, size: 5 });
+    if (!isPrompt) coils += arrow(x + 6, 92, x + 10, 74, { color: 'var(--accent)', sw: 1.6, size: 5 });
   }
   const ans = isPrompt ? `
     <polygon points="310,86 330,79 350,86 330,93" fill="var(--surface-2)" stroke="var(--text)" stroke-width="1.4"/>
