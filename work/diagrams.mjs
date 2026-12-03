@@ -48,7 +48,7 @@ function svgRuler(spec) {
   const startCm = spec.startCm ?? 1;
   const endCm = spec.endCm ?? 3.35;
   const W = 420, H = 136;
-  const padL = 34, padR = 26;
+  const padL = 34, padR = 46;
   const span = maxCm - minCm;
   const toX = (cm) => padL + ((cm - minCm) / span) * (W - padL - padR);
   const rulerY = 66, rulerH = 50;
@@ -74,7 +74,7 @@ function svgRuler(spec) {
     <line x1="${x2.toFixed(1)}" y1="22" x2="${x2.toFixed(1)}" y2="${rulerY + 22}" stroke="var(--rose)" stroke-width="1.1" stroke-dasharray="3 2"/>
     <rect x="16" y="${rulerY}" width="${W - 32}" height="${rulerH}" rx="6" fill="var(--surface-2)" stroke="var(--border-2)" stroke-width="1.4"/>
     ${ticks}
-    <text x="${W - 22}" y="${rulerY + 35}" text-anchor="end" font-size="11" font-weight="600" fill="var(--text-3)" font-family="${MONO}">cm</text>
+    <text x="${W - 18}" y="${rulerY + 35}" text-anchor="end" font-size="11" font-weight="600" fill="var(--text-3)" font-family="${MONO}">cm</text>
   </svg>`;
 }
 
@@ -179,8 +179,8 @@ function svgMeter(spec) {
   const val = spec.value ?? (kind === 'A' ? 0.34 : 12.5);
   const frac = Math.max(0, Math.min(1, val / full));
 
-  const W = 320, H = 216;
-  const cx = 160, cy = 148, R = 104;
+  const W = 320, H = 226;
+  const cx = 160, cy = 146, R = 102;
   const startDeg = -148, endDeg = -32; // 从左到右 116° 扇形
   const ang = (f) => ((startDeg + f * (endDeg - startDeg)) * Math.PI) / 180;
 
@@ -209,16 +209,16 @@ function svgMeter(spec) {
     { x: 224, lbl: String(highMax), on: range === 'high' },
   ];
   const postSvg = posts.map((p) => `
-    <circle cx="${p.x}" cy="184" r="9" fill="${p.on ? 'var(--accent-soft-2)' : 'var(--surface)'}" stroke="${p.on ? 'var(--accent)' : 'var(--border-2)'}" stroke-width="${p.on ? 2.2 : 1.4}"/>
-    <circle cx="${p.x}" cy="184" r="3" fill="${p.on ? 'var(--accent)' : 'var(--text-3)'}"/>
-    <text x="${p.x}" y="206" text-anchor="middle" font-size="11.5" font-weight="700" fill="${p.on ? 'var(--accent)' : 'var(--text-2)'}" font-family="${MONO}">${p.lbl}</text>
-    ${p.on ? `<path d="M${p.x},193 C${p.x},210 ${p.x < 160 ? p.x - 24 : p.x + 24},210 ${p.x < 160 ? 36 : 284},210" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round"/>` : ''}
+    <text x="${p.x}" y="180" text-anchor="middle" font-size="11.5" font-weight="700" fill="${p.on ? 'var(--accent)' : 'var(--text-2)'}" font-family="${MONO}">${p.lbl}</text>
+    <circle cx="${p.x}" cy="195" r="8.5" fill="${p.on ? 'var(--accent-soft-2)' : 'var(--surface)'}" stroke="${p.on ? 'var(--accent)' : 'var(--border-2)'}" stroke-width="${p.on ? 2.2 : 1.4}"/>
+    <circle cx="${p.x}" cy="195" r="3" fill="${p.on ? 'var(--accent)' : 'var(--text-3)'}"/>
+    ${p.on ? `<path d="M${p.x},204 C${p.x},218 ${p.x < 160 ? p.x - 24 : p.x + 24},218 ${p.x < 160 ? 36 : 284},218" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round"/>` : ''}
   `).join('');
 
   const arcX1 = cx + R * Math.cos(ang(0)), arcY1 = cy + R * Math.sin(ang(0));
   const arcX2 = cx + R * Math.cos(ang(1)), arcY2 = cy + R * Math.sin(ang(1));
   return `<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:${W}px;height:auto;display:block" role="img" aria-label="${kind === 'A' ? '电流表' : '电压表'}读数图">
-    <rect x="20" y="12" width="${W - 40}" height="156" rx="14" fill="var(--surface-2)" stroke="var(--border-2)" stroke-width="1.5"/>
+    <rect x="20" y="12" width="${W - 40}" height="152" rx="14" fill="var(--surface-2)" stroke="var(--border-2)" stroke-width="1.5"/>
     <path d="M${arcX1.toFixed(1)},${arcY1.toFixed(1)} A${R},${R} 0 0,1 ${arcX2.toFixed(1)},${arcY2.toFixed(1)}" fill="none" stroke="var(--border-2)" stroke-width="1.4"/>
     ${ticks}
     <text x="${cx}" y="124" text-anchor="middle" font-size="22" font-weight="800" fill="var(--text)" font-family="${MONO}">${kind}</text>
@@ -519,7 +519,7 @@ function svgDrawSolenoid(isPrompt = false) {
   for (let i = 0; i < 6; i++) {
     const x = 112 + i * 24;
     if (i < 5) {
-      backCoils += `<path d="M${x + 12},64 C${x + 18},58 ${x + 22},114 ${x + 24},108" fill="none" stroke="var(--text-3)" stroke-width="1.8" stroke-dasharray="3 2"/>`;
+      backCoils += `<path d="M${x + 12},64 C${x + 18},76 ${x + 20},96 ${x + 24},108" fill="none" stroke="var(--text-3)" stroke-width="1.5" stroke-dasharray="3 3" opacity="0.7"/>`;
     }
     frontCoils += `<path d="M${x},108 C${x + 2},92 ${x + 10},80 ${x + 12},64" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round"/>`;
     if (!isPrompt) frontCoils += arrow(x + 4, 94, x + 9, 76, { color: 'var(--accent)', sw: 1.6, size: 5 });
@@ -535,9 +535,10 @@ function svgDrawSolenoid(isPrompt = false) {
     <text x="342" y="72" font-size="11" font-weight="700" fill="var(--text-2)" font-family="${MONO}">S</text>
     <text x="190" y="34" text-anchor="middle" font-size="11.5" fill="var(--text-2)" font-family="${FONT}">右手四指顺电流向上 → 大拇指指左（N 极）</text>`;
   return `<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:${W}px;height:auto;display:block" role="img" aria-label="${isPrompt ? '通电螺线管已知条件底图' : '通电螺线管安培定则与小磁针标准作图'}">
-    ${backCoils}
-    <polyline points="244,64 244,150 192,150" fill="none" stroke="var(--text-2)" stroke-width="1.8"/>
     <rect x="104" y="64" width="152" height="44" rx="8" fill="var(--surface-2)" stroke="var(--border-2)" stroke-width="1.6"/>
+    ${backCoils}
+    <line x1="244" y1="64" x2="244" y2="108" stroke="var(--text-3)" stroke-width="1.5" stroke-dasharray="3 3" opacity="0.7"/>
+    <polyline points="244,108 244,150 192,150" fill="none" stroke="var(--text-2)" stroke-width="1.8"/>
     <polyline points="112,108 112,150 168,150" fill="none" stroke="var(--text-2)" stroke-width="1.8"/>
     ${frontCoils}
     <line x1="168" y1="138" x2="168" y2="162" stroke="var(--rose)" stroke-width="2.6"/>
