@@ -6,6 +6,7 @@
 import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import vm from 'node:vm';
 
 import { TOPICS, CAP_NAME, FORM_NAME, FORM_SCORE, TOPIC_STATS } from './src/topics.mjs';
 import { EXPERIMENTS } from './src/exams.mjs';
@@ -117,6 +118,47 @@ ok(noTrap.length === 0, '选择题都配了干扰项分析', noTrap.map((q) => q
 const fill = QUESTIONS.filter((q) => q.form === 'fill');
 ok(fill.every((q) => Array.isArray(q.ans) && q.ans.length > 0), '填空题都有答案',
   fill.filter((q) => !Array.isArray(q.ans) || !q.ans.length).map((q) => q.id).join(','));
+const blankMismatch = fill.filter((q) => (q.stem.match(/_{2,}/g) || []).length !== q.ans.length);
+ok(blankMismatch.length === 0, '填空题题干空数与答案数组长度一致', blankMismatch.map((q) => q.id).join(','));
+
+/* 源码静态检查：traps 对象不得有重复键 */
+const dupTrapKeys = [];
+for (const rel of ['src/questions.mjs', 'src/questions2.mjs']) {
+  const raw = readFileSync(join(__dir, rel), 'utf8');
+  for (const m of raw.matchAll(/id:\s*'([^']+)'[\s\S]*?traps:\s*\{([\s\S]*?)\}\s*\}/g)) {
+    const qid = m[1], body = m[2];
+    const seenKeys = new Set();
+    for (const km of body.matchAll(/(?:^|[{,]\s*)(?:'([^']+)'|"([^"]+)"|(\d+))\s*:/g)) {
+      const k = km[1] ?? km[2] ?? km[3];
+      if (seenKeys.has(k)) dupTrapKeys.push(`${qid}:${k}`);
+      seenKeys.add(k);
+    }
+  }
+}
+ok(dupTrapKeys.length === 0, 'traps 无重复键', dupTrapKeys.join(','));
+
+/* 判题引擎自测：多空匹配、科学计数法普通键盘写法、同义词 */
+const appSandbox = { window: {}, localStorage: { getItem: () => null, setItem: () => {}, removeItem: () => {} } };
+vm.runInNewContext(readFileSync(join(__dir, 'assets/app.js'), 'utf8'), appSandbox);
+const PHY = appSandbox.window.PHY;
+ok(PHY.judgeFill({ ans: ['2500', '800'] }, ['2500', '800']) === true, '多空填空全对判对');
+ok(PHY.judgeFill({ ans: ['2500', '800'] }, ['2500', '']) === false, '多空填空漏空判错');
+ok(PHY.judgeFill({ ans: ['2500', '800'] }, ['2500', '8000']) === false, '多空填空错一空判错');
+ok(PHY.matchBlank('4.2×10⁵', '4.2*10^5') && PHY.matchBlank('4.2×10⁵', '4.2e5') && PHY.matchBlank('4.2×10⁵', '420000'),
+  '科学计数法支持 *10^ / e / 展开数值');
+ok(!PHY.matchBlank('4.2×10⁵', '42000'), '科学计数法错误数量级判错');
+ok(PHY.matchBlank('2×10⁻⁴', '2*10^-4') && PHY.matchBlank('2×10⁻⁴', '0.0002') && !PHY.matchBlank('2×10⁻⁴', '0.002'),
+  '负指数科学计数法判分正确');
+ok(PHY.judgeFill({ ans: [['安培', '右手螺旋'], 'N'] }, ['右手螺旋', 'n']) === true, '同义词与大小写归一化生效');
+ok(PHY.judgeFill({ ans: ['做功', '热传递'], unordered: true }, ['热传递', '做功']) === true
+  && PHY.judgeFill({ ans: ['做功', '热传递'], unordered: true }, ['做功', '做功']) === false,
+  '无顺序要求的多空题支持换序且拒绝重复填写');
+ok(!PHY.matchBlank('0.2', '0.2%') && PHY.matchBlank(['80', '80%'], '80%') && PHY.matchBlank(['80', '80%'], '80.0%'),
+  '非百分比题拒绝带百分号，百分比空显式支持百分号及等值小数');
+const se01 = QUESTIONS.find((q) => q.id === 'se-01');
+ok(PHY.findFillTrap(se01, ['6', '2'], [false, true]) === ''
+  && PHY.findFillTrap(se01, ['0.2', '6'], [true, false]).includes('全部电压'),
+  '多空题按空位匹配错因，避免跨空误提示');
 
 /* ==================== 四、页面与死链 ==================== */
 console.log('\n【四】页面与死链');
@@ -244,8 +286,13 @@ for (const t of TOPICS) {
   // 只数 DOM 里的题目容器，不能数注入脚本里的选择器字符串
   const injected = (src.match(/<div class="q" data-qid="/g) || []).length;
   ok(injected === qs.length, `topic/${t.id}.html 的题数 = 该考点题数`, `${injected} vs ${qs.length}`);
+  const expectedInputs = qs.filter((q) => q.form === 'fill').reduce((a, q) => a + q.ans.length, 0);
+  const actualInputs = (src.match(/data-bi="/g) || []).length;
+  ok(actualInputs === expectedInputs, `topic/${t.id}.html 填空输入框数 = 总空数`, `${actualInputs} vs ${expectedInputs}`);
   ok(src.includes('核心公式') || src.includes('关键结论'), `topic/${t.id}.html 有讲解内容`);
 }
+const drillHtml = readHtml('drill.html');
+ok(drillHtml.includes("sessionStorage.getItem('phy-redo')"), 'drill.html 支持错题本 phy-redo 重做闭环');
 
 /* ==================== 十、页面脚本自洽（调用前必须已定义） ====================
    踩过：map.html 调 initTabs 但没注入 CLIENT_TABS，构建全绿、页面加载时抛 ReferenceError。

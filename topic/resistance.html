@@ -132,7 +132,7 @@
     </div>
     <div class="q-stem">一根导线均匀拉长到原来的 2 倍，它的电阻变为原来的 ______ 倍。</div>
     <div class="q-fill">
-        <input type="text" placeholder="填答案" data-q="rs-01" autocomplete="off">
+        <input type="text" placeholder="填答案" data-q="rs-01" data-bi="0" autocomplete="off">
         <button class="btn primary sm" data-submit="rs-01">提交</button>
       </div>
     <div class="q-fb" id="fb-rs-01"></div>
@@ -194,7 +194,24 @@
     var fb = document.getElementById('fb-'+qid);
     var done = false;
 
-    function show(ok, picked){
+    function findFillTrap(q, vals, perBlank){
+      if(window.PHY && PHY.findFillTrap) return PHY.findFillTrap(q, vals, perBlank);
+      if(!q.traps) return '';
+      var keys = Object.keys(q.traps);
+      for(var i=0;i<vals.length;i++){
+        if(perBlank && perBlank[i]) continue;
+        var v = vals[i];
+        if(!v) continue;
+        for(var j=0;j<keys.length;j++){
+          var k = keys[j], m = /^(d+):(.*)$/.exec(k);
+          if(m){ if(+m[1]!==i) continue; if(norm(m[2])===norm(v)) return q.traps[k]; }
+          else if(norm(k)===norm(v)) return q.traps[k];
+        }
+      }
+      return '';
+    }
+
+    function show(ok, picked, perBlank){
       done = true;
       if(window.PHY){
         PHY.record(qid, ok);
@@ -204,12 +221,14 @@
       fb.className = 'q-fb show ' + (ok?'ok':'no');
       var html = '<b>' + (ok?'✓ 答对了':'✗ 答错了') + '</b>' + escH(q.why);
       if(!ok && q.traps){
-        var tk = (q.form==='sel' && typeof picked==='number') ? picked : norm(picked||'');
-        var tip = q.traps[tk];
+        var tip = (q.form==='sel' && typeof picked==='number')
+          ? q.traps[picked]
+          : findFillTrap(q, Array.isArray(picked)?picked:[picked], perBlank);
         if(tip) html += '<div class="trap"><b>你这一项：</b>' + escH(tip) + '</div>';
       }
       if(!ok && q.form==='fill'){
-        html += '<div class="trap"><b>正确答案：</b>' + escH(q.ans.join(' / ')) + '</div>';
+        var ansTxt = (window.PHY && PHY.formatAns) ? PHY.formatAns(q) : q.ans.join(' / ');
+        html += '<div class="trap"><b>正确答案：</b>' + escH(ansTxt) + '</div>';
       }
       fb.innerHTML = html;
     }
@@ -233,19 +252,33 @@
         })(opts[i]);
       }
     } else {
-      var inp = box.querySelector('input');
+      var inps = Array.prototype.slice.call(box.querySelectorAll('input'));
       var btn = box.querySelector('[data-submit]');
       function submit(){
         if(done) return;
-        var v = inp.value;
-        if(!v.trim()) return;
-        var ok = (q.ans||[]).some(function(a){ return norm(a)===norm(v); });
-        inp.setAttribute('disabled','');
+        for(var k=0;k<inps.length;k++){
+          if(!inps[k].value.trim()){ inps[k].focus(); return; }
+        }
+        var vals = inps.map(function(el){ return el.value; });
+        var res = (window.PHY && PHY.judgeFillDetail)
+          ? PHY.judgeFillDetail(q, vals)
+          : { ok: (q.ans||[]).every(function(a,i){ return norm(Array.isArray(a)?a[0]:a)===norm(vals[i]||''); }),
+              perBlank: (q.ans||[]).map(function(a,i){ return norm(Array.isArray(a)?a[0]:a)===norm(vals[i]||''); }) };
+        inps.forEach(function(el, i){
+          el.setAttribute('disabled','');
+          el.classList.add(res.perBlank[i] ? 'right' : 'wrong');
+        });
         if(btn) btn.style.display='none';
-        show(ok, v);
+        show(res.ok, vals, res.perBlank);
       }
       if(btn) btn.addEventListener('click', submit);
-      if(inp) inp.addEventListener('keydown', function(e){ if(e.key==='Enter') submit(); });
+      inps.forEach(function(inp, idx){
+        inp.addEventListener('keydown', function(e){
+          if(e.key!=='Enter') return;
+          if(idx < inps.length - 1 && !inps[idx + 1].value.trim()){ inps[idx + 1].focus(); return; }
+          submit();
+        });
+      });
     }
   };
 })();

@@ -286,10 +286,14 @@ function localCss() {
 .q-opt.wrong{border-color:var(--rose);background:var(--rose-soft)}
 .q-opt.wrong .oi{background:var(--rose);color:#fff}
 .q-opt[disabled]{cursor:default;opacity:.9}
-.q-fill{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.q-fill{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.q-blank{display:inline-flex;align-items:center;gap:6px}
+.q-blab{font-size:12px;font-weight:650;color:var(--text-3);white-space:nowrap}
 .q-fill input{padding:9px 13px;border:1px solid var(--border-2);border-radius:var(--r-sm);
-  font-size:14px;font-family:inherit;background:var(--surface);color:var(--text);min-width:140px}
+  font-size:14px;font-family:inherit;background:var(--surface);color:var(--text);min-width:130px}
 .q-fill input:focus{outline:2px solid var(--accent);outline-offset:1px}
+.q-fill input.right{border-color:var(--ok);background:var(--ok-soft)}
+.q-fill input.wrong{border-color:var(--rose);background:var(--rose-soft)}
 .q-fb{margin-top:14px;padding:13px 16px;border-radius:var(--r-sm);font-size:13.5px;line-height:1.75;
   display:none}
 .q-fb.show{display:block}
@@ -894,13 +898,19 @@ function buildTopicPage(t) {
 
 /* 单题 HTML（知识点页与练题页共用结构） */
 function renderQuestion(q) {
+  const fillCount = q.form === 'fill' ? Math.max(1, (q.ans || []).length) : 0;
+  const fillInputs = fillCount > 1
+    ? Array.from({ length: fillCount }, (_, i) =>
+        `<label class="q-blank"><span class="q-blab">第 ${i + 1} 空</span><input type="text" placeholder="填第 ${i + 1} 空" data-q="${q.id}" data-bi="${i}" autocomplete="off"></label>`
+      ).join('')
+    : `<input type="text" placeholder="填答案" data-q="${q.id}" data-bi="0" autocomplete="off">`;
   const optsHtml = q.form === 'sel'
     ? `<div class="q-opts">${q.opts.map((o, i) => `
         <div class="q-opt" data-i="${i}" data-q="${q.id}">
           <span class="oi">${'ABCD'[i]}</span><span>${esc(o)}</span>
         </div>`).join('')}</div>`
     : `<div class="q-fill">
-        <input type="text" placeholder="填答案" data-q="${q.id}" autocomplete="off">
+        ${fillInputs}
         <button class="btn primary sm" data-submit="${q.id}">提交</button>
       </div>`;
   return `<div class="q" data-qid="${q.id}">
@@ -933,7 +943,24 @@ const questionScriptBody = (qs) => `
     var fb = document.getElementById('fb-'+qid);
     var done = false;
 
-    function show(ok, picked){
+    function findFillTrap(q, vals, perBlank){
+      if(window.PHY && PHY.findFillTrap) return PHY.findFillTrap(q, vals, perBlank);
+      if(!q.traps) return '';
+      var keys = Object.keys(q.traps);
+      for(var i=0;i<vals.length;i++){
+        if(perBlank && perBlank[i]) continue;
+        var v = vals[i];
+        if(!v) continue;
+        for(var j=0;j<keys.length;j++){
+          var k = keys[j], m = /^(\d+):(.*)$/.exec(k);
+          if(m){ if(+m[1]!==i) continue; if(norm(m[2])===norm(v)) return q.traps[k]; }
+          else if(norm(k)===norm(v)) return q.traps[k];
+        }
+      }
+      return '';
+    }
+
+    function show(ok, picked, perBlank){
       done = true;
       if(window.PHY){
         PHY.record(qid, ok);
@@ -943,12 +970,14 @@ const questionScriptBody = (qs) => `
       fb.className = 'q-fb show ' + (ok?'ok':'no');
       var html = '<b>' + (ok?'✓ 答对了':'✗ 答错了') + '</b>' + escH(q.why);
       if(!ok && q.traps){
-        var tk = (q.form==='sel' && typeof picked==='number') ? picked : norm(picked||'');
-        var tip = q.traps[tk];
+        var tip = (q.form==='sel' && typeof picked==='number')
+          ? q.traps[picked]
+          : findFillTrap(q, Array.isArray(picked)?picked:[picked], perBlank);
         if(tip) html += '<div class="trap"><b>你这一项：</b>' + escH(tip) + '</div>';
       }
       if(!ok && q.form==='fill'){
-        html += '<div class="trap"><b>正确答案：</b>' + escH(q.ans.join(' / ')) + '</div>';
+        var ansTxt = (window.PHY && PHY.formatAns) ? PHY.formatAns(q) : q.ans.join(' / ');
+        html += '<div class="trap"><b>正确答案：</b>' + escH(ansTxt) + '</div>';
       }
       fb.innerHTML = html;
     }
@@ -972,19 +1001,33 @@ const questionScriptBody = (qs) => `
         })(opts[i]);
       }
     } else {
-      var inp = box.querySelector('input');
+      var inps = Array.prototype.slice.call(box.querySelectorAll('input'));
       var btn = box.querySelector('[data-submit]');
       function submit(){
         if(done) return;
-        var v = inp.value;
-        if(!v.trim()) return;
-        var ok = (q.ans||[]).some(function(a){ return norm(a)===norm(v); });
-        inp.setAttribute('disabled','');
+        for(var k=0;k<inps.length;k++){
+          if(!inps[k].value.trim()){ inps[k].focus(); return; }
+        }
+        var vals = inps.map(function(el){ return el.value; });
+        var res = (window.PHY && PHY.judgeFillDetail)
+          ? PHY.judgeFillDetail(q, vals)
+          : { ok: (q.ans||[]).every(function(a,i){ return norm(Array.isArray(a)?a[0]:a)===norm(vals[i]||''); }),
+              perBlank: (q.ans||[]).map(function(a,i){ return norm(Array.isArray(a)?a[0]:a)===norm(vals[i]||''); }) };
+        inps.forEach(function(el, i){
+          el.setAttribute('disabled','');
+          el.classList.add(res.perBlank[i] ? 'right' : 'wrong');
+        });
         if(btn) btn.style.display='none';
-        show(ok, v);
+        show(res.ok, vals, res.perBlank);
       }
       if(btn) btn.addEventListener('click', submit);
-      if(inp) inp.addEventListener('keydown', function(e){ if(e.key==='Enter') submit(); });
+      inps.forEach(function(inp, idx){
+        inp.addEventListener('keydown', function(e){
+          if(e.key!=='Enter') return;
+          if(idx < inps.length - 1 && !inps[idx + 1].value.trim()){ inps[idx + 1].focus(); return; }
+          submit();
+        });
+      });
     }
   };
 })();
@@ -1116,11 +1159,17 @@ function buildDrill() {
     $('#nextBtn').style.display='none';
 
     var t = TMAP[q.topic]||{};
+    var fillCount = q.form==='fill' ? Math.max(1, (q.ans||[]).length) : 0;
+    var fillHtml = fillCount > 1
+      ? (q.ans||[]).map(function(_, i){
+          return '<label class="q-blank"><span class="q-blab">第 '+(i+1)+' 空</span><input type="text" placeholder="填第 '+(i+1)+' 空" data-bi="'+i+'" autocomplete="off"></label>';
+        }).join('')
+      : '<input type="text" placeholder="填答案" data-bi="0" autocomplete="off">';
     var optsHtml = q.form==='sel'
       ? '<div class="q-opts">'+q.opts.map(function(o,i){
           return '<div class="q-opt" data-i="'+i+'"><span class="oi">'+'ABCD'[i]+'</span><span>'+esc(o)+'</span></div>';
         }).join('')+'</div>'
-      : '<div class="q-fill"><input type="text" placeholder="填答案" autocomplete="off"><button class="btn primary sm" id="subBtn">提交</button></div>';
+      : '<div class="q-fill">'+fillHtml+'<button class="btn primary sm" id="subBtn">提交</button></div>';
 
     $('#qhost').innerHTML = '<div class="q"><div class="q-head">'
       + '<span class="q-id">'+q.id+'</span>'
@@ -1131,7 +1180,10 @@ function buildDrill() {
       + '<div class="q-fb" id="fbx"></div></div>';
 
     var fb = $('#fbx');
-    function finish(ok, picked){
+    function findFillTrap(vals, perBlank){
+      return (window.PHY && PHY.findFillTrap) ? PHY.findFillTrap(q, vals, perBlank) : '';
+    }
+    function finish(ok, picked, perBlank){
       state.answered = true;
       if(ok) state.ok++;
       if(window.PHY){
@@ -1142,10 +1194,15 @@ function buildDrill() {
       fb.className='q-fb show '+(ok?'ok':'no');
       var h = '<b>'+(ok?'✓ 答对了':'✗ 答错了')+'</b>'+esc(q.why);
       if(!ok && q.traps){
-        var tk = (q.form==='sel'&&typeof picked==='number')?picked:String(picked||'').trim();
-        if(q.traps[tk]) h += '<div class="trap"><b>你这一项：</b>'+esc(q.traps[tk])+'</div>';
+        var tip = (q.form==='sel'&&typeof picked==='number')
+          ? q.traps[picked]
+          : findFillTrap(Array.isArray(picked)?picked:[picked], perBlank);
+        if(tip) h += '<div class="trap"><b>你这一项：</b>'+esc(tip)+'</div>';
       }
-      if(!ok && q.form==='fill') h += '<div class="trap"><b>正确答案：</b>'+esc(q.ans.join(' / '))+'</div>';
+      if(!ok && q.form==='fill'){
+        var ansTxt = (window.PHY && PHY.formatAns) ? PHY.formatAns(q) : q.ans.join(' / ');
+        h += '<div class="trap"><b>正确答案：</b>'+esc(ansTxt)+'</div>';
+      }
       fb.innerHTML = h;
       $('#okn').textContent = state.ok;
       var nb = $('#nextBtn');
@@ -1167,19 +1224,32 @@ function buildDrill() {
         });
       });
     } else {
-      var inp = document.querySelector('#qhost input');
+      var inps = Array.prototype.slice.call(document.querySelectorAll('#qhost input'));
       function submit(){
         if(state.answered) return;
-        var v = inp.value; if(!v.trim()) return;
-        var norm = function(x){ return String(x).trim().replace(/[，,\\s]/g,'').replace(/[−–—]/g,'-'); };
-        var ok = (q.ans||[]).some(function(a){ return norm(a)===norm(v); });
-        inp.setAttribute('disabled','');
+        for(var k=0;k<inps.length;k++){
+          if(!inps[k].value.trim()){ inps[k].focus(); return; }
+        }
+        var vals = inps.map(function(el){ return el.value; });
+        var res = (window.PHY && PHY.judgeFillDetail)
+          ? PHY.judgeFillDetail(q, vals)
+          : { ok: false, perBlank: vals.map(function(){ return false; }) };
+        inps.forEach(function(el, i){
+          el.setAttribute('disabled','');
+          el.classList.add(res.perBlank[i] ? 'right' : 'wrong');
+        });
         var sb = $('#subBtn'); if(sb) sb.style.display='none';
-        finish(ok, v);
+        finish(res.ok, vals, res.perBlank);
       }
       var sb2 = $('#subBtn'); if(sb2) sb2.addEventListener('click', submit);
-      inp.addEventListener('keydown', function(e){ if(e.key==='Enter') submit(); });
-      inp.focus();
+      inps.forEach(function(inp, idx){
+        inp.addEventListener('keydown', function(e){
+          if(e.key!=='Enter') return;
+          if(idx < inps.length - 1 && !inps[idx + 1].value.trim()){ inps[idx + 1].focus(); return; }
+          submit();
+        });
+      });
+      if(inps[0]) inps[0].focus();
     }
   }
 
@@ -1217,6 +1287,17 @@ function buildDrill() {
     $('#setup').style.display='block';
   });
   refresh();
+  try {
+    var redoRaw = sessionStorage.getItem('phy-redo');
+    if(redoRaw){
+      sessionStorage.removeItem('phy-redo');
+      var redoIds = JSON.parse(redoRaw);
+      if(Array.isArray(redoIds) && redoIds.length){
+        var redoList = ALL.filter(function(q){ return redoIds.indexOf(q.id)!==-1; });
+        if(redoList.length) start(redoList);
+      }
+    }
+  } catch(e){}
 })();
 `;
 
@@ -1287,7 +1368,7 @@ function buildWrong() {
         + '<div style="font-size:13.5px;line-height:1.75">'+esc(q.stem)+'</div>'
         + '<details style="margin-top:9px"><summary style="font-size:12.5px;color:var(--accent);cursor:pointer">看答案与解析</summary>'
         + '<div style="font-size:12.5px;color:var(--text-2);margin-top:8px;line-height:1.75">'
-        + '<b style="color:var(--ok)">答案：</b>'+(q.form==='sel'?'ABCD'[q.ans]:esc(q.ans.join(' / ')))
+        + '<b style="color:var(--ok)">答案：</b>'+esc(window.PHY && PHY.formatAns ? PHY.formatAns(q) : (q.form==='sel'?'ABCD'[q.ans]:q.ans.join(' / ')))
         + '<br>'+esc(q.why)+'</div></details>'
         + '</div>';
     }).join('');

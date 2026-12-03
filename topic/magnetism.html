@@ -134,7 +134,7 @@
     </div>
     <div class="q-stem">通电螺线管外部磁场方向可以用 ______ 定则判断：用右手握住螺线管，让四指指向 ______ 的方向，大拇指所指的那端就是 N 极。</div>
     <div class="q-fill">
-        <input type="text" placeholder="填答案" data-q="mg-02" autocomplete="off">
+        <label class="q-blank"><span class="q-blab">第 1 空</span><input type="text" placeholder="填第 1 空" data-q="mg-02" data-bi="0" autocomplete="off"></label><label class="q-blank"><span class="q-blab">第 2 空</span><input type="text" placeholder="填第 2 空" data-q="mg-02" data-bi="1" autocomplete="off"></label>
         <button class="btn primary sm" data-submit="mg-02">提交</button>
       </div>
     <div class="q-fb" id="fb-mg-02"></div>
@@ -146,7 +146,7 @@
     </div>
     <div class="q-stem">通电螺线管外部磁场方向用 ______ 定则判断；磁体外部磁感线从 ______ 极出发。</div>
     <div class="q-fill">
-        <input type="text" placeholder="填答案" data-q="mg-04" autocomplete="off">
+        <label class="q-blank"><span class="q-blab">第 1 空</span><input type="text" placeholder="填第 1 空" data-q="mg-04" data-bi="0" autocomplete="off"></label><label class="q-blank"><span class="q-blab">第 2 空</span><input type="text" placeholder="填第 2 空" data-q="mg-04" data-bi="1" autocomplete="off"></label>
         <button class="btn primary sm" data-submit="mg-04">提交</button>
       </div>
     <div class="q-fb" id="fb-mg-04"></div>
@@ -158,7 +158,7 @@
     </div>
     <div class="q-stem">奥斯特实验说明：通电导线周围存在 ______；该实验中小磁针的作用是 ______。</div>
     <div class="q-fill">
-        <input type="text" placeholder="填答案" data-q="mg-05" autocomplete="off">
+        <label class="q-blank"><span class="q-blab">第 1 空</span><input type="text" placeholder="填第 1 空" data-q="mg-05" data-bi="0" autocomplete="off"></label><label class="q-blank"><span class="q-blab">第 2 空</span><input type="text" placeholder="填第 2 空" data-q="mg-05" data-bi="1" autocomplete="off"></label>
         <button class="btn primary sm" data-submit="mg-05">提交</button>
       </div>
     <div class="q-fb" id="fb-mg-05"></div>
@@ -187,7 +187,7 @@
 <script>
 (function(){
   var BY = {};
-  ([{"id":"mg-01","topic":"magnetism","cap":"k","form":"sel","stem":"关于磁感线，下列说法正确的是（　　）","opts":["磁感线是真实存在的曲线","磁体外部磁感线从 N 极出发回到 S 极","磁感线可以相交","磁感线只存在于磁体内部"],"ans":1,"why":"磁感线是为描述磁场而假想的曲线；外部 N→S、内部 S→N；不相交。","traps":{"0":"磁感线是假想的，不是真实存在的。","2":"磁场中每点方向唯一，磁感线不能相交。"}},{"id":"mg-02","topic":"magnetism","cap":"e","form":"fill","stem":"通电螺线管外部磁场方向可以用 ______ 定则判断：用右手握住螺线管，让四指指向 ______ 的方向，大拇指所指的那端就是 N 极。","ans":["安培","电流"],"why":"安培定则（右手螺旋定则）：四指顺电流方向，拇指指 N 极。","traps":{"左手":"判断通电导体受力用左手定则，判断磁场方向用右手。","磁场":"四指要指向电流方向。"}},{"id":"mg-04","topic":"magnetism","cap":"e","form":"fill","stem":"通电螺线管外部磁场方向用 ______ 定则判断；磁体外部磁感线从 ______ 极出发。","ans":["安培（右手螺旋）","N"],"why":"安培定则（右手螺旋）：四指顺电流，拇指指 N 极。磁体外部磁感线从 N 极回到 S 极。","traps":{"S":"外部从 N 出发，内部从 S 出发。"}},{"id":"mg-05","topic":"magnetism","cap":"x","form":"fill","stem":"奥斯特实验说明：通电导线周围存在 ______；该实验中小磁针的作用是 ______。","ans":["磁场","显示磁场方向"],"why":"奥斯特实验证明电流的磁效应。小磁针用来显示磁场是否存在及方向。","traps":{"电流":"是磁场，不是电流。"}}]).forEach(function(q){ BY[q.id]=q; });
+  ([{"id":"mg-01","topic":"magnetism","cap":"k","form":"sel","stem":"关于磁感线，下列说法正确的是（　　）","opts":["磁感线是真实存在的曲线","磁体外部磁感线从 N 极出发回到 S 极","磁感线可以相交","磁感线只存在于磁体内部"],"ans":1,"why":"磁感线是为描述磁场而假想的曲线；外部 N→S、内部 S→N；不相交。","traps":{"0":"磁感线是假想的，不是真实存在的。","2":"磁场中每点方向唯一，磁感线不能相交。"}},{"id":"mg-02","topic":"magnetism","cap":"e","form":"fill","stem":"通电螺线管外部磁场方向可以用 ______ 定则判断：用右手握住螺线管，让四指指向 ______ 的方向，大拇指所指的那端就是 N 极。","ans":["安培","电流"],"why":"安培定则（右手螺旋定则）：四指顺电流方向，拇指指 N 极。","traps":{"左手":"判断通电导体受力用左手定则，判断磁场方向用右手。","磁场":"四指要指向电流方向。"}},{"id":"mg-04","topic":"magnetism","cap":"e","form":"fill","stem":"通电螺线管外部磁场方向用 ______ 定则判断；磁体外部磁感线从 ______ 极出发。","ans":[["安培","右手螺旋","安培（右手螺旋）"],"N"],"why":"安培定则（右手螺旋）：四指顺电流，拇指指 N 极。磁体外部磁感线从 N 极回到 S 极。","traps":{"S":"外部从 N 出发，内部从 S 出发。"}},{"id":"mg-05","topic":"magnetism","cap":"x","form":"fill","stem":"奥斯特实验说明：通电导线周围存在 ______；该实验中小磁针的作用是 ______。","ans":["磁场",["显示磁场方向","显示磁场是否存在","检验磁场是否存在","显示磁场是否存在及方向","判断磁场方向"]],"why":"奥斯特实验证明电流的磁效应。小磁针用来显示磁场是否存在及方向。","traps":{"电流":"是磁场，不是电流。"}}]).forEach(function(q){ BY[q.id]=q; });
   window.__QS = BY;
 
   function escH(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
@@ -199,7 +199,24 @@
     var fb = document.getElementById('fb-'+qid);
     var done = false;
 
-    function show(ok, picked){
+    function findFillTrap(q, vals, perBlank){
+      if(window.PHY && PHY.findFillTrap) return PHY.findFillTrap(q, vals, perBlank);
+      if(!q.traps) return '';
+      var keys = Object.keys(q.traps);
+      for(var i=0;i<vals.length;i++){
+        if(perBlank && perBlank[i]) continue;
+        var v = vals[i];
+        if(!v) continue;
+        for(var j=0;j<keys.length;j++){
+          var k = keys[j], m = /^(d+):(.*)$/.exec(k);
+          if(m){ if(+m[1]!==i) continue; if(norm(m[2])===norm(v)) return q.traps[k]; }
+          else if(norm(k)===norm(v)) return q.traps[k];
+        }
+      }
+      return '';
+    }
+
+    function show(ok, picked, perBlank){
       done = true;
       if(window.PHY){
         PHY.record(qid, ok);
@@ -209,12 +226,14 @@
       fb.className = 'q-fb show ' + (ok?'ok':'no');
       var html = '<b>' + (ok?'✓ 答对了':'✗ 答错了') + '</b>' + escH(q.why);
       if(!ok && q.traps){
-        var tk = (q.form==='sel' && typeof picked==='number') ? picked : norm(picked||'');
-        var tip = q.traps[tk];
+        var tip = (q.form==='sel' && typeof picked==='number')
+          ? q.traps[picked]
+          : findFillTrap(q, Array.isArray(picked)?picked:[picked], perBlank);
         if(tip) html += '<div class="trap"><b>你这一项：</b>' + escH(tip) + '</div>';
       }
       if(!ok && q.form==='fill'){
-        html += '<div class="trap"><b>正确答案：</b>' + escH(q.ans.join(' / ')) + '</div>';
+        var ansTxt = (window.PHY && PHY.formatAns) ? PHY.formatAns(q) : q.ans.join(' / ');
+        html += '<div class="trap"><b>正确答案：</b>' + escH(ansTxt) + '</div>';
       }
       fb.innerHTML = html;
     }
@@ -238,19 +257,33 @@
         })(opts[i]);
       }
     } else {
-      var inp = box.querySelector('input');
+      var inps = Array.prototype.slice.call(box.querySelectorAll('input'));
       var btn = box.querySelector('[data-submit]');
       function submit(){
         if(done) return;
-        var v = inp.value;
-        if(!v.trim()) return;
-        var ok = (q.ans||[]).some(function(a){ return norm(a)===norm(v); });
-        inp.setAttribute('disabled','');
+        for(var k=0;k<inps.length;k++){
+          if(!inps[k].value.trim()){ inps[k].focus(); return; }
+        }
+        var vals = inps.map(function(el){ return el.value; });
+        var res = (window.PHY && PHY.judgeFillDetail)
+          ? PHY.judgeFillDetail(q, vals)
+          : { ok: (q.ans||[]).every(function(a,i){ return norm(Array.isArray(a)?a[0]:a)===norm(vals[i]||''); }),
+              perBlank: (q.ans||[]).map(function(a,i){ return norm(Array.isArray(a)?a[0]:a)===norm(vals[i]||''); }) };
+        inps.forEach(function(el, i){
+          el.setAttribute('disabled','');
+          el.classList.add(res.perBlank[i] ? 'right' : 'wrong');
+        });
         if(btn) btn.style.display='none';
-        show(ok, v);
+        show(res.ok, vals, res.perBlank);
       }
       if(btn) btn.addEventListener('click', submit);
-      if(inp) inp.addEventListener('keydown', function(e){ if(e.key==='Enter') submit(); });
+      inps.forEach(function(inp, idx){
+        inp.addEventListener('keydown', function(e){
+          if(e.key!=='Enter') return;
+          if(idx < inps.length - 1 && !inps[idx + 1].value.trim()){ inps[idx + 1].focus(); return; }
+          submit();
+        });
+      });
     }
   };
 })();

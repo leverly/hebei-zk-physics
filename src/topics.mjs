@@ -12,17 +12,17 @@
 export const TOPICS = [
   /* ============ 物质 ============ */
   {
-    id: 'mass', name: '质量', theme: '物质', sub: '物质的属性', book: '9',
+    id: 'mass', name: '质量', theme: '物质', sub: '物质的属性', book: '8a',
     caps: ['k', 'e'], forms: ['sel', 'fill', 'exp'], exps: ['E01'],
     note: '质量的单位与换算（1 kg=1000 g）、天平的使用规则（放平、归零、左物右码、砝码由大到小）。',
   },
   {
-    id: 'density', name: '密度', theme: '物质', sub: '物质的属性', book: '9',
+    id: 'density', name: '密度', theme: '物质', sub: '物质的属性', book: '8a',
     caps: ['k', 'e', 'x', 'c'], forms: ['sel', 'fill', 'exp', 'calc'], exps: ['E02'],
     note: 'ρ=m/V 及变形；单位 g/cm³ 与 kg/m³ 换算（1 g/cm³=10³ kg/m³）；测密度两种路径（先测质量后测体积 / 先测体积后测质量会导致什么偏差）。',
   },
   {
-    id: 'density-app', name: '密度的应用', theme: '物质', sub: '物质的属性', book: '9',
+    id: 'density-app', name: '密度的应用', theme: '物质', sub: '物质的属性', book: '8a',
     caps: ['e', 'c'], forms: ['sel', 'fill'], exps: [],
     note: '鉴别物质、判断空心实心、合金密度、样品含沙量。核心是「用 ρ=m/V 反推未知量」。',
   },

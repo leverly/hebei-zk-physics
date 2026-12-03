@@ -125,7 +125,7 @@
     </div>
     <div class="q-stem">二力平衡的条件是：作用在同一物体上、大小 ______、方向 ______、作用在同一直线上。</div>
     <div class="q-fill">
-        <input type="text" placeholder="填答案" data-q="fo-11" autocomplete="off">
+        <label class="q-blank"><span class="q-blab">第 1 空</span><input type="text" placeholder="填第 1 空" data-q="fo-11" data-bi="0" autocomplete="off"></label><label class="q-blank"><span class="q-blab">第 2 空</span><input type="text" placeholder="填第 2 空" data-q="fo-11" data-bi="1" autocomplete="off"></label>
         <button class="btn primary sm" data-submit="fo-11">提交</button>
       </div>
     <div class="q-fb" id="fb-fo-11"></div>
@@ -135,9 +135,9 @@
       <span class="tag e">理解应用</span>
       <span class="tag" style="background:var(--seg-bg);color:var(--seg-fg)">填空</span>
     </div>
-    <div class="q-stem">汽车突然刹车时，乘客身体会向 ______ 倾倒，这是因为乘客的 ______ 保持原来的运动状态。</div>
+    <div class="q-stem">汽车突然刹车时，乘客身体会向 ______ 倾倒，这是因为乘客具有 ______，仍要保持原来的运动状态。</div>
     <div class="q-fill">
-        <input type="text" placeholder="填答案" data-q="fo-12" autocomplete="off">
+        <label class="q-blank"><span class="q-blab">第 1 空</span><input type="text" placeholder="填第 1 空" data-q="fo-12" data-bi="0" autocomplete="off"></label><label class="q-blank"><span class="q-blab">第 2 空</span><input type="text" placeholder="填第 2 空" data-q="fo-12" data-bi="1" autocomplete="off"></label>
         <button class="btn primary sm" data-submit="fo-12">提交</button>
       </div>
     <div class="q-fb" id="fb-fo-12"></div>
@@ -166,7 +166,7 @@
 <script>
 (function(){
   var BY = {};
-  ([{"id":"fo-05","topic":"force-balance","cap":"e","form":"sel","stem":"关于惯性，下列说法正确的是（　　）","opts":["物体运动越快惯性越大","静止的物体没有惯性","惯性是物体的一种属性","物体受到惯性作用才继续运动"],"ans":2,"why":"惯性是物体保持运动状态不变的性质，只与质量有关。不能说「受到惯性作用」——惯性不是力。","traps":{"0":"惯性只与质量有关，与速度无关。","1":"任何物体任何状态下都有惯性。","3":"「惯性作用」是错误说法，惯性不是力。"}},{"id":"fo-11","topic":"force-balance","cap":"e","form":"fill","stem":"二力平衡的条件是：作用在同一物体上、大小 ______、方向 ______、作用在同一直线上。","ans":["相等","相反"],"why":"同体、等大、反向、共线，四个条件缺一不可。","traps":{"相同":"方向必须相反，相同时不是平衡。"}},{"id":"fo-12","topic":"force-balance","cap":"e","form":"fill","stem":"汽车突然刹车时，乘客身体会向 ______ 倾倒，这是因为乘客的 ______ 保持原来的运动状态。","ans":["前","惯性"],"why":"刹车时车减速，但乘客上身由于惯性仍保持原来的速度继续向前，所以向前倾。注意惯性不是力，不能说「惯性作用」。","traps":{"后":"刹车时人向前倾；只有突然加速时才向后。","惯性力":"惯性是属性不是力，物理上没有「惯性力」这种说法。"}}]).forEach(function(q){ BY[q.id]=q; });
+  ([{"id":"fo-05","topic":"force-balance","cap":"e","form":"sel","stem":"关于惯性，下列说法正确的是（　　）","opts":["物体运动越快惯性越大","静止的物体没有惯性","惯性是物体的一种属性","物体受到惯性作用才继续运动"],"ans":2,"why":"惯性是物体保持运动状态不变的性质，只与质量有关。不能说「受到惯性作用」——惯性不是力。","traps":{"0":"惯性只与质量有关，与速度无关。","1":"任何物体任何状态下都有惯性。","3":"「惯性作用」是错误说法，惯性不是力。"}},{"id":"fo-11","topic":"force-balance","cap":"e","form":"fill","stem":"二力平衡的条件是：作用在同一物体上、大小 ______、方向 ______、作用在同一直线上。","ans":["相等","相反"],"why":"同体、等大、反向、共线，四个条件缺一不可。","traps":{"相同":"方向必须相反，相同时不是平衡。"}},{"id":"fo-12","topic":"force-balance","cap":"e","form":"fill","stem":"汽车突然刹车时，乘客身体会向 ______ 倾倒，这是因为乘客具有 ______，仍要保持原来的运动状态。","ans":["前","惯性"],"why":"刹车时车减速，但乘客上身由于惯性仍保持原来的速度继续向前，所以向前倾。注意惯性不是力，不能说「惯性作用」。","traps":{"后":"刹车时人向前倾；只有突然加速时才向后。","惯性力":"惯性是属性不是力，物理上没有「惯性力」这种说法。"}}]).forEach(function(q){ BY[q.id]=q; });
   window.__QS = BY;
 
   function escH(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
@@ -178,7 +178,24 @@
     var fb = document.getElementById('fb-'+qid);
     var done = false;
 
-    function show(ok, picked){
+    function findFillTrap(q, vals, perBlank){
+      if(window.PHY && PHY.findFillTrap) return PHY.findFillTrap(q, vals, perBlank);
+      if(!q.traps) return '';
+      var keys = Object.keys(q.traps);
+      for(var i=0;i<vals.length;i++){
+        if(perBlank && perBlank[i]) continue;
+        var v = vals[i];
+        if(!v) continue;
+        for(var j=0;j<keys.length;j++){
+          var k = keys[j], m = /^(d+):(.*)$/.exec(k);
+          if(m){ if(+m[1]!==i) continue; if(norm(m[2])===norm(v)) return q.traps[k]; }
+          else if(norm(k)===norm(v)) return q.traps[k];
+        }
+      }
+      return '';
+    }
+
+    function show(ok, picked, perBlank){
       done = true;
       if(window.PHY){
         PHY.record(qid, ok);
@@ -188,12 +205,14 @@
       fb.className = 'q-fb show ' + (ok?'ok':'no');
       var html = '<b>' + (ok?'✓ 答对了':'✗ 答错了') + '</b>' + escH(q.why);
       if(!ok && q.traps){
-        var tk = (q.form==='sel' && typeof picked==='number') ? picked : norm(picked||'');
-        var tip = q.traps[tk];
+        var tip = (q.form==='sel' && typeof picked==='number')
+          ? q.traps[picked]
+          : findFillTrap(q, Array.isArray(picked)?picked:[picked], perBlank);
         if(tip) html += '<div class="trap"><b>你这一项：</b>' + escH(tip) + '</div>';
       }
       if(!ok && q.form==='fill'){
-        html += '<div class="trap"><b>正确答案：</b>' + escH(q.ans.join(' / ')) + '</div>';
+        var ansTxt = (window.PHY && PHY.formatAns) ? PHY.formatAns(q) : q.ans.join(' / ');
+        html += '<div class="trap"><b>正确答案：</b>' + escH(ansTxt) + '</div>';
       }
       fb.innerHTML = html;
     }
@@ -217,19 +236,33 @@
         })(opts[i]);
       }
     } else {
-      var inp = box.querySelector('input');
+      var inps = Array.prototype.slice.call(box.querySelectorAll('input'));
       var btn = box.querySelector('[data-submit]');
       function submit(){
         if(done) return;
-        var v = inp.value;
-        if(!v.trim()) return;
-        var ok = (q.ans||[]).some(function(a){ return norm(a)===norm(v); });
-        inp.setAttribute('disabled','');
+        for(var k=0;k<inps.length;k++){
+          if(!inps[k].value.trim()){ inps[k].focus(); return; }
+        }
+        var vals = inps.map(function(el){ return el.value; });
+        var res = (window.PHY && PHY.judgeFillDetail)
+          ? PHY.judgeFillDetail(q, vals)
+          : { ok: (q.ans||[]).every(function(a,i){ return norm(Array.isArray(a)?a[0]:a)===norm(vals[i]||''); }),
+              perBlank: (q.ans||[]).map(function(a,i){ return norm(Array.isArray(a)?a[0]:a)===norm(vals[i]||''); }) };
+        inps.forEach(function(el, i){
+          el.setAttribute('disabled','');
+          el.classList.add(res.perBlank[i] ? 'right' : 'wrong');
+        });
         if(btn) btn.style.display='none';
-        show(ok, v);
+        show(res.ok, vals, res.perBlank);
       }
       if(btn) btn.addEventListener('click', submit);
-      if(inp) inp.addEventListener('keydown', function(e){ if(e.key==='Enter') submit(); });
+      inps.forEach(function(inp, idx){
+        inp.addEventListener('keydown', function(e){
+          if(e.key!=='Enter') return;
+          if(idx < inps.length - 1 && !inps[idx + 1].value.trim()){ inps[idx + 1].focus(); return; }
+          submit();
+        });
+      });
     }
   };
 })();

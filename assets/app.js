@@ -156,14 +156,119 @@
     return { weak: 'rose', shaky: 'gold', insufficient: 'mute', solid: 'ok' }[t] || 'mute';
   };
 
-  /* ---------- 选项/填空的判题 ---------- */
-  P.judgeSel = function (q, picked) { return picked === q.ans; };
-  P.judgeFill = function (q, input) {
-    var val = String(input == null ? '' : input).trim()
-      .replace(/[，,]/g, '').replace(/\s+/g, '').replace(/[−–—]/g, '-');
-    var targets = (q.ans || []).map(function (a) {
-      return String(a).trim().replace(/\s+/g, '').replace(/[−–—]/g, '-');
+  /* ---------- 选项/填空的判题与归一化 ---------- */
+  var SUP_MAP = {
+    '⁰': '0', '¹': '1', '²': '2', '³': '3', '⁴': '4',
+    '⁵': '5', '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9',
+    '⁻': '-', '⁺': '+'
+  };
+  P.normBlank = function (s) {
+    var str = String(s == null ? '' : s).trim();
+    // 全角 ASCII 转半角
+    str = str.replace(/[\uFF01-\uFF5E]/g, function (ch) {
+      return String.fromCharCode(ch.charCodeAt(0) - 0xFEE0);
     });
-    return targets.indexOf(val) !== -1;
+    // 上标数字序列转 ^...（如 10⁵ -> 10^5, 10⁻⁴ -> 10^-4）
+    str = str.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺]+/g, function (seq) {
+      var out = '^';
+      for (var i = 0; i < seq.length; i++) out += SUP_MAP[seq[i]] || seq[i];
+      return out;
+    });
+    return str
+      .replace(/[，,\s]/g, '')
+      .replace(/[−–—－]/g, '-')
+      .replace(/[×✕✖·•]/g, '*');
+  };
+
+  P.parseNum = function (raw) {
+    var s = P.normBlank(raw);
+    if (!s) return NaN;
+    var m = /^([+-]?\d+(?:\.\d+)?)[*xX]10\^([+-]?\d+)$/.exec(s);
+    if (m) return parseFloat(m[1]) * Math.pow(10, parseInt(m[2], 10));
+    m = /^([+-])?10\^([+-]?\d+)$/.exec(s);
+    if (m) return (m[1] === '-' ? -1 : 1) * Math.pow(10, parseInt(m[2], 10));
+    if (/^[+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?$/.test(s)) return Number(s);
+    m = /^([+-]?\d+(?:\.\d+)?)\/([+-]?\d+(?:\.\d+)?)$/.exec(s);
+    if (m) {
+      var d = parseFloat(m[2]);
+      return d !== 0 ? parseFloat(m[1]) / d : NaN;
+    }
+    return NaN;
+  };
+
+  P.matchBlank = function (expected, userInput) {
+    var cands = Array.isArray(expected) ? expected : [expected];
+    var nu = P.normBlank(userInput);
+    if (!nu) return false;
+    for (var i = 0; i < cands.length; i++) {
+      var nt = P.normBlank(cands[i]);
+      if (!nt) continue;
+      if (nt.toLowerCase() === nu.toLowerCase()) return true;
+      var bothPct = /%$/.test(nt) && /%$/.test(nu);
+      var tn = P.parseNum(bothPct ? nt.slice(0, -1) : nt);
+      var un = P.parseNum(bothPct ? nu.slice(0, -1) : nu);
+      if (isFinite(tn) && isFinite(un)) {
+        var tol = Math.max(1e-9, Math.abs(tn) * 1e-6);
+        if (Math.abs(tn - un) <= tol) return true;
+      }
+    }
+    return false;
+  };
+
+  P.formatAns = function (q) {
+    if (!q) return '';
+    if (q.form === 'sel') return 'ABCD'[q.ans];
+    var ans = q.ans || [];
+    var primary = function (a) { return Array.isArray(a) ? a[0] : String(a); };
+    if (ans.length <= 1) return ans.length ? primary(ans[0]) : '';
+    return ans.map(function (a, i) { return '第 ' + (i + 1) + ' 空：' + primary(a); }).join('；');
+  };
+
+  P.judgeSel = function (q, picked) { return picked === q.ans; };
+  P.judgeFillDetail = function (q, inputs) {
+    var ans = q.ans || [];
+    var arr = Array.isArray(inputs) ? inputs : [inputs];
+    if (q.unordered && ans.length > 1) {
+      var used = ans.map(function () { return false; });
+      var perBlank = ans.map(function (_, i) {
+        var val = arr[i] == null ? '' : arr[i];
+        for (var j = 0; j < ans.length; j++) {
+          if (!used[j] && P.matchBlank(ans[j], val)) {
+            used[j] = true;
+            return true;
+          }
+        }
+        return false;
+      });
+      return { ok: ans.length > 0 && perBlank.every(Boolean), perBlank: perBlank };
+    }
+    var perBlank = ans.map(function (exp, i) {
+      return P.matchBlank(exp, arr[i] == null ? '' : arr[i]);
+    });
+    return { ok: ans.length > 0 && perBlank.every(Boolean), perBlank: perBlank };
+  };
+  P.judgeFill = function (q, inputs) {
+    return P.judgeFillDetail(q, inputs).ok;
+  };
+  P.findFillTrap = function (q, vals, perBlank) {
+    if (!q || !q.traps) return '';
+    var keys = Object.keys(q.traps);
+    var arr = Array.isArray(vals) ? vals : [vals];
+    for (var i = 0; i < arr.length; i++) {
+      if (perBlank && perBlank[i]) continue;
+      var v = arr[i];
+      if (!v) continue;
+      for (var j = 0; j < keys.length; j++) {
+        var k = keys[j];
+        var m = /^(\d+):(.*)$/.exec(k);
+        if (m) {
+          if (parseInt(m[1], 10) !== i) continue;
+          if (P.matchBlank(m[2], v)) return q.traps[k];
+        } else if (P.matchBlank(k, v)) {
+          return q.traps[k];
+        }
+      }
+    }
+    return '';
   };
 })();

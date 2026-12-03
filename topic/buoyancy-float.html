@@ -159,9 +159,9 @@
       <span class="tag c">计算</span>
       <span class="tag" style="background:var(--seg-bg);color:var(--seg-fg)">填空</span>
     </div>
-    <div class="q-stem">一个物体漂浮在水面上，露出 1/3 的体积，则该物体的密度为 ______ kg/m³。（ρ水=1.0×10³ kg/m³）</div>
+    <div class="q-stem">一个物体漂浮在水面上，露出 1/3 的体积，则该物体的密度为 ______ kg/m³（结果保留整数）。（ρ水=1.0×10³ kg/m³）</div>
     <div class="q-fill">
-        <input type="text" placeholder="填答案" data-q="by-08" autocomplete="off">
+        <input type="text" placeholder="填答案" data-q="by-08" data-bi="0" autocomplete="off">
         <button class="btn primary sm" data-submit="by-08">提交</button>
       </div>
     <div class="q-fb" id="fb-by-08"></div>
@@ -190,7 +190,7 @@
 <script>
 (function(){
   var BY = {};
-  ([{"id":"by-03","topic":"buoyancy-float","cap":"e","form":"sel","stem":"一个物体漂浮在水面上，则（　　）","opts":["物体密度大于水","浮力大于重力","浮力等于重力","物体一定是空心的"],"ans":2,"why":"漂浮是平衡状态，浮力与重力二力平衡，F浮=G。同时 ρ物<ρ液。","traps":{"0":"漂浮说明 ρ物<ρ液。","1":"浮力大于重力会上浮，最终漂浮时相等。","3":"实心木块也能漂浮。"}},{"id":"by-07","topic":"buoyancy-float","cap":"e","form":"sel","stem":"把同一个鸡蛋分别放入清水和浓盐水中，鸡蛋在清水中沉底、在盐水中漂浮，则（　　）","opts":["清水中浮力大","盐水中浮力大","两次浮力一样大","无法比较"],"ans":1,"why":"清水中沉底：F浮<G；盐水中漂浮：F浮=G。所以盐水中的浮力更大。","traps":{"0":"沉底时浮力小于重力，漂浮时等于重力。","2":"两次浮力不相等。"}},{"id":"by-08","topic":"buoyancy-float","cap":"c","form":"fill","stem":"一个物体漂浮在水面上，露出 1/3 的体积，则该物体的密度为 ______ kg/m³。（ρ水=1.0×10³ kg/m³）","ans":["667"],"why":"漂浮时 F浮=G：ρ水gV排=ρ物gV物，V排=2/3V物，所以 ρ物=2/3ρ水≈667 kg/m³。","traps":{"333":"用了露出的 1/3 而不是浸入的 2/3。","1000":"露出了就不是水的密度。"}}]).forEach(function(q){ BY[q.id]=q; });
+  ([{"id":"by-03","topic":"buoyancy-float","cap":"e","form":"sel","stem":"一个物体漂浮在水面上，则（　　）","opts":["物体密度大于水","浮力大于重力","浮力等于重力","物体一定是空心的"],"ans":2,"why":"漂浮是平衡状态，浮力与重力二力平衡，F浮=G。同时 ρ物<ρ液。","traps":{"0":"漂浮说明 ρ物<ρ液。","1":"浮力大于重力会上浮，最终漂浮时相等。","3":"实心木块也能漂浮。"}},{"id":"by-07","topic":"buoyancy-float","cap":"e","form":"sel","stem":"把同一个鸡蛋分别放入清水和浓盐水中，鸡蛋在清水中沉底、在盐水中漂浮，则（　　）","opts":["清水中浮力大","盐水中浮力大","两次浮力一样大","无法比较"],"ans":1,"why":"清水中沉底：F浮<G；盐水中漂浮：F浮=G。所以盐水中的浮力更大。","traps":{"0":"沉底时浮力小于重力，漂浮时等于重力。","2":"两次浮力不相等。"}},{"id":"by-08","topic":"buoyancy-float","cap":"c","form":"fill","stem":"一个物体漂浮在水面上，露出 1/3 的体积，则该物体的密度为 ______ kg/m³（结果保留整数）。（ρ水=1.0×10³ kg/m³）","ans":["667"],"why":"漂浮时 F浮=G：ρ水gV排=ρ物gV物，V排=2/3V物，所以 ρ物=2/3ρ水≈667 kg/m³。","traps":{"333":"用了露出的 1/3 而不是浸入的 2/3。","1000":"露出了就不是水的密度。"}}]).forEach(function(q){ BY[q.id]=q; });
   window.__QS = BY;
 
   function escH(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
@@ -202,7 +202,24 @@
     var fb = document.getElementById('fb-'+qid);
     var done = false;
 
-    function show(ok, picked){
+    function findFillTrap(q, vals, perBlank){
+      if(window.PHY && PHY.findFillTrap) return PHY.findFillTrap(q, vals, perBlank);
+      if(!q.traps) return '';
+      var keys = Object.keys(q.traps);
+      for(var i=0;i<vals.length;i++){
+        if(perBlank && perBlank[i]) continue;
+        var v = vals[i];
+        if(!v) continue;
+        for(var j=0;j<keys.length;j++){
+          var k = keys[j], m = /^(d+):(.*)$/.exec(k);
+          if(m){ if(+m[1]!==i) continue; if(norm(m[2])===norm(v)) return q.traps[k]; }
+          else if(norm(k)===norm(v)) return q.traps[k];
+        }
+      }
+      return '';
+    }
+
+    function show(ok, picked, perBlank){
       done = true;
       if(window.PHY){
         PHY.record(qid, ok);
@@ -212,12 +229,14 @@
       fb.className = 'q-fb show ' + (ok?'ok':'no');
       var html = '<b>' + (ok?'✓ 答对了':'✗ 答错了') + '</b>' + escH(q.why);
       if(!ok && q.traps){
-        var tk = (q.form==='sel' && typeof picked==='number') ? picked : norm(picked||'');
-        var tip = q.traps[tk];
+        var tip = (q.form==='sel' && typeof picked==='number')
+          ? q.traps[picked]
+          : findFillTrap(q, Array.isArray(picked)?picked:[picked], perBlank);
         if(tip) html += '<div class="trap"><b>你这一项：</b>' + escH(tip) + '</div>';
       }
       if(!ok && q.form==='fill'){
-        html += '<div class="trap"><b>正确答案：</b>' + escH(q.ans.join(' / ')) + '</div>';
+        var ansTxt = (window.PHY && PHY.formatAns) ? PHY.formatAns(q) : q.ans.join(' / ');
+        html += '<div class="trap"><b>正确答案：</b>' + escH(ansTxt) + '</div>';
       }
       fb.innerHTML = html;
     }
@@ -241,19 +260,33 @@
         })(opts[i]);
       }
     } else {
-      var inp = box.querySelector('input');
+      var inps = Array.prototype.slice.call(box.querySelectorAll('input'));
       var btn = box.querySelector('[data-submit]');
       function submit(){
         if(done) return;
-        var v = inp.value;
-        if(!v.trim()) return;
-        var ok = (q.ans||[]).some(function(a){ return norm(a)===norm(v); });
-        inp.setAttribute('disabled','');
+        for(var k=0;k<inps.length;k++){
+          if(!inps[k].value.trim()){ inps[k].focus(); return; }
+        }
+        var vals = inps.map(function(el){ return el.value; });
+        var res = (window.PHY && PHY.judgeFillDetail)
+          ? PHY.judgeFillDetail(q, vals)
+          : { ok: (q.ans||[]).every(function(a,i){ return norm(Array.isArray(a)?a[0]:a)===norm(vals[i]||''); }),
+              perBlank: (q.ans||[]).map(function(a,i){ return norm(Array.isArray(a)?a[0]:a)===norm(vals[i]||''); }) };
+        inps.forEach(function(el, i){
+          el.setAttribute('disabled','');
+          el.classList.add(res.perBlank[i] ? 'right' : 'wrong');
+        });
         if(btn) btn.style.display='none';
-        show(ok, v);
+        show(res.ok, vals, res.perBlank);
       }
       if(btn) btn.addEventListener('click', submit);
-      if(inp) inp.addEventListener('keydown', function(e){ if(e.key==='Enter') submit(); });
+      inps.forEach(function(inp, idx){
+        inp.addEventListener('keydown', function(e){
+          if(e.key!=='Enter') return;
+          if(idx < inps.length - 1 && !inps[idx + 1].value.trim()){ inps[idx + 1].focus(); return; }
+          submit();
+        });
+      });
     }
   };
 })();

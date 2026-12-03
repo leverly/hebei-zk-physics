@@ -25,8 +25,8 @@
 /* 21 个必做实验（2022 课标 4.1 测量类 9 + 4.2 探究类 12） */
 export const EXPERIMENTS = [
   // 测量类 9
-  { id: 'E01', name: '用托盘天平测量物体的质量', kind: 'measure', topic: 'mass', book: '9' },
-  { id: 'E02', name: '测量固体和液体的密度', kind: 'measure', topic: 'density', book: '9' },
+  { id: 'E01', name: '用托盘天平测量物体的质量', kind: 'measure', topic: 'mass', book: '8a' },
+  { id: 'E02', name: '测量固体和液体的密度', kind: 'measure', topic: 'density', book: '8a' },
   { id: 'E03', name: '用常见温度计测量温度', kind: 'measure', topic: 'states', book: '8a' },
   { id: 'E04', name: '用刻度尺测量长度，用表测量时间', kind: 'measure', topic: 'motion-basic', book: '8a' },
   { id: 'E05', name: '测量物体运动的速度', kind: 'measure', topic: 'speed', book: '8a' },
