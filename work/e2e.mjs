@@ -73,7 +73,7 @@ try {
   // ---------- 页面基础 ----------
   const PAGES = [
     ['index.html', '河北中考物理'], ['map.html', '知识地图'],
-    ['drill.html', '练题'], ['experiment.html', '必做实验'],
+    ['drill.html', '练题'], ['experiment.html', '实验探究'],
     ['calc.html', '计算'], ['draw.html', '作图自查'],
     ['wrong.html', '错题本'], ['stats.html', '学情诊断'],
   ];
@@ -230,10 +230,10 @@ try {
 
   // ---------- 练题筛选 ----------
   await goto('drill.html');
-  t('初始计数 183', await ev('document.querySelector("#cnt").textContent') === '183');
+  t('初始计数 241', await ev('document.querySelector("#cnt").textContent') === '241');
   await ev('document.querySelector(\'[data-cap="c"]\').click()'); await sleep(150);
   const cN = await ev('document.querySelector("#cnt").textContent');
-  t('按「计算」筛选', +cN > 0 && +cN < 183, cN + ' 题');
+  t('按「计算」筛选', +cN > 0 && +cN < 241, cN + ' 题');
   await ev('document.querySelector(\'[data-form="fill"]\').click()'); await sleep(150);
   const cfN = await ev('document.querySelector("#cnt").textContent');
   t('叠加「填空」筛选', +cfN <= +cN, cfN + ' 题');
@@ -244,18 +244,44 @@ try {
   // ---------- 实验与计算 ----------
   await goto('experiment.html');
   t('实验 21 条', await ev('document.querySelectorAll(".exp-item").length') === 21);
-  t('实验分两个 tab（测量/探究）', await ev('document.querySelectorAll("[data-exp-tab]").length') === 3);
+  t('实验分四个 tab（纸面大题/测量/探究/得分点）', await ev('document.querySelectorAll("[data-exp-tab]").length') === 4);
   // 分页：切换 tab 后能看到探究类
   await ev('document.querySelector(\'[data-exp-tab="inquiry"]\').click()');
   await sleep(250);
   t('切到探究类有内容', await ev('document.querySelectorAll(\'[data-exp-panel="inquiry"] .exp-item\').length') === 12);
+  // 切回纸面探究大题并测试 ex-01 连问提交判对
+  await ev('document.querySelector(\'[data-exp-tab="papers"]\').click()');
+  await sleep(250);
+  t('纸面探究大题 12 篇', await ev('document.querySelectorAll(\'[data-exp-panel="papers"] .q\').length') === 12);
+  await ev(`(function(){
+    var q = document.querySelector('.q[data-qid="ex-01"]');
+    var vals = ['62.4', '2.6', '偏大', 'm1+m2-m3'];
+    var inps = q.querySelectorAll('input');
+    inps.forEach(function(el, i){ el.value = vals[i]; });
+    q.querySelector('[data-submit="ex-01"]').click();
+  })()`);
+  await sleep(250);
+  t('实验连问大题 ex-01 全对判对', await ev('document.querySelector("#fb-ex-01").classList.contains("ok")'));
+
   await goto('calc.html');
   t('计算 4 个模型卡', await ev('document.querySelectorAll(".model-card").length') === 4);
+  // 测试 ca-01 四段式：选原始公式 + 填 3 连问值 → 判对且显示四段标准解
+  await ev(`(function(){
+    var q = document.querySelector('.q[data-qid="ca-01"]');
+    q.querySelector('.calc-fopt[data-fi="0"]').click();
+    var vals = ['1000', '2', '1300'];
+    q.querySelectorAll('input').forEach(function(el, i){ el.value = vals[i]; });
+    q.querySelector('[data-submit="ca-01"]').click();
+  })()`);
+  await sleep(250);
+  t('压轴计算 ca-01 原始公式自检通过', await ev('document.querySelector("#ffb-ca-01").textContent.includes("✓")'));
+  t('压轴计算 ca-01 三问判对且展开四段标准解',
+    await ev('document.querySelector("#fb-ca-01").classList.contains("ok") && !!document.querySelector("#fb-ca-01 .calc-steps4")'));
   // 模型切换：点第二个模型，只显示它的题
   await ev('document.querySelectorAll(".model-card")[1].click()');
   await sleep(300);
   t('点模型卡切换面板', await ev('document.querySelectorAll(".tab-panel.on").length') === 1);
-  t('切换后题数变化', await ev('document.querySelectorAll(".tab-panel.on .q").length') > 0);
+  t('切换后题数变化', await ev('document.querySelectorAll(".tab-panel.on .q").length') === 4);
   t('四段式 4 格', await ev('document.querySelectorAll(".seg4 div").length') === 4);
 
   // ---------- 错题回流：答错 → 错题本出现 ----------

@@ -12,6 +12,9 @@ import { EXPERIMENTS } from './src/exams.mjs';
 import { QUESTIONS as QUESTIONS1 } from './src/questions.mjs';
 import { QUESTIONS2 } from './src/questions2.mjs';
 import { QUESTIONS_VISUAL } from './src/questions-visual.mjs';
+import { QUESTIONS_EXP } from './src/questions-exp.mjs';
+import { QUESTIONS_CALC } from './src/questions-calc.mjs';
+import { QUESTIONS_HARD } from './src/questions-hard.mjs';
 import { DRAWINGS } from './src/drawings.mjs';
 import { LESSONS } from './src/lessons.mjs';
 import {
@@ -20,7 +23,7 @@ import {
 } from './work/charts.mjs';
 import { renderDiagram, DIAGRAM_CSS } from './work/diagrams.mjs';
 
-const QUESTIONS = [...QUESTIONS1, ...QUESTIONS2, ...QUESTIONS_VISUAL];
+const QUESTIONS = [...QUESTIONS1, ...QUESTIONS2, ...QUESTIONS_VISUAL, ...QUESTIONS_EXP, ...QUESTIONS_CALC, ...QUESTIONS_HARD];
 const SVG_MAP = {};
 for (const q of QUESTIONS) {
   if (q.diagram) SVG_MAP[q.id] = renderDiagram(q.diagram);
@@ -399,6 +402,37 @@ function localCss() {
   margin-bottom:5px;font-weight:700}
 .seg4 span{font-size:.78rem;color:var(--text-2);line-height:1.55}
 
+/* ---------- 阶段三：连问实验探究 & 四段式多问计算 ---------- */
+.q-title{font-size:15px;font-weight:720;margin-bottom:6px;color:var(--text)}
+.q-parts{display:grid;gap:10px;margin-top:12px}
+.q-part{padding:11px 14px;border:1px solid var(--border);border-radius:var(--r-sm);background:var(--bg-2)}
+.q-part-p{font-size:13.5px;line-height:1.75;color:var(--text);margin-bottom:8px}
+.q-part-lab{display:inline-block;font-family:var(--mono);font-weight:750;color:var(--accent);margin-right:6px}
+.q-part-inps{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.q-part-inps input{flex:1;min-width:120px;max-width:220px;padding:7px 11px;border:1px solid var(--border-2);
+  border-radius:8px;background:var(--surface);color:var(--text);font-size:13.5px}
+.q-part-inps input.right{border-color:var(--ok);background:var(--ok-soft)}
+.q-part-inps input.wrong{border-color:var(--rose);background:var(--rose-soft)}
+.calc-stage{margin-top:12px;padding:11px 14px;border:1px solid var(--border);border-radius:var(--r-sm);background:var(--bg-2)}
+.calc-st-h{font-size:12px;font-weight:720;color:var(--accent);letter-spacing:.02em;margin-bottom:7px}
+.calc-fopts{display:grid;gap:7px}
+.calc-fopt{text-align:left;padding:8px 12px;border:1px solid var(--border-2);border-radius:8px;
+  background:var(--surface);color:var(--text);font-size:13px;font-family:var(--mono);cursor:pointer;
+  transition:.15s var(--ease)}
+.calc-fopt:hover{border-color:var(--accent)}
+.calc-fopt.right{border-color:var(--ok);background:var(--ok-soft);color:var(--ok);font-weight:650}
+.calc-fopt.wrong{border-color:var(--rose);background:var(--rose-soft);color:var(--rose)}
+.calc-ffb{font-size:12px;margin-top:6px;line-height:1.5}
+.calc-unit{margin-top:10px;padding:9px 13px;border-left:3px solid var(--gold);border-radius:6px;
+  background:var(--bg-2);font-size:12.5px;color:var(--text-2);line-height:1.65}
+.calc-unit b{color:var(--gold);margin-right:4px}
+.calc-steps4{margin-top:10px;padding:11px 13px;border:1px solid var(--border);border-radius:8px;
+  background:var(--surface);display:grid;gap:5px;font-size:12.8px;line-height:1.65;color:var(--text-2)}
+.calc-steps4 b{color:var(--accent);margin-right:6px}
+.calc-var{margin-top:8px;padding:8px 12px;border-radius:8px;background:var(--accent-soft);
+  font-size:12.5px;line-height:1.6;color:var(--text)}
+.calc-var b{color:var(--accent);margin-right:4px}
+
 /* ---------- 首页模块卡 ---------- */
 .feature-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
 .feature{display:block;text-decoration:none;background:var(--surface);border:1px solid var(--border);
@@ -663,7 +697,7 @@ const cockpitScript = (totalQ) => `
     set('tRate', t.seen ? Math.round(t.rate*100)+'%' : '—');
     /* 进度条表示「题池覆盖度」，不是正确率——
        只做过几题时正确率会是 0%，进度条不动，看起来像坏的。 */
-    var pct = Math.round(t.covered / ${totalQ} * 100);
+    var pct = t.covered ? Math.max(1, Math.round(t.covered / ${totalQ} * 100)) : 0;
     var bar = document.getElementById('tBar');
     if(bar) bar.style.width = Math.min(100, pct) + '%';
   }
@@ -1023,32 +1057,64 @@ function drawingCardScript(cards) {
 `;
 }
 
-/* 单题 HTML（知识点页与练题页共用结构） */
+/* 单题 HTML（知识点页、实验页、计算页共用结构） */
 function renderQuestion(q) {
-  const fillCount = q.form === 'fill' ? Math.max(1, (q.ans || []).length) : 0;
-  const fillInputs = fillCount > 1
-    ? Array.from({ length: fillCount }, (_, i) =>
-        `<label class="q-blank"><span class="q-blab">第 ${i + 1} 空</span><input type="text" placeholder="填第 ${i + 1} 空" data-q="${q.id}" data-bi="${i}" autocomplete="off"></label>`
-      ).join('')
-    : `<input type="text" placeholder="填答案" data-q="${q.id}" data-bi="0" autocomplete="off">`;
-  const optsHtml = q.form === 'sel'
-    ? `<div class="q-opts">${q.opts.map((o, i) => `
+  let bodyHtml = '';
+  if (q.form === 'sel') {
+    bodyHtml = `<div class="q-opts">${q.opts.map((o, i) => `
         <div class="q-opt" data-i="${i}" data-q="${q.id}">
           <span class="oi">${'ABCD'[i]}</span><span>${esc(o)}</span>
-        </div>`).join('')}</div>`
-    : `<div class="q-fill">
+        </div>`).join('')}</div>`;
+  } else if (q.form === 'exp' || q.form === 'calc') {
+    let bi = 0;
+    const partsHtml = (q.parts || []).map((p) => {
+      const nBlanks = Math.max(1, (p.prompt.match(/_{3,}/g) || []).length);
+      const inps = Array.from({ length: nBlanks }, (_, k) => {
+        const idx = bi++;
+        const ph = nBlanks > 1 ? `填第 ${k + 1} 空` : `填 ${p.label} 答案`;
+        return `<input type="text" placeholder="${ph}" data-q="${q.id}" data-bi="${idx}" autocomplete="off">`;
+      }).join('');
+      return `<div class="q-part">
+        <div class="q-part-p"><span class="q-part-lab">${esc(p.label)}</span>${esc(p.prompt)}</div>
+        <div class="q-part-inps">${inps}</div>
+      </div>`;
+    }).join('');
+    const calcTop = q.form === 'calc' ? `
+      <div class="calc-stage">
+        <div class="calc-st-h">① 先选原始公式（点击自检）</div>
+        <div class="calc-fopts">${(q.formulaOpts || []).map((f, i) =>
+          `<button type="button" class="calc-fopt" data-fq="${q.id}" data-fi="${i}">${esc(f)}</button>`
+        ).join('')}</div>
+        <div class="calc-ffb" id="ffb-${q.id}"></div>
+      </div>
+      ${q.unitCheck ? `<div class="calc-unit"><b>② 单位自检：</b>${esc(q.unitCheck)}</div>` : ''}
+      <div class="calc-st-h" style="margin-top:12px">③ 分问填值（提交后核对 ④ 四段标准解）</div>` : '';
+    bodyHtml = `${calcTop}<div class="q-parts">${partsHtml}</div>
+      <div class="q-fill" style="margin-top:12px">
+        <button class="btn primary sm" data-submit="${q.id}">提交全部小问</button>
+      </div>`;
+  } else {
+    const fillCount = Math.max(1, (q.ans || []).length);
+    const fillInputs = fillCount > 1
+      ? Array.from({ length: fillCount }, (_, i) =>
+          `<label class="q-blank"><span class="q-blab">第 ${i + 1} 空</span><input type="text" placeholder="填第 ${i + 1} 空" data-q="${q.id}" data-bi="${i}" autocomplete="off"></label>`
+        ).join('')
+      : `<input type="text" placeholder="填答案" data-q="${q.id}" data-bi="0" autocomplete="off">`;
+    bodyHtml = `<div class="q-fill">
         ${fillInputs}
         <button class="btn primary sm" data-submit="${q.id}">提交</button>
       </div>`;
+  }
   return `<div class="q" data-qid="${q.id}">
     <div class="q-head">
       <span class="q-id">${q.id}</span>
       <span class="tag ${q.cap}">${CAP_NAME[q.cap]}</span>
       <span class="tag" style="background:var(--seg-bg);color:var(--seg-fg)">${FORM_NAME[q.form]}</span>
     </div>
+    ${q.title ? `<div class="q-title">${esc(q.title)}</div>` : ''}
     <div class="q-stem">${esc(q.stem)}</div>
     ${q.diagram ? renderDiagram(q.diagram) : ''}
-    ${optsHtml}
+    ${bodyHtml}
     <div class="q-fb" id="fb-${q.id}"></div>
   </div>`;
 }
@@ -1103,11 +1169,40 @@ const questionScriptBody = (qs) => `
           : findFillTrap(q, Array.isArray(picked)?picked:[picked], perBlank);
         if(tip) html += '<div class="trap"><b>你这一项：</b>' + escH(tip) + '</div>';
       }
-      if(!ok && q.form==='fill'){
+      if(!ok && q.form!=='sel'){
         var ansTxt = (window.PHY && PHY.formatAns) ? PHY.formatAns(q) : q.ans.join(' / ');
         html += '<div class="trap"><b>正确答案：</b>' + escH(ansTxt) + '</div>';
       }
+      if(q.form==='calc' && q.steps4){
+        html += '<div class="calc-steps4">'
+          + '<div><b>① 公式</b>' + escH(q.steps4.formula) + '</div>'
+          + '<div><b>② 代入</b>' + escH(q.steps4.sub) + '</div>'
+          + '<div><b>③ 结果</b>' + escH(q.steps4.result) + '</div>'
+          + '<div><b>④ 答</b>' + escH(q.steps4.answer) + '</div>'
+          + '</div>';
+        if(q.variant) html += '<div class="calc-var"><b>变式思考：</b>' + escH(q.variant) + '</div>';
+      }
       fb.innerHTML = html;
+    }
+
+    if(q.form==='calc'){
+      var fbtns = box.querySelectorAll('.calc-fopt');
+      var ffb = document.getElementById('ffb-'+qid);
+      fbtns.forEach(function(b){
+        b.addEventListener('click', function(){
+          var fi = +b.dataset.fi;
+          var fok = (fi === q.formulaAns);
+          fbtns.forEach(function(x, k){
+            x.classList.remove('right','wrong');
+            if(k===q.formulaAns) x.classList.add('right');
+            else if(k===fi) x.classList.add('wrong');
+          });
+          if(ffb){
+            ffb.style.color = fok ? 'var(--ok)' : 'var(--rose)';
+            ffb.textContent = fok ? '✓ 原始公式选对了，继续核对单位并填值。' : '✗ 公式有误，已标绿正确原始公式组合。';
+          }
+        });
+      });
     }
 
     if(q.form==='sel'){
@@ -1175,7 +1270,7 @@ const questionScript = (qs) => questionScriptBody(qs) + `
 function buildDrill() {
   const themeOpts = ['全部', '物质', '运动与相互作用', '能量', '综合'];
   const capOpts = [['all', '全部'], ['k', '识记辨析'], ['e', '理解应用'], ['x', '实验探究'], ['c', '计算'], ['d', '作图']];
-  const formOpts = [['all', '全部'], ['sel', '选择'], ['fill', '填空']];
+  const formOpts = [['all', '全部'], ['sel', '选择'], ['fill', '填空'], ['exp', '实验探究'], ['calc', '计算']];
 
   const body = `
 <div class="page-head">
@@ -1234,6 +1329,7 @@ function buildDrill() {
   var TOPICS = ${JSON.stringify(TOPICS.map((t) => ({ id: t.id, name: t.name, theme: t.theme })))};
   var TMAP = {}; TOPICS.forEach(function(t){ TMAP[t.id]=t; });
   var CAP = ${JSON.stringify(CAP_NAME)};
+  var FORM = ${JSON.stringify(FORM_NAME)};
   var state = { theme:'all', cap:'all', form:'all', list:[], idx:0, ok:0, answered:false };
 
   function $(s){ return document.querySelector(s); }
@@ -1288,25 +1384,67 @@ function buildDrill() {
     $('#nextBtn').style.display='none';
 
     var t = TMAP[q.topic]||{};
-    var fillCount = q.form==='fill' ? Math.max(1, (q.ans||[]).length) : 0;
-    var fillHtml = fillCount > 1
-      ? (q.ans||[]).map(function(_, i){
-          return '<label class="q-blank"><span class="q-blab">第 '+(i+1)+' 空</span><input type="text" placeholder="填第 '+(i+1)+' 空" data-bi="'+i+'" autocomplete="off"></label>';
-        }).join('')
-      : '<input type="text" placeholder="填答案" data-bi="0" autocomplete="off">';
-    var optsHtml = q.form==='sel'
-      ? '<div class="q-opts">'+q.opts.map(function(o,i){
-          return '<div class="q-opt" data-i="'+i+'"><span class="oi">'+'ABCD'[i]+'</span><span>'+esc(o)+'</span></div>';
-        }).join('')+'</div>'
-      : '<div class="q-fill">'+fillHtml+'<button class="btn primary sm" id="subBtn">提交</button></div>';
+    var optsHtml = '';
+    if(q.form==='sel'){
+      optsHtml = '<div class="q-opts">'+q.opts.map(function(o,i){
+        return '<div class="q-opt" data-i="'+i+'"><span class="oi">'+'ABCD'[i]+'</span><span>'+esc(o)+'</span></div>';
+      }).join('')+'</div>';
+    } else if(q.form==='exp' || q.form==='calc'){
+      var bi = 0;
+      var partsHtml = (q.parts||[]).map(function(p){
+        var ms = p.prompt.match(/_{3,}/g);
+        var nb = Math.max(1, ms ? ms.length : 0);
+        var inpsH = '';
+        for(var k=0;k<nb;k++){
+          var ph = nb>1 ? ('填第 '+(k+1)+' 空') : ('填 '+p.label+' 答案');
+          inpsH += '<input type="text" placeholder="'+ph+'" data-bi="'+(bi++)+'" autocomplete="off">';
+        }
+        return '<div class="q-part"><div class="q-part-p"><span class="q-part-lab">'+esc(p.label)+'</span>'+esc(p.prompt)+'</div><div class="q-part-inps">'+inpsH+'</div></div>';
+      }).join('');
+      var calcTop = q.form==='calc'
+        ? '<div class="calc-stage"><div class="calc-st-h">① 先选原始公式（点击自检）</div><div class="calc-fopts">'
+          + (q.formulaOpts||[]).map(function(f,i){ return '<button type="button" class="calc-fopt" data-fi="'+i+'">'+esc(f)+'</button>'; }).join('')
+          + '</div><div class="calc-ffb" id="ffbx"></div></div>'
+          + (q.unitCheck ? '<div class="calc-unit"><b>② 单位自检：</b>'+esc(q.unitCheck)+'</div>' : '')
+          + '<div class="calc-st-h" style="margin-top:12px">③ 分问填值（提交后核对 ④ 四段标准解）</div>'
+        : '';
+      optsHtml = calcTop + '<div class="q-parts">'+partsHtml+'</div><div class="q-fill" style="margin-top:12px"><button class="btn primary sm" id="subBtn">提交全部小问</button></div>';
+    } else {
+      var fillCount = Math.max(1, (q.ans||[]).length);
+      var fillHtml = fillCount > 1
+        ? (q.ans||[]).map(function(_, i){
+            return '<label class="q-blank"><span class="q-blab">第 '+(i+1)+' 空</span><input type="text" placeholder="填第 '+(i+1)+' 空" data-bi="'+i+'" autocomplete="off"></label>';
+          }).join('')
+        : '<input type="text" placeholder="填答案" data-bi="0" autocomplete="off">';
+      optsHtml = '<div class="q-fill">'+fillHtml+'<button class="btn primary sm" id="subBtn">提交</button></div>';
+    }
 
     $('#qhost').innerHTML = '<div class="q"><div class="q-head">'
       + '<span class="q-id">'+q.id+'</span>'
       + '<span class="tag '+q.cap+'">'+CAP[q.cap]+'</span>'
-      + '<span class="tag" style="background:var(--seg-bg);color:var(--seg-fg)">'+(q.form==='sel'?'选择':'填空')+'</span>'
+      + '<span class="tag" style="background:var(--seg-bg);color:var(--seg-fg)">'+(FORM[q.form]||q.form)+'</span>'
       + '<a class="tag" href="topic/'+q.topic+'.html" style="background:var(--bg-3);color:var(--text-2);text-decoration:none">'+esc(t.name||q.topic)+'</a>'
-      + '</div><div class="q-stem">'+esc(q.stem)+'</div>'+(SVG_MAP[q.id]||'')+optsHtml
+      + '</div>'+(q.title?'<div class="q-title">'+esc(q.title)+'</div>':'')+'<div class="q-stem">'+esc(q.stem)+'</div>'+(SVG_MAP[q.id]||'')+optsHtml
       + '<div class="q-fb" id="fbx"></div></div>';
+
+    if(q.form==='calc'){
+      var fbtns = document.querySelectorAll('#qhost .calc-fopt');
+      var ffb = $('#ffbx');
+      fbtns.forEach(function(b){
+        b.addEventListener('click', function(){
+          var fi = +b.dataset.fi, fok = (fi === q.formulaAns);
+          fbtns.forEach(function(x, k){
+            x.classList.remove('right','wrong');
+            if(k===q.formulaAns) x.classList.add('right');
+            else if(k===fi) x.classList.add('wrong');
+          });
+          if(ffb){
+            ffb.style.color = fok ? 'var(--ok)' : 'var(--rose)';
+            ffb.textContent = fok ? '✓ 原始公式选对了，继续核对单位并填值。' : '✗ 公式有误，已标绿正确原始公式组合。';
+          }
+        });
+      });
+    }
 
     var fb = $('#fbx');
     function findFillTrap(vals, perBlank){
@@ -1328,9 +1466,18 @@ function buildDrill() {
           : findFillTrap(Array.isArray(picked)?picked:[picked], perBlank);
         if(tip) h += '<div class="trap"><b>你这一项：</b>'+esc(tip)+'</div>';
       }
-      if(!ok && q.form==='fill'){
+      if(!ok && q.form!=='sel'){
         var ansTxt = (window.PHY && PHY.formatAns) ? PHY.formatAns(q) : q.ans.join(' / ');
         h += '<div class="trap"><b>正确答案：</b>'+esc(ansTxt)+'</div>';
+      }
+      if(q.form==='calc' && q.steps4){
+        h += '<div class="calc-steps4">'
+          + '<div><b>① 公式</b>' + esc(q.steps4.formula) + '</div>'
+          + '<div><b>② 代入</b>' + esc(q.steps4.sub) + '</div>'
+          + '<div><b>③ 结果</b>' + esc(q.steps4.result) + '</div>'
+          + '<div><b>④ 答</b>' + esc(q.steps4.answer) + '</div>'
+          + '</div>';
+        if(q.variant) h += '<div class="calc-var"><b>变式思考：</b>' + esc(q.variant) + '</div>';
       }
       fb.innerHTML = h;
       $('#okn').textContent = state.ok;
@@ -1747,6 +1894,7 @@ function buildStats() {
 function buildExperiment() {
   const measure = EXPERIMENTS.filter((e) => e.kind === 'measure');
   const inquiry = EXPERIMENTS.filter((e) => e.kind === 'inquiry');
+  const expQs = QUESTIONS.filter((q) => q.form === 'exp');
 
   const item = (e, idx) => {
     const t = TOPIC_BY_ID.get(e.topic);
@@ -1789,20 +1937,29 @@ function buildExperiment() {
   ], { size: 140, stroke: 20, center: EXPERIMENTS.length, centerSub: '个必做' })}
   <div class="exp-op-note">
     <div class="note" style="margin:0">
-      <b>实验操作考 8 分</b>：10 分钟现场动手，从省级题库抽题或各市自命题。
-      考查七项——方案设计、仪器选择组装、操作规范、现象观察、数据记录处理、报告填写、过程分析反思。
-      <b>不是纸面题</b>，所以这里只给清单和要点，不做模拟。
+      <b>纸面实验探究 12 分 + 现场操作考 8 分</b>：
+      下方「纸面探究大题（${expQs.length} 篇）」支持连问在线作答与逐空判分，覆盖电路故障、滑变选型、误差分析与 2025 卷特殊法拓展问；
+      另附 ${EXPERIMENTS.length} 个课标必做实验清单与操作考通用得分点。
     </div>
   </div>
 </div>
 
 <div id="expTabs">
   <div class="tabs">
-    <button class="tab-btn on" data-exp-tab="measure">测量类<span class="cnt">${measure.length}</span></button>
+    <button class="tab-btn on" data-exp-tab="papers">纸面探究大题<span class="cnt">${expQs.length}</span></button>
+    <button class="tab-btn" data-exp-tab="measure">测量类<span class="cnt">${measure.length}</span></button>
     <button class="tab-btn" data-exp-tab="inquiry">探究类<span class="cnt">${inquiry.length}</span></button>
     <button class="tab-btn" data-exp-tab="points">通用得分点</button>
   </div>
-  <div class="tab-panel on" data-exp-panel="measure">
+  <div class="tab-panel on" data-exp-panel="papers">
+    <div class="theme-banner" style="--tc:var(--c-elec)">
+      <span class="tb-icon">📝</span>
+      <div><b>河北中考纸面实验探究大题（连问在线作答）</b><p>每篇 3–4 连问，全部填完后统一提交，逐空标绿/标红并记录错题本与学情诊断。</p></div>
+      <span class="tb-cnt">${expQs.length}<small>篇大题</small></span>
+    </div>
+    ${expQs.map((q) => renderQuestion(q)).join('')}
+  </div>
+  <div class="tab-panel" data-exp-panel="measure">
     ${panel(measure, '测量类', '--c-mech', '📏', '用仪器测出某个物理量的值。考读数规则与数据处理。', 1)}
   </div>
   <div class="tab-panel" data-exp-panel="inquiry">
@@ -1852,8 +2009,8 @@ function buildExperiment() {
 })();
 `;
   return page({
-    title: '必做实验', desc: `课标要求的 ${EXPERIMENTS.length} 个学生必做实验清单与操作考要点。`,
-    active: 'experiment', body, base: '', script,
+    title: '实验探究与必做实验', desc: `${expQs.length} 篇河北中考完整连问实验探究大题 + ${EXPERIMENTS.length} 个课标必做实验清单。`,
+    active: 'experiment', body, base: '', script: questionScript(expQs) + script,
     clientScript: CLIENT_TABS,
   });
 }
@@ -1890,10 +2047,10 @@ function buildCalc() {
     },
   ];
 
-  /* 每个模型对应的题：按考点 + 计算能力点筛 */
+  /* 每个模型对应的真·四段式多问计算题 */
   for (const m of MODELS) {
-    m.qs = QUESTIONS.filter((q) => m.topics.includes(q.topic) || (q.cap === 'c' && m.topics.includes(q.topic)));
-    if (!m.qs.length) m.qs = QUESTIONS.filter((q) => q.cap === 'c').slice(0, 3);
+    m.qs = QUESTIONS.filter((q) => q.form === 'calc' && q.model === m.id);
+    if (!m.qs.length) m.qs = QUESTIONS.filter((q) => m.topics.includes(q.topic));
   }
   const allCalcQ = QUESTIONS.filter((q) => q.cap === 'c');
 

@@ -13,12 +13,15 @@ import { EXPERIMENTS } from './src/exams.mjs';
 import { QUESTIONS as QUESTIONS1 } from './src/questions.mjs';
 import { QUESTIONS2 } from './src/questions2.mjs';
 import { QUESTIONS_VISUAL } from './src/questions-visual.mjs';
+import { QUESTIONS_EXP } from './src/questions-exp.mjs';
+import { QUESTIONS_CALC } from './src/questions-calc.mjs';
+import { QUESTIONS_HARD } from './src/questions-hard.mjs';
 import { DRAWINGS } from './src/drawings.mjs';
 import { LESSONS } from './src/lessons.mjs';
 import { NAV } from './work/shell.mjs';
 import { renderDiagram } from './work/diagrams.mjs';
 
-const QUESTIONS = [...QUESTIONS1, ...QUESTIONS2, ...QUESTIONS_VISUAL];
+const QUESTIONS = [...QUESTIONS1, ...QUESTIONS2, ...QUESTIONS_VISUAL, ...QUESTIONS_EXP, ...QUESTIONS_CALC, ...QUESTIONS_HARD];
 
 const __dir = dirname(fileURLToPath(import.meta.url));
 let fail = 0, pass = 0;
@@ -134,7 +137,7 @@ ok(blankMismatch.length === 0, '填空题题干空数与答案数组长度一致
 
 /* 源码静态检查：traps 对象不得有重复键 */
 const dupTrapKeys = [];
-for (const rel of ['src/questions.mjs', 'src/questions2.mjs', 'src/questions-visual.mjs']) {
+for (const rel of ['src/questions.mjs', 'src/questions2.mjs', 'src/questions-visual.mjs', 'src/questions-hard.mjs']) {
   const raw = readFileSync(join(__dir, rel), 'utf8');
   for (const m of raw.matchAll(/id:\s*'([^']+)'[\s\S]*?traps:\s*\{([\s\S]*?)\}\s*\}/g)) {
     const qid = m[1], body = m[2];
@@ -170,6 +173,30 @@ const se01 = QUESTIONS.find((q) => q.id === 'se-01');
 ok(PHY.findFillTrap(se01, ['6', '2'], [false, true]) === ''
   && PHY.findFillTrap(se01, ['0.2', '6'], [true, false]).includes('全部电压'),
   '多空题按空位匹配错因，避免跨空误提示');
+
+/* 阶段三：完整连问实验探究（exp）与四段式多问计算（calc）专项校验 */
+const expQs = QUESTIONS.filter((q) => q.form === 'exp');
+ok(expQs.length >= 12, '完整连问实验探究大题 ≥ 12 篇', `${expQs.length} 篇`);
+const badExp = expQs.filter((q) => {
+  if (!Array.isArray(q.parts) || q.parts.length < 3 || q.parts.length > 4) return true;
+  const blanks = q.parts.reduce((s, p) => s + Math.max(1, (p.prompt.match(/_{3,}/g) || []).length), 0);
+  return blanks !== (q.ans || []).length;
+});
+ok(badExp.length === 0, '实验探究大题均为 3–4 连问且小问空数与答案长度一致', badExp.map((q) => q.id).join(','));
+
+const calcQs = QUESTIONS.filter((q) => q.form === 'calc');
+ok(calcQs.length >= 16, '四段式多问压轴计算题 ≥ 16 题', `${calcQs.length} 题`);
+const badCalc = calcQs.filter((q) => {
+  if (!['mech', 'elec', 'heat', 'force'].includes(q.model)) return true;
+  if (!Array.isArray(q.formulaOpts) || q.formulaOpts.length < 3) return true;
+  if (!(Number.isInteger(q.formulaAns) && q.formulaAns >= 0 && q.formulaAns < q.formulaOpts.length)) return true;
+  if (!q.unitCheck || !q.steps4 || !q.steps4.formula || !q.steps4.sub || !q.steps4.result || !q.steps4.answer) return true;
+  if (!Array.isArray(q.parts) || q.parts.length < 3) return true;
+  const blanks = q.parts.reduce((s, p) => s + Math.max(1, (p.prompt.match(/_{3,}/g) || []).length), 0);
+  return blanks !== (q.ans || []).length;
+});
+ok(badCalc.length === 0, '压轴计算题均含四段式字段、原始公式选项与 3 连问', badCalc.map((q) => q.id).join(','));
+ok(QUESTIONS_HARD.length >= 30, '高难拉分单选与高频漏点题 ≥ 30 题', `${QUESTIONS_HARD.length} 题`);
 
 /* 作图自查卡完整性与 SVG 合法性 */
 ok(DRAWINGS.length >= 8, `作图自查卡数量充足`, `${DRAWINGS.length} 张`);
@@ -307,9 +334,9 @@ for (const t of TOPICS) {
   // 只数 DOM 里的题目容器，不能数注入脚本里的选择器字符串
   const injected = (src.match(/<div class="q" data-qid="/g) || []).length;
   ok(injected === qs.length, `topic/${t.id}.html 的题数 = 该考点题数`, `${injected} vs ${qs.length}`);
-  const expectedInputs = qs.filter((q) => q.form === 'fill').reduce((a, q) => a + q.ans.length, 0);
+  const expectedInputs = qs.filter((q) => q.form !== 'sel').reduce((a, q) => a + q.ans.length, 0);
   const actualInputs = (src.match(/data-bi="/g) || []).length;
-  ok(actualInputs === expectedInputs, `topic/${t.id}.html 填空输入框数 = 总空数`, `${actualInputs} vs ${expectedInputs}`);
+  ok(actualInputs === expectedInputs, `topic/${t.id}.html 填空/连问输入框数 = 总空数`, `${actualInputs} vs ${expectedInputs}`);
   ok(src.includes('核心公式') || src.includes('关键结论'), `topic/${t.id}.html 有讲解内容`);
 }
 const drillHtml = readHtml('drill.html');
