@@ -469,37 +469,45 @@ function svgDrawPulley(isPrompt = false) {
 }
 
 function svgDrawCircuit(isPrompt = false) {
-  const W = 380, H = 196;
+  const W = 380, H = 198;
   const ans = isPrompt ? '' : `
-    <circle cx="106" cy="30" r="3" fill="var(--rose)"/>
-    <polyline points="106,30 106,120 120,120" fill="none" stroke="var(--rose)" stroke-width="2"/>
-    <polyline points="148,120 174,120 174,132" fill="none" stroke="var(--rose)" stroke-width="2"/>
-    <polyline points="188,146 206,146 206,54" fill="none" stroke="var(--accent)" stroke-width="2"/>
-    <circle cx="206" cy="54" r="3" fill="var(--accent)"/>
-    <text x="174" y="176" text-anchor="middle" font-size="11" fill="var(--text-2)" font-family="${FONT}">火进开关→尾</text>
-    <polyline points="290,122 290,78" fill="none" stroke="var(--ok)" stroke-width="1.8"/>
-    <circle cx="290" cy="78" r="3" fill="var(--ok)"/>
-    <polyline points="274,151 274,54" fill="none" stroke="var(--accent)" stroke-width="1.8"/>
-    <circle cx="274" cy="54" r="3" fill="var(--accent)"/>
-    <polyline points="306,151 306,30" fill="none" stroke="var(--rose)" stroke-width="1.8"/>
-    <circle cx="306" cy="30" r="3" fill="var(--rose)"/>
-    <text x="290" y="182" text-anchor="middle" font-size="11" fill="var(--text-2)" font-family="${FONT}">左零 · 右火 · 上接地</text>`;
+    <circle cx="96" cy="30" r="3" fill="var(--rose)"/>
+    <polyline points="96,30 96,120 113,120" fill="none" stroke="var(--rose)" stroke-width="2"/>
+    <polyline points="151,120 182,120 182,122" fill="none" stroke="var(--rose)" stroke-width="2"/>
+    <polyline points="195,134 214,134 214,54" fill="none" stroke="var(--accent)" stroke-width="2"/>
+    <circle cx="214" cy="54" r="3" fill="var(--accent)"/>
+    <text x="166" y="184" text-anchor="middle" font-size="11" fill="var(--text-2)" font-family="${FONT}">火进开关→尾部，螺旋套→零</text>
+    <polyline points="294,122 294,78" fill="none" stroke="var(--ok)" stroke-width="1.8"/>
+    <circle cx="294" cy="78" r="3" fill="var(--ok)"/>
+    <polyline points="278,151 278,54" fill="none" stroke="var(--accent)" stroke-width="1.8"/>
+    <circle cx="278" cy="54" r="3" fill="var(--accent)"/>
+    <polyline points="310,151 310,30" fill="none" stroke="var(--rose)" stroke-width="1.8"/>
+    <circle cx="310" cy="30" r="3" fill="var(--rose)"/>
+    <text x="294" y="184" text-anchor="middle" font-size="11" fill="var(--text-2)" font-family="${FONT}">左零 · 右火 · 上接地</text>`;
   return `<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:${W}px;height:auto;display:block" role="img" aria-label="${isPrompt ? '家庭电路接线已知条件底图' : '家庭电路开关灯泡与三孔插座标准接法'}">
-    <line x1="56" y1="30" x2="346" y2="30" stroke="var(--rose)" stroke-width="2.2"/>
-    <line x1="56" y1="54" x2="346" y2="54" stroke="var(--accent)" stroke-width="2.2"/>
-    <line x1="56" y1="78" x2="346" y2="78" stroke="var(--ok)" stroke-width="2" stroke-dasharray="6 3"/>
+    <line x1="56" y1="30" x2="348" y2="30" stroke="var(--rose)" stroke-width="2.2"/>
+    <line x1="56" y1="54" x2="348" y2="54" stroke="var(--accent)" stroke-width="2.2"/>
+    <line x1="56" y1="78" x2="348" y2="78" stroke="var(--ok)" stroke-width="2" stroke-dasharray="6 3"/>
     <text x="20" y="34" font-size="11.5" font-weight="700" fill="var(--rose)" font-family="${FONT}">火线</text>
     <text x="20" y="58" font-size="11.5" font-weight="700" fill="var(--accent)" font-family="${FONT}">零线</text>
     <text x="20" y="82" font-size="11.5" font-weight="700" fill="var(--ok)" font-family="${FONT}">地线</text>
-    <line x1="120" y1="120" x2="146" y2="108" stroke="var(--text)" stroke-width="2.2"/>
-    <circle cx="174" cy="146" r="14" fill="var(--surface-2)" stroke="var(--text)" stroke-width="1.8"/>
-    <line x1="165" y1="137" x2="183" y2="155" stroke="var(--text)" stroke-width="1.5"/>
-    <line x1="183" y1="137" x2="165" y2="155" stroke="var(--text)" stroke-width="1.5"/>
+    <line x1="119" y1="119" x2="144" y2="107" stroke="var(--text)" stroke-width="2.2"/>
+    <circle cx="116" cy="120" r="3" fill="var(--surface)" stroke="var(--text)" stroke-width="1.8"/>
+    <circle cx="148" cy="120" r="3" fill="var(--surface)" stroke="var(--text)" stroke-width="1.8"/>
     <text x="132" y="138" text-anchor="middle" font-size="11" fill="var(--text-2)" font-family="${FONT}">开关</text>
-    <rect x="252" y="114" width="76" height="54" rx="8" fill="var(--surface-2)" stroke="var(--border-2)" stroke-width="1.5"/>
-    <line x1="290" y1="122" x2="290" y2="134" stroke="var(--ok)" stroke-width="3"/>
-    <line x1="270" y1="146" x2="278" y2="156" stroke="var(--accent)" stroke-width="3"/>
-    <line x1="310" y1="146" x2="302" y2="156" stroke="var(--rose)" stroke-width="3"/>
+    <rect x="174" y="126" width="16" height="14" rx="2" fill="var(--surface-2)" stroke="var(--text)" stroke-width="1.5"/>
+    <line x1="175" y1="131" x2="189" y2="131" stroke="var(--text-3)" stroke-width="1.2"/>
+    <line x1="175" y1="136" x2="189" y2="136" stroke="var(--text-3)" stroke-width="1.2"/>
+    <circle cx="182" cy="153" r="13" fill="var(--surface-2)" stroke="var(--text)" stroke-width="1.8"/>
+    <path d="M177,140 L177,151 Q182,158 187,151 L187,140" fill="none" stroke="var(--text-2)" stroke-width="1.3"/>
+    <circle cx="182" cy="123" r="3" fill="var(--surface)" stroke="var(--text)" stroke-width="1.8"/>
+    <circle cx="192" cy="134" r="3" fill="var(--surface)" stroke="var(--text)" stroke-width="1.8"/>
+    <text x="182" y="113" text-anchor="middle" font-size="10.5" fill="var(--text-3)" font-family="${FONT}">尾部</text>
+    <text x="200" y="150" font-size="10.5" fill="var(--text-3)" font-family="${FONT}">螺旋套</text>
+    <rect x="256" y="114" width="76" height="54" rx="8" fill="var(--surface-2)" stroke="var(--border-2)" stroke-width="1.5"/>
+    <line x1="294" y1="122" x2="294" y2="134" stroke="var(--ok)" stroke-width="3"/>
+    <line x1="274" y1="146" x2="282" y2="156" stroke="var(--accent)" stroke-width="3"/>
+    <line x1="314" y1="146" x2="306" y2="156" stroke="var(--rose)" stroke-width="3"/>
     ${ans}
   </svg>`;
 }
