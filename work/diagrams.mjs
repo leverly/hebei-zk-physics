@@ -514,11 +514,15 @@ function svgDrawCircuit(isPrompt = false) {
 
 function svgDrawSolenoid(isPrompt = false) {
   const W = 380, H = 190;
-  let coils = '';
+  let backCoils = '';
+  let frontCoils = '';
   for (let i = 0; i < 6; i++) {
     const x = 112 + i * 24;
-    coils += `<path d="M${x},66 C${x + 12},54 ${x + 18},112 ${x + 12},106" fill="none" stroke="var(--accent)" stroke-width="2.2"/>`;
-    if (!isPrompt) coils += arrow(x + 6, 92, x + 10, 74, { color: 'var(--accent)', sw: 1.6, size: 5 });
+    if (i < 5) {
+      backCoils += `<path d="M${x + 12},64 C${x + 18},58 ${x + 22},114 ${x + 24},108" fill="none" stroke="var(--text-3)" stroke-width="1.8" stroke-dasharray="3 2"/>`;
+    }
+    frontCoils += `<path d="M${x},108 C${x + 2},92 ${x + 10},80 ${x + 12},64" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round"/>`;
+    if (!isPrompt) frontCoils += arrow(x + 4, 94, x + 9, 76, { color: 'var(--accent)', sw: 1.6, size: 5 });
   }
   const ans = isPrompt ? `
     <polygon points="310,86 330,79 350,86 330,93" fill="var(--surface-2)" stroke="var(--text)" stroke-width="1.4"/>
@@ -531,10 +535,11 @@ function svgDrawSolenoid(isPrompt = false) {
     <text x="342" y="72" font-size="11" font-weight="700" fill="var(--text-2)" font-family="${MONO}">S</text>
     <text x="190" y="34" text-anchor="middle" font-size="11.5" fill="var(--text-2)" font-family="${FONT}">右手四指顺电流向上 → 大拇指指左（N 极）</text>`;
   return `<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:${W}px;height:auto;display:block" role="img" aria-label="${isPrompt ? '通电螺线管已知条件底图' : '通电螺线管安培定则与小磁针标准作图'}">
+    ${backCoils}
+    <polyline points="244,64 244,150 192,150" fill="none" stroke="var(--text-2)" stroke-width="1.8"/>
     <rect x="104" y="64" width="152" height="44" rx="8" fill="var(--surface-2)" stroke="var(--border-2)" stroke-width="1.6"/>
-    ${coils}
-    <polyline points="112,106 112,150 168,150" fill="none" stroke="var(--text-2)" stroke-width="1.8"/>
-    <polyline points="244,106 244,150 192,150" fill="none" stroke="var(--text-2)" stroke-width="1.8"/>
+    <polyline points="112,108 112,150 168,150" fill="none" stroke="var(--text-2)" stroke-width="1.8"/>
+    ${frontCoils}
     <line x1="168" y1="138" x2="168" y2="162" stroke="var(--rose)" stroke-width="2.6"/>
     <line x1="192" y1="143" x2="192" y2="157" stroke="var(--text)" stroke-width="3.6"/>
     <text x="160" y="134" font-size="12" font-weight="800" fill="var(--rose)" font-family="${MONO}">+</text>
