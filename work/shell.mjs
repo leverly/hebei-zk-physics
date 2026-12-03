@@ -17,6 +17,7 @@ export const NAV = [
   { href: 'drill.html', label: '练题', key: 'drill' },
   { href: 'experiment.html', label: '实验', key: 'experiment' },
   { href: 'calc.html', label: '计算', key: 'calc' },
+  { href: 'draw.html', label: '作图', key: 'draw' },
   { href: 'wrong.html', label: '错题本', key: 'wrong' },
   { href: 'stats.html', label: '学情诊断', key: 'stats' },
 ];

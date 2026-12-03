@@ -74,7 +74,8 @@ try {
   const PAGES = [
     ['index.html', '河北中考物理'], ['map.html', '知识地图'],
     ['drill.html', '练题'], ['experiment.html', '必做实验'],
-    ['calc.html', '计算'], ['wrong.html', '错题本'], ['stats.html', '学情诊断'],
+    ['calc.html', '计算'], ['draw.html', '作图自查'],
+    ['wrong.html', '错题本'], ['stats.html', '学情诊断'],
   ];
   for (const [u, kw] of PAGES) {
     errs.length = 0;
@@ -86,7 +87,7 @@ try {
 
   // ---------- 首页派生数字 ----------
   await goto('index.html');
-  t('首页导航 7 项', await ev('document.querySelectorAll(".hdr-nav a").length') === 7);
+  t('首页导航 8 项', await ev('document.querySelectorAll(".hdr-nav a").length') === 8);
   t('首屏有 cockpit', await ev('!!document.querySelector(".cockpit")'));
   t('cockpit 今日进度块', await ev('!!document.querySelector(".cockpit-metrics")'));
   t('cockpit 三步任务', await ev('document.querySelectorAll(".mission-item").length') === 3);
@@ -187,12 +188,52 @@ try {
   await sleep(250);
   t('多空填空全对判对', String(multiFillRight).includes('ok'), multiFillRight);
 
+  // ---------- 配图读数题与图像题 ----------
+  await goto('topic/motion-basic.html');
+  const rd01Ok = await ev(`(function(){
+    var box=document.querySelector('.q[data-qid="rd-01"]');
+    if(!box || !box.querySelector('.q-fig svg')) return 'no-svg';
+    var inps=box.querySelectorAll('input');
+    inps[0].value='1'; inps[1].value='2.35';
+    box.querySelector('[data-submit]').click();
+    return box.querySelector('#fb-rd-01').className;
+  })()`);
+  t('刻度尺配图题渲染 SVG 且估读判对', String(rd01Ok).includes('ok'), rd01Ok);
+
+  await goto('topic/syn-electric.html');
+  const gr06Ok = await ev(`(function(){
+    var box=document.querySelector('.q[data-qid="gr-06"]');
+    if(!box || !box.querySelector('.q-fig svg')) return 'no-svg';
+    var inps=box.querySelectorAll('input');
+    inps[0].value='0.8'; inps[1].value='3';
+    box.querySelector('[data-submit]').click();
+    return box.querySelector('#fb-gr-06').className;
+  })()`);
+  t('I-U 曲线配图题渲染 SVG 且判对', String(gr06Ok).includes('ok'), gr06Ok);
+
+  // ---------- 作图自查卡与雷达图「作图」轴 ----------
+  await goto('draw.html');
+  t('作图页 8 张自查卡', await ev('document.querySelectorAll(".dr-card").length') === 8);
+  const drPassRes = await ev(`(function(){
+    document.querySelector('[data-reveal="dr-reflect"]').click();
+    var hasSvg = !!document.querySelector('#dr-reflect .q-fig svg');
+    document.querySelector('[data-drall="dr-reflect"]').click();
+    document.querySelector('[data-drsub="dr-reflect"]').click();
+    document.querySelector('[data-reveal="dr-mirror"]').click();
+    var cbs = document.querySelectorAll('#dr-mirror input[type="checkbox"]');
+    for(var i=0;i<cbs.length-1;i++) cbs[i].checked = true;
+    document.querySelector('[data-drsub="dr-mirror"]').click();
+    return hasSvg + '|' + document.getElementById('drPass').textContent + '|' + PHY.isWrong('dr-mirror');
+  })()`);
+  await sleep(200);
+  t('作图自查展开 SVG、全选通过、漏项入错题本', drPassRes === 'true|1|true', drPassRes);
+
   // ---------- 练题筛选 ----------
   await goto('drill.html');
-  t('初始计数 169', await ev('document.querySelector("#cnt").textContent') === '169');
+  t('初始计数 183', await ev('document.querySelector("#cnt").textContent') === '183');
   await ev('document.querySelector(\'[data-cap="c"]\').click()'); await sleep(150);
   const cN = await ev('document.querySelector("#cnt").textContent');
-  t('按「计算」筛选', +cN > 0 && +cN < 169, cN + ' 题');
+  t('按「计算」筛选', +cN > 0 && +cN < 183, cN + ' 题');
   await ev('document.querySelector(\'[data-form="fill"]\').click()'); await sleep(150);
   const cfN = await ev('document.querySelector("#cnt").textContent');
   t('叠加「填空」筛选', +cfN <= +cN, cfN + ' 题');
