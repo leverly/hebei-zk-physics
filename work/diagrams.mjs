@@ -293,10 +293,10 @@ function svgPlot(spec) {
     } else {
       d = pts.map(([x, y], i) => `${i === 0 ? 'M' : 'L'}${x.toFixed(1)},${y.toFixed(1)}`).join(' ');
     }
-    const dots = (s.mark || []).map(([x, y, lbl]) => {
+    const dots = (s.mark || []).map(([x, y, lbl, dx = 6, dy = -6, anchor = 'start']) => {
       const cx = toX(x), cy = toY(y);
       return `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="3.6" fill="var(--surface)" stroke="${col}" stroke-width="2"/>`
-        + (lbl ? `<text x="${(cx + 6).toFixed(1)}" y="${(cy - 6).toFixed(1)}" font-size="11" font-weight="700" fill="${col}" font-family="${FONT}">${esc(lbl)}</text>` : '');
+        + (lbl ? `<text x="${(cx + dx).toFixed(1)}" y="${(cy + dy).toFixed(1)}" text-anchor="${anchor}" font-size="11" font-weight="700" fill="${col}" font-family="${FONT}" paint-order="stroke" stroke="var(--surface)" stroke-width="3" stroke-linejoin="round">${esc(lbl)}</text>` : '');
     }).join('');
     const end = pts[pts.length - 1];
     const tag = s.name
