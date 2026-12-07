@@ -162,12 +162,18 @@
     '⁵': '5', '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9',
     '⁻': '-', '⁺': '+'
   };
+  var SUB_MAP = {
+    '₀': '0', '₁': '1', '₂': '2', '₃': '3', '₄': '4',
+    '₅': '5', '₆': '6', '₇': '7', '₈': '8', '₉': '9'
+  };
   P.normBlank = function (s) {
     var str = String(s == null ? '' : s).trim();
     // 全角 ASCII 转半角
     str = str.replace(/[\uFF01-\uFF5E]/g, function (ch) {
       return String.fromCharCode(ch.charCodeAt(0) - 0xFEE0);
     });
+    // 下标数字转普通数字（如 m₁ -> m1）
+    str = str.replace(/[₀₁₂₃₄₅₆₇₈₉]/g, function (ch) { return SUB_MAP[ch] || ch; });
     // 上标数字序列转 ^...（如 10⁵ -> 10^5, 10⁻⁴ -> 10^-4）
     str = str.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺]+/g, function (seq) {
       var out = '^';

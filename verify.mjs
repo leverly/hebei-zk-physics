@@ -173,6 +173,10 @@ const se01 = QUESTIONS.find((q) => q.id === 'se-01');
 ok(PHY.findFillTrap(se01, ['6', '2'], [false, true]) === ''
   && PHY.findFillTrap(se01, ['0.2', '6'], [true, false]).includes('全部电压'),
   '多空题按空位匹配错因，避免跨空误提示');
+const ex01 = QUESTIONS.find((q) => q.id === 'ex-01');
+ok(PHY.judgeFill(ex01, ['62.4', '2.6', '偏大', 'm1-(m3-m2)'])
+  && PHY.judgeFill(ex01, ['62.4', '2.6', '偏大', 'm₁ - (m₃ - m₂)']),
+  'ex-01 支持等价代数写法 m1-(m3-m2) 及下标/空格归一化');
 
 /* 阶段三：完整连问实验探究（exp）与四段式多问计算（calc）专项校验 */
 const expQs = QUESTIONS.filter((q) => q.form === 'exp');
