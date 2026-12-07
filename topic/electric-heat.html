@@ -92,9 +92,9 @@
       <div class="tsc-title">这个知识点</div>
       <div class="tsc-row"><span>能力点</span><b>3 项</b></div>
       <div class="tsc-row"><span>卷面形式</span><b>3 种</b></div>
-      <div class="tsc-row"><span>配套题量</span><b>3 题</b></div>
+      <div class="tsc-row"><span>配套题量</span><b>4 题</b></div>
       <div class="tsc-row"><span>必做实验</span><b>0 个</b></div>
-      <a class="btn primary sm" href="#practice" style="margin-top:12px;width:100%;justify-content:center">直接练这 3 题</a>
+      <a class="btn primary sm" href="#practice" style="margin-top:12px;width:100%;justify-content:center">直接练这 4 题</a>
     </div>
     <div class="tp-side-card">
       <div class="tsc-title">同主题考点</div>
@@ -106,13 +106,14 @@
 <div class="tp-sec" id="practice" style="margin-top:26px">
   
     <details class="q-collapse" open>
-      <summary>开始练（3 题）· 每题答完给解析</summary>
+      <summary>开始练（4 题）· 每题答完给解析</summary>
       <div class="q" data-qid="pw-03">
     <div class="q-head">
       <span class="q-id">pw-03</span>
       <span class="tag c">计算</span>
       <span class="tag" style="background:var(--seg-bg);color:var(--seg-fg)">填空</span>
     </div>
+    
     <div class="q-stem">一个电阻为 10 Ω 的用电器通过 2 A 电流，通电 1 min 产生的热量是 ______ J。</div>
     
     <div class="q-fill">
@@ -126,6 +127,7 @@
       <span class="tag e">理解应用</span>
       <span class="tag" style="background:var(--seg-bg);color:var(--seg-fg)">选择</span>
     </div>
+    
     <div class="q-stem">一台电动机正常工作时，下列说法正确的是（　　）</div>
     
     <div class="q-opts">
@@ -148,6 +150,7 @@
       <span class="tag c">计算</span>
       <span class="tag" style="background:var(--seg-bg);color:var(--seg-fg)">填空</span>
     </div>
+    
     <div class="q-stem">一个电热器电阻 44 Ω，接在 220 V 电源上，通电 5 min 产生的热量为 ______ J。</div>
     
     <div class="q-fill">
@@ -155,6 +158,29 @@
         <button class="btn primary sm" data-submit="eh-02">提交</button>
       </div>
     <div class="q-fb" id="fb-eh-02"></div>
+  </div><div class="q" data-qid="hd-21">
+    <div class="q-head">
+      <span class="q-id">hd-21</span>
+      <span class="tag c">计算</span>
+      <span class="tag" style="background:var(--seg-bg);color:var(--seg-fg)">选择</span>
+    </div>
+    
+    <div class="q-stem">某直流电动机线圈电阻 r = 2 Ω，接在 12 V 电源上正常工作时通过的电流为 1.5 A，则电动机每分钟产生的电热与输出的机械能分别是</div>
+    
+    <div class="q-opts">
+        <div class="q-opt" data-i="0" data-q="hd-21">
+          <span class="oi">A</span><span>270 J、810 J</span>
+        </div>
+        <div class="q-opt" data-i="1" data-q="hd-21">
+          <span class="oi">B</span><span>1080 J、0 J</span>
+        </div>
+        <div class="q-opt" data-i="2" data-q="hd-21">
+          <span class="oi">C</span><span>270 J、1080 J</span>
+        </div>
+        <div class="q-opt" data-i="3" data-q="hd-21">
+          <span class="oi">D</span><span>4.5 J、13.5 J</span>
+        </div></div>
+    <div class="q-fb" id="fb-hd-21"></div>
   </div>
     </details>
 </div>
@@ -181,7 +207,7 @@
 <script>
 (function(){
   var BY = {};
-  ([{"id":"pw-03","topic":"electric-heat","cap":"c","form":"fill","stem":"一个电阻为 10 Ω 的用电器通过 2 A 电流，通电 1 min 产生的热量是 ______ J。","ans":["2400"],"why":"Q=I²Rt=2²×10×60=4×10×60=2400 J。t 必须用秒。","traps":{"40":"忘了乘时间；也只算了 I²R。","240":"t 用成了 6 s 或忘记乘 10。"}},{"id":"eh-01","topic":"electric-heat","cap":"e","form":"sel","stem":"一台电动机正常工作时，下列说法正确的是（　　）","opts":["消耗的电能全部转化为内能","消耗的电能部分转化为机械能","电动机不是用电器","电动机的发热量可用 Q=U²t/R 计算"],"ans":1,"why":"电动机把电能主要转化为机械能，少部分转化为内能（发热）。所以 Q<W，不能用 Q=U²t/R。","traps":{"0":"那只适用于纯电阻（如电炉）。","3":"电动机不是纯电阻，必须用 Q=I²Rt。"}},{"id":"eh-02","topic":"electric-heat","cap":"c","form":"fill","stem":"一个电热器电阻 44 Ω，接在 220 V 电源上，通电 5 min 产生的热量为 ______ J。","ans":["3.3×10⁵"],"why":"纯电阻电器：Q=W=U²t/R=220²×300/44=48400×300/44=3.3×10⁵ J。","traps":{"48400":"只算了功率。","1.1×10⁵":"时间用了 100 s 或算错。"}}]).forEach(function(q){ BY[q.id]=q; });
+  ([{"id":"pw-03","topic":"electric-heat","cap":"c","form":"fill","stem":"一个电阻为 10 Ω 的用电器通过 2 A 电流，通电 1 min 产生的热量是 ______ J。","ans":["2400"],"why":"Q=I²Rt=2²×10×60=4×10×60=2400 J。t 必须用秒。","traps":{"40":"忘了乘时间；也只算了 I²R。","240":"t 用成了 6 s 或忘记乘 10。"}},{"id":"eh-01","topic":"electric-heat","cap":"e","form":"sel","stem":"一台电动机正常工作时，下列说法正确的是（　　）","opts":["消耗的电能全部转化为内能","消耗的电能部分转化为机械能","电动机不是用电器","电动机的发热量可用 Q=U²t/R 计算"],"ans":1,"why":"电动机把电能主要转化为机械能，少部分转化为内能（发热）。所以 Q<W，不能用 Q=U²t/R。","traps":{"0":"那只适用于纯电阻（如电炉）。","3":"电动机不是纯电阻，必须用 Q=I²Rt。"}},{"id":"eh-02","topic":"electric-heat","cap":"c","form":"fill","stem":"一个电热器电阻 44 Ω，接在 220 V 电源上，通电 5 min 产生的热量为 ______ J。","ans":["3.3×10⁵"],"why":"纯电阻电器：Q=W=U²t/R=220²×300/44=48400×300/44=3.3×10⁵ J。","traps":{"48400":"只算了功率。","1.1×10⁵":"时间用了 100 s 或算错。"}},{"id":"hd-21","topic":"electric-heat","cap":"c","form":"sel","stem":"某直流电动机线圈电阻 r = 2 Ω，接在 12 V 电源上正常工作时通过的电流为 1.5 A，则电动机每分钟产生的电热与输出的机械能分别是","opts":["270 J、810 J","1080 J、0 J","270 J、1080 J","4.5 J、13.5 J"],"ans":0,"why":"非纯电阻电路！总电功 W = UIt = 12×1.5×60 = 1080 J；线圈电热 Q = I²rt = 1.5²×2×60 = 270 J；输出机械能 W机 = W − Q = 810 J。","traps":{"1":"把电动机当成纯电阻，忽略了电能主要转化为机械能","2":"1080 J 是总电能 W，不是机械能","3":"忘了乘以 1 min = 60 s"}}]).forEach(function(q){ BY[q.id]=q; });
   window.__QS = BY;
 
   function escH(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
@@ -225,11 +251,40 @@
           : findFillTrap(q, Array.isArray(picked)?picked:[picked], perBlank);
         if(tip) html += '<div class="trap"><b>你这一项：</b>' + escH(tip) + '</div>';
       }
-      if(!ok && q.form==='fill'){
+      if(!ok && q.form!=='sel'){
         var ansTxt = (window.PHY && PHY.formatAns) ? PHY.formatAns(q) : q.ans.join(' / ');
         html += '<div class="trap"><b>正确答案：</b>' + escH(ansTxt) + '</div>';
       }
+      if(q.form==='calc' && q.steps4){
+        html += '<div class="calc-steps4">'
+          + '<div><b>① 公式</b>' + escH(q.steps4.formula) + '</div>'
+          + '<div><b>② 代入</b>' + escH(q.steps4.sub) + '</div>'
+          + '<div><b>③ 结果</b>' + escH(q.steps4.result) + '</div>'
+          + '<div><b>④ 答</b>' + escH(q.steps4.answer) + '</div>'
+          + '</div>';
+        if(q.variant) html += '<div class="calc-var"><b>变式思考：</b>' + escH(q.variant) + '</div>';
+      }
       fb.innerHTML = html;
+    }
+
+    if(q.form==='calc'){
+      var fbtns = box.querySelectorAll('.calc-fopt');
+      var ffb = document.getElementById('ffb-'+qid);
+      fbtns.forEach(function(b){
+        b.addEventListener('click', function(){
+          var fi = +b.dataset.fi;
+          var fok = (fi === q.formulaAns);
+          fbtns.forEach(function(x, k){
+            x.classList.remove('right','wrong');
+            if(k===q.formulaAns) x.classList.add('right');
+            else if(k===fi) x.classList.add('wrong');
+          });
+          if(ffb){
+            ffb.style.color = fok ? 'var(--ok)' : 'var(--rose)';
+            ffb.textContent = fok ? '✓ 原始公式选对了，继续核对单位并填值。' : '✗ 公式有误，已标绿正确原始公式组合。';
+          }
+        });
+      });
     }
 
     if(q.form==='sel'){

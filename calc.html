@@ -59,7 +59,7 @@
     <div class="model-card on" data-model="mech">
       <b><span style="color:var(--c-mech)">⚖️</span> 力学：压强与浮力</b>
       <p>2025 卷计算第 19 题的实际形态。先求固体压强，再求液体压强，最后求浮力。</p>
-      <span class="mc-n">3 题 →</span>
+      <span class="mc-n">4 题 →</span>
     </div>
     <div class="model-card" data-model="elec">
       <b><span style="color:var(--c-elec)">⚡</span> 电学：滑变 + 图像</b>
@@ -69,12 +69,12 @@
     <div class="model-card" data-model="heat">
       <b><span style="color:var(--c-heat)">🔥</span> 电热综合</b>
       <p>W=Q，结合 cmΔt 求效率或时间。多档位电路按功率高低判高低温档。</p>
-      <span class="mc-n">2 题 →</span>
+      <span class="mc-n">4 题 →</span>
     </div>
     <div class="model-card" data-model="force">
       <b><span style="color:var(--c-wave)">🔧</span> 力与功的综合</b>
       <p>斜面、滑轮组 + 浮力。先受力分析，再算功，最后算效率。</p>
-      <span class="mc-n">3 题 →</span>
+      <span class="mc-n">4 题 →</span>
     </div></div>
     
     <div class="tab-panel on" data-model-panel="mech">
@@ -82,54 +82,126 @@
         <div class="cond-title" style="color:var(--c-mech)">这个模型的解题顺序</div>
         <ul><li>分清哪个面积：容器对桌面用底面积</li><li>分清哪个深度：液体用 ρgh，深度从液面量</li><li>分清哪个体积：浮力用 V排，不是 V物</li></ul>
       </div>
-      <div class="q" data-qid="ub-01">
+      <div class="q" data-qid="ca-01">
     <div class="q-head">
-      <span class="q-id">ub-01</span>
+      <span class="q-id">ca-01</span>
       <span class="tag c">计算</span>
-      <span class="tag" style="background:var(--seg-bg);color:var(--seg-fg)">填空</span>
+      <span class="tag" style="background:var(--seg-bg);color:var(--seg-fg)">计算</span>
     </div>
-    <div class="q-stem">一个底面积 200 cm² 的鱼缸放在水平桌面上，鱼缸与水的总重 64 N。鱼缸对桌面的压强是 ______ Pa。</div>
+    <div class="q-title">柱形容器放漂浮木块：液面变化 + 双压强</div>
+    <div class="q-stem">薄壁圆柱形容器底面积 S = 200 cm²，自重 2 N，放在水平桌面上，内装深 h = 10 cm 的水。现轻轻放入一块重 4 N 的木块，木块漂浮且水未溢出。（ρ水 = 1.0×10³ kg/m³，g = 10 N/kg）</div>
     
-    <div class="q-fill">
-        <input type="text" placeholder="填答案" data-q="ub-01" data-bi="0" autocomplete="off">
-        <button class="btn primary sm" data-submit="ub-01">提交</button>
+    
+      <div class="calc-stage">
+        <div class="calc-st-h">① 先选原始公式（点击自检）</div>
+        <div class="calc-fopts"><button type="button" class="calc-fopt" data-fq="ca-01" data-fi="0">p=ρgh；F浮=G木；p桌=F总/S</button><button type="button" class="calc-fopt" data-fq="ca-01" data-fi="1">p=F/S；F浮=G木；p桌=ρgh</button><button type="button" class="calc-fopt" data-fq="ca-01" data-fi="2">p=ρgh；F浮=ρ水gV物；p桌=G水/S</button></div>
+        <div class="calc-ffb" id="ffb-ca-01"></div>
       </div>
-    <div class="q-fb" id="fb-ub-01"></div>
-  </div><div class="q" data-qid="sp-01">
+      <div class="calc-unit"><b>② 单位自检：</b>S = 200 cm² = 0.02 m²；h = 10 cm = 0.1 m；m水 = ρ水Sh = 2 kg（G水 = 20 N）。</div>
+      <div class="calc-st-h" style="margin-top:12px">③ 分问填值（提交后核对 ④ 四段标准解）</div><div class="q-parts"><div class="q-part">
+        <div class="q-part-p"><span class="q-part-lab">(1)</span>放入木块前，水对容器底部的压强 p₁ = ______ Pa。</div>
+        <div class="q-part-inps"><input type="text" placeholder="填 (1) 答案" data-q="ca-01" data-bi="0" autocomplete="off"></div>
+      </div><div class="q-part">
+        <div class="q-part-p"><span class="q-part-lab">(2)</span>放入木块静止后，水面升高的高度 Δh = ______ cm。</div>
+        <div class="q-part-inps"><input type="text" placeholder="填 (2) 答案" data-q="ca-01" data-bi="1" autocomplete="off"></div>
+      </div><div class="q-part">
+        <div class="q-part-p"><span class="q-part-lab">(3)</span>放入木块后，容器对水平桌面的压强 p桌 = ______ Pa。</div>
+        <div class="q-part-inps"><input type="text" placeholder="填 (3) 答案" data-q="ca-01" data-bi="2" autocomplete="off"></div>
+      </div></div>
+      <div class="q-fill" style="margin-top:12px">
+        <button class="btn primary sm" data-submit="ca-01">提交全部小问</button>
+      </div>
+    <div class="q-fb" id="fb-ca-01"></div>
+  </div><div class="q" data-qid="ca-02">
     <div class="q-head">
-      <span class="q-id">sp-01</span>
-      <span class="tag e">理解应用</span>
-      <span class="tag" style="background:var(--seg-bg);color:var(--seg-fg)">选择</span>
-    </div>
-    <div class="q-stem">一个装满水的溢水杯放在水平桌面上，往水里轻轻放入一块漂浮的木块（排开的水溢出杯外），则溢水杯对桌面的压力（　　）</div>
-    
-    <div class="q-opts">
-        <div class="q-opt" data-i="0" data-q="sp-01">
-          <span class="oi">A</span><span>变大</span>
-        </div>
-        <div class="q-opt" data-i="1" data-q="sp-01">
-          <span class="oi">B</span><span>变小</span>
-        </div>
-        <div class="q-opt" data-i="2" data-q="sp-01">
-          <span class="oi">C</span><span>不变</span>
-        </div>
-        <div class="q-opt" data-i="3" data-q="sp-01">
-          <span class="oi">D</span><span>无法判断</span>
-        </div></div>
-    <div class="q-fb" id="fb-sp-01"></div>
-  </div><div class="q" data-qid="sp-02">
-    <div class="q-head">
-      <span class="q-id">sp-02</span>
+      <span class="q-id">ca-02</span>
       <span class="tag c">计算</span>
-      <span class="tag" style="background:var(--seg-bg);color:var(--seg-fg)">填空</span>
+      <span class="tag" style="background:var(--seg-bg);color:var(--seg-fg)">计算</span>
     </div>
-    <div class="q-stem">一个底面积为 200 cm² 的鱼缸放在水平桌面上，缸内水深 0.2 m。水对鱼缸底的压强为 ______ Pa，水对缸底的压力为 ______ N。（ρ水=1.0×10³ kg/m³，g 取 10 N/kg）</div>
+    <div class="q-title">称重法浸没金属块：密度 + 拉力 + Δp</div>
+    <div class="q-stem">将一质量 m = 0.54 kg、体积 V = 200 cm³ 的实心金属块用细绳挂在弹簧测力计下，缓慢浸没在底面积 S = 100 cm² 的圆柱形水杯中（水未溢出，金属块未触底）。（ρ水 = 1.0×10³ kg/m³，g = 10 N/kg）</div>
     
-    <div class="q-fill">
-        <label class="q-blank"><span class="q-blab">第 1 空</span><input type="text" placeholder="填第 1 空" data-q="sp-02" data-bi="0" autocomplete="off"></label><label class="q-blank"><span class="q-blab">第 2 空</span><input type="text" placeholder="填第 2 空" data-q="sp-02" data-bi="1" autocomplete="off"></label>
-        <button class="btn primary sm" data-submit="sp-02">提交</button>
+    
+      <div class="calc-stage">
+        <div class="calc-st-h">① 先选原始公式（点击自检）</div>
+        <div class="calc-fopts"><button type="button" class="calc-fopt" data-fq="ca-02" data-fi="0">ρ=m/V；F拉=G−F浮；Δp=F浮/S</button><button type="button" class="calc-fopt" data-fq="ca-02" data-fi="1">ρ=m/V；F拉=G+F浮；Δp=G/S</button><button type="button" class="calc-fopt" data-fq="ca-02" data-fi="2">ρ=G/V；F拉=G−F浮；Δp=ρ水gh</button></div>
+        <div class="calc-ffb" id="ffb-ca-02"></div>
       </div>
-    <div class="q-fb" id="fb-sp-02"></div>
+      <div class="calc-unit"><b>② 单位自检：</b>V = 200 cm³ = 2×10⁻⁴ m³；S = 100 cm² = 0.01 m²；G = mg = 5.4 N。</div>
+      <div class="calc-st-h" style="margin-top:12px">③ 分问填值（提交后核对 ④ 四段标准解）</div><div class="q-parts"><div class="q-part">
+        <div class="q-part-p"><span class="q-part-lab">(1)</span>该金属块的密度 ρ = ______ g/cm³。</div>
+        <div class="q-part-inps"><input type="text" placeholder="填 (1) 答案" data-q="ca-02" data-bi="0" autocomplete="off"></div>
+      </div><div class="q-part">
+        <div class="q-part-p"><span class="q-part-lab">(2)</span>金属块完全浸没时，弹簧测力计的示数 F拉 = ______ N。</div>
+        <div class="q-part-inps"><input type="text" placeholder="填 (2) 答案" data-q="ca-02" data-bi="1" autocomplete="off"></div>
+      </div><div class="q-part">
+        <div class="q-part-p"><span class="q-part-lab">(3)</span>金属块浸没后，水对杯底压强的增加量 Δp = ______ Pa。</div>
+        <div class="q-part-inps"><input type="text" placeholder="填 (3) 答案" data-q="ca-02" data-bi="2" autocomplete="off"></div>
+      </div></div>
+      <div class="q-fill" style="margin-top:12px">
+        <button class="btn primary sm" data-submit="ca-02">提交全部小问</button>
+      </div>
+    <div class="q-fb" id="fb-ca-02"></div>
+  </div><div class="q" data-qid="ca-03">
+    <div class="q-head">
+      <span class="q-id">ca-03</span>
+      <span class="tag c">计算</span>
+      <span class="tag" style="background:var(--seg-bg);color:var(--seg-fg)">计算</span>
+    </div>
+    <div class="q-title">漂浮正方体下压至恰好浸没</div>
+    <div class="q-stem">实心正方体木块边长 a = 10 cm，密度 ρ木 = 0.6×10³ kg/m³，放入足够深的盛水容器中静止。（ρ水 = 1.0×10³ kg/m³，g = 10 N/kg）</div>
+    
+    
+      <div class="calc-stage">
+        <div class="calc-st-h">① 先选原始公式（点击自检）</div>
+        <div class="calc-fopts"><button type="button" class="calc-fopt" data-fq="ca-03" data-fi="0">G=ρ木gV；h浸=(ρ木/ρ水)a；F压=F浮满−G</button><button type="button" class="calc-fopt" data-fq="ca-03" data-fi="1">G=ρ水gV；h浸=a；F压=G</button><button type="button" class="calc-fopt" data-fq="ca-03" data-fi="2">G=ρ木gV；h浸=0.5a；F压=F浮满+G</button></div>
+        <div class="calc-ffb" id="ffb-ca-03"></div>
+      </div>
+      <div class="calc-unit"><b>② 单位自检：</b>a = 10 cm = 0.1 m；V = a³ = 10⁻³ m³；底面积 S = 0.01 m²。</div>
+      <div class="calc-st-h" style="margin-top:12px">③ 分问填值（提交后核对 ④ 四段标准解）</div><div class="q-parts"><div class="q-part">
+        <div class="q-part-p"><span class="q-part-lab">(1)</span>正方体木块的重力 G = ______ N。</div>
+        <div class="q-part-inps"><input type="text" placeholder="填 (1) 答案" data-q="ca-03" data-bi="0" autocomplete="off"></div>
+      </div><div class="q-part">
+        <div class="q-part-p"><span class="q-part-lab">(2)</span>木块静止漂浮时，下表面浸入水中的深度 h = ______ cm。</div>
+        <div class="q-part-inps"><input type="text" placeholder="填 (2) 答案" data-q="ca-03" data-bi="1" autocomplete="off"></div>
+      </div><div class="q-part">
+        <div class="q-part-p"><span class="q-part-lab">(3)</span>至少需在木块上表面施加竖直向下的压力 F = ______ N，才能使木块恰好完全浸没。</div>
+        <div class="q-part-inps"><input type="text" placeholder="填 (3) 答案" data-q="ca-03" data-bi="2" autocomplete="off"></div>
+      </div></div>
+      <div class="q-fill" style="margin-top:12px">
+        <button class="btn primary sm" data-submit="ca-03">提交全部小问</button>
+      </div>
+    <div class="q-fb" id="fb-ca-03"></div>
+  </div><div class="q" data-qid="ca-04">
+    <div class="q-head">
+      <span class="q-id">ca-04</span>
+      <span class="tag c">计算</span>
+      <span class="tag" style="background:var(--seg-bg);color:var(--seg-fg)">计算</span>
+    </div>
+    <div class="q-title">溢水杯漂浮溢出模型（经典抗坑题）</div>
+    <div class="q-stem">圆柱形溢水杯底面积 S = 100 cm²，装满深 h = 15 cm 的水，杯与水的总重为 18 N。现轻放一块质量为 0.2 kg、密度为 0.8×10³ kg/m³ 的木块，木块静止时漂浮并有水溢出。（ρ水 = 1.0×10³ kg/m³，g = 10 N/kg）</div>
+    
+    
+      <div class="calc-stage">
+        <div class="calc-st-h">① 先选原始公式（点击自检）</div>
+        <div class="calc-fopts"><button type="button" class="calc-fopt" data-fq="ca-04" data-fi="0">m排=m木；p=ρ水gh；p桌=G总/S</button><button type="button" class="calc-fopt" data-fq="ca-04" data-fi="1">m排=ρ水V木；p=ρ水gh；p桌=(G总+G木)/S</button><button type="button" class="calc-fopt" data-fq="ca-04" data-fi="2">m排=m木；p=G总/S；p桌=(G总−G排)/S</button></div>
+        <div class="calc-ffb" id="ffb-ca-04"></div>
+      </div>
+      <div class="calc-unit"><b>② 单位自检：</b>S = 100 cm² = 0.01 m²；h = 15 cm = 0.15 m；木块漂浮故 G排 = F浮 = G木。</div>
+      <div class="calc-st-h" style="margin-top:12px">③ 分问填值（提交后核对 ④ 四段标准解）</div><div class="q-parts"><div class="q-part">
+        <div class="q-part-p"><span class="q-part-lab">(1)</span>溢出水的质量 m排 = ______ kg。</div>
+        <div class="q-part-inps"><input type="text" placeholder="填 (1) 答案" data-q="ca-04" data-bi="0" autocomplete="off"></div>
+      </div><div class="q-part">
+        <div class="q-part-p"><span class="q-part-lab">(2)</span>放入木块后，水对溢水杯底的压强 p = ______ Pa。</div>
+        <div class="q-part-inps"><input type="text" placeholder="填 (2) 答案" data-q="ca-04" data-bi="1" autocomplete="off"></div>
+      </div><div class="q-part">
+        <div class="q-part-p"><span class="q-part-lab">(3)</span>放入木块后，溢水杯对水平桌面的压强 p桌 = ______ Pa。</div>
+        <div class="q-part-inps"><input type="text" placeholder="填 (3) 答案" data-q="ca-04" data-bi="2" autocomplete="off"></div>
+      </div></div>
+      <div class="q-fill" style="margin-top:12px">
+        <button class="btn primary sm" data-submit="ca-04">提交全部小问</button>
+      </div>
+    <div class="q-fb" id="fb-ca-04"></div>
   </div>
     </div>
     <div class="tab-panel" data-model-panel="elec">
@@ -137,61 +209,74 @@
         <div class="cond-title" style="color:var(--c-elec)">这个模型的解题顺序</div>
         <ul><li>先从 I-U 图像上读出某个电压对应的电流</li><li>串联电流处处相等，据此分配电压</li><li>求范围时用滑变的最大值和最小值各算一次</li></ul>
       </div>
-      <div class="q" data-qid="se-01">
+      <div class="q" data-qid="ca-05">
     <div class="q-head">
-      <span class="q-id">se-01</span>
+      <span class="q-id">ca-05</span>
       <span class="tag c">计算</span>
-      <span class="tag" style="background:var(--seg-bg);color:var(--seg-fg)">填空</span>
+      <span class="tag" style="background:var(--seg-bg);color:var(--seg-fg)">计算</span>
     </div>
-    <div class="q-stem">电源电压 6 V 保持不变，定值电阻 R₁=10 Ω 与滑动变阻器 R₂ 串联。当 R₂=20 Ω 时，电路中的电流为 ______ A，R₁ 两端电压为 ______ V。</div>
+    <div class="q-title">串联分压 + 电流表/电压表双量程安全范围</div>
+    <div class="q-stem">电源电压恒为 6 V，定值电阻 R₁ = 10 Ω 与滑动变阻器 R₂（0–30 Ω，允许最大电流 1 A）串联。电流表量程 0–0.6 A，电压表并联在 R₂ 两端且量程 0–3 V。</div>
     
-    <div class="q-fill">
-        <label class="q-blank"><span class="q-blab">第 1 空</span><input type="text" placeholder="填第 1 空" data-q="se-01" data-bi="0" autocomplete="off"></label><label class="q-blank"><span class="q-blab">第 2 空</span><input type="text" placeholder="填第 2 空" data-q="se-01" data-bi="1" autocomplete="off"></label>
-        <button class="btn primary sm" data-submit="se-01">提交</button>
+    
+      <div class="calc-stage">
+        <div class="calc-st-h">① 先选原始公式（点击自检）</div>
+        <div class="calc-fopts"><button type="button" class="calc-fopt" data-fq="ca-05" data-fi="0">I=U/(R₁+R₂)；U₂/U₁=R₂/R₁</button><button type="button" class="calc-fopt" data-fq="ca-05" data-fi="1">I=U/R₁+U/R₂；U₂=U₁</button><button type="button" class="calc-fopt" data-fq="ca-05" data-fi="2">I=U/R₂；R总=R₁R₂/(R₁+R₂)</button></div>
+        <div class="calc-ffb" id="ffb-ca-05"></div>
       </div>
-    <div class="q-fb" id="fb-se-01"></div>
-  </div><div class="q" data-qid="se-02">
-    <div class="q-head">
-      <span class="q-id">se-02</span>
-      <span class="tag e">理解应用</span>
-      <span class="tag" style="background:var(--seg-bg);color:var(--seg-fg)">选择</span>
-    </div>
-    <div class="q-stem">小灯泡与滑动变阻器串联，当滑动变阻器阻值增大时（　　）</div>
-    
-    <div class="q-opts">
-        <div class="q-opt" data-i="0" data-q="se-02">
-          <span class="oi">A</span><span>灯泡变亮</span>
-        </div>
-        <div class="q-opt" data-i="1" data-q="se-02">
-          <span class="oi">B</span><span>灯泡变暗</span>
-        </div>
-        <div class="q-opt" data-i="2" data-q="se-02">
-          <span class="oi">C</span><span>灯泡亮度不变</span>
-        </div>
-        <div class="q-opt" data-i="3" data-q="se-02">
-          <span class="oi">D</span><span>电路总功率变大</span>
-        </div></div>
-    <div class="q-fb" id="fb-se-02"></div>
-  </div><div class="q" data-qid="se-03">
-    <div class="q-head">
-      <span class="q-id">se-03</span>
-      <span class="tag c">计算</span>
-      <span class="tag" style="background:var(--seg-bg);color:var(--seg-fg)">填空</span>
-    </div>
-    <div class="q-stem">电源电压 4.5 V，R₁=5 Ω 与滑动变阻器串联。当滑变阻值为 10 Ω 时，电路电流为 ______ A，滑变两端电压为 ______ V。</div>
-    
-    <div class="q-fill">
-        <label class="q-blank"><span class="q-blab">第 1 空</span><input type="text" placeholder="填第 1 空" data-q="se-03" data-bi="0" autocomplete="off"></label><label class="q-blank"><span class="q-blab">第 2 空</span><input type="text" placeholder="填第 2 空" data-q="se-03" data-bi="1" autocomplete="off"></label>
-        <button class="btn primary sm" data-submit="se-03">提交</button>
+      <div class="calc-unit"><b>② 单位自检：</b>全部为基本单位 V、Ω、A；保护双表须同时满足 I ≤ 0.6 A 且 U₂ ≤ 3 V。</div>
+      <div class="calc-st-h" style="margin-top:12px">③ 分问填值（提交后核对 ④ 四段标准解）</div><div class="q-parts"><div class="q-part">
+        <div class="q-part-p"><span class="q-part-lab">(1)</span>当 R₂ 接入阻值为 5 Ω 时，电流表的示数 I = ______ A。</div>
+        <div class="q-part-inps"><input type="text" placeholder="填 (1) 答案" data-q="ca-05" data-bi="0" autocomplete="off"></div>
+      </div><div class="q-part">
+        <div class="q-part-p"><span class="q-part-lab">(2)</span>为保证电路安全，电路中允许通过的最大电流 Imax = ______ A。</div>
+        <div class="q-part-inps"><input type="text" placeholder="填 (2) 答案" data-q="ca-05" data-bi="1" autocomplete="off"></div>
+      </div><div class="q-part">
+        <div class="q-part-p"><span class="q-part-lab">(3)</span>为保证电压表不超量程，R₂ 允许接入的最大阻值 R₂max = ______ Ω。</div>
+        <div class="q-part-inps"><input type="text" placeholder="填 (3) 答案" data-q="ca-05" data-bi="2" autocomplete="off"></div>
+      </div></div>
+      <div class="q-fill" style="margin-top:12px">
+        <button class="btn primary sm" data-submit="ca-05">提交全部小问</button>
       </div>
-    <div class="q-fb" id="fb-se-03"></div>
-  </div><div class="q" data-qid="gr-06">
+    <div class="q-fb" id="fb-ca-05"></div>
+  </div><div class="q" data-qid="ca-06">
     <div class="q-head">
-      <span class="q-id">gr-06</span>
+      <span class="q-id">ca-06</span>
       <span class="tag c">计算</span>
-      <span class="tag" style="background:var(--seg-bg);color:var(--seg-fg)">填空</span>
+      <span class="tag" style="background:var(--seg-bg);color:var(--seg-fg)">计算</span>
     </div>
-    <div class="q-stem">结合如图所示定值电阻 R 与小灯泡 L 的 I-U 图像：若将它们并联接在 4 V 电源两端，干路电流为 ______ A；若将它们串联，当电路电流为 0.2 A 时，电源电压为 ______ V。</div>
+    <div class="q-title">小灯泡额定参数 + 滑变串联总功率</div>
+    <div class="q-stem">标有「6 V 3 W」的小灯泡 L（不计温度对灯丝电阻的影响）与最大阻值为 20 Ω 的滑动变阻器 R 串联接在 8 V 恒压电源上。</div>
+    
+    
+      <div class="calc-stage">
+        <div class="calc-st-h">① 先选原始公式（点击自检）</div>
+        <div class="calc-fopts"><button type="button" class="calc-fopt" data-fq="ca-06" data-fi="0">I额=P额/U额；R_L=U额²/P额；P总=U²/R总</button><button type="button" class="calc-fopt" data-fq="ca-06" data-fi="1">I额=U额/P额；R_L=P额/U额；P总=UI额</button><button type="button" class="calc-fopt" data-fq="ca-06" data-fi="2">I额=P额U额；R_L=U额/P额；P总=U²/R_L</button></div>
+        <div class="calc-ffb" id="ffb-ca-06"></div>
+      </div>
+      <div class="calc-unit"><b>② 单位自检：</b>全部为 V、W、Ω、A；灯泡正常发光即 U_L = 6 V、I = I额。</div>
+      <div class="calc-st-h" style="margin-top:12px">③ 分问填值（提交后核对 ④ 四段标准解）</div><div class="q-parts"><div class="q-part">
+        <div class="q-part-p"><span class="q-part-lab">(1)</span>小灯泡正常发光时的电阻 R_L = ______ Ω。</div>
+        <div class="q-part-inps"><input type="text" placeholder="填 (1) 答案" data-q="ca-06" data-bi="0" autocomplete="off"></div>
+      </div><div class="q-part">
+        <div class="q-part-p"><span class="q-part-lab">(2)</span>小灯泡正常发光时，滑动变阻器接入电路的阻值 R = ______ Ω。</div>
+        <div class="q-part-inps"><input type="text" placeholder="填 (2) 答案" data-q="ca-06" data-bi="1" autocomplete="off"></div>
+      </div><div class="q-part">
+        <div class="q-part-p"><span class="q-part-lab">(3)</span>将滑片移至阻值最大端（20 Ω）时，电路消耗的总电功率 P总 = ______ W。</div>
+        <div class="q-part-inps"><input type="text" placeholder="填 (3) 答案" data-q="ca-06" data-bi="2" autocomplete="off"></div>
+      </div></div>
+      <div class="q-fill" style="margin-top:12px">
+        <button class="btn primary sm" data-submit="ca-06">提交全部小问</button>
+      </div>
+    <div class="q-fb" id="fb-ca-06"></div>
+  </div><div class="q" data-qid="ca-07">
+    <div class="q-head">
+      <span class="q-id">ca-07</span>
+      <span class="tag c">计算</span>
+      <span class="tag" style="background:var(--seg-bg);color:var(--seg-fg)">计算</span>
+    </div>
+    <div class="q-title">【2025 河北真卷形态】小灯泡 I-U 图像 + 滑变串联分压与并联总功率</div>
+    <div class="q-stem">如图所示为定值电阻 R 与小灯泡 L 的电流随电压变化的 I-U 图像。结合图像完成下列计算：</div>
     <figure class="q-fig"><svg viewBox="0 0 380 236" width="100%" style="max-width:380px;height:auto;display:block" role="img" aria-label="R 与 L 的 I-U 图像">
     <rect x="52" y="26" width="300" height="168" fill="var(--surface-2)" rx="4"/>
     <line x1="52.0" y1="26" x2="52.0" y2="194" stroke="var(--border)" stroke-width="1"/><text x="52.0" y="210" text-anchor="middle" font-size="11" fill="var(--text-2)" font-family="ui-monospace,SF Mono,Menlo,Consolas,monospace">0</text><line x1="98.2" y1="26" x2="98.2" y2="194" stroke="var(--border)" stroke-width="1"/><text x="98.2" y="210" text-anchor="middle" font-size="11" fill="var(--text-2)" font-family="ui-monospace,SF Mono,Menlo,Consolas,monospace">1</text><line x1="144.3" y1="26" x2="144.3" y2="194" stroke="var(--border)" stroke-width="1"/><text x="144.3" y="210" text-anchor="middle" font-size="11" fill="var(--text-2)" font-family="ui-monospace,SF Mono,Menlo,Consolas,monospace">2</text><line x1="236.6" y1="26" x2="236.6" y2="194" stroke="var(--border)" stroke-width="1"/><text x="236.6" y="210" text-anchor="middle" font-size="11" fill="var(--text-2)" font-family="ui-monospace,SF Mono,Menlo,Consolas,monospace">4</text><line x1="328.9" y1="26" x2="328.9" y2="194" stroke="var(--border)" stroke-width="1"/><text x="328.9" y="210" text-anchor="middle" font-size="11" fill="var(--text-2)" font-family="ui-monospace,SF Mono,Menlo,Consolas,monospace">6</text><line x1="52" y1="194.0" x2="352" y2="194.0" stroke="var(--border)" stroke-width="1"/><text x="44" y="198.0" text-anchor="end" font-size="11" fill="var(--text-2)" font-family="ui-monospace,SF Mono,Menlo,Consolas,monospace">0</text><line x1="52" y1="142.3" x2="352" y2="142.3" stroke="var(--border)" stroke-width="1"/><text x="44" y="146.3" text-anchor="end" font-size="11" fill="var(--text-2)" font-family="ui-monospace,SF Mono,Menlo,Consolas,monospace">0.2</text><line x1="52" y1="116.5" x2="352" y2="116.5" stroke="var(--border)" stroke-width="1"/><text x="44" y="120.5" text-anchor="end" font-size="11" fill="var(--text-2)" font-family="ui-monospace,SF Mono,Menlo,Consolas,monospace">0.3</text><line x1="52" y1="90.6" x2="352" y2="90.6" stroke="var(--border)" stroke-width="1"/><text x="44" y="94.6" text-anchor="end" font-size="11" fill="var(--text-2)" font-family="ui-monospace,SF Mono,Menlo,Consolas,monospace">0.4</text><line x1="52" y1="38.9" x2="352" y2="38.9" stroke="var(--border)" stroke-width="1"/><text x="44" y="42.9" text-anchor="end" font-size="11" fill="var(--text-2)" font-family="ui-monospace,SF Mono,Menlo,Consolas,monospace">0.6</text>
@@ -199,13 +284,59 @@
     <line x1="52.0" y1="194.0" x2="52.0" y2="14.0" stroke="var(--text)" stroke-width="1.6" stroke-linecap="round"/><polygon points="52.0,14.0 54.8,20.0 49.2,20.0" fill="var(--text)"/>
     <text x="362" y="224" text-anchor="end" font-size="11.5" font-weight="700" fill="var(--text)" font-family="-apple-system,BlinkMacSystemFont,PingFang SC,sans-serif">U / V</text>
     <text x="60" y="18" font-size="11.5" font-weight="700" fill="var(--text)" font-family="-apple-system,BlinkMacSystemFont,PingFang SC,sans-serif">I / A</text>
-    <path d="M52.0,194.0 L144.3,142.3 L236.6,90.6 L328.9,38.9" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="144.3" cy="142.3" r="3.6" fill="var(--surface)" stroke="var(--accent)" stroke-width="2"/><text x="150.3" y="136.3" font-size="11" font-weight="700" fill="var(--accent)" font-family="-apple-system,BlinkMacSystemFont,PingFang SC,sans-serif">(2,0.2)</text><circle cx="236.6" cy="90.6" r="3.6" fill="var(--surface)" stroke="var(--accent)" stroke-width="2"/><text x="242.6" y="84.6" font-size="11" font-weight="700" fill="var(--accent)" font-family="-apple-system,BlinkMacSystemFont,PingFang SC,sans-serif">(4,0.4)</text><text x="334.9" y="38.0" font-size="12" font-weight="700" fill="var(--accent)" font-family="-apple-system,BlinkMacSystemFont,PingFang SC,sans-serif">R</text><path d="M52.0,194.0 C59.7,185.4 82.8,155.2 98.2,142.3 C113.5,129.4 121.2,125.1 144.3,116.5 C167.4,107.8 205.8,97.1 236.6,90.6 C267.4,84.2 313.5,79.8 328.9,77.7" fill="none" stroke="var(--rose)" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="98.2" cy="142.3" r="3.6" fill="var(--surface)" stroke="var(--rose)" stroke-width="2"/><text x="104.2" y="136.3" font-size="11" font-weight="700" fill="var(--rose)" font-family="-apple-system,BlinkMacSystemFont,PingFang SC,sans-serif">(1,0.2)</text><text x="334.9" y="73.7" font-size="12" font-weight="700" fill="var(--rose)" font-family="-apple-system,BlinkMacSystemFont,PingFang SC,sans-serif">L</text>
-  </svg><figcaption class="q-fig-cap">串联找同一电流加电压，并联找同一电压加电流</figcaption></figure>
-    <div class="q-fill">
-        <label class="q-blank"><span class="q-blab">第 1 空</span><input type="text" placeholder="填第 1 空" data-q="gr-06" data-bi="0" autocomplete="off"></label><label class="q-blank"><span class="q-blab">第 2 空</span><input type="text" placeholder="填第 2 空" data-q="gr-06" data-bi="1" autocomplete="off"></label>
-        <button class="btn primary sm" data-submit="gr-06">提交</button>
+    <path d="M52.0,194.0 L144.3,142.3 L236.6,90.6 L328.9,38.9" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="144.3" cy="142.3" r="3.6" fill="var(--surface)" stroke="var(--accent)" stroke-width="2"/><text x="154.3" y="156.3" text-anchor="start" font-size="11" font-weight="700" fill="var(--accent)" font-family="-apple-system,BlinkMacSystemFont,PingFang SC,sans-serif" paint-order="stroke" stroke="var(--surface)" stroke-width="3" stroke-linejoin="round">(2,0.2)</text><circle cx="236.6" cy="90.6" r="3.6" fill="var(--surface)" stroke="var(--accent)" stroke-width="2"/><text x="228.6" y="78.6" text-anchor="end" font-size="11" font-weight="700" fill="var(--accent)" font-family="-apple-system,BlinkMacSystemFont,PingFang SC,sans-serif" paint-order="stroke" stroke="var(--surface)" stroke-width="3" stroke-linejoin="round">(4,0.4)</text><text x="334.9" y="38.0" font-size="12" font-weight="700" fill="var(--accent)" font-family="-apple-system,BlinkMacSystemFont,PingFang SC,sans-serif">R</text><path d="M52.0,194.0 C59.7,185.4 82.8,155.2 98.2,142.3 C113.5,129.4 121.2,125.1 144.3,116.5 C167.4,107.8 205.8,97.1 236.6,90.6 C267.4,84.2 313.5,79.8 328.9,77.7" fill="none" stroke="var(--rose)" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="98.2" cy="142.3" r="3.6" fill="var(--surface)" stroke="var(--rose)" stroke-width="2"/><text x="92.2" y="130.3" text-anchor="end" font-size="11" font-weight="700" fill="var(--rose)" font-family="-apple-system,BlinkMacSystemFont,PingFang SC,sans-serif" paint-order="stroke" stroke="var(--surface)" stroke-width="3" stroke-linejoin="round">(1,0.2)</text><text x="334.9" y="73.7" font-size="12" font-weight="700" fill="var(--rose)" font-family="-apple-system,BlinkMacSystemFont,PingFang SC,sans-serif">L</text>
+  </svg><figcaption class="q-fig-cap">由图读点：串联找同一电流加电压，并联找同一电压加电流</figcaption></figure>
+    
+      <div class="calc-stage">
+        <div class="calc-st-h">① 先选原始公式（点击自检）</div>
+        <div class="calc-fopts"><button type="button" class="calc-fopt" data-fq="ca-07" data-fi="0">R_L=U_L/I；R滑=(U−U_L)/I；P总=U(I_R+I_L)</button><button type="button" class="calc-fopt" data-fq="ca-07" data-fi="1">R_L=I/U_L；R滑=U/I；P总=U²/(R+R_L)</button><button type="button" class="calc-fopt" data-fq="ca-07" data-fi="2">R_L=U_L·I；R滑=(U+U_L)/I；P总=UI_L</button></div>
+        <div class="calc-ffb" id="ffb-ca-07"></div>
       </div>
-    <div class="q-fb" id="fb-gr-06"></div>
+      <div class="calc-unit"><b>② 单位自检：</b>小灯泡灯丝电阻随温度变化，必须从图像读取该电压/电流对应的实际坐标点！</div>
+      <div class="calc-st-h" style="margin-top:12px">③ 分问填值（提交后核对 ④ 四段标准解）</div><div class="q-parts"><div class="q-part">
+        <div class="q-part-p"><span class="q-part-lab">(1)</span>当小灯泡 L 两端电压为 4 V 时，由图像求得此时灯丝电阻 R_L = ______ Ω。</div>
+        <div class="q-part-inps"><input type="text" placeholder="填 (1) 答案" data-q="ca-07" data-bi="0" autocomplete="off"></div>
+      </div><div class="q-part">
+        <div class="q-part-p"><span class="q-part-lab">(2)</span>将小灯泡 L 与滑动变阻器串联接在 6 V 电源上，调节滑变使电路电流为 0.2 A 时，滑变接入阻值 R滑 = ______ Ω。</div>
+        <div class="q-part-inps"><input type="text" placeholder="填 (2) 答案" data-q="ca-07" data-bi="1" autocomplete="off"></div>
+      </div><div class="q-part">
+        <div class="q-part-p"><span class="q-part-lab">(3)</span>将小灯泡 L 与图中定值电阻 R 并联接在 4 V 电源两端，电路消耗的总电功率 P总 = ______ W。</div>
+        <div class="q-part-inps"><input type="text" placeholder="填 (3) 答案" data-q="ca-07" data-bi="2" autocomplete="off"></div>
+      </div></div>
+      <div class="q-fill" style="margin-top:12px">
+        <button class="btn primary sm" data-submit="ca-07">提交全部小问</button>
+      </div>
+    <div class="q-fb" id="fb-ca-07"></div>
+  </div><div class="q" data-qid="ca-08">
+    <div class="q-head">
+      <span class="q-id">ca-08</span>
+      <span class="tag c">计算</span>
+      <span class="tag" style="background:var(--seg-bg);color:var(--seg-fg)">计算</span>
+    </div>
+    <div class="q-title">滑变限流与电压表限压：最值功率综合</div>
+    <div class="q-stem">电源电压恒为 6 V，定值电阻 R₁ = 10 Ω 与标有「20 Ω 0.5 A」的滑动变阻器 R₂ 串联，电流表量程 0–0.6 A，电压表（测 R₂）量程 0–3 V。</div>
+    
+    
+      <div class="calc-stage">
+        <div class="calc-st-h">① 先选原始公式（点击自检）</div>
+        <div class="calc-fopts"><button type="button" class="calc-fopt" data-fq="ca-08" data-fi="0">Imax=min(I表,I滑)；R₂min=U/Imax−R₁；Pmin=U·Imin</button><button type="button" class="calc-fopt" data-fq="ca-08" data-fi="1">Imax=0.6 A；R₂min=0；Pmin=U²/30</button><button type="button" class="calc-fopt" data-fq="ca-08" data-fi="2">Imax=0.5 A；R₂min=U/Imax；Pmin=U²/10</button></div>
+        <div class="calc-ffb" id="ffb-ca-08"></div>
+      </div>
+      <div class="calc-unit"><b>② 单位自检：</b>滑变允许最大电流 0.5 A &lt; 电流表量程 0.6 A，取较小值 0.5 A！</div>
+      <div class="calc-st-h" style="margin-top:12px">③ 分问填值（提交后核对 ④ 四段标准解）</div><div class="q-parts"><div class="q-part">
+        <div class="q-part-p"><span class="q-part-lab">(1)</span>电路安全工作时允许通过的最大电流 Imax = ______ A。</div>
+        <div class="q-part-inps"><input type="text" placeholder="填 (1) 答案" data-q="ca-08" data-bi="0" autocomplete="off"></div>
+      </div><div class="q-part">
+        <div class="q-part-p"><span class="q-part-lab">(2)</span>滑变 R₂ 允许接入的最小阻值 R₂min = ______ Ω。</div>
+        <div class="q-part-inps"><input type="text" placeholder="填 (2) 答案" data-q="ca-08" data-bi="1" autocomplete="off"></div>
+      </div><div class="q-part">
+        <div class="q-part-p"><span class="q-part-lab">(3)</span>电路安全工作时消耗的最小总电功率 Pmin = ______ W。</div>
+        <div class="q-part-inps"><input type="text" placeholder="填 (3) 答案" data-q="ca-08" data-bi="2" autocomplete="off"></div>
+      </div></div>
+      <div class="q-fill" style="margin-top:12px">
+        <button class="btn primary sm" data-submit="ca-08">提交全部小问</button>
+      </div>
+    <div class="q-fb" id="fb-ca-08"></div>
   </div>
     </div>
     <div class="tab-panel" data-model-panel="heat">
@@ -213,32 +344,126 @@
         <div class="cond-title" style="color:var(--c-heat)">这个模型的解题顺序</div>
         <ul><li>电能 W=Pt，热量 Q=cmΔt</li><li>效率 η = Q吸/W（有用的除以总的）</li><li>多档位看电阻：电阻小的是高温档</li></ul>
       </div>
-      <div class="q" data-qid="sh-01">
+      <div class="q" data-qid="ca-09">
     <div class="q-head">
-      <span class="q-id">sh-01</span>
+      <span class="q-id">ca-09</span>
       <span class="tag c">计算</span>
-      <span class="tag" style="background:var(--seg-bg);color:var(--seg-fg)">填空</span>
+      <span class="tag" style="background:var(--seg-bg);color:var(--seg-fg)">计算</span>
     </div>
-    <div class="q-stem">一个「220 V 1000 W」的电热水壶正常工作 5 min，消耗的电能是 ______ J；若这些热量全部被 2 kg 的水吸收，水温升高 ______ ℃（保留一位小数）。［c水=4.2×10³ J/(kg·℃)］</div>
+    <div class="q-title">电热水壶烧水：吸热、耗电与加热效率</div>
+    <div class="q-stem">某电热水壶额定电压 220 V、额定功率 1000 W，在额定电压下工作 420 s，将 1 kg 初温为 20 ℃ 的水加热至沸腾（100 ℃）。（c水 = 4.2×10³ J/(kg·℃)）</div>
     
-    <div class="q-fill">
-        <label class="q-blank"><span class="q-blab">第 1 空</span><input type="text" placeholder="填第 1 空" data-q="sh-01" data-bi="0" autocomplete="off"></label><label class="q-blank"><span class="q-blab">第 2 空</span><input type="text" placeholder="填第 2 空" data-q="sh-01" data-bi="1" autocomplete="off"></label>
-        <button class="btn primary sm" data-submit="sh-01">提交</button>
+    
+      <div class="calc-stage">
+        <div class="calc-st-h">① 先选原始公式（点击自检）</div>
+        <div class="calc-fopts"><button type="button" class="calc-fopt" data-fq="ca-09" data-fi="0">Q吸=cmΔt；W=Pt；η=Q吸/W</button><button type="button" class="calc-fopt" data-fq="ca-09" data-fi="1">Q吸=cmt末；W=Pt；η=W/Q吸</button><button type="button" class="calc-fopt" data-fq="ca-09" data-fi="2">Q吸=cmΔt；W=P/t；η=Q吸/W</button></div>
+        <div class="calc-ffb" id="ffb-ca-09"></div>
       </div>
-    <div class="q-fb" id="fb-sh-01"></div>
-  </div><div class="q" data-qid="sh-02">
+      <div class="calc-unit"><b>② 单位自检：</b>Δt = 100 − 20 = 80 ℃；t = 420 s，m = 1 kg 均为基本单位。</div>
+      <div class="calc-st-h" style="margin-top:12px">③ 分问填值（提交后核对 ④ 四段标准解）</div><div class="q-parts"><div class="q-part">
+        <div class="q-part-p"><span class="q-part-lab">(1)</span>水吸收的热量 Q吸 = ______ J（可用科学计数法如 3.36*10^5）。</div>
+        <div class="q-part-inps"><input type="text" placeholder="填 (1) 答案" data-q="ca-09" data-bi="0" autocomplete="off"></div>
+      </div><div class="q-part">
+        <div class="q-part-p"><span class="q-part-lab">(2)</span>电热水壶消耗的电能 W = ______ J（可用科学计数法如 4.2*10^5）。</div>
+        <div class="q-part-inps"><input type="text" placeholder="填 (2) 答案" data-q="ca-09" data-bi="1" autocomplete="off"></div>
+      </div><div class="q-part">
+        <div class="q-part-p"><span class="q-part-lab">(3)</span>该电热水壶此次烧水的加热效率 η = ______ %。</div>
+        <div class="q-part-inps"><input type="text" placeholder="填 (3) 答案" data-q="ca-09" data-bi="2" autocomplete="off"></div>
+      </div></div>
+      <div class="q-fill" style="margin-top:12px">
+        <button class="btn primary sm" data-submit="ca-09">提交全部小问</button>
+      </div>
+    <div class="q-fb" id="fb-ca-09"></div>
+  </div><div class="q" data-qid="ca-10">
     <div class="q-head">
-      <span class="q-id">sh-02</span>
+      <span class="q-id">ca-10</span>
       <span class="tag c">计算</span>
-      <span class="tag" style="background:var(--seg-bg);color:var(--seg-fg)">填空</span>
+      <span class="tag" style="background:var(--seg-bg);color:var(--seg-fg)">计算</span>
     </div>
-    <div class="q-stem">一个电热器「220 V 500 W」正常工作 10 min 放出的热量是 ______ J。若 5 kg 水吸收这些热量的 80%，水温升高 ______ ℃（保留一位小数）。［c水=4.2×10³ J/(kg·℃)］</div>
+    <div class="q-title">两档位电饭锅：高温/低温功率与耗电</div>
+    <div class="q-stem">某两档位电饭锅额定电压 220 V，内部发热电阻 R₁ = 44 Ω、R₂ = 176 Ω。开关 S₁、S₂ 都闭合时仅 R₁ 接入电路（高温档）；仅 S₁ 闭合时 R₁ 与 R₂ 串联接入电路（低温档）。</div>
     
-    <div class="q-fill">
-        <label class="q-blank"><span class="q-blab">第 1 空</span><input type="text" placeholder="填第 1 空" data-q="sh-02" data-bi="0" autocomplete="off"></label><label class="q-blank"><span class="q-blab">第 2 空</span><input type="text" placeholder="填第 2 空" data-q="sh-02" data-bi="1" autocomplete="off"></label>
-        <button class="btn primary sm" data-submit="sh-02">提交</button>
+    
+      <div class="calc-stage">
+        <div class="calc-st-h">① 先选原始公式（点击自检）</div>
+        <div class="calc-fopts"><button type="button" class="calc-fopt" data-fq="ca-10" data-fi="0">P高=U²/R₁；P低=U²/(R₁+R₂)；W=P低t</button><button type="button" class="calc-fopt" data-fq="ca-10" data-fi="1">P高=U²/(R₁+R₂)；P低=U²/R₁；W=P高t</button><button type="button" class="calc-fopt" data-fq="ca-10" data-fi="2">P高=U/R₁；P低=U/(R₁+R₂)；W=UIt</button></div>
+        <div class="calc-ffb" id="ffb-ca-10"></div>
       </div>
-    <div class="q-fb" id="fb-sh-02"></div>
+      <div class="calc-unit"><b>② 单位自检：</b>时间 t = 10 min = 600 s！不要直接乘 10。</div>
+      <div class="calc-st-h" style="margin-top:12px">③ 分问填值（提交后核对 ④ 四段标准解）</div><div class="q-parts"><div class="q-part">
+        <div class="q-part-p"><span class="q-part-lab">(1)</span>高温档的电功率 P高 = ______ W。</div>
+        <div class="q-part-inps"><input type="text" placeholder="填 (1) 答案" data-q="ca-10" data-bi="0" autocomplete="off"></div>
+      </div><div class="q-part">
+        <div class="q-part-p"><span class="q-part-lab">(2)</span>低温档的电功率 P低 = ______ W。</div>
+        <div class="q-part-inps"><input type="text" placeholder="填 (2) 答案" data-q="ca-10" data-bi="1" autocomplete="off"></div>
+      </div><div class="q-part">
+        <div class="q-part-p"><span class="q-part-lab">(3)</span>低温档正常工作 10 min 消耗的电能 W = ______ J（可用科学计数法如 1.32*10^5）。</div>
+        <div class="q-part-inps"><input type="text" placeholder="填 (3) 答案" data-q="ca-10" data-bi="2" autocomplete="off"></div>
+      </div></div>
+      <div class="q-fill" style="margin-top:12px">
+        <button class="btn primary sm" data-submit="ca-10">提交全部小问</button>
+      </div>
+    <div class="q-fb" id="fb-ca-10"></div>
+  </div><div class="q" data-qid="ca-11">
+    <div class="q-head">
+      <span class="q-id">ca-11</span>
+      <span class="tag c">计算</span>
+      <span class="tag" style="background:var(--seg-bg);color:var(--seg-fg)">计算</span>
+    </div>
+    <div class="q-title">燃气灶烧水：天然气热值与热效率</div>
+    <div class="q-stem">用燃气灶将 2 kg 初温 20 ℃ 的水加热到 70 ℃，完全燃烧了 0.02 m³ 的天然气。（c水 = 4.2×10³ J/(kg·℃)，天然气热值 q = 4.2×10⁷ J/m³）</div>
+    
+    
+      <div class="calc-stage">
+        <div class="calc-st-h">① 先选原始公式（点击自检）</div>
+        <div class="calc-fopts"><button type="button" class="calc-fopt" data-fq="ca-11" data-fi="0">Q吸=cmΔt；Q放=Vq；η=Q吸/Q放</button><button type="button" class="calc-fopt" data-fq="ca-11" data-fi="1">Q吸=cmΔt；Q放=mq；η=Q放/Q吸</button><button type="button" class="calc-fopt" data-fq="ca-11" data-fi="2">Q吸=cm(t+t₀)；Q放=Vq；η=Q吸/Q放</button></div>
+        <div class="calc-ffb" id="ffb-ca-11"></div>
+      </div>
+      <div class="calc-unit"><b>② 单位自检：</b>气体燃料用 Q放 = Vq（体积单位 m³ 与 J/m³ 对应）；Δt = 70 − 20 = 50 ℃。</div>
+      <div class="calc-st-h" style="margin-top:12px">③ 分问填值（提交后核对 ④ 四段标准解）</div><div class="q-parts"><div class="q-part">
+        <div class="q-part-p"><span class="q-part-lab">(1)</span>水吸收的热量 Q吸 = ______ J（可用科学计数法如 4.2*10^5）。</div>
+        <div class="q-part-inps"><input type="text" placeholder="填 (1) 答案" data-q="ca-11" data-bi="0" autocomplete="off"></div>
+      </div><div class="q-part">
+        <div class="q-part-p"><span class="q-part-lab">(2)</span>天然气完全燃烧放出的热量 Q放 = ______ J（可用科学计数法如 8.4*10^5）。</div>
+        <div class="q-part-inps"><input type="text" placeholder="填 (2) 答案" data-q="ca-11" data-bi="1" autocomplete="off"></div>
+      </div><div class="q-part">
+        <div class="q-part-p"><span class="q-part-lab">(3)</span>该燃气灶的热效率 η = ______ %。</div>
+        <div class="q-part-inps"><input type="text" placeholder="填 (3) 答案" data-q="ca-11" data-bi="2" autocomplete="off"></div>
+      </div></div>
+      <div class="q-fill" style="margin-top:12px">
+        <button class="btn primary sm" data-submit="ca-11">提交全部小问</button>
+      </div>
+    <div class="q-fb" id="fb-ca-11"></div>
+  </div><div class="q" data-qid="ca-12">
+    <div class="q-head">
+      <span class="q-id">ca-12</span>
+      <span class="tag c">计算</span>
+      <span class="tag" style="background:var(--seg-bg);color:var(--seg-fg)">计算</span>
+    </div>
+    <div class="q-title">汽车匀速行驶：牵引力做功、功率与热机效率</div>
+    <div class="q-stem">某小汽车在平直公路上以 20 m/s 的速度匀速行驶 10 min，行驶中所受阻力恒为 1500 N，共消耗汽油 1 kg。（汽油热值 q = 4.5×10⁷ J/kg）</div>
+    
+    
+      <div class="calc-stage">
+        <div class="calc-st-h">① 先选原始公式（点击自检）</div>
+        <div class="calc-fopts"><button type="button" class="calc-fopt" data-fq="ca-12" data-fi="0">W有=Fs=Fvt；P=Fv；η=W有/(mq)</button><button type="button" class="calc-fopt" data-fq="ca-12" data-fi="1">W有=Gh；P=F/v；η=mq/W有</button><button type="button" class="calc-fopt" data-fq="ca-12" data-fi="2">W有=Fv；P=Fs/t；η=W有/q</button></div>
+        <div class="calc-ffb" id="ffb-ca-12"></div>
+      </div>
+      <div class="calc-unit"><b>② 单位自检：</b>匀速行驶故 F牵 = f = 1500 N；t = 10 min = 600 s，路程 s = vt = 12000 m。</div>
+      <div class="calc-st-h" style="margin-top:12px">③ 分问填值（提交后核对 ④ 四段标准解）</div><div class="q-parts"><div class="q-part">
+        <div class="q-part-p"><span class="q-part-lab">(1)</span>10 min 内汽车牵引力做的功 W有 = ______ J（可用科学计数法如 1.8*10^7）。</div>
+        <div class="q-part-inps"><input type="text" placeholder="填 (1) 答案" data-q="ca-12" data-bi="0" autocomplete="off"></div>
+      </div><div class="q-part">
+        <div class="q-part-p"><span class="q-part-lab">(2)</span>汽车发动机的输出功率 P = ______ W（可用科学计数法如 3*10^4 或 30000）。</div>
+        <div class="q-part-inps"><input type="text" placeholder="填 (2) 答案" data-q="ca-12" data-bi="1" autocomplete="off"></div>
+      </div><div class="q-part">
+        <div class="q-part-p"><span class="q-part-lab">(3)</span>该汽车汽油机的效率 η = ______ %。</div>
+        <div class="q-part-inps"><input type="text" placeholder="填 (3) 答案" data-q="ca-12" data-bi="2" autocomplete="off"></div>
+      </div></div>
+      <div class="q-fill" style="margin-top:12px">
+        <button class="btn primary sm" data-submit="ca-12">提交全部小问</button>
+      </div>
+    <div class="q-fb" id="fb-ca-12"></div>
   </div>
     </div>
     <div class="tab-panel" data-model-panel="force">
@@ -246,54 +471,126 @@
         <div class="cond-title" style="color:var(--c-wave)">这个模型的解题顺序</div>
         <ul><li>斜面：W总=Fs（斜面长），W有=Gh（高度）</li><li>滑轮组：s=nh，绳端走 n 倍距离</li><li>效率 η=W有/W总，永远小于 1</li></ul>
       </div>
-      <div class="q" data-qid="sf-01">
+      <div class="q" data-qid="ca-13">
     <div class="q-head">
-      <span class="q-id">sf-01</span>
+      <span class="q-id">ca-13</span>
       <span class="tag c">计算</span>
-      <span class="tag" style="background:var(--seg-bg);color:var(--seg-fg)">填空</span>
+      <span class="tag" style="background:var(--seg-bg);color:var(--seg-fg)">计算</span>
     </div>
-    <div class="q-stem">用沿斜面向上 62.5 N 的力，把重 100 N 的物体沿长 2 m、高 1 m 的斜面匀速拉上顶端。总功是 ______ J，有用功是 ______ J，机械效率是 ______ %。</div>
+    <div class="q-title">滑轮组提升重物：有用功、功率与效率</div>
+    <div class="q-stem">工人用 3 段绳子承担物重的滑轮组，在 10 s 内将重 600 N 的货物匀速提升 2 m，绳端所用拉力 F = 250 N。</div>
     
-    <div class="q-fill">
-        <label class="q-blank"><span class="q-blab">第 1 空</span><input type="text" placeholder="填第 1 空" data-q="sf-01" data-bi="0" autocomplete="off"></label><label class="q-blank"><span class="q-blab">第 2 空</span><input type="text" placeholder="填第 2 空" data-q="sf-01" data-bi="1" autocomplete="off"></label><label class="q-blank"><span class="q-blab">第 3 空</span><input type="text" placeholder="填第 3 空" data-q="sf-01" data-bi="2" autocomplete="off"></label>
-        <button class="btn primary sm" data-submit="sf-01">提交</button>
+    
+      <div class="calc-stage">
+        <div class="calc-st-h">① 先选原始公式（点击自检）</div>
+        <div class="calc-fopts"><button type="button" class="calc-fopt" data-fq="ca-13" data-fi="0">W有=Gh；P=F·nh/t；η=W有/W总</button><button type="button" class="calc-fopt" data-fq="ca-13" data-fi="1">W有=Fh；P=Gh/t；η=G/F</button><button type="button" class="calc-fopt" data-fq="ca-13" data-fi="2">W有=Gs；P=Fs；η=W总/W有</button></div>
+        <div class="calc-ffb" id="ffb-ca-13"></div>
       </div>
-    <div class="q-fb" id="fb-sf-01"></div>
-  </div><div class="q" data-qid="sf-02">
+      <div class="calc-unit"><b>② 单位自检：</b>n = 3，绳端移动距离 s = nh = 3 × 2 m = 6 m。</div>
+      <div class="calc-st-h" style="margin-top:12px">③ 分问填值（提交后核对 ④ 四段标准解）</div><div class="q-parts"><div class="q-part">
+        <div class="q-part-p"><span class="q-part-lab">(1)</span>工人做的有用功 W有 = ______ J。</div>
+        <div class="q-part-inps"><input type="text" placeholder="填 (1) 答案" data-q="ca-13" data-bi="0" autocomplete="off"></div>
+      </div><div class="q-part">
+        <div class="q-part-p"><span class="q-part-lab">(2)</span>绳端拉力的功率 P = ______ W。</div>
+        <div class="q-part-inps"><input type="text" placeholder="填 (2) 答案" data-q="ca-13" data-bi="1" autocomplete="off"></div>
+      </div><div class="q-part">
+        <div class="q-part-p"><span class="q-part-lab">(3)</span>该滑轮组的机械效率 η = ______ %。</div>
+        <div class="q-part-inps"><input type="text" placeholder="填 (3) 答案" data-q="ca-13" data-bi="2" autocomplete="off"></div>
+      </div></div>
+      <div class="q-fill" style="margin-top:12px">
+        <button class="btn primary sm" data-submit="ca-13">提交全部小问</button>
+      </div>
+    <div class="q-fb" id="fb-ca-13"></div>
+  </div><div class="q" data-qid="ca-14">
     <div class="q-head">
-      <span class="q-id">sf-02</span>
-      <span class="tag e">理解应用</span>
-      <span class="tag" style="background:var(--seg-bg);color:var(--seg-fg)">选择</span>
-    </div>
-    <div class="q-stem">关于斜面的机械效率，下列说法正确的是（　　）</div>
-    
-    <div class="q-opts">
-        <div class="q-opt" data-i="0" data-q="sf-02">
-          <span class="oi">A</span><span>斜面越陡机械效率越低</span>
-        </div>
-        <div class="q-opt" data-i="1" data-q="sf-02">
-          <span class="oi">B</span><span>斜面越缓越省力，但机械效率可能越低</span>
-        </div>
-        <div class="q-opt" data-i="2" data-q="sf-02">
-          <span class="oi">C</span><span>斜面的机械效率一定等于 100%</span>
-        </div>
-        <div class="q-opt" data-i="3" data-q="sf-02">
-          <span class="oi">D</span><span>斜面的机械效率与摩擦力无关</span>
-        </div></div>
-    <div class="q-fb" id="fb-sf-02"></div>
-  </div><div class="q" data-qid="sf-03">
-    <div class="q-head">
-      <span class="q-id">sf-03</span>
+      <span class="q-id">ca-14</span>
       <span class="tag c">计算</span>
-      <span class="tag" style="background:var(--seg-bg);color:var(--seg-fg)">填空</span>
+      <span class="tag" style="background:var(--seg-bg);color:var(--seg-fg)">计算</span>
     </div>
-    <div class="q-stem">沿长 4 m、高 1 m 的斜面，用 125 N 的力把 400 N 的物体匀速推上顶端。有用功 ______ J，总功 ______ J，效率 ______ %。</div>
+    <div class="q-title">斜面拉木箱：总功、效率与摩擦力（高频抗坑）</div>
+    <div class="q-stem">斜面长 s = 5 m、高 h = 2 m，用平行于斜面的拉力 F = 250 N 将重 G = 500 N 的木箱从斜面底端匀速拉到顶端。</div>
     
-    <div class="q-fill">
-        <label class="q-blank"><span class="q-blab">第 1 空</span><input type="text" placeholder="填第 1 空" data-q="sf-03" data-bi="0" autocomplete="off"></label><label class="q-blank"><span class="q-blab">第 2 空</span><input type="text" placeholder="填第 2 空" data-q="sf-03" data-bi="1" autocomplete="off"></label><label class="q-blank"><span class="q-blab">第 3 空</span><input type="text" placeholder="填第 3 空" data-q="sf-03" data-bi="2" autocomplete="off"></label>
-        <button class="btn primary sm" data-submit="sf-03">提交</button>
+    
+      <div class="calc-stage">
+        <div class="calc-st-h">① 先选原始公式（点击自检）</div>
+        <div class="calc-fopts"><button type="button" class="calc-fopt" data-fq="ca-14" data-fi="0">W总=Fs；η=Gh/(Fs)；f=(W总−W有)/s</button><button type="button" class="calc-fopt" data-fq="ca-14" data-fi="1">W总=Gh；η=Fs/(Gh)；f=F</button><button type="button" class="calc-fopt" data-fq="ca-14" data-fi="2">W总=Fs；η=Gh/(Fs)；f=F</button></div>
+        <div class="calc-ffb" id="ffb-ca-14"></div>
       </div>
-    <div class="q-fb" id="fb-sf-03"></div>
+      <div class="calc-unit"><b>② 单位自检：</b>斜面上拉木箱克服摩擦做额外功 W额 = fs = W总 − W有，切忌直接认为 f = F！</div>
+      <div class="calc-st-h" style="margin-top:12px">③ 分问填值（提交后核对 ④ 四段标准解）</div><div class="q-parts"><div class="q-part">
+        <div class="q-part-p"><span class="q-part-lab">(1)</span>拉力做的总功 W总 = ______ J。</div>
+        <div class="q-part-inps"><input type="text" placeholder="填 (1) 答案" data-q="ca-14" data-bi="0" autocomplete="off"></div>
+      </div><div class="q-part">
+        <div class="q-part-p"><span class="q-part-lab">(2)</span>斜面的机械效率 η = ______ %。</div>
+        <div class="q-part-inps"><input type="text" placeholder="填 (2) 答案" data-q="ca-14" data-bi="1" autocomplete="off"></div>
+      </div><div class="q-part">
+        <div class="q-part-p"><span class="q-part-lab">(3)</span>木箱受到斜面的滑动摩擦力 f = ______ N。</div>
+        <div class="q-part-inps"><input type="text" placeholder="填 (3) 答案" data-q="ca-14" data-bi="2" autocomplete="off"></div>
+      </div></div>
+      <div class="q-fill" style="margin-top:12px">
+        <button class="btn primary sm" data-submit="ca-14">提交全部小问</button>
+      </div>
+    <div class="q-fb" id="fb-ca-14"></div>
+  </div><div class="q" data-qid="ca-15">
+    <div class="q-head">
+      <span class="q-id">ca-15</span>
+      <span class="tag c">计算</span>
+      <span class="tag" style="background:var(--seg-bg);color:var(--seg-fg)">计算</span>
+    </div>
+    <div class="q-title">水中打捞石块：滑轮组 + 浮力综合</div>
+    <div class="q-stem">用 2 段绳子承担拉力的滑轮组匀速提升浸没在水中的石块（重 G = 500 N，体积 V = 0.01 m³），动滑轮重 G动 = 100 N，不计绳重、摩擦和水的阻力，石块在水中匀速上升 2 m 且未露出水面。（ρ水 = 1.0×10³ kg/m³，g = 10 N/kg）</div>
+    
+    
+      <div class="calc-stage">
+        <div class="calc-st-h">① 先选原始公式（点击自检）</div>
+        <div class="calc-fopts"><button type="button" class="calc-fopt" data-fq="ca-15" data-fi="0">F浮=ρ水gV排；F=(G−F浮+G动)/n；η=(G−F浮)/(nF)</button><button type="button" class="calc-fopt" data-fq="ca-15" data-fi="1">F浮=ρ水gV排；F=(G+G动)/n；η=G/(nF)</button><button type="button" class="calc-fopt" data-fq="ca-15" data-fi="2">F浮=G；F=G动/n；η=F浮/(nF)</button></div>
+        <div class="calc-ffb" id="ffb-ca-15"></div>
+      </div>
+      <div class="calc-unit"><b>② 单位自检：</b>水中提升物体时，滑轮组对石块的实际拉力为 T = G − F浮，有用功 W有 = (G − F浮)h！</div>
+      <div class="calc-st-h" style="margin-top:12px">③ 分问填值（提交后核对 ④ 四段标准解）</div><div class="q-parts"><div class="q-part">
+        <div class="q-part-p"><span class="q-part-lab">(1)</span>石块在水中受到的浮力 F浮 = ______ N。</div>
+        <div class="q-part-inps"><input type="text" placeholder="填 (1) 答案" data-q="ca-15" data-bi="0" autocomplete="off"></div>
+      </div><div class="q-part">
+        <div class="q-part-p"><span class="q-part-lab">(2)</span>绳端的拉力 F = ______ N。</div>
+        <div class="q-part-inps"><input type="text" placeholder="填 (2) 答案" data-q="ca-15" data-bi="1" autocomplete="off"></div>
+      </div><div class="q-part">
+        <div class="q-part-p"><span class="q-part-lab">(3)</span>石块未露出水面时滑轮组的机械效率 η = ______ %。</div>
+        <div class="q-part-inps"><input type="text" placeholder="填 (3) 答案" data-q="ca-15" data-bi="2" autocomplete="off"></div>
+      </div></div>
+      <div class="q-fill" style="margin-top:12px">
+        <button class="btn primary sm" data-submit="ca-15">提交全部小问</button>
+      </div>
+    <div class="q-fb" id="fb-ca-15"></div>
+  </div><div class="q" data-qid="ca-16">
+    <div class="q-head">
+      <span class="q-id">ca-16</span>
+      <span class="tag c">计算</span>
+      <span class="tag" style="background:var(--seg-bg);color:var(--seg-fg)">计算</span>
+    </div>
+    <div class="q-title">杠杆撬重物：有用功、总功与杠杆机械效率</div>
+    <div class="q-stem">用一根非轻质硬棒撬起一块重 800 N 的石块，动力臂 l₁ = 1.2 m、阻力臂 l₂ = 0.3 m。实际在动力端竖直向下施加 F = 250 N 的力，使石块竖直上升 0.2 m，动力端竖直下降 0.8 m。</div>
+    
+    
+      <div class="calc-stage">
+        <div class="calc-st-h">① 先选原始公式（点击自检）</div>
+        <div class="calc-fopts"><button type="button" class="calc-fopt" data-fq="ca-16" data-fi="0">W有=Gh；W总=Fs；η=W有/W总</button><button type="button" class="calc-fopt" data-fq="ca-16" data-fi="1">W有=Fs；W总=Gh；η=l₂/l₁</button><button type="button" class="calc-fopt" data-fq="ca-16" data-fi="2">W有=Gl₂；W总=Fl₁；η=100%</button></div>
+        <div class="calc-ffb" id="ffb-ca-16"></div>
+      </div>
+      <div class="calc-unit"><b>② 单位自检：</b>实际杠杆有自重与摩擦，故 F·l₁ &gt; G·l₂，不能按理想杠杆算成 100%！</div>
+      <div class="calc-st-h" style="margin-top:12px">③ 分问填值（提交后核对 ④ 四段标准解）</div><div class="q-parts"><div class="q-part">
+        <div class="q-part-p"><span class="q-part-lab">(1)</span>撬起石块做的有用功 W有 = ______ J。</div>
+        <div class="q-part-inps"><input type="text" placeholder="填 (1) 答案" data-q="ca-16" data-bi="0" autocomplete="off"></div>
+      </div><div class="q-part">
+        <div class="q-part-p"><span class="q-part-lab">(2)</span>人施加动力做的总功 W总 = ______ J。</div>
+        <div class="q-part-inps"><input type="text" placeholder="填 (2) 答案" data-q="ca-16" data-bi="1" autocomplete="off"></div>
+      </div><div class="q-part">
+        <div class="q-part-p"><span class="q-part-lab">(3)</span>该杠杆的机械效率 η = ______ %。</div>
+        <div class="q-part-inps"><input type="text" placeholder="填 (3) 答案" data-q="ca-16" data-bi="2" autocomplete="off"></div>
+      </div></div>
+      <div class="q-fill" style="margin-top:12px">
+        <button class="btn primary sm" data-submit="ca-16">提交全部小问</button>
+      </div>
+    <div class="q-fb" id="fb-ca-16"></div>
   </div>
     </div>
   </div>
@@ -353,7 +650,7 @@ function initAcc(sel){
 <script>
 (function(){
   var BY = {};
-  ([{"id":"ub-01","topic":"syn-pressure-buoyancy","cap":"c","form":"fill","stem":"一个底面积 200 cm² 的鱼缸放在水平桌面上，鱼缸与水的总重 64 N。鱼缸对桌面的压强是 ______ Pa。","ans":["3200"],"why":"p=F/S，F=G=64 N，S=200 cm²=2×10⁻² m²；p=64/(2×10⁻²)=3200 Pa。关键是 cm² 换成 m²。","traps":{"6400":"面积换成 0.01 m² 了。","0.32":"没有把 cm² 换成 m²（200 cm²=0.02 m²）。"}},{"id":"se-01","topic":"syn-electric","cap":"c","form":"fill","stem":"电源电压 6 V 保持不变，定值电阻 R₁=10 Ω 与滑动变阻器 R₂ 串联。当 R₂=20 Ω 时，电路中的电流为 ______ A，R₁ 两端电压为 ______ V。","ans":["0.2","2"],"why":"总电阻 10+20=30 Ω，I=6/30=0.2 A；U₁=IR₁=0.2×10=2 V。这是综合计算的第一步：先求总电流，再分压。","traps":{"0:0.6":"只除以了 R₁。","1:6":"误以为 R₁ 分得全部电压。"}},{"id":"se-02","topic":"syn-electric","cap":"e","form":"sel","stem":"小灯泡与滑动变阻器串联，当滑动变阻器阻值增大时（　　）","opts":["灯泡变亮","灯泡变暗","灯泡亮度不变","电路总功率变大"],"ans":1,"why":"滑变阻值增大 → 总电阻增大 → 电流减小 → 灯泡实际功率 P=I²R 减小 → 变暗。","traps":{"0":"阻值增大电流减小，灯变暗。","3":"总电阻增大，总功率 P=U²/R 减小。"}},{"id":"sh-01","topic":"syn-heat-electric","cap":"c","form":"fill","stem":"一个「220 V 1000 W」的电热水壶正常工作 5 min，消耗的电能是 ______ J；若这些热量全部被 2 kg 的水吸收，水温升高 ______ ℃（保留一位小数）。［c水=4.2×10³ J/(kg·℃)］","ans":["3×10⁵","35.7"],"why":"W=Pt=1000×300=3×10⁵ J；Q=cmΔt → Δt=Q/(cm)=3×10⁵/(4.2×10³×2)≈35.7 ℃。","traps":{"5000":"5 min 没换成 300 s。","71.4":"忘了乘质量 2 kg。"}},{"id":"sf-01","topic":"syn-force-work","cap":"c","form":"fill","stem":"用沿斜面向上 62.5 N 的力，把重 100 N 的物体沿长 2 m、高 1 m 的斜面匀速拉上顶端。总功是 ______ J，有用功是 ______ J，机械效率是 ______ %。","ans":["125","100",["80","80%"]],"why":"W总=Fs=62.5×2=125 J；W有=Gh=100×1=100 J；η=W有/W总=100/125=80%（因存在摩擦，机械效率一定小于 100%）。","traps":{"200":"有用功错用成了 G×斜面长，应用 G×高度 h。","62.5":"总功用成了拉力 F 本身，忘了乘斜面长度 2 m。"}},{"id":"sf-02","topic":"syn-force-work","cap":"e","form":"sel","stem":"关于斜面的机械效率，下列说法正确的是（　　）","opts":["斜面越陡机械效率越低","斜面越缓越省力，但机械效率可能越低","斜面的机械效率一定等于 100%","斜面的机械效率与摩擦力无关"],"ans":1,"why":"斜面越缓越省力，但物体在斜面上移动距离更长、克服摩擦做的额外功更多，效率降低。","traps":{"0":"斜面越陡效率越高（额外功占比小）。","2":"有摩擦就不可能 100%。","3":"摩擦是额外功的主要来源。"}},{"id":"sp-01","topic":"syn-pressure-buoyancy","cap":"e","form":"sel","stem":"一个装满水的溢水杯放在水平桌面上，往水里轻轻放入一块漂浮的木块（排开的水溢出杯外），则溢水杯对桌面的压力（　　）","opts":["变大","变小","不变","无法判断"],"ans":2,"why":"木块漂浮时 F浮=G木，由阿基米德原理 G排=F浮=G木，溢出水的重力正好等于木块重力，总重不变，所以对桌面的压力不变。","traps":{"0":"误以为放了木块总重就增加，忽略了溢出的水重力恰好等于木块重力。","1":"漂浮时溢出水重等于木块重，总重不会减小。"}},{"id":"sp-02","topic":"syn-pressure-buoyancy","cap":"c","form":"fill","stem":"一个底面积为 200 cm² 的鱼缸放在水平桌面上，缸内水深 0.2 m。水对鱼缸底的压强为 ______ Pa，水对缸底的压力为 ______ N。（ρ水=1.0×10³ kg/m³，g 取 10 N/kg）","ans":["2000","40"],"why":"p=ρgh=10³×10×0.2=2000 Pa；F=pS=2000×0.02=40 N。","traps":{"64":"把鱼缸对桌面的压力当成了水对缸底的压力。","200":"p 算错一个数量级。"}},{"id":"se-03","topic":"syn-electric","cap":"c","form":"fill","stem":"电源电压 4.5 V，R₁=5 Ω 与滑动变阻器串联。当滑变阻值为 10 Ω 时，电路电流为 ______ A，滑变两端电压为 ______ V。","ans":["0.3","3"],"why":"R总=5+10=15 Ω，I=4.5/15=0.3 A；U滑=IR滑=0.3×10=3 V。","traps":{"0.9":"只除了 R₁。","1.5":"滑变电压用错了电阻。"}},{"id":"sh-02","topic":"syn-heat-electric","cap":"c","form":"fill","stem":"一个电热器「220 V 500 W」正常工作 10 min 放出的热量是 ______ J。若 5 kg 水吸收这些热量的 80%，水温升高 ______ ℃（保留一位小数）。［c水=4.2×10³ J/(kg·℃)］","ans":["3×10⁵","11.4"],"why":"Q=Pt=500×600=3×10⁵ J；有效吸热=3×10⁵×0.8=2.4×10⁵ J；Δt=2.4×10⁵/(4.2×10³×5)≈11.4 ℃。","traps":{"14.3":"忘了乘 80%。"}},{"id":"sf-03","topic":"syn-force-work","cap":"c","form":"fill","stem":"沿长 4 m、高 1 m 的斜面，用 125 N 的力把 400 N 的物体匀速推上顶端。有用功 ______ J，总功 ______ J，效率 ______ %。","ans":["400","500",["80","80%"]],"why":"W有=Gh=400×1=400 J；W总=Fs=125×4=500 J；η=400/500=80%。","traps":{"100":"效率算错。","1600":"W有 用了 G×斜面长。"}},{"id":"gr-06","topic":"syn-electric","cap":"c","form":"fill","stem":"结合如图所示定值电阻 R 与小灯泡 L 的 I-U 图像：若将它们并联接在 4 V 电源两端，干路电流为 ______ A；若将它们串联，当电路电流为 0.2 A 时，电源电压为 ______ V。","diagram":{"type":"plot","title":"R 与 L 的 I-U 图像","xLabel":"U / V","yLabel":"I / A","xRange":[0,6.5],"yRange":[0,0.65],"xTicks":[0,1,2,4,6],"yTicks":[0,0.2,0.3,0.4,0.6],"series":[{"name":"R","color":"var(--accent)","pts":[[0,0],[2,0.2],[4,0.4],[6,0.6]],"mark":[[2,0.2,"(2,0.2)"],[4,0.4,"(4,0.4)"]]},{"name":"L","color":"var(--rose)","smooth":true,"pts":[[0,0],[1,0.2],[2,0.3],[4,0.4],[6,0.45]],"mark":[[1,0.2,"(1,0.2)"]]}],"caption":"串联找同一电流加电压，并联找同一电压加电流"},"ans":["0.8","3"],"why":"并联在 4 V：由图查得 I_R = 0.4 A、I_L = 0.4 A，干路 I = 0.4 + 0.4 = 0.8 A；串联电流 0.2 A：由图查得 U_R = 2 V、U_L = 1 V，电源电压 U = 2 + 1 = 3 V。","traps":{"0:0.4":"只读了一条支路电流，并联干路电流等于两支路之和。","1:4":"串联把灯当成 10 Ω 算了，电流 0.2 A 时必须查 L 的曲线得 U_L = 1 V。"}}]).forEach(function(q){ BY[q.id]=q; });
+  ([{"id":"ca-01","topic":"syn-pressure-buoyancy","cap":"c","form":"calc","model":"mech","title":"柱形容器放漂浮木块：液面变化 + 双压强","stem":"薄壁圆柱形容器底面积 S = 200 cm²，自重 2 N，放在水平桌面上，内装深 h = 10 cm 的水。现轻轻放入一块重 4 N 的木块，木块漂浮且水未溢出。（ρ水 = 1.0×10³ kg/m³，g = 10 N/kg）","formulaOpts":["p=ρgh；F浮=G木；p桌=F总/S","p=F/S；F浮=G木；p桌=ρgh","p=ρgh；F浮=ρ水gV物；p桌=G水/S"],"formulaAns":0,"unitCheck":"S = 200 cm² = 0.02 m²；h = 10 cm = 0.1 m；m水 = ρ水Sh = 2 kg（G水 = 20 N）。","parts":[{"label":"(1)","prompt":"放入木块前，水对容器底部的压强 p₁ = ______ Pa。","ans":"1000"},{"label":"(2)","prompt":"放入木块静止后，水面升高的高度 Δh = ______ cm。","ans":"2"},{"label":"(3)","prompt":"放入木块后，容器对水平桌面的压强 p桌 = ______ Pa。","ans":"1300"}],"ans":["1000","2","1300"],"steps4":{"formula":"p₁ = ρ水gh；V排 = F浮/(ρ水g)，Δh = V排/S；p桌 = (G容 + G水 + G木)/S","sub":"p₁ = 1.0×10³ kg/m³ × 10 N/kg × 0.1 m；V排 = 4 N / (1.0×10³×10) = 4×10⁻⁴ m³；p桌 = (2+20+4) N / 0.02 m²","result":"p₁ = 1000 Pa；Δh = 0.02 m = 2 cm；p桌 = 1300 Pa","answer":"答：(1) 1000 Pa；(2) 2 cm；(3) 1300 Pa。"},"variant":"若容器原已装满水，放入木块后水溢出，则水对杯底压强与杯对桌面压强均不变（因 h 不变且 G排 = G木）。","why":"液体压强用 ρgh（h=0.1 m 得 1000 Pa）；漂浮 F浮=4 N，V排=400 cm³，Δh=400/200=2 cm；桌面压强把容器+水+木块看作整体，F总=2+20+4=26 N，p桌=26/0.02=1300 Pa。"},{"id":"ca-02","topic":"syn-pressure-buoyancy","cap":"c","form":"calc","model":"mech","title":"称重法浸没金属块：密度 + 拉力 + Δp","stem":"将一质量 m = 0.54 kg、体积 V = 200 cm³ 的实心金属块用细绳挂在弹簧测力计下，缓慢浸没在底面积 S = 100 cm² 的圆柱形水杯中（水未溢出，金属块未触底）。（ρ水 = 1.0×10³ kg/m³，g = 10 N/kg）","formulaOpts":["ρ=m/V；F拉=G−F浮；Δp=F浮/S","ρ=m/V；F拉=G+F浮；Δp=G/S","ρ=G/V；F拉=G−F浮；Δp=ρ水gh"],"formulaAns":0,"unitCheck":"V = 200 cm³ = 2×10⁻⁴ m³；S = 100 cm² = 0.01 m²；G = mg = 5.4 N。","parts":[{"label":"(1)","prompt":"该金属块的密度 ρ = ______ g/cm³。","ans":"2.7"},{"label":"(2)","prompt":"金属块完全浸没时，弹簧测力计的示数 F拉 = ______ N。","ans":"3.4"},{"label":"(3)","prompt":"金属块浸没后，水对杯底压强的增加量 Δp = ______ Pa。","ans":"200"}],"ans":["2.7","3.4","200"],"steps4":{"formula":"ρ = m/V；F浮 = ρ水gV排，F拉 = G − F浮；Δp = ρ水gΔh = F浮/S","sub":"ρ = 540 g / 200 cm³；F浮 = 1.0×10³×10×2×10⁻⁴ = 2 N，F拉 = 5.4 − 2；Δp = 2 N / 0.01 m²","result":"ρ = 2.7 g/cm³；F拉 = 3.4 N；Δp = 200 Pa","answer":"答：(1) 2.7 g/cm³；(2) 3.4 N；(3) 200 Pa。"},"variant":"细绳悬吊物体浸入柱形容器水中时，容器对桌面压力增加量 ΔF桌 = F浮（不是 G！因细绳分担了 F拉）。","why":"ρ=540/200=2.7 g/cm³；F浮=2 N，F拉=5.4−2=3.4 N；柱形容器中 Δh=V排/S，故 Δp=ρ水g(V排/S)=F浮/S=2/0.01=200 Pa。"},{"id":"ca-03","topic":"syn-pressure-buoyancy","cap":"c","form":"calc","model":"mech","title":"漂浮正方体下压至恰好浸没","stem":"实心正方体木块边长 a = 10 cm，密度 ρ木 = 0.6×10³ kg/m³，放入足够深的盛水容器中静止。（ρ水 = 1.0×10³ kg/m³，g = 10 N/kg）","formulaOpts":["G=ρ木gV；h浸=(ρ木/ρ水)a；F压=F浮满−G","G=ρ水gV；h浸=a；F压=G","G=ρ木gV；h浸=0.5a；F压=F浮满+G"],"formulaAns":0,"unitCheck":"a = 10 cm = 0.1 m；V = a³ = 10⁻³ m³；底面积 S = 0.01 m²。","parts":[{"label":"(1)","prompt":"正方体木块的重力 G = ______ N。","ans":"6"},{"label":"(2)","prompt":"木块静止漂浮时，下表面浸入水中的深度 h = ______ cm。","ans":"6"},{"label":"(3)","prompt":"至少需在木块上表面施加竖直向下的压力 F = ______ N，才能使木块恰好完全浸没。","ans":"4"}],"ans":["6","6","4"],"steps4":{"formula":"G = ρ木gV；漂浮时 F浮 = G ⇒ V排 = G/(ρ水g)，h = V排/S；恰好浸没时 F = F浮满 − G","sub":"G = 0.6×10³×10×10⁻³ = 6 N；h = (6×10⁻⁴ m³)/0.01 m² = 0.06 m；F = 10 N − 6 N","result":"G = 6 N；h = 6 cm；F = 4 N","answer":"答：(1) 6 N；(2) 6 cm；(3) 4 N。"},"variant":"浸没后继续向下压 5 cm，所需压力仍为 4 N（V排 不变，F浮 不变）。","why":"G = 0.6×10³×10×10⁻³ = 6 N；漂浮时 ρ水gSh = ρ木gSa 得 h = 0.6×10 = 6 cm；完全浸没 F浮满 = 10 N，故下压力 F = 10 − 6 = 4 N。"},{"id":"ca-04","topic":"syn-pressure-buoyancy","cap":"c","form":"calc","model":"mech","title":"溢水杯漂浮溢出模型（经典抗坑题）","stem":"圆柱形溢水杯底面积 S = 100 cm²，装满深 h = 15 cm 的水，杯与水的总重为 18 N。现轻放一块质量为 0.2 kg、密度为 0.8×10³ kg/m³ 的木块，木块静止时漂浮并有水溢出。（ρ水 = 1.0×10³ kg/m³，g = 10 N/kg）","formulaOpts":["m排=m木；p=ρ水gh；p桌=G总/S","m排=ρ水V木；p=ρ水gh；p桌=(G总+G木)/S","m排=m木；p=G总/S；p桌=(G总−G排)/S"],"formulaAns":0,"unitCheck":"S = 100 cm² = 0.01 m²；h = 15 cm = 0.15 m；木块漂浮故 G排 = F浮 = G木。","parts":[{"label":"(1)","prompt":"溢出水的质量 m排 = ______ kg。","ans":"0.2"},{"label":"(2)","prompt":"放入木块后，水对溢水杯底的压强 p = ______ Pa。","ans":"1500"},{"label":"(3)","prompt":"放入木块后，溢水杯对水平桌面的压强 p桌 = ______ Pa。","ans":"1800"}],"ans":["0.2","1500","1800"],"steps4":{"formula":"漂浮时 G排 = F浮 = G木 ⇒ m排 = m木；p = ρ水gh；p桌 = (G原 + G木 − G排)/S = G原/S","sub":"m排 = 0.2 kg；p = 1.0×10³×10×0.15；p桌 = 18 N / 0.01 m²","result":"m排 = 0.2 kg；p = 1500 Pa；p桌 = 1800 Pa","answer":"答：(1) 0.2 kg；(2) 1500 Pa；(3) 1800 Pa。"},"variant":"若放入的是沉底的铁块（ρ铁 > ρ水），则 G铁 > G排，溢水杯对桌面总压力会增大（ΔF = G铁 − G排）。","why":"漂浮物体排开水重等于自身重力，所以 m排=0.2 kg，杯内水位不变 p=1500 Pa，桌面总压力 F=18+2−2=18 N 不变，p桌=1800 Pa。"},{"id":"ca-05","topic":"syn-electric","cap":"c","form":"calc","model":"elec","title":"串联分压 + 电流表/电压表双量程安全范围","stem":"电源电压恒为 6 V，定值电阻 R₁ = 10 Ω 与滑动变阻器 R₂（0–30 Ω，允许最大电流 1 A）串联。电流表量程 0–0.6 A，电压表并联在 R₂ 两端且量程 0–3 V。","formulaOpts":["I=U/(R₁+R₂)；U₂/U₁=R₂/R₁","I=U/R₁+U/R₂；U₂=U₁","I=U/R₂；R总=R₁R₂/(R₁+R₂)"],"formulaAns":0,"unitCheck":"全部为基本单位 V、Ω、A；保护双表须同时满足 I ≤ 0.6 A 且 U₂ ≤ 3 V。","parts":[{"label":"(1)","prompt":"当 R₂ 接入阻值为 5 Ω 时，电流表的示数 I = ______ A。","ans":"0.4"},{"label":"(2)","prompt":"为保证电路安全，电路中允许通过的最大电流 Imax = ______ A。","ans":"0.6"},{"label":"(3)","prompt":"为保证电压表不超量程，R₂ 允许接入的最大阻值 R₂max = ______ Ω。","ans":"10"}],"ans":["0.4","0.6","10"],"steps4":{"formula":"I = U / (R₁ + R₂)；串联分压 U₂/U₁ = R₂/R₁","sub":"I = 6 V / (10 Ω + 5 Ω)；R₂=0 时 Imax = 6/10 = 0.6 A；U₂max = 3 V 时 U₁ = 3 V ⇒ R₂max = 10 Ω","result":"I = 0.4 A；Imax = 0.6 A；R₂max = 10 Ω","answer":"答：(1) 0.4 A；(2) 0.6 A；(3) 10 Ω。"},"variant":"若电压表改接在 R₁ 两端（0–3 V），则最大电流将受限于 U₁max/R₁ = 0.3 A，此时 R₂ 最小阻值变为 10 Ω。","why":"串联 R总=15 Ω 得 I=0.4 A；R₂=0 时 I=0.6 A 恰达电流表上限；U₂=3 V 时 R₁ 与 R₂ 等分 6 V，故 R₂max=R₁=10 Ω。"},{"id":"ca-06","topic":"syn-electric","cap":"c","form":"calc","model":"elec","title":"小灯泡额定参数 + 滑变串联总功率","stem":"标有「6 V 3 W」的小灯泡 L（不计温度对灯丝电阻的影响）与最大阻值为 20 Ω 的滑动变阻器 R 串联接在 8 V 恒压电源上。","formulaOpts":["I额=P额/U额；R_L=U额²/P额；P总=U²/R总","I额=U额/P额；R_L=P额/U额；P总=UI额","I额=P额U额；R_L=U额/P额；P总=U²/R_L"],"formulaAns":0,"unitCheck":"全部为 V、W、Ω、A；灯泡正常发光即 U_L = 6 V、I = I额。","parts":[{"label":"(1)","prompt":"小灯泡正常发光时的电阻 R_L = ______ Ω。","ans":"12"},{"label":"(2)","prompt":"小灯泡正常发光时，滑动变阻器接入电路的阻值 R = ______ Ω。","ans":"4"},{"label":"(3)","prompt":"将滑片移至阻值最大端（20 Ω）时，电路消耗的总电功率 P总 = ______ W。","ans":"2"}],"ans":["12","4","2"],"steps4":{"formula":"I额 = P额/U额，R_L = U额²/P额；R = (U − U额)/I额；P总 = U²/(R_L + Rmax)","sub":"I额 = 3/6 = 0.5 A，R_L = 36/3 = 12 Ω；R = (8−6)/0.5 = 4 Ω；P总 = 8²/(12+20) = 64/32","result":"R_L = 12 Ω；R = 4 Ω；P总 = 2 W","answer":"答：(1) 12 Ω；(2) 4 Ω；(3) 2 W。"},"variant":"此题中滑变接入阻值不能小于 4 Ω，否则灯泡实际电压超过 6 V 会烧毁。","why":"R_L=36/3=12 Ω，I额=0.5 A；正常发光时 U滑=2 V，R=2/0.5=4 Ω；滑片在最右端 R总=32 Ω，P总=64/32=2 W。"},{"id":"ca-07","topic":"syn-electric","cap":"c","form":"calc","model":"elec","title":"【2025 河北真卷形态】小灯泡 I-U 图像 + 滑变串联分压与并联总功率","stem":"如图所示为定值电阻 R 与小灯泡 L 的电流随电压变化的 I-U 图像。结合图像完成下列计算：","diagram":{"type":"plot","title":"R 与 L 的 I-U 图像","xLabel":"U / V","yLabel":"I / A","xRange":[0,6.5],"yRange":[0,0.65],"xTicks":[0,1,2,4,6],"yTicks":[0,0.2,0.3,0.4,0.6],"series":[{"name":"R","color":"var(--accent)","pts":[[0,0],[2,0.2],[4,0.4],[6,0.6]],"mark":[[2,0.2,"(2,0.2)",10,14,"start"],[4,0.4,"(4,0.4)",-8,-12,"end"]]},{"name":"L","color":"var(--rose)","smooth":true,"pts":[[0,0],[1,0.2],[2,0.3],[4,0.4],[6,0.45]],"mark":[[1,0.2,"(1,0.2)",-6,-12,"end"]]}],"caption":"由图读点：串联找同一电流加电压，并联找同一电压加电流"},"formulaOpts":["R_L=U_L/I；R滑=(U−U_L)/I；P总=U(I_R+I_L)","R_L=I/U_L；R滑=U/I；P总=U²/(R+R_L)","R_L=U_L·I；R滑=(U+U_L)/I；P总=UI_L"],"formulaAns":0,"unitCheck":"小灯泡灯丝电阻随温度变化，必须从图像读取该电压/电流对应的实际坐标点！","parts":[{"label":"(1)","prompt":"当小灯泡 L 两端电压为 4 V 时，由图像求得此时灯丝电阻 R_L = ______ Ω。","ans":"10"},{"label":"(2)","prompt":"将小灯泡 L 与滑动变阻器串联接在 6 V 电源上，调节滑变使电路电流为 0.2 A 时，滑变接入阻值 R滑 = ______ Ω。","ans":"25"},{"label":"(3)","prompt":"将小灯泡 L 与图中定值电阻 R 并联接在 4 V 电源两端，电路消耗的总电功率 P总 = ______ W。","ans":"3.2"}],"ans":["10","25","3.2"],"steps4":{"formula":"R_L = U_L/I；串联 R滑 = (U − U_L)/I；并联 I总 = I_R + I_L，P总 = U·I总","sub":"U_L = 4 V 时由图得 I = 0.4 A ⇒ R_L = 4/0.4；I = 0.2 A 时由图得 U_L = 1 V ⇒ R滑 = (6−1)/0.2；并联 4 V 时 I_R = 0.4 A、I_L = 0.4 A ⇒ P总 = 4×0.8","result":"R_L = 10 Ω；R滑 = 25 Ω；P总 = 3.2 W","answer":"答：(1) 10 Ω；(2) 25 Ω；(3) 3.2 W。"},"variant":"若将 L 与 R 串联接在 3 V 电源上，从图上找 I = 0.2 A 时 U_L = 1 V、U_R = 2 V，恰满足 1+2 = 3 V。","why":"由图读点：(1) (4 V, 0.4 A) 得 R_L=10 Ω；(2) I=0.2 A 时 U_L=1 V，U滑=6−1=5 V，R滑=5/0.2=25 Ω；(3) 并联 4 V 时两支路各 0.4 A，总电流 0.8 A，P总=4×0.8=3.2 W。"},{"id":"ca-08","topic":"syn-electric","cap":"c","form":"calc","model":"elec","title":"滑变限流与电压表限压：最值功率综合","stem":"电源电压恒为 6 V，定值电阻 R₁ = 10 Ω 与标有「20 Ω 0.5 A」的滑动变阻器 R₂ 串联，电流表量程 0–0.6 A，电压表（测 R₂）量程 0–3 V。","formulaOpts":["Imax=min(I表,I滑)；R₂min=U/Imax−R₁；Pmin=U·Imin","Imax=0.6 A；R₂min=0；Pmin=U²/30","Imax=0.5 A；R₂min=U/Imax；Pmin=U²/10"],"formulaAns":0,"unitCheck":"滑变允许最大电流 0.5 A < 电流表量程 0.6 A，取较小值 0.5 A！","parts":[{"label":"(1)","prompt":"电路安全工作时允许通过的最大电流 Imax = ______ A。","ans":"0.5"},{"label":"(2)","prompt":"滑变 R₂ 允许接入的最小阻值 R₂min = ______ Ω。","ans":"2"},{"label":"(3)","prompt":"电路安全工作时消耗的最小总电功率 Pmin = ______ W。","ans":"1.8"}],"ans":["0.5","2","1.8"],"steps4":{"formula":"Imax = 0.5 A；R₂min = U/Imax − R₁；U₂max = 3 V ⇒ Imin = (U − U₂max)/R₁，Pmin = U·Imin","sub":"R₂min = 6/0.5 − 10 = 2 Ω；Imin = (6 − 3)/10 = 0.3 A；Pmin = 6 × 0.3","result":"Imax = 0.5 A；R₂min = 2 Ω；Pmin = 1.8 W","answer":"答：(1) 0.5 A；(2) 2 Ω；(3) 1.8 W。"},"variant":"安全电流范围为 0.3 A–0.5 A，总功率范围为 1.8 W–3.0 W，漏看滑变铭牌「0.5 A」是河北卷高频丢分点。","why":"多元件串联取各元件最大允许电流的最小值 0.5 A；此时 R总=12 Ω，R₂min=2 Ω；U₂=3 V 时 Imin=0.3 A，Pmin=6×0.3=1.8 W。"},{"id":"ca-09","topic":"syn-heat-electric","cap":"c","form":"calc","model":"heat","title":"电热水壶烧水：吸热、耗电与加热效率","stem":"某电热水壶额定电压 220 V、额定功率 1000 W，在额定电压下工作 420 s，将 1 kg 初温为 20 ℃ 的水加热至沸腾（100 ℃）。（c水 = 4.2×10³ J/(kg·℃)）","formulaOpts":["Q吸=cmΔt；W=Pt；η=Q吸/W","Q吸=cmt末；W=Pt；η=W/Q吸","Q吸=cmΔt；W=P/t；η=Q吸/W"],"formulaAns":0,"unitCheck":"Δt = 100 − 20 = 80 ℃；t = 420 s，m = 1 kg 均为基本单位。","parts":[{"label":"(1)","prompt":"水吸收的热量 Q吸 = ______ J（可用科学计数法如 3.36*10^5）。","ans":["3.36×10⁵","336000"]},{"label":"(2)","prompt":"电热水壶消耗的电能 W = ______ J（可用科学计数法如 4.2*10^5）。","ans":["4.2×10⁵","420000"]},{"label":"(3)","prompt":"该电热水壶此次烧水的加热效率 η = ______ %。","ans":["80","80%"]}],"ans":[["3.36×10⁵","336000"],["4.2×10⁵","420000"],["80","80%"]],"steps4":{"formula":"Q吸 = c水m(t − t₀)；W = Pt；η = (Q吸/W)×100%","sub":"Q吸 = 4.2×10³ × 1 × (100−20)；W = 1000 × 420；η = 3.36×10⁵ / 4.2×10⁵","result":"Q吸 = 3.36×10⁵ J；W = 4.2×10⁵ J；η = 80%","answer":"答：(1) 3.36×10⁵ J；(2) 4.2×10⁵ J；(3) 80%。"},"variant":"若实际电压降至 198 V（额定电压的 0.9 倍），实际功率变为额定功率的 0.81 倍（810 W），烧开同样水需时更长。","why":"Q吸=4.2×10³×1×80=3.36×10⁵ J；W=1000×420=4.2×10⁵ J；η=3.36/4.2=80%。"},{"id":"ca-10","topic":"syn-heat-electric","cap":"c","form":"calc","model":"heat","title":"两档位电饭锅：高温/低温功率与耗电","stem":"某两档位电饭锅额定电压 220 V，内部发热电阻 R₁ = 44 Ω、R₂ = 176 Ω。开关 S₁、S₂ 都闭合时仅 R₁ 接入电路（高温档）；仅 S₁ 闭合时 R₁ 与 R₂ 串联接入电路（低温档）。","formulaOpts":["P高=U²/R₁；P低=U²/(R₁+R₂)；W=P低t","P高=U²/(R₁+R₂)；P低=U²/R₁；W=P高t","P高=U/R₁；P低=U/(R₁+R₂)；W=UIt"],"formulaAns":0,"unitCheck":"时间 t = 10 min = 600 s！不要直接乘 10。","parts":[{"label":"(1)","prompt":"高温档的电功率 P高 = ______ W。","ans":"1100"},{"label":"(2)","prompt":"低温档的电功率 P低 = ______ W。","ans":"220"},{"label":"(3)","prompt":"低温档正常工作 10 min 消耗的电能 W = ______ J（可用科学计数法如 1.32*10^5）。","ans":["1.32×10⁵","132000"]}],"ans":["1100","220",["1.32×10⁵","132000"]],"steps4":{"formula":"P高 = U²/R₁；P低 = U²/(R₁ + R₂)；W = P低t","sub":"P高 = 220² / 44；P低 = 220² / (44 + 176)；W = 220 W × 600 s","result":"P高 = 1100 W；P低 = 220 W；W = 1.32×10⁵ J","answer":"答：(1) 1100 W；(2) 220 W；(3) 1.32×10⁵ J。"},"variant":"多档位电路电压 U 恒定，由 P = U²/R 知：总电阻越小功率越大（高温档），总电阻越大功率越小（低温档）。","why":"P高=48400/44=1100 W；串联 R总=220 Ω 得 P低=48400/220=220 W；10 min=600 s，W=220×600=1.32×10⁵ J。"},{"id":"ca-11","topic":"syn-heat-electric","cap":"c","form":"calc","model":"heat","title":"燃气灶烧水：天然气热值与热效率","stem":"用燃气灶将 2 kg 初温 20 ℃ 的水加热到 70 ℃，完全燃烧了 0.02 m³ 的天然气。（c水 = 4.2×10³ J/(kg·℃)，天然气热值 q = 4.2×10⁷ J/m³）","formulaOpts":["Q吸=cmΔt；Q放=Vq；η=Q吸/Q放","Q吸=cmΔt；Q放=mq；η=Q放/Q吸","Q吸=cm(t+t₀)；Q放=Vq；η=Q吸/Q放"],"formulaAns":0,"unitCheck":"气体燃料用 Q放 = Vq（体积单位 m³ 与 J/m³ 对应）；Δt = 70 − 20 = 50 ℃。","parts":[{"label":"(1)","prompt":"水吸收的热量 Q吸 = ______ J（可用科学计数法如 4.2*10^5）。","ans":["4.2×10⁵","420000"]},{"label":"(2)","prompt":"天然气完全燃烧放出的热量 Q放 = ______ J（可用科学计数法如 8.4*10^5）。","ans":["8.4×10⁵","840000"]},{"label":"(3)","prompt":"该燃气灶的热效率 η = ______ %。","ans":["50","50%"]}],"ans":[["4.2×10⁵","420000"],["8.4×10⁵","840000"],["50","50%"]],"steps4":{"formula":"Q吸 = c水mΔt；Q放 = Vq；η = (Q吸/Q放)×100%","sub":"Q吸 = 4.2×10³ × 2 × 50；Q放 = 0.02 × 4.2×10⁷；η = 4.2×10⁵ / 8.4×10⁵","result":"Q吸 = 4.2×10⁵ J；Q放 = 8.4×10⁵ J；η = 50%","answer":"答：(1) 4.2×10⁵ J；(2) 8.4×10⁵ J；(3) 50%。"},"variant":"热值只与燃料种类有关，天然气燃烧一半后剩余天然气的热值不变。","why":"Q吸=4.2×10³×2×50=4.2×10⁵ J；Q放=0.02×4.2×10⁷=8.4×10⁵ J；η=4.2/8.4=50%。"},{"id":"ca-12","topic":"syn-heat-electric","cap":"c","form":"calc","model":"heat","title":"汽车匀速行驶：牵引力做功、功率与热机效率","stem":"某小汽车在平直公路上以 20 m/s 的速度匀速行驶 10 min，行驶中所受阻力恒为 1500 N，共消耗汽油 1 kg。（汽油热值 q = 4.5×10⁷ J/kg）","formulaOpts":["W有=Fs=Fvt；P=Fv；η=W有/(mq)","W有=Gh；P=F/v；η=mq/W有","W有=Fv；P=Fs/t；η=W有/q"],"formulaAns":0,"unitCheck":"匀速行驶故 F牵 = f = 1500 N；t = 10 min = 600 s，路程 s = vt = 12000 m。","parts":[{"label":"(1)","prompt":"10 min 内汽车牵引力做的功 W有 = ______ J（可用科学计数法如 1.8*10^7）。","ans":["1.8×10⁷","18000000"]},{"label":"(2)","prompt":"汽车发动机的输出功率 P = ______ W（可用科学计数法如 3*10^4 或 30000）。","ans":["3×10⁴","30000"]},{"label":"(3)","prompt":"该汽车汽油机的效率 η = ______ %。","ans":["40","40%"]}],"ans":[["1.8×10⁷","18000000"],["3×10⁴","30000"],["40","40%"]],"steps4":{"formula":"F = f；W有 = Fs = Fvt；P = Fv；Q放 = mq，η = (W有/Q放)×100%","sub":"W有 = 1500 × 20 × 600；P = 1500 × 20；η = 1.8×10⁷ / (1 × 4.5×10⁷)","result":"W有 = 1.8×10⁷ J；P = 3×10⁴ W；η = 40%","answer":"答：(1) 1.8×10⁷ J；(2) 3×10⁴ W；(3) 40%。"},"variant":"四冲程汽油机飞轮转速 3000 r/min 时，每秒转 50 圈、完成 25 个工作循环、对外做功 25 次。","why":"W有=1500×12000=1.8×10⁷ J；P=Fv=1500×20=30000 W；Q放=4.5×10⁷ J，η=1.8/4.5=40%。"},{"id":"ca-13","topic":"syn-force-work","cap":"c","form":"calc","model":"force","title":"滑轮组提升重物：有用功、功率与效率","stem":"工人用 3 段绳子承担物重的滑轮组，在 10 s 内将重 600 N 的货物匀速提升 2 m，绳端所用拉力 F = 250 N。","formulaOpts":["W有=Gh；P=F·nh/t；η=W有/W总","W有=Fh；P=Gh/t；η=G/F","W有=Gs；P=Fs；η=W总/W有"],"formulaAns":0,"unitCheck":"n = 3，绳端移动距离 s = nh = 3 × 2 m = 6 m。","parts":[{"label":"(1)","prompt":"工人做的有用功 W有 = ______ J。","ans":"1200"},{"label":"(2)","prompt":"绳端拉力的功率 P = ______ W。","ans":"150"},{"label":"(3)","prompt":"该滑轮组的机械效率 η = ______ %。","ans":["80","80%"]}],"ans":["1200","150",["80","80%"]],"steps4":{"formula":"W有 = Gh；s = nh，W总 = Fs，P = W总/t；η = (W有/W总)×100%","sub":"W有 = 600 × 2；W总 = 250 × 6 = 1500 J，P = 1500 / 10；η = 1200 / 1500","result":"W有 = 1200 J；P = 150 W；η = 80%","answer":"答：(1) 1200 J；(2) 150 W；(3) 80%。"},"variant":"不计绳重和摩擦时，由 F = (G+G动)/n 可求 G动 = 3×250 − 600 = 150 N；增大物重可提高机械效率。","why":"W有=600×2=1200 J；s=6 m，W总=250×6=1500 J，P=150 W；η=1200/1500=80%。"},{"id":"ca-14","topic":"syn-force-work","cap":"c","form":"calc","model":"force","title":"斜面拉木箱：总功、效率与摩擦力（高频抗坑）","stem":"斜面长 s = 5 m、高 h = 2 m，用平行于斜面的拉力 F = 250 N 将重 G = 500 N 的木箱从斜面底端匀速拉到顶端。","formulaOpts":["W总=Fs；η=Gh/(Fs)；f=(W总−W有)/s","W总=Gh；η=Fs/(Gh)；f=F","W总=Fs；η=Gh/(Fs)；f=F"],"formulaAns":0,"unitCheck":"斜面上拉木箱克服摩擦做额外功 W额 = fs = W总 − W有，切忌直接认为 f = F！","parts":[{"label":"(1)","prompt":"拉力做的总功 W总 = ______ J。","ans":"1250"},{"label":"(2)","prompt":"斜面的机械效率 η = ______ %。","ans":["80","80%"]},{"label":"(3)","prompt":"木箱受到斜面的滑动摩擦力 f = ______ N。","ans":"50"}],"ans":["1250",["80","80%"],"50"],"steps4":{"formula":"W有 = Gh，W总 = Fs；η = (W有/W总)×100%；W额 = W总 − W有 = fs ⇒ f = W额/s","sub":"W有 = 500×2 = 1000 J，W总 = 250×5 = 1250 J；η = 1000/1250；f = (1250−1000)/5","result":"W总 = 1250 J；η = 80%；f = 50 N","answer":"答：(1) 1250 J；(2) 80%；(3) 50 N。"},"variant":"木箱沿斜面匀速上升时，拉力既要克服重力沿斜面的分力，又要克服摩擦力，因此 F > f。","why":"W总=250×5=1250 J，W有=500×2=1000 J，η=80%；W额=250 J，由 W额=fs 得 f=250/5=50 N。"},{"id":"ca-15","topic":"syn-force-work","cap":"c","form":"calc","model":"force","title":"水中打捞石块：滑轮组 + 浮力综合","stem":"用 2 段绳子承担拉力的滑轮组匀速提升浸没在水中的石块（重 G = 500 N，体积 V = 0.01 m³），动滑轮重 G动 = 100 N，不计绳重、摩擦和水的阻力，石块在水中匀速上升 2 m 且未露出水面。（ρ水 = 1.0×10³ kg/m³，g = 10 N/kg）","formulaOpts":["F浮=ρ水gV排；F=(G−F浮+G动)/n；η=(G−F浮)/(nF)","F浮=ρ水gV排；F=(G+G动)/n；η=G/(nF)","F浮=G；F=G动/n；η=F浮/(nF)"],"formulaAns":0,"unitCheck":"水中提升物体时，滑轮组对石块的实际拉力为 T = G − F浮，有用功 W有 = (G − F浮)h！","parts":[{"label":"(1)","prompt":"石块在水中受到的浮力 F浮 = ______ N。","ans":"100"},{"label":"(2)","prompt":"绳端的拉力 F = ______ N。","ans":"250"},{"label":"(3)","prompt":"石块未露出水面时滑轮组的机械效率 η = ______ %。","ans":["80","80%"]}],"ans":["100","250",["80","80%"]],"steps4":{"formula":"F浮 = ρ水gV排；T = G − F浮，F = (T + G动)/2；η = T / (2F)","sub":"F浮 = 1.0×10³×10×0.01 = 100 N；T = 400 N，F = (400+100)/2 = 250 N；η = 400 / 500","result":"F浮 = 100 N；F = 250 N；η = 80%","answer":"答：(1) 100 N；(2) 250 N；(3) 80%。"},"variant":"当石块逐渐露出水面时，F浮 减小、T 增大，动滑轮重不变，故机械效率 η = T/(T+G动) 会变大！","why":"F浮=100 N，绳对石块拉力 T=500−100=400 N，F=(400+100)/2=250 N；η=400/(2×250)=80%。"},{"id":"ca-16","topic":"syn-force-work","cap":"c","form":"calc","model":"force","title":"杠杆撬重物：有用功、总功与杠杆机械效率","stem":"用一根非轻质硬棒撬起一块重 800 N 的石块，动力臂 l₁ = 1.2 m、阻力臂 l₂ = 0.3 m。实际在动力端竖直向下施加 F = 250 N 的力，使石块竖直上升 0.2 m，动力端竖直下降 0.8 m。","formulaOpts":["W有=Gh；W总=Fs；η=W有/W总","W有=Fs；W总=Gh；η=l₂/l₁","W有=Gl₂；W总=Fl₁；η=100%"],"formulaAns":0,"unitCheck":"实际杠杆有自重与摩擦，故 F·l₁ > G·l₂，不能按理想杠杆算成 100%！","parts":[{"label":"(1)","prompt":"撬起石块做的有用功 W有 = ______ J。","ans":"160"},{"label":"(2)","prompt":"人施加动力做的总功 W总 = ______ J。","ans":"200"},{"label":"(3)","prompt":"该杠杆的机械效率 η = ______ %。","ans":["80","80%"]}],"ans":["160","200",["80","80%"]],"steps4":{"formula":"W有 = Gh；W总 = Fs；η = (W有/W总)×100%","sub":"W有 = 800 × 0.2；W总 = 250 × 0.8；η = 160 / 200","result":"W有 = 160 J；W总 = 200 J；η = 80%","answer":"答：(1) 160 J；(2) 200 J；(3) 80%。"},"variant":"额外功 W额 = 200 − 160 = 40 J，主要用于克服杠杆自重与支点摩擦做功。","why":"W有=800×0.2=160 J，W总=250×0.8=200 J，η=160/200=80%。"}]).forEach(function(q){ BY[q.id]=q; });
   window.__QS = BY;
 
   function escH(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
@@ -397,11 +694,40 @@ function initAcc(sel){
           : findFillTrap(q, Array.isArray(picked)?picked:[picked], perBlank);
         if(tip) html += '<div class="trap"><b>你这一项：</b>' + escH(tip) + '</div>';
       }
-      if(!ok && q.form==='fill'){
+      if(!ok && q.form!=='sel'){
         var ansTxt = (window.PHY && PHY.formatAns) ? PHY.formatAns(q) : q.ans.join(' / ');
         html += '<div class="trap"><b>正确答案：</b>' + escH(ansTxt) + '</div>';
       }
+      if(q.form==='calc' && q.steps4){
+        html += '<div class="calc-steps4">'
+          + '<div><b>① 公式</b>' + escH(q.steps4.formula) + '</div>'
+          + '<div><b>② 代入</b>' + escH(q.steps4.sub) + '</div>'
+          + '<div><b>③ 结果</b>' + escH(q.steps4.result) + '</div>'
+          + '<div><b>④ 答</b>' + escH(q.steps4.answer) + '</div>'
+          + '</div>';
+        if(q.variant) html += '<div class="calc-var"><b>变式思考：</b>' + escH(q.variant) + '</div>';
+      }
       fb.innerHTML = html;
+    }
+
+    if(q.form==='calc'){
+      var fbtns = box.querySelectorAll('.calc-fopt');
+      var ffb = document.getElementById('ffb-'+qid);
+      fbtns.forEach(function(b){
+        b.addEventListener('click', function(){
+          var fi = +b.dataset.fi;
+          var fok = (fi === q.formulaAns);
+          fbtns.forEach(function(x, k){
+            x.classList.remove('right','wrong');
+            if(k===q.formulaAns) x.classList.add('right');
+            else if(k===fi) x.classList.add('wrong');
+          });
+          if(ffb){
+            ffb.style.color = fok ? 'var(--ok)' : 'var(--rose)';
+            ffb.textContent = fok ? '✓ 原始公式选对了，继续核对单位并填值。' : '✗ 公式有误，已标绿正确原始公式组合。';
+          }
+        });
+      });
     }
 
     if(q.form==='sel'){
@@ -455,7 +781,7 @@ function initAcc(sel){
 })();
 
 (function(){
-  var ALL = [{"id":"ub-01","topic":"syn-pressure-buoyancy","cap":"c","form":"fill","stem":"一个底面积 200 cm² 的鱼缸放在水平桌面上，鱼缸与水的总重 64 N。鱼缸对桌面的压强是 ______ Pa。","ans":["3200"],"why":"p=F/S，F=G=64 N，S=200 cm²=2×10⁻² m²；p=64/(2×10⁻²)=3200 Pa。关键是 cm² 换成 m²。","traps":{"6400":"面积换成 0.01 m² 了。","0.32":"没有把 cm² 换成 m²（200 cm²=0.02 m²）。"}},{"id":"se-01","topic":"syn-electric","cap":"c","form":"fill","stem":"电源电压 6 V 保持不变，定值电阻 R₁=10 Ω 与滑动变阻器 R₂ 串联。当 R₂=20 Ω 时，电路中的电流为 ______ A，R₁ 两端电压为 ______ V。","ans":["0.2","2"],"why":"总电阻 10+20=30 Ω，I=6/30=0.2 A；U₁=IR₁=0.2×10=2 V。这是综合计算的第一步：先求总电流，再分压。","traps":{"0:0.6":"只除以了 R₁。","1:6":"误以为 R₁ 分得全部电压。"}},{"id":"se-02","topic":"syn-electric","cap":"e","form":"sel","stem":"小灯泡与滑动变阻器串联，当滑动变阻器阻值增大时（　　）","opts":["灯泡变亮","灯泡变暗","灯泡亮度不变","电路总功率变大"],"ans":1,"why":"滑变阻值增大 → 总电阻增大 → 电流减小 → 灯泡实际功率 P=I²R 减小 → 变暗。","traps":{"0":"阻值增大电流减小，灯变暗。","3":"总电阻增大，总功率 P=U²/R 减小。"}},{"id":"sh-01","topic":"syn-heat-electric","cap":"c","form":"fill","stem":"一个「220 V 1000 W」的电热水壶正常工作 5 min，消耗的电能是 ______ J；若这些热量全部被 2 kg 的水吸收，水温升高 ______ ℃（保留一位小数）。［c水=4.2×10³ J/(kg·℃)］","ans":["3×10⁵","35.7"],"why":"W=Pt=1000×300=3×10⁵ J；Q=cmΔt → Δt=Q/(cm)=3×10⁵/(4.2×10³×2)≈35.7 ℃。","traps":{"5000":"5 min 没换成 300 s。","71.4":"忘了乘质量 2 kg。"}},{"id":"sf-01","topic":"syn-force-work","cap":"c","form":"fill","stem":"用沿斜面向上 62.5 N 的力，把重 100 N 的物体沿长 2 m、高 1 m 的斜面匀速拉上顶端。总功是 ______ J，有用功是 ______ J，机械效率是 ______ %。","ans":["125","100",["80","80%"]],"why":"W总=Fs=62.5×2=125 J；W有=Gh=100×1=100 J；η=W有/W总=100/125=80%（因存在摩擦，机械效率一定小于 100%）。","traps":{"200":"有用功错用成了 G×斜面长，应用 G×高度 h。","62.5":"总功用成了拉力 F 本身，忘了乘斜面长度 2 m。"}},{"id":"sf-02","topic":"syn-force-work","cap":"e","form":"sel","stem":"关于斜面的机械效率，下列说法正确的是（　　）","opts":["斜面越陡机械效率越低","斜面越缓越省力，但机械效率可能越低","斜面的机械效率一定等于 100%","斜面的机械效率与摩擦力无关"],"ans":1,"why":"斜面越缓越省力，但物体在斜面上移动距离更长、克服摩擦做的额外功更多，效率降低。","traps":{"0":"斜面越陡效率越高（额外功占比小）。","2":"有摩擦就不可能 100%。","3":"摩擦是额外功的主要来源。"}},{"id":"sp-01","topic":"syn-pressure-buoyancy","cap":"e","form":"sel","stem":"一个装满水的溢水杯放在水平桌面上，往水里轻轻放入一块漂浮的木块（排开的水溢出杯外），则溢水杯对桌面的压力（　　）","opts":["变大","变小","不变","无法判断"],"ans":2,"why":"木块漂浮时 F浮=G木，由阿基米德原理 G排=F浮=G木，溢出水的重力正好等于木块重力，总重不变，所以对桌面的压力不变。","traps":{"0":"误以为放了木块总重就增加，忽略了溢出的水重力恰好等于木块重力。","1":"漂浮时溢出水重等于木块重，总重不会减小。"}},{"id":"sp-02","topic":"syn-pressure-buoyancy","cap":"c","form":"fill","stem":"一个底面积为 200 cm² 的鱼缸放在水平桌面上，缸内水深 0.2 m。水对鱼缸底的压强为 ______ Pa，水对缸底的压力为 ______ N。（ρ水=1.0×10³ kg/m³，g 取 10 N/kg）","ans":["2000","40"],"why":"p=ρgh=10³×10×0.2=2000 Pa；F=pS=2000×0.02=40 N。","traps":{"64":"把鱼缸对桌面的压力当成了水对缸底的压力。","200":"p 算错一个数量级。"}},{"id":"se-03","topic":"syn-electric","cap":"c","form":"fill","stem":"电源电压 4.5 V，R₁=5 Ω 与滑动变阻器串联。当滑变阻值为 10 Ω 时，电路电流为 ______ A，滑变两端电压为 ______ V。","ans":["0.3","3"],"why":"R总=5+10=15 Ω，I=4.5/15=0.3 A；U滑=IR滑=0.3×10=3 V。","traps":{"0.9":"只除了 R₁。","1.5":"滑变电压用错了电阻。"}},{"id":"sh-02","topic":"syn-heat-electric","cap":"c","form":"fill","stem":"一个电热器「220 V 500 W」正常工作 10 min 放出的热量是 ______ J。若 5 kg 水吸收这些热量的 80%，水温升高 ______ ℃（保留一位小数）。［c水=4.2×10³ J/(kg·℃)］","ans":["3×10⁵","11.4"],"why":"Q=Pt=500×600=3×10⁵ J；有效吸热=3×10⁵×0.8=2.4×10⁵ J；Δt=2.4×10⁵/(4.2×10³×5)≈11.4 ℃。","traps":{"14.3":"忘了乘 80%。"}},{"id":"sf-03","topic":"syn-force-work","cap":"c","form":"fill","stem":"沿长 4 m、高 1 m 的斜面，用 125 N 的力把 400 N 的物体匀速推上顶端。有用功 ______ J，总功 ______ J，效率 ______ %。","ans":["400","500",["80","80%"]],"why":"W有=Gh=400×1=400 J；W总=Fs=125×4=500 J；η=400/500=80%。","traps":{"100":"效率算错。","1600":"W有 用了 G×斜面长。"}},{"id":"gr-06","topic":"syn-electric","cap":"c","form":"fill","stem":"结合如图所示定值电阻 R 与小灯泡 L 的 I-U 图像：若将它们并联接在 4 V 电源两端，干路电流为 ______ A；若将它们串联，当电路电流为 0.2 A 时，电源电压为 ______ V。","diagram":{"type":"plot","title":"R 与 L 的 I-U 图像","xLabel":"U / V","yLabel":"I / A","xRange":[0,6.5],"yRange":[0,0.65],"xTicks":[0,1,2,4,6],"yTicks":[0,0.2,0.3,0.4,0.6],"series":[{"name":"R","color":"var(--accent)","pts":[[0,0],[2,0.2],[4,0.4],[6,0.6]],"mark":[[2,0.2,"(2,0.2)"],[4,0.4,"(4,0.4)"]]},{"name":"L","color":"var(--rose)","smooth":true,"pts":[[0,0],[1,0.2],[2,0.3],[4,0.4],[6,0.45]],"mark":[[1,0.2,"(1,0.2)"]]}],"caption":"串联找同一电流加电压，并联找同一电压加电流"},"ans":["0.8","3"],"why":"并联在 4 V：由图查得 I_R = 0.4 A、I_L = 0.4 A，干路 I = 0.4 + 0.4 = 0.8 A；串联电流 0.2 A：由图查得 U_R = 2 V、U_L = 1 V，电源电压 U = 2 + 1 = 3 V。","traps":{"0:0.4":"只读了一条支路电流，并联干路电流等于两支路之和。","1:4":"串联把灯当成 10 Ω 算了，电流 0.2 A 时必须查 L 的曲线得 U_L = 1 V。"}}];
+  var ALL = [{"id":"ca-01","topic":"syn-pressure-buoyancy","cap":"c","form":"calc","model":"mech","title":"柱形容器放漂浮木块：液面变化 + 双压强","stem":"薄壁圆柱形容器底面积 S = 200 cm²，自重 2 N，放在水平桌面上，内装深 h = 10 cm 的水。现轻轻放入一块重 4 N 的木块，木块漂浮且水未溢出。（ρ水 = 1.0×10³ kg/m³，g = 10 N/kg）","formulaOpts":["p=ρgh；F浮=G木；p桌=F总/S","p=F/S；F浮=G木；p桌=ρgh","p=ρgh；F浮=ρ水gV物；p桌=G水/S"],"formulaAns":0,"unitCheck":"S = 200 cm² = 0.02 m²；h = 10 cm = 0.1 m；m水 = ρ水Sh = 2 kg（G水 = 20 N）。","parts":[{"label":"(1)","prompt":"放入木块前，水对容器底部的压强 p₁ = ______ Pa。","ans":"1000"},{"label":"(2)","prompt":"放入木块静止后，水面升高的高度 Δh = ______ cm。","ans":"2"},{"label":"(3)","prompt":"放入木块后，容器对水平桌面的压强 p桌 = ______ Pa。","ans":"1300"}],"ans":["1000","2","1300"],"steps4":{"formula":"p₁ = ρ水gh；V排 = F浮/(ρ水g)，Δh = V排/S；p桌 = (G容 + G水 + G木)/S","sub":"p₁ = 1.0×10³ kg/m³ × 10 N/kg × 0.1 m；V排 = 4 N / (1.0×10³×10) = 4×10⁻⁴ m³；p桌 = (2+20+4) N / 0.02 m²","result":"p₁ = 1000 Pa；Δh = 0.02 m = 2 cm；p桌 = 1300 Pa","answer":"答：(1) 1000 Pa；(2) 2 cm；(3) 1300 Pa。"},"variant":"若容器原已装满水，放入木块后水溢出，则水对杯底压强与杯对桌面压强均不变（因 h 不变且 G排 = G木）。","why":"液体压强用 ρgh（h=0.1 m 得 1000 Pa）；漂浮 F浮=4 N，V排=400 cm³，Δh=400/200=2 cm；桌面压强把容器+水+木块看作整体，F总=2+20+4=26 N，p桌=26/0.02=1300 Pa。"},{"id":"ca-02","topic":"syn-pressure-buoyancy","cap":"c","form":"calc","model":"mech","title":"称重法浸没金属块：密度 + 拉力 + Δp","stem":"将一质量 m = 0.54 kg、体积 V = 200 cm³ 的实心金属块用细绳挂在弹簧测力计下，缓慢浸没在底面积 S = 100 cm² 的圆柱形水杯中（水未溢出，金属块未触底）。（ρ水 = 1.0×10³ kg/m³，g = 10 N/kg）","formulaOpts":["ρ=m/V；F拉=G−F浮；Δp=F浮/S","ρ=m/V；F拉=G+F浮；Δp=G/S","ρ=G/V；F拉=G−F浮；Δp=ρ水gh"],"formulaAns":0,"unitCheck":"V = 200 cm³ = 2×10⁻⁴ m³；S = 100 cm² = 0.01 m²；G = mg = 5.4 N。","parts":[{"label":"(1)","prompt":"该金属块的密度 ρ = ______ g/cm³。","ans":"2.7"},{"label":"(2)","prompt":"金属块完全浸没时，弹簧测力计的示数 F拉 = ______ N。","ans":"3.4"},{"label":"(3)","prompt":"金属块浸没后，水对杯底压强的增加量 Δp = ______ Pa。","ans":"200"}],"ans":["2.7","3.4","200"],"steps4":{"formula":"ρ = m/V；F浮 = ρ水gV排，F拉 = G − F浮；Δp = ρ水gΔh = F浮/S","sub":"ρ = 540 g / 200 cm³；F浮 = 1.0×10³×10×2×10⁻⁴ = 2 N，F拉 = 5.4 − 2；Δp = 2 N / 0.01 m²","result":"ρ = 2.7 g/cm³；F拉 = 3.4 N；Δp = 200 Pa","answer":"答：(1) 2.7 g/cm³；(2) 3.4 N；(3) 200 Pa。"},"variant":"细绳悬吊物体浸入柱形容器水中时，容器对桌面压力增加量 ΔF桌 = F浮（不是 G！因细绳分担了 F拉）。","why":"ρ=540/200=2.7 g/cm³；F浮=2 N，F拉=5.4−2=3.4 N；柱形容器中 Δh=V排/S，故 Δp=ρ水g(V排/S)=F浮/S=2/0.01=200 Pa。"},{"id":"ca-03","topic":"syn-pressure-buoyancy","cap":"c","form":"calc","model":"mech","title":"漂浮正方体下压至恰好浸没","stem":"实心正方体木块边长 a = 10 cm，密度 ρ木 = 0.6×10³ kg/m³，放入足够深的盛水容器中静止。（ρ水 = 1.0×10³ kg/m³，g = 10 N/kg）","formulaOpts":["G=ρ木gV；h浸=(ρ木/ρ水)a；F压=F浮满−G","G=ρ水gV；h浸=a；F压=G","G=ρ木gV；h浸=0.5a；F压=F浮满+G"],"formulaAns":0,"unitCheck":"a = 10 cm = 0.1 m；V = a³ = 10⁻³ m³；底面积 S = 0.01 m²。","parts":[{"label":"(1)","prompt":"正方体木块的重力 G = ______ N。","ans":"6"},{"label":"(2)","prompt":"木块静止漂浮时，下表面浸入水中的深度 h = ______ cm。","ans":"6"},{"label":"(3)","prompt":"至少需在木块上表面施加竖直向下的压力 F = ______ N，才能使木块恰好完全浸没。","ans":"4"}],"ans":["6","6","4"],"steps4":{"formula":"G = ρ木gV；漂浮时 F浮 = G ⇒ V排 = G/(ρ水g)，h = V排/S；恰好浸没时 F = F浮满 − G","sub":"G = 0.6×10³×10×10⁻³ = 6 N；h = (6×10⁻⁴ m³)/0.01 m² = 0.06 m；F = 10 N − 6 N","result":"G = 6 N；h = 6 cm；F = 4 N","answer":"答：(1) 6 N；(2) 6 cm；(3) 4 N。"},"variant":"浸没后继续向下压 5 cm，所需压力仍为 4 N（V排 不变，F浮 不变）。","why":"G = 0.6×10³×10×10⁻³ = 6 N；漂浮时 ρ水gSh = ρ木gSa 得 h = 0.6×10 = 6 cm；完全浸没 F浮满 = 10 N，故下压力 F = 10 − 6 = 4 N。"},{"id":"ca-04","topic":"syn-pressure-buoyancy","cap":"c","form":"calc","model":"mech","title":"溢水杯漂浮溢出模型（经典抗坑题）","stem":"圆柱形溢水杯底面积 S = 100 cm²，装满深 h = 15 cm 的水，杯与水的总重为 18 N。现轻放一块质量为 0.2 kg、密度为 0.8×10³ kg/m³ 的木块，木块静止时漂浮并有水溢出。（ρ水 = 1.0×10³ kg/m³，g = 10 N/kg）","formulaOpts":["m排=m木；p=ρ水gh；p桌=G总/S","m排=ρ水V木；p=ρ水gh；p桌=(G总+G木)/S","m排=m木；p=G总/S；p桌=(G总−G排)/S"],"formulaAns":0,"unitCheck":"S = 100 cm² = 0.01 m²；h = 15 cm = 0.15 m；木块漂浮故 G排 = F浮 = G木。","parts":[{"label":"(1)","prompt":"溢出水的质量 m排 = ______ kg。","ans":"0.2"},{"label":"(2)","prompt":"放入木块后，水对溢水杯底的压强 p = ______ Pa。","ans":"1500"},{"label":"(3)","prompt":"放入木块后，溢水杯对水平桌面的压强 p桌 = ______ Pa。","ans":"1800"}],"ans":["0.2","1500","1800"],"steps4":{"formula":"漂浮时 G排 = F浮 = G木 ⇒ m排 = m木；p = ρ水gh；p桌 = (G原 + G木 − G排)/S = G原/S","sub":"m排 = 0.2 kg；p = 1.0×10³×10×0.15；p桌 = 18 N / 0.01 m²","result":"m排 = 0.2 kg；p = 1500 Pa；p桌 = 1800 Pa","answer":"答：(1) 0.2 kg；(2) 1500 Pa；(3) 1800 Pa。"},"variant":"若放入的是沉底的铁块（ρ铁 > ρ水），则 G铁 > G排，溢水杯对桌面总压力会增大（ΔF = G铁 − G排）。","why":"漂浮物体排开水重等于自身重力，所以 m排=0.2 kg，杯内水位不变 p=1500 Pa，桌面总压力 F=18+2−2=18 N 不变，p桌=1800 Pa。"},{"id":"ca-05","topic":"syn-electric","cap":"c","form":"calc","model":"elec","title":"串联分压 + 电流表/电压表双量程安全范围","stem":"电源电压恒为 6 V，定值电阻 R₁ = 10 Ω 与滑动变阻器 R₂（0–30 Ω，允许最大电流 1 A）串联。电流表量程 0–0.6 A，电压表并联在 R₂ 两端且量程 0–3 V。","formulaOpts":["I=U/(R₁+R₂)；U₂/U₁=R₂/R₁","I=U/R₁+U/R₂；U₂=U₁","I=U/R₂；R总=R₁R₂/(R₁+R₂)"],"formulaAns":0,"unitCheck":"全部为基本单位 V、Ω、A；保护双表须同时满足 I ≤ 0.6 A 且 U₂ ≤ 3 V。","parts":[{"label":"(1)","prompt":"当 R₂ 接入阻值为 5 Ω 时，电流表的示数 I = ______ A。","ans":"0.4"},{"label":"(2)","prompt":"为保证电路安全，电路中允许通过的最大电流 Imax = ______ A。","ans":"0.6"},{"label":"(3)","prompt":"为保证电压表不超量程，R₂ 允许接入的最大阻值 R₂max = ______ Ω。","ans":"10"}],"ans":["0.4","0.6","10"],"steps4":{"formula":"I = U / (R₁ + R₂)；串联分压 U₂/U₁ = R₂/R₁","sub":"I = 6 V / (10 Ω + 5 Ω)；R₂=0 时 Imax = 6/10 = 0.6 A；U₂max = 3 V 时 U₁ = 3 V ⇒ R₂max = 10 Ω","result":"I = 0.4 A；Imax = 0.6 A；R₂max = 10 Ω","answer":"答：(1) 0.4 A；(2) 0.6 A；(3) 10 Ω。"},"variant":"若电压表改接在 R₁ 两端（0–3 V），则最大电流将受限于 U₁max/R₁ = 0.3 A，此时 R₂ 最小阻值变为 10 Ω。","why":"串联 R总=15 Ω 得 I=0.4 A；R₂=0 时 I=0.6 A 恰达电流表上限；U₂=3 V 时 R₁ 与 R₂ 等分 6 V，故 R₂max=R₁=10 Ω。"},{"id":"ca-06","topic":"syn-electric","cap":"c","form":"calc","model":"elec","title":"小灯泡额定参数 + 滑变串联总功率","stem":"标有「6 V 3 W」的小灯泡 L（不计温度对灯丝电阻的影响）与最大阻值为 20 Ω 的滑动变阻器 R 串联接在 8 V 恒压电源上。","formulaOpts":["I额=P额/U额；R_L=U额²/P额；P总=U²/R总","I额=U额/P额；R_L=P额/U额；P总=UI额","I额=P额U额；R_L=U额/P额；P总=U²/R_L"],"formulaAns":0,"unitCheck":"全部为 V、W、Ω、A；灯泡正常发光即 U_L = 6 V、I = I额。","parts":[{"label":"(1)","prompt":"小灯泡正常发光时的电阻 R_L = ______ Ω。","ans":"12"},{"label":"(2)","prompt":"小灯泡正常发光时，滑动变阻器接入电路的阻值 R = ______ Ω。","ans":"4"},{"label":"(3)","prompt":"将滑片移至阻值最大端（20 Ω）时，电路消耗的总电功率 P总 = ______ W。","ans":"2"}],"ans":["12","4","2"],"steps4":{"formula":"I额 = P额/U额，R_L = U额²/P额；R = (U − U额)/I额；P总 = U²/(R_L + Rmax)","sub":"I额 = 3/6 = 0.5 A，R_L = 36/3 = 12 Ω；R = (8−6)/0.5 = 4 Ω；P总 = 8²/(12+20) = 64/32","result":"R_L = 12 Ω；R = 4 Ω；P总 = 2 W","answer":"答：(1) 12 Ω；(2) 4 Ω；(3) 2 W。"},"variant":"此题中滑变接入阻值不能小于 4 Ω，否则灯泡实际电压超过 6 V 会烧毁。","why":"R_L=36/3=12 Ω，I额=0.5 A；正常发光时 U滑=2 V，R=2/0.5=4 Ω；滑片在最右端 R总=32 Ω，P总=64/32=2 W。"},{"id":"ca-07","topic":"syn-electric","cap":"c","form":"calc","model":"elec","title":"【2025 河北真卷形态】小灯泡 I-U 图像 + 滑变串联分压与并联总功率","stem":"如图所示为定值电阻 R 与小灯泡 L 的电流随电压变化的 I-U 图像。结合图像完成下列计算：","diagram":{"type":"plot","title":"R 与 L 的 I-U 图像","xLabel":"U / V","yLabel":"I / A","xRange":[0,6.5],"yRange":[0,0.65],"xTicks":[0,1,2,4,6],"yTicks":[0,0.2,0.3,0.4,0.6],"series":[{"name":"R","color":"var(--accent)","pts":[[0,0],[2,0.2],[4,0.4],[6,0.6]],"mark":[[2,0.2,"(2,0.2)",10,14,"start"],[4,0.4,"(4,0.4)",-8,-12,"end"]]},{"name":"L","color":"var(--rose)","smooth":true,"pts":[[0,0],[1,0.2],[2,0.3],[4,0.4],[6,0.45]],"mark":[[1,0.2,"(1,0.2)",-6,-12,"end"]]}],"caption":"由图读点：串联找同一电流加电压，并联找同一电压加电流"},"formulaOpts":["R_L=U_L/I；R滑=(U−U_L)/I；P总=U(I_R+I_L)","R_L=I/U_L；R滑=U/I；P总=U²/(R+R_L)","R_L=U_L·I；R滑=(U+U_L)/I；P总=UI_L"],"formulaAns":0,"unitCheck":"小灯泡灯丝电阻随温度变化，必须从图像读取该电压/电流对应的实际坐标点！","parts":[{"label":"(1)","prompt":"当小灯泡 L 两端电压为 4 V 时，由图像求得此时灯丝电阻 R_L = ______ Ω。","ans":"10"},{"label":"(2)","prompt":"将小灯泡 L 与滑动变阻器串联接在 6 V 电源上，调节滑变使电路电流为 0.2 A 时，滑变接入阻值 R滑 = ______ Ω。","ans":"25"},{"label":"(3)","prompt":"将小灯泡 L 与图中定值电阻 R 并联接在 4 V 电源两端，电路消耗的总电功率 P总 = ______ W。","ans":"3.2"}],"ans":["10","25","3.2"],"steps4":{"formula":"R_L = U_L/I；串联 R滑 = (U − U_L)/I；并联 I总 = I_R + I_L，P总 = U·I总","sub":"U_L = 4 V 时由图得 I = 0.4 A ⇒ R_L = 4/0.4；I = 0.2 A 时由图得 U_L = 1 V ⇒ R滑 = (6−1)/0.2；并联 4 V 时 I_R = 0.4 A、I_L = 0.4 A ⇒ P总 = 4×0.8","result":"R_L = 10 Ω；R滑 = 25 Ω；P总 = 3.2 W","answer":"答：(1) 10 Ω；(2) 25 Ω；(3) 3.2 W。"},"variant":"若将 L 与 R 串联接在 3 V 电源上，从图上找 I = 0.2 A 时 U_L = 1 V、U_R = 2 V，恰满足 1+2 = 3 V。","why":"由图读点：(1) (4 V, 0.4 A) 得 R_L=10 Ω；(2) I=0.2 A 时 U_L=1 V，U滑=6−1=5 V，R滑=5/0.2=25 Ω；(3) 并联 4 V 时两支路各 0.4 A，总电流 0.8 A，P总=4×0.8=3.2 W。"},{"id":"ca-08","topic":"syn-electric","cap":"c","form":"calc","model":"elec","title":"滑变限流与电压表限压：最值功率综合","stem":"电源电压恒为 6 V，定值电阻 R₁ = 10 Ω 与标有「20 Ω 0.5 A」的滑动变阻器 R₂ 串联，电流表量程 0–0.6 A，电压表（测 R₂）量程 0–3 V。","formulaOpts":["Imax=min(I表,I滑)；R₂min=U/Imax−R₁；Pmin=U·Imin","Imax=0.6 A；R₂min=0；Pmin=U²/30","Imax=0.5 A；R₂min=U/Imax；Pmin=U²/10"],"formulaAns":0,"unitCheck":"滑变允许最大电流 0.5 A < 电流表量程 0.6 A，取较小值 0.5 A！","parts":[{"label":"(1)","prompt":"电路安全工作时允许通过的最大电流 Imax = ______ A。","ans":"0.5"},{"label":"(2)","prompt":"滑变 R₂ 允许接入的最小阻值 R₂min = ______ Ω。","ans":"2"},{"label":"(3)","prompt":"电路安全工作时消耗的最小总电功率 Pmin = ______ W。","ans":"1.8"}],"ans":["0.5","2","1.8"],"steps4":{"formula":"Imax = 0.5 A；R₂min = U/Imax − R₁；U₂max = 3 V ⇒ Imin = (U − U₂max)/R₁，Pmin = U·Imin","sub":"R₂min = 6/0.5 − 10 = 2 Ω；Imin = (6 − 3)/10 = 0.3 A；Pmin = 6 × 0.3","result":"Imax = 0.5 A；R₂min = 2 Ω；Pmin = 1.8 W","answer":"答：(1) 0.5 A；(2) 2 Ω；(3) 1.8 W。"},"variant":"安全电流范围为 0.3 A–0.5 A，总功率范围为 1.8 W–3.0 W，漏看滑变铭牌「0.5 A」是河北卷高频丢分点。","why":"多元件串联取各元件最大允许电流的最小值 0.5 A；此时 R总=12 Ω，R₂min=2 Ω；U₂=3 V 时 Imin=0.3 A，Pmin=6×0.3=1.8 W。"},{"id":"ca-09","topic":"syn-heat-electric","cap":"c","form":"calc","model":"heat","title":"电热水壶烧水：吸热、耗电与加热效率","stem":"某电热水壶额定电压 220 V、额定功率 1000 W，在额定电压下工作 420 s，将 1 kg 初温为 20 ℃ 的水加热至沸腾（100 ℃）。（c水 = 4.2×10³ J/(kg·℃)）","formulaOpts":["Q吸=cmΔt；W=Pt；η=Q吸/W","Q吸=cmt末；W=Pt；η=W/Q吸","Q吸=cmΔt；W=P/t；η=Q吸/W"],"formulaAns":0,"unitCheck":"Δt = 100 − 20 = 80 ℃；t = 420 s，m = 1 kg 均为基本单位。","parts":[{"label":"(1)","prompt":"水吸收的热量 Q吸 = ______ J（可用科学计数法如 3.36*10^5）。","ans":["3.36×10⁵","336000"]},{"label":"(2)","prompt":"电热水壶消耗的电能 W = ______ J（可用科学计数法如 4.2*10^5）。","ans":["4.2×10⁵","420000"]},{"label":"(3)","prompt":"该电热水壶此次烧水的加热效率 η = ______ %。","ans":["80","80%"]}],"ans":[["3.36×10⁵","336000"],["4.2×10⁵","420000"],["80","80%"]],"steps4":{"formula":"Q吸 = c水m(t − t₀)；W = Pt；η = (Q吸/W)×100%","sub":"Q吸 = 4.2×10³ × 1 × (100−20)；W = 1000 × 420；η = 3.36×10⁵ / 4.2×10⁵","result":"Q吸 = 3.36×10⁵ J；W = 4.2×10⁵ J；η = 80%","answer":"答：(1) 3.36×10⁵ J；(2) 4.2×10⁵ J；(3) 80%。"},"variant":"若实际电压降至 198 V（额定电压的 0.9 倍），实际功率变为额定功率的 0.81 倍（810 W），烧开同样水需时更长。","why":"Q吸=4.2×10³×1×80=3.36×10⁵ J；W=1000×420=4.2×10⁵ J；η=3.36/4.2=80%。"},{"id":"ca-10","topic":"syn-heat-electric","cap":"c","form":"calc","model":"heat","title":"两档位电饭锅：高温/低温功率与耗电","stem":"某两档位电饭锅额定电压 220 V，内部发热电阻 R₁ = 44 Ω、R₂ = 176 Ω。开关 S₁、S₂ 都闭合时仅 R₁ 接入电路（高温档）；仅 S₁ 闭合时 R₁ 与 R₂ 串联接入电路（低温档）。","formulaOpts":["P高=U²/R₁；P低=U²/(R₁+R₂)；W=P低t","P高=U²/(R₁+R₂)；P低=U²/R₁；W=P高t","P高=U/R₁；P低=U/(R₁+R₂)；W=UIt"],"formulaAns":0,"unitCheck":"时间 t = 10 min = 600 s！不要直接乘 10。","parts":[{"label":"(1)","prompt":"高温档的电功率 P高 = ______ W。","ans":"1100"},{"label":"(2)","prompt":"低温档的电功率 P低 = ______ W。","ans":"220"},{"label":"(3)","prompt":"低温档正常工作 10 min 消耗的电能 W = ______ J（可用科学计数法如 1.32*10^5）。","ans":["1.32×10⁵","132000"]}],"ans":["1100","220",["1.32×10⁵","132000"]],"steps4":{"formula":"P高 = U²/R₁；P低 = U²/(R₁ + R₂)；W = P低t","sub":"P高 = 220² / 44；P低 = 220² / (44 + 176)；W = 220 W × 600 s","result":"P高 = 1100 W；P低 = 220 W；W = 1.32×10⁵ J","answer":"答：(1) 1100 W；(2) 220 W；(3) 1.32×10⁵ J。"},"variant":"多档位电路电压 U 恒定，由 P = U²/R 知：总电阻越小功率越大（高温档），总电阻越大功率越小（低温档）。","why":"P高=48400/44=1100 W；串联 R总=220 Ω 得 P低=48400/220=220 W；10 min=600 s，W=220×600=1.32×10⁵ J。"},{"id":"ca-11","topic":"syn-heat-electric","cap":"c","form":"calc","model":"heat","title":"燃气灶烧水：天然气热值与热效率","stem":"用燃气灶将 2 kg 初温 20 ℃ 的水加热到 70 ℃，完全燃烧了 0.02 m³ 的天然气。（c水 = 4.2×10³ J/(kg·℃)，天然气热值 q = 4.2×10⁷ J/m³）","formulaOpts":["Q吸=cmΔt；Q放=Vq；η=Q吸/Q放","Q吸=cmΔt；Q放=mq；η=Q放/Q吸","Q吸=cm(t+t₀)；Q放=Vq；η=Q吸/Q放"],"formulaAns":0,"unitCheck":"气体燃料用 Q放 = Vq（体积单位 m³ 与 J/m³ 对应）；Δt = 70 − 20 = 50 ℃。","parts":[{"label":"(1)","prompt":"水吸收的热量 Q吸 = ______ J（可用科学计数法如 4.2*10^5）。","ans":["4.2×10⁵","420000"]},{"label":"(2)","prompt":"天然气完全燃烧放出的热量 Q放 = ______ J（可用科学计数法如 8.4*10^5）。","ans":["8.4×10⁵","840000"]},{"label":"(3)","prompt":"该燃气灶的热效率 η = ______ %。","ans":["50","50%"]}],"ans":[["4.2×10⁵","420000"],["8.4×10⁵","840000"],["50","50%"]],"steps4":{"formula":"Q吸 = c水mΔt；Q放 = Vq；η = (Q吸/Q放)×100%","sub":"Q吸 = 4.2×10³ × 2 × 50；Q放 = 0.02 × 4.2×10⁷；η = 4.2×10⁵ / 8.4×10⁵","result":"Q吸 = 4.2×10⁵ J；Q放 = 8.4×10⁵ J；η = 50%","answer":"答：(1) 4.2×10⁵ J；(2) 8.4×10⁵ J；(3) 50%。"},"variant":"热值只与燃料种类有关，天然气燃烧一半后剩余天然气的热值不变。","why":"Q吸=4.2×10³×2×50=4.2×10⁵ J；Q放=0.02×4.2×10⁷=8.4×10⁵ J；η=4.2/8.4=50%。"},{"id":"ca-12","topic":"syn-heat-electric","cap":"c","form":"calc","model":"heat","title":"汽车匀速行驶：牵引力做功、功率与热机效率","stem":"某小汽车在平直公路上以 20 m/s 的速度匀速行驶 10 min，行驶中所受阻力恒为 1500 N，共消耗汽油 1 kg。（汽油热值 q = 4.5×10⁷ J/kg）","formulaOpts":["W有=Fs=Fvt；P=Fv；η=W有/(mq)","W有=Gh；P=F/v；η=mq/W有","W有=Fv；P=Fs/t；η=W有/q"],"formulaAns":0,"unitCheck":"匀速行驶故 F牵 = f = 1500 N；t = 10 min = 600 s，路程 s = vt = 12000 m。","parts":[{"label":"(1)","prompt":"10 min 内汽车牵引力做的功 W有 = ______ J（可用科学计数法如 1.8*10^7）。","ans":["1.8×10⁷","18000000"]},{"label":"(2)","prompt":"汽车发动机的输出功率 P = ______ W（可用科学计数法如 3*10^4 或 30000）。","ans":["3×10⁴","30000"]},{"label":"(3)","prompt":"该汽车汽油机的效率 η = ______ %。","ans":["40","40%"]}],"ans":[["1.8×10⁷","18000000"],["3×10⁴","30000"],["40","40%"]],"steps4":{"formula":"F = f；W有 = Fs = Fvt；P = Fv；Q放 = mq，η = (W有/Q放)×100%","sub":"W有 = 1500 × 20 × 600；P = 1500 × 20；η = 1.8×10⁷ / (1 × 4.5×10⁷)","result":"W有 = 1.8×10⁷ J；P = 3×10⁴ W；η = 40%","answer":"答：(1) 1.8×10⁷ J；(2) 3×10⁴ W；(3) 40%。"},"variant":"四冲程汽油机飞轮转速 3000 r/min 时，每秒转 50 圈、完成 25 个工作循环、对外做功 25 次。","why":"W有=1500×12000=1.8×10⁷ J；P=Fv=1500×20=30000 W；Q放=4.5×10⁷ J，η=1.8/4.5=40%。"},{"id":"ca-13","topic":"syn-force-work","cap":"c","form":"calc","model":"force","title":"滑轮组提升重物：有用功、功率与效率","stem":"工人用 3 段绳子承担物重的滑轮组，在 10 s 内将重 600 N 的货物匀速提升 2 m，绳端所用拉力 F = 250 N。","formulaOpts":["W有=Gh；P=F·nh/t；η=W有/W总","W有=Fh；P=Gh/t；η=G/F","W有=Gs；P=Fs；η=W总/W有"],"formulaAns":0,"unitCheck":"n = 3，绳端移动距离 s = nh = 3 × 2 m = 6 m。","parts":[{"label":"(1)","prompt":"工人做的有用功 W有 = ______ J。","ans":"1200"},{"label":"(2)","prompt":"绳端拉力的功率 P = ______ W。","ans":"150"},{"label":"(3)","prompt":"该滑轮组的机械效率 η = ______ %。","ans":["80","80%"]}],"ans":["1200","150",["80","80%"]],"steps4":{"formula":"W有 = Gh；s = nh，W总 = Fs，P = W总/t；η = (W有/W总)×100%","sub":"W有 = 600 × 2；W总 = 250 × 6 = 1500 J，P = 1500 / 10；η = 1200 / 1500","result":"W有 = 1200 J；P = 150 W；η = 80%","answer":"答：(1) 1200 J；(2) 150 W；(3) 80%。"},"variant":"不计绳重和摩擦时，由 F = (G+G动)/n 可求 G动 = 3×250 − 600 = 150 N；增大物重可提高机械效率。","why":"W有=600×2=1200 J；s=6 m，W总=250×6=1500 J，P=150 W；η=1200/1500=80%。"},{"id":"ca-14","topic":"syn-force-work","cap":"c","form":"calc","model":"force","title":"斜面拉木箱：总功、效率与摩擦力（高频抗坑）","stem":"斜面长 s = 5 m、高 h = 2 m，用平行于斜面的拉力 F = 250 N 将重 G = 500 N 的木箱从斜面底端匀速拉到顶端。","formulaOpts":["W总=Fs；η=Gh/(Fs)；f=(W总−W有)/s","W总=Gh；η=Fs/(Gh)；f=F","W总=Fs；η=Gh/(Fs)；f=F"],"formulaAns":0,"unitCheck":"斜面上拉木箱克服摩擦做额外功 W额 = fs = W总 − W有，切忌直接认为 f = F！","parts":[{"label":"(1)","prompt":"拉力做的总功 W总 = ______ J。","ans":"1250"},{"label":"(2)","prompt":"斜面的机械效率 η = ______ %。","ans":["80","80%"]},{"label":"(3)","prompt":"木箱受到斜面的滑动摩擦力 f = ______ N。","ans":"50"}],"ans":["1250",["80","80%"],"50"],"steps4":{"formula":"W有 = Gh，W总 = Fs；η = (W有/W总)×100%；W额 = W总 − W有 = fs ⇒ f = W额/s","sub":"W有 = 500×2 = 1000 J，W总 = 250×5 = 1250 J；η = 1000/1250；f = (1250−1000)/5","result":"W总 = 1250 J；η = 80%；f = 50 N","answer":"答：(1) 1250 J；(2) 80%；(3) 50 N。"},"variant":"木箱沿斜面匀速上升时，拉力既要克服重力沿斜面的分力，又要克服摩擦力，因此 F > f。","why":"W总=250×5=1250 J，W有=500×2=1000 J，η=80%；W额=250 J，由 W额=fs 得 f=250/5=50 N。"},{"id":"ca-15","topic":"syn-force-work","cap":"c","form":"calc","model":"force","title":"水中打捞石块：滑轮组 + 浮力综合","stem":"用 2 段绳子承担拉力的滑轮组匀速提升浸没在水中的石块（重 G = 500 N，体积 V = 0.01 m³），动滑轮重 G动 = 100 N，不计绳重、摩擦和水的阻力，石块在水中匀速上升 2 m 且未露出水面。（ρ水 = 1.0×10³ kg/m³，g = 10 N/kg）","formulaOpts":["F浮=ρ水gV排；F=(G−F浮+G动)/n；η=(G−F浮)/(nF)","F浮=ρ水gV排；F=(G+G动)/n；η=G/(nF)","F浮=G；F=G动/n；η=F浮/(nF)"],"formulaAns":0,"unitCheck":"水中提升物体时，滑轮组对石块的实际拉力为 T = G − F浮，有用功 W有 = (G − F浮)h！","parts":[{"label":"(1)","prompt":"石块在水中受到的浮力 F浮 = ______ N。","ans":"100"},{"label":"(2)","prompt":"绳端的拉力 F = ______ N。","ans":"250"},{"label":"(3)","prompt":"石块未露出水面时滑轮组的机械效率 η = ______ %。","ans":["80","80%"]}],"ans":["100","250",["80","80%"]],"steps4":{"formula":"F浮 = ρ水gV排；T = G − F浮，F = (T + G动)/2；η = T / (2F)","sub":"F浮 = 1.0×10³×10×0.01 = 100 N；T = 400 N，F = (400+100)/2 = 250 N；η = 400 / 500","result":"F浮 = 100 N；F = 250 N；η = 80%","answer":"答：(1) 100 N；(2) 250 N；(3) 80%。"},"variant":"当石块逐渐露出水面时，F浮 减小、T 增大，动滑轮重不变，故机械效率 η = T/(T+G动) 会变大！","why":"F浮=100 N，绳对石块拉力 T=500−100=400 N，F=(400+100)/2=250 N；η=400/(2×250)=80%。"},{"id":"ca-16","topic":"syn-force-work","cap":"c","form":"calc","model":"force","title":"杠杆撬重物：有用功、总功与杠杆机械效率","stem":"用一根非轻质硬棒撬起一块重 800 N 的石块，动力臂 l₁ = 1.2 m、阻力臂 l₂ = 0.3 m。实际在动力端竖直向下施加 F = 250 N 的力，使石块竖直上升 0.2 m，动力端竖直下降 0.8 m。","formulaOpts":["W有=Gh；W总=Fs；η=W有/W总","W有=Fs；W总=Gh；η=l₂/l₁","W有=Gl₂；W总=Fl₁；η=100%"],"formulaAns":0,"unitCheck":"实际杠杆有自重与摩擦，故 F·l₁ > G·l₂，不能按理想杠杆算成 100%！","parts":[{"label":"(1)","prompt":"撬起石块做的有用功 W有 = ______ J。","ans":"160"},{"label":"(2)","prompt":"人施加动力做的总功 W总 = ______ J。","ans":"200"},{"label":"(3)","prompt":"该杠杆的机械效率 η = ______ %。","ans":["80","80%"]}],"ans":["160","200",["80","80%"]],"steps4":{"formula":"W有 = Gh；W总 = Fs；η = (W有/W总)×100%","sub":"W有 = 800 × 0.2；W总 = 250 × 0.8；η = 160 / 200","result":"W有 = 160 J；W总 = 200 J；η = 80%","answer":"答：(1) 160 J；(2) 200 J；(3) 80%。"},"variant":"额外功 W额 = 200 − 160 = 40 J，主要用于克服杠杆自重与支点摩擦做功。","why":"W有=800×0.2=160 J，W总=250×0.8=200 J，η=160/200=80%。"}];
   var BY = {}; ALL.forEach(function(q){ BY[q.id]=q; });
   window.__QS = BY;
   ALL.forEach(function(q){ initQ(q.id); });

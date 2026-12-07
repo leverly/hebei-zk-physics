@@ -96,9 +96,9 @@
       <div class="tsc-title">这个知识点</div>
       <div class="tsc-row"><span>能力点</span><b>3 项</b></div>
       <div class="tsc-row"><span>卷面形式</span><b>3 种</b></div>
-      <div class="tsc-row"><span>配套题量</span><b>3 题</b></div>
+      <div class="tsc-row"><span>配套题量</span><b>4 题</b></div>
       <div class="tsc-row"><span>必做实验</span><b>0 个</b></div>
-      <a class="btn primary sm" href="#practice" style="margin-top:12px;width:100%;justify-content:center">直接练这 3 题</a>
+      <a class="btn primary sm" href="#practice" style="margin-top:12px;width:100%;justify-content:center">直接练这 4 题</a>
     </div>
     <div class="tp-side-card">
       <div class="tsc-title">同主题考点</div>
@@ -110,13 +110,14 @@
 <div class="tp-sec" id="practice" style="margin-top:26px">
   
     <details class="q-collapse" open>
-      <summary>开始练（3 题）· 每题答完给解析</summary>
+      <summary>开始练（4 题）· 每题答完给解析</summary>
       <div class="q" data-qid="by-03">
     <div class="q-head">
       <span class="q-id">by-03</span>
       <span class="tag e">理解应用</span>
       <span class="tag" style="background:var(--seg-bg);color:var(--seg-fg)">选择</span>
     </div>
+    
     <div class="q-stem">一个物体漂浮在水面上，则（　　）</div>
     
     <div class="q-opts">
@@ -139,6 +140,7 @@
       <span class="tag e">理解应用</span>
       <span class="tag" style="background:var(--seg-bg);color:var(--seg-fg)">选择</span>
     </div>
+    
     <div class="q-stem">把同一个鸡蛋分别放入清水和浓盐水中，鸡蛋在清水中沉底、在盐水中漂浮，则（　　）</div>
     
     <div class="q-opts">
@@ -161,6 +163,7 @@
       <span class="tag c">计算</span>
       <span class="tag" style="background:var(--seg-bg);color:var(--seg-fg)">填空</span>
     </div>
+    
     <div class="q-stem">一个物体漂浮在水面上，露出 1/3 的体积，则该物体的密度为 ______ kg/m³（结果保留整数）。（ρ水=1.0×10³ kg/m³）</div>
     
     <div class="q-fill">
@@ -168,6 +171,29 @@
         <button class="btn primary sm" data-submit="by-08">提交</button>
       </div>
     <div class="q-fb" id="fb-by-08"></div>
+  </div><div class="q" data-qid="hd-09">
+    <div class="q-head">
+      <span class="q-id">hd-09</span>
+      <span class="tag e">理解应用</span>
+      <span class="tag" style="background:var(--seg-bg);color:var(--seg-fg)">选择</span>
+    </div>
+    
+    <div class="q-stem">两个完全相同的圆柱形容器装有等深度的不同液体甲和乙，将同一个小球先后放入两容器中（液体均未溢出），小球在甲液体中漂浮，在乙液体中悬浮。下列说法正确的是</div>
+    
+    <div class="q-opts">
+        <div class="q-opt" data-i="0" data-q="hd-09">
+          <span class="oi">A</span><span>小球在甲中受浮力更大</span>
+        </div>
+        <div class="q-opt" data-i="1" data-q="hd-09">
+          <span class="oi">B</span><span>甲液体密度小于乙液体密度</span>
+        </div>
+        <div class="q-opt" data-i="2" data-q="hd-09">
+          <span class="oi">C</span><span>放入小球后，甲容器底受到的液体压强更大</span>
+        </div>
+        <div class="q-opt" data-i="3" data-q="hd-09">
+          <span class="oi">D</span><span>放入小球前，两容器底受到的液体压强相等</span>
+        </div></div>
+    <div class="q-fb" id="fb-hd-09"></div>
   </div>
     </details>
 </div>
@@ -194,7 +220,7 @@
 <script>
 (function(){
   var BY = {};
-  ([{"id":"by-03","topic":"buoyancy-float","cap":"e","form":"sel","stem":"一个物体漂浮在水面上，则（　　）","opts":["物体密度大于水","浮力大于重力","浮力等于重力","物体一定是空心的"],"ans":2,"why":"漂浮是平衡状态，浮力与重力二力平衡，F浮=G。同时 ρ物<ρ液。","traps":{"0":"漂浮说明 ρ物<ρ液。","1":"浮力大于重力会上浮，最终漂浮时相等。","3":"实心木块也能漂浮。"}},{"id":"by-07","topic":"buoyancy-float","cap":"e","form":"sel","stem":"把同一个鸡蛋分别放入清水和浓盐水中，鸡蛋在清水中沉底、在盐水中漂浮，则（　　）","opts":["清水中浮力大","盐水中浮力大","两次浮力一样大","无法比较"],"ans":1,"why":"清水中沉底：F浮<G；盐水中漂浮：F浮=G。所以盐水中的浮力更大。","traps":{"0":"沉底时浮力小于重力，漂浮时等于重力。","2":"两次浮力不相等。"}},{"id":"by-08","topic":"buoyancy-float","cap":"c","form":"fill","stem":"一个物体漂浮在水面上，露出 1/3 的体积，则该物体的密度为 ______ kg/m³（结果保留整数）。（ρ水=1.0×10³ kg/m³）","ans":["667"],"why":"漂浮时 F浮=G：ρ水gV排=ρ物gV物，V排=2/3V物，所以 ρ物=2/3ρ水≈667 kg/m³。","traps":{"333":"用了露出的 1/3 而不是浸入的 2/3。","1000":"露出了就不是水的密度。"}}]).forEach(function(q){ BY[q.id]=q; });
+  ([{"id":"by-03","topic":"buoyancy-float","cap":"e","form":"sel","stem":"一个物体漂浮在水面上，则（　　）","opts":["物体密度大于水","浮力大于重力","浮力等于重力","物体一定是空心的"],"ans":2,"why":"漂浮是平衡状态，浮力与重力二力平衡，F浮=G。同时 ρ物<ρ液。","traps":{"0":"漂浮说明 ρ物<ρ液。","1":"浮力大于重力会上浮，最终漂浮时相等。","3":"实心木块也能漂浮。"}},{"id":"by-07","topic":"buoyancy-float","cap":"e","form":"sel","stem":"把同一个鸡蛋分别放入清水和浓盐水中，鸡蛋在清水中沉底、在盐水中漂浮，则（　　）","opts":["清水中浮力大","盐水中浮力大","两次浮力一样大","无法比较"],"ans":1,"why":"清水中沉底：F浮<G；盐水中漂浮：F浮=G。所以盐水中的浮力更大。","traps":{"0":"沉底时浮力小于重力，漂浮时等于重力。","2":"两次浮力不相等。"}},{"id":"by-08","topic":"buoyancy-float","cap":"c","form":"fill","stem":"一个物体漂浮在水面上，露出 1/3 的体积，则该物体的密度为 ______ kg/m³（结果保留整数）。（ρ水=1.0×10³ kg/m³）","ans":["667"],"why":"漂浮时 F浮=G：ρ水gV排=ρ物gV物，V排=2/3V物，所以 ρ物=2/3ρ水≈667 kg/m³。","traps":{"333":"用了露出的 1/3 而不是浸入的 2/3。","1000":"露出了就不是水的密度。"}},{"id":"hd-09","topic":"buoyancy-float","cap":"e","form":"sel","stem":"两个完全相同的圆柱形容器装有等深度的不同液体甲和乙，将同一个小球先后放入两容器中（液体均未溢出），小球在甲液体中漂浮，在乙液体中悬浮。下列说法正确的是","opts":["小球在甲中受浮力更大","甲液体密度小于乙液体密度","放入小球后，甲容器底受到的液体压强更大","放入小球前，两容器底受到的液体压强相等"],"ans":2,"why":"同一小球漂浮与悬浮时 F浮 均等于 G（浮力相等）；漂浮说明 ρ甲 > ρ球，悬浮说明 ρ乙 = ρ球，故 ρ甲 > ρ乙。原等深度且放球后甲中液面虽略低但对柱形容器 p底 = (G液+G球)/S 或由原 p甲 > p乙 且 ΔF甲 = ΔF乙 = G，故甲底压强更大！","traps":{"0":"漂浮和悬浮都满足 F浮 = G，浮力相等","1":"漂浮液体密度大于物体密度，悬浮等于，故 ρ甲 > ρ乙","3":"等深度时 ρ甲 > ρ乙，故放入前 p甲 已大于 p乙"}}]).forEach(function(q){ BY[q.id]=q; });
   window.__QS = BY;
 
   function escH(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
@@ -238,11 +264,40 @@
           : findFillTrap(q, Array.isArray(picked)?picked:[picked], perBlank);
         if(tip) html += '<div class="trap"><b>你这一项：</b>' + escH(tip) + '</div>';
       }
-      if(!ok && q.form==='fill'){
+      if(!ok && q.form!=='sel'){
         var ansTxt = (window.PHY && PHY.formatAns) ? PHY.formatAns(q) : q.ans.join(' / ');
         html += '<div class="trap"><b>正确答案：</b>' + escH(ansTxt) + '</div>';
       }
+      if(q.form==='calc' && q.steps4){
+        html += '<div class="calc-steps4">'
+          + '<div><b>① 公式</b>' + escH(q.steps4.formula) + '</div>'
+          + '<div><b>② 代入</b>' + escH(q.steps4.sub) + '</div>'
+          + '<div><b>③ 结果</b>' + escH(q.steps4.result) + '</div>'
+          + '<div><b>④ 答</b>' + escH(q.steps4.answer) + '</div>'
+          + '</div>';
+        if(q.variant) html += '<div class="calc-var"><b>变式思考：</b>' + escH(q.variant) + '</div>';
+      }
       fb.innerHTML = html;
+    }
+
+    if(q.form==='calc'){
+      var fbtns = box.querySelectorAll('.calc-fopt');
+      var ffb = document.getElementById('ffb-'+qid);
+      fbtns.forEach(function(b){
+        b.addEventListener('click', function(){
+          var fi = +b.dataset.fi;
+          var fok = (fi === q.formulaAns);
+          fbtns.forEach(function(x, k){
+            x.classList.remove('right','wrong');
+            if(k===q.formulaAns) x.classList.add('right');
+            else if(k===fi) x.classList.add('wrong');
+          });
+          if(ffb){
+            ffb.style.color = fok ? 'var(--ok)' : 'var(--rose)';
+            ffb.textContent = fok ? '✓ 原始公式选对了，继续核对单位并填值。' : '✗ 公式有误，已标绿正确原始公式组合。';
+          }
+        });
+      });
     }
 
     if(q.form==='sel'){

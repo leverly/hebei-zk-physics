@@ -76,9 +76,9 @@
       <div class="tsc-title">这个知识点</div>
       <div class="tsc-row"><span>能力点</span><b>2 项</b></div>
       <div class="tsc-row"><span>卷面形式</span><b>2 种</b></div>
-      <div class="tsc-row"><span>配套题量</span><b>2 题</b></div>
+      <div class="tsc-row"><span>配套题量</span><b>3 题</b></div>
       <div class="tsc-row"><span>必做实验</span><b>0 个</b></div>
-      <a class="btn primary sm" href="#practice" style="margin-top:12px;width:100%;justify-content:center">直接练这 2 题</a>
+      <a class="btn primary sm" href="#practice" style="margin-top:12px;width:100%;justify-content:center">直接练这 3 题</a>
     </div>
     <div class="tp-side-card">
       <div class="tsc-title">同主题考点</div>
@@ -90,13 +90,14 @@
 <div class="tp-sec" id="practice" style="margin-top:26px">
   
     <details class="q-collapse" open>
-      <summary>开始练（2 题）· 每题答完给解析</summary>
+      <summary>开始练（3 题）· 每题答完给解析</summary>
       <div class="q" data-qid="pw-04">
     <div class="q-head">
       <span class="q-id">pw-04</span>
       <span class="tag x">实验探究</span>
       <span class="tag" style="background:var(--seg-bg);color:var(--seg-fg)">填空</span>
     </div>
+    
     <div class="q-stem">测量小灯泡电功率时，应调节滑动变阻器使电压表的示数等于灯泡的 ______ 电压；该实验 ______（选填「能」或「不能」）像测电阻那样求多次测量的平均值。</div>
     
     <div class="q-fill">
@@ -110,6 +111,7 @@
       <span class="tag e">理解应用</span>
       <span class="tag" style="background:var(--seg-bg);color:var(--seg-fg)">选择</span>
     </div>
+    
     <div class="q-stem">测量小灯泡的额定功率时，应调节滑动变阻器使（　　）</div>
     
     <div class="q-opts">
@@ -126,6 +128,29 @@
           <span class="oi">D</span><span>滑动变阻器阻值最大</span>
         </div></div>
     <div class="q-fb" id="fb-pm-01"></div>
+  </div><div class="q" data-qid="ex-10">
+    <div class="q-head">
+      <span class="q-id">ex-10</span>
+      <span class="tag x">实验探究</span>
+      <span class="tag" style="background:var(--seg-bg);color:var(--seg-fg)">实验探究</span>
+    </div>
+    <div class="q-title">测量小灯泡的额定电功率（含单表测功率拓展）</div>
+    <div class="q-stem">小灯泡额定电压 U额 = 2.5 V，电源电压 4.5 V。调节滑变使电压表示数为 2.5 V 时，电流表示数为 0.30 A。</div>
+    
+    <div class="q-parts"><div class="q-part">
+        <div class="q-part-p"><span class="q-part-lab">(1)</span>该小灯泡的额定电功率 P额 = ______ W；若要测 2.0 V 时的实际功率，不能将三次功率求平均值，因为不同电压下灯泡的实际功率 ______（选填「相同」或「不同」）。</div>
+        <div class="q-part-inps"><input type="text" placeholder="填第 1 空" data-q="ex-10" data-bi="0" autocomplete="off"><input type="text" placeholder="填第 2 空" data-q="ex-10" data-bi="1" autocomplete="off"></div>
+      </div><div class="q-part">
+        <div class="q-part-p"><span class="q-part-lab">(2)</span>实验测得灯丝电阻随电压升高而增大，原因是灯丝电阻随 ______ 升高而增大。</div>
+        <div class="q-part-inps"><input type="text" placeholder="填 (2) 答案" data-q="ex-10" data-bi="2" autocomplete="off"></div>
+      </div><div class="q-part">
+        <div class="q-part-p"><span class="q-part-lab">(3)</span>【压轴·缺电流表】若电流表损坏，改用已知定值电阻 R₀ = 5 Ω 与灯泡串联，调滑变使灯泡两端电压为 2.5 V，再测得 R₀ 两端电压为 1.5 V，则通过灯泡的电流 I = ______ A。</div>
+        <div class="q-part-inps"><input type="text" placeholder="填 (3) 答案" data-q="ex-10" data-bi="3" autocomplete="off"></div>
+      </div></div>
+      <div class="q-fill" style="margin-top:12px">
+        <button class="btn primary sm" data-submit="ex-10">提交全部小问</button>
+      </div>
+    <div class="q-fb" id="fb-ex-10"></div>
   </div>
     </details>
 </div>
@@ -152,7 +177,7 @@
 <script>
 (function(){
   var BY = {};
-  ([{"id":"pw-04","topic":"power-measure","cap":"x","form":"fill","stem":"测量小灯泡电功率时，应调节滑动变阻器使电压表的示数等于灯泡的 ______ 电压；该实验 ______（选填「能」或「不能」）像测电阻那样求多次测量的平均值。","ans":["额定","不能"],"why":"测电功率要让灯泡在额定电压下工作；额定功率只有一个值，求平均没有意义。这是与测电阻最关键的区别。","traps":{"能":"测电阻求平均是为了减小误差；测额定功率是为了找那个唯一值。"}},{"id":"pm-01","topic":"power-measure","cap":"e","form":"sel","stem":"测量小灯泡的额定功率时，应调节滑动变阻器使（　　）","opts":["电流表示数最大","电压表示数等于灯泡额定电压","灯泡最亮","滑动变阻器阻值最大"],"ans":1,"why":"要让灯泡在额定电压下工作，测出的才是额定功率。所以调节滑变使电压表示数达到额定值。","traps":{"0":"电流最大时电压也最大，可能超过额定值烧坏灯泡。"}}]).forEach(function(q){ BY[q.id]=q; });
+  ([{"id":"pw-04","topic":"power-measure","cap":"x","form":"fill","stem":"测量小灯泡电功率时，应调节滑动变阻器使电压表的示数等于灯泡的 ______ 电压；该实验 ______（选填「能」或「不能」）像测电阻那样求多次测量的平均值。","ans":["额定","不能"],"why":"测电功率要让灯泡在额定电压下工作；额定功率只有一个值，求平均没有意义。这是与测电阻最关键的区别。","traps":{"能":"测电阻求平均是为了减小误差；测额定功率是为了找那个唯一值。"}},{"id":"pm-01","topic":"power-measure","cap":"e","form":"sel","stem":"测量小灯泡的额定功率时，应调节滑动变阻器使（　　）","opts":["电流表示数最大","电压表示数等于灯泡额定电压","灯泡最亮","滑动变阻器阻值最大"],"ans":1,"why":"要让灯泡在额定电压下工作，测出的才是额定功率。所以调节滑变使电压表示数达到额定值。","traps":{"0":"电流最大时电压也最大，可能超过额定值烧坏灯泡。"}},{"id":"ex-10","topic":"power-measure","cap":"x","form":"exp","title":"测量小灯泡的额定电功率（含单表测功率拓展）","stem":"小灯泡额定电压 U额 = 2.5 V，电源电压 4.5 V。调节滑变使电压表示数为 2.5 V 时，电流表示数为 0.30 A。","parts":[{"label":"(1)","prompt":"该小灯泡的额定电功率 P额 = ______ W；若要测 2.0 V 时的实际功率，不能将三次功率求平均值，因为不同电压下灯泡的实际功率 ______（选填「相同」或「不同」）。","ans":["0.75","不同"]},{"label":"(2)","prompt":"实验测得灯丝电阻随电压升高而增大，原因是灯丝电阻随 ______ 升高而增大。","ans":"温度"},{"label":"(3)","prompt":"【压轴·缺电流表】若电流表损坏，改用已知定值电阻 R₀ = 5 Ω 与灯泡串联，调滑变使灯泡两端电压为 2.5 V，再测得 R₀ 两端电压为 1.5 V，则通过灯泡的电流 I = ______ A。","ans":"0.3"}],"ans":["0.75","不同","温度","0.3"],"why":"(1) P额 = U额I = 2.5×0.30 = 0.75 W；电功率随实际电压变化，求平均无物理意义。(2) 电压越大功率越大，灯丝温度越高，金属电阻越大。(3) 串联电流处处相等，I = U₀/R₀ = 1.5/5 = 0.3 A（此时 U_L + U₀ = 4.0 V ≤ 4.5 V，剩余 0.5 V 由滑变承担）。"}]).forEach(function(q){ BY[q.id]=q; });
   window.__QS = BY;
 
   function escH(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
@@ -196,11 +221,40 @@
           : findFillTrap(q, Array.isArray(picked)?picked:[picked], perBlank);
         if(tip) html += '<div class="trap"><b>你这一项：</b>' + escH(tip) + '</div>';
       }
-      if(!ok && q.form==='fill'){
+      if(!ok && q.form!=='sel'){
         var ansTxt = (window.PHY && PHY.formatAns) ? PHY.formatAns(q) : q.ans.join(' / ');
         html += '<div class="trap"><b>正确答案：</b>' + escH(ansTxt) + '</div>';
       }
+      if(q.form==='calc' && q.steps4){
+        html += '<div class="calc-steps4">'
+          + '<div><b>① 公式</b>' + escH(q.steps4.formula) + '</div>'
+          + '<div><b>② 代入</b>' + escH(q.steps4.sub) + '</div>'
+          + '<div><b>③ 结果</b>' + escH(q.steps4.result) + '</div>'
+          + '<div><b>④ 答</b>' + escH(q.steps4.answer) + '</div>'
+          + '</div>';
+        if(q.variant) html += '<div class="calc-var"><b>变式思考：</b>' + escH(q.variant) + '</div>';
+      }
       fb.innerHTML = html;
+    }
+
+    if(q.form==='calc'){
+      var fbtns = box.querySelectorAll('.calc-fopt');
+      var ffb = document.getElementById('ffb-'+qid);
+      fbtns.forEach(function(b){
+        b.addEventListener('click', function(){
+          var fi = +b.dataset.fi;
+          var fok = (fi === q.formulaAns);
+          fbtns.forEach(function(x, k){
+            x.classList.remove('right','wrong');
+            if(k===q.formulaAns) x.classList.add('right');
+            else if(k===fi) x.classList.add('wrong');
+          });
+          if(ffb){
+            ffb.style.color = fok ? 'var(--ok)' : 'var(--rose)';
+            ffb.textContent = fok ? '✓ 原始公式选对了，继续核对单位并填值。' : '✗ 公式有误，已标绿正确原始公式组合。';
+          }
+        });
+      });
     }
 
     if(q.form==='sel'){
